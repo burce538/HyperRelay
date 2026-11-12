@@ -1,0 +1,62 @@
+{
+  "rows": [
+    {
+      "fixture": "thread-per-packet",
+      "fixture_sha256": "ea85d0b21f73a13b0c380324a236c66dc9006542cb1668924afa235724d8a1bb",
+      "load": {
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 25355,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 9.001599529990926,
+        "received_mbps": 27.04052754058093,
+        "rtt_ms": {
+          "p50": 24.6363389887847,
+          "p95": 28.951245010830462,
+          "p99": 30.964587000198662
+        }
+      },
+      "udp_delta": {
+        "InDatagrams": 25355,
+        "OutDatagrams": 25355,
+        "InErrors": 14645,
+        "RcvbufErrors": 14645,
+        "SndbufErrors": 0
+      },
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-43-48-050Z-a7d8f1/thread-per-packet.json",
+      "raw_sha256": "38f67269f16ecac6918b4efcbb28fae01dfe88db8f6b1d9d3d790ddff00b9afa"
+    },
+    {
+      "fixture": "selector",
+      "fixture_sha256": "a6947a17763225ad33a5d9348ebd85150c8a30cc466e0988caec951897cfb643",
+      "load": {
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.000221459020395,
+        "received_mbps": 47.998671282659686,
+        "rtt_ms": {
+          "p50": 0.23481599055230618,
+          "p95": 0.33082300797104836,
+          "p99": 0.5167360068298876
+        }
+      },
+      "udp_delta": {
+        "InDatagrams": 40000,
+        "OutDatagrams": 40000,
+        "InErrors": 0,
+        "RcvbufErrors": 0,
+        "SndbufErrors": 0
+      },
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-43-48-050Z-a7d8f1/selector.json",
+      "raw_sha256": "dd7aaa26aceebe1103f70c5d453c986c7567946969feb1627e0364f48fbb0e68"
+    }
+  ]
+}

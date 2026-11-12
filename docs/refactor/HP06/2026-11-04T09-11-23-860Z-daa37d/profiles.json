@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "profile_build": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1/build.json",
+  "sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+  "route": "tls_simple",
+  "rows": [
+    {
+      "role": "ingress",
+      "block_rate_ns": 1000000,
+      "completed_unix_ns": 1793783525336616400,
+      "elapsed_seconds": 20.009581932,
+      "label": "udp350-tls-simple-95038cc0da",
+      "mutex_fraction": 5,
+      "passed": true,
+      "pid": 256581,
+      "seconds": 20,
+      "started_unix_ns": 1793783505327039000,
+      "files": [
+        {
+          "suffix": "done.json",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-done.json",
+          "sha256": "a06962c503e8c613ec1b47404dc0d6f713c0f4bdfa32664ffd8ce82371fe1e11"
+        },
+        {
+          "suffix": "cpu.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-cpu.pprof",
+          "sha256": "eebed7bd44ebddc2098bd16732aaa2bac4813bd577db400ed73cd7d6a5576f3b"
+        },
+        {
+          "suffix": "mutex-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-mutex-before.pprof",
+          "sha256": "b8c474058abc4cda636dc4d8513c05d91c0b8d37ad1c7a6dea753091d8848196"
+        },
+        {
+          "suffix": "mutex-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-mutex-after.pprof",
+          "sha256": "2bf2d7344f999765598da8e67f19501830207e91b5d774ae33a27a3a032e5443"
+        },
+        {
+          "suffix": "block-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-block-before.pprof",
+          "sha256": "26eacb918f8c40f98702b3ba1ca0cb650d74db6c623a89f584a4803115bab332"
+        },
+        {
+          "suffix": "block-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-block-after.pprof",
+          "sha256": "b13254e18f9fd4df58845b46466f3ec075dd8ed04700eb1a802a686ce058e095"
+        }
+      ]
+    },
+    {
+      "role": "egress",
+      "block_rate_ns": 1000000,
+      "completed_unix_ns": 1793783525142191000,
+      "elapsed_seconds": 20.014564802,
+      "label": "udp350-tls-simple-95038cc0da",
+      "mutex_fraction": 5,
+      "passed": true,
+      "pid": 233581,
+      "seconds": 20,
+      "started_unix_ns": 1793783505127631400,
+      "files": [
+        {
+          "suffix": "done.json",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-done.json",
+          "sha256": "7cd00bae85114173e6433a7149eefb18a114a16507027c484ac6ca5f1dde5717"
+        },
+        {
+          "suffix": "cpu.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-cpu.pprof",
+          "sha256": "304ea74c4d824f683e1d7adccee4de0df2ec3dea82c231df7c6ced3f2ab9df96"
+        },
+        {
+          "suffix": "mutex-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-mutex-before.pprof",
+          "sha256": "95a6b78d2fc4890122da189923f178d56359f6b3dd69b7c04533e14dc5ca6be7"
+        },
+        {
+          "suffix": "mutex-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-mutex-after.pprof",
+          "sha256": "ae36419c1006adb0380c5cfca0b61c7eff39b8da785b3e3cc3fe6a64764d81cc"
+        },
+        {
+          "suffix": "block-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-block-before.pprof",
+          "sha256": "e345267187cd54624947e8a47f1b7a2162bbdefa43842a9f85ac04948df4a014"
+        },
+        {
+          "suffix": "block-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-block-after.pprof",
+          "sha256": "035b82003448aa8f4ca42145ee4f1c6fb15943e869f4a54212f2f39bc081fa8a"
+        }
+      ]
+    }
+  ],
+  "sampling_overhead_included": true,
+  "mutex_profile_is_cumulative_subtract_before": true,
+  "block_profile_is_cumulative_subtract_before": true
+}

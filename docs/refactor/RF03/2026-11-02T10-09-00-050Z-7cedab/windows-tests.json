@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": [
+    "complete pool/Agent",
+    "affected forwarder admission/packet/close tests",
+    "QUIC ownership/budget/concurrent close and authorization"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Prior Windows full forwarder clock/ICMP assumptions remain; full package executes on original Linux VM"
+}

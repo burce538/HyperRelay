@@ -1,0 +1,1423 @@
+{
+  "summary": {
+    "passed": true,
+    "date": "2026-11-05",
+    "scope": "current TCP physical tunnel observation, upstream only",
+    "samples": 10,
+    "protocols": [
+      "TLS",
+      "HTTP plaintext",
+      "QUIC reliable stream",
+      "WS"
+    ],
+    "business_streams": [
+      1,
+      4
+    ],
+    "physical_pool_size": 4,
+    "node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+    "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+    "app_release": "docs/refactor/HP06/2026-11-04T12-35-33-517Z-f68378",
+    "evidence": "docs/refactor/HP06/2026-11-04T23-26-07-969Z-529402",
+    "udp_tested": false,
+    "reverse_or_bidirectional_tested": false,
+    "maximum_capacity_established": false,
+    "long_soak_paused": true
+  },
+  "rows": [
+    {
+      "route": "direct",
+      "business_streams": 1,
+      "physical_pool_size": null,
+      "sender_mbps": 7621.55710137581,
+      "receiver_mbps": 7620.801143030246,
+      "receiver_seconds": 30.000256,
+      "client_tcp_retransmits": 4,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 38.000060511985794,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.44736770865504133,
+          "peak_rss_bytes": 33034240
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 37.000265899987426,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.4324293247850805,
+          "peak_rss_bytes": 36196352
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.000021243002266,
+          "cpu_seconds": 0.46,
+          "cpu_core_percent": 1.277777023782772,
+          "peak_rss_bytes": 50102272
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "rule_id": null,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 33,
+            "OutSegs": 107,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp1/r1/ingress.ndjson.gz",
+          "raw_sha256": "7abf274f5149799ae4eb7c0463c6ec09fae7637e50a1385846828092330e0438"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 58,
+            "OutSegs": 72,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp1/r1/egress.ndjson.gz",
+          "raw_sha256": "2223516c95741c10b7bbfef44490568680b489eeecbcff3f46e4de8dca0ad568"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp1/r1/client.stdout.json",
+      "raw_sha256": "cfb986414104a4fda5e2868551c2e827caddf77f8cec82d975aa2abce9a1a539",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "direct",
+      "business_streams": 4,
+      "physical_pool_size": null,
+      "sender_mbps": 7005.498720816539,
+      "receiver_mbps": 7005.00949769172,
+      "receiver_seconds": 29.999605,
+      "client_tcp_retransmits": 3502,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 38.0000712290057,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.4736833226317872,
+          "peak_rss_bytes": 33685504
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 37.000335933989845,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.4864820695712806,
+          "peak_rss_bytes": 36196352
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.0000240909867,
+          "cpu_seconds": 0.44,
+          "cpu_core_percent": 1.2222214043189001,
+          "peak_rss_bytes": 50466816
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "rule_id": null,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 55,
+            "OutSegs": 117,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp4/r1/ingress.ndjson.gz",
+          "raw_sha256": "a68aed0005d28df4c23dedd9061497c1a234dae27add7eba90f5f7fb46a43dd8"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 58,
+            "OutSegs": 72,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp4/r1/egress.ndjson.gz",
+          "raw_sha256": "59e5010e4d3bd46acb85c9703afdbd6fab743918df9d9009c6bbbad4455dabfa"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/direct-tcp4/r1/client.stdout.json",
+      "raw_sha256": "7d5ac6ed22efad0fb1a257e58495ca0bfa8db96379ade1959808326e857499ae",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_streams": 1,
+      "physical_pool_size": 4,
+      "sender_mbps": 1296.391762553289,
+      "receiver_mbps": 1295.88606106916,
+      "receiver_seconds": 30.000773,
+      "client_tcp_retransmits": 0,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 36.00009577802848,
+          "cpu_seconds": 48.12,
+          "cpu_core_percent": 133.66631104734037,
+          "peak_rss_bytes": 35225600
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 35.00005144497845,
+          "cpu_seconds": 54.2,
+          "cpu_core_percent": 154.8569152396952,
+          "peak_rss_bytes": 38293504
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.0000706310384,
+          "cpu_seconds": 0.51,
+          "cpu_core_percent": 1.4999968839312499,
+          "peak_rss_bytes": 50130944
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 20,
+        "pool_id": 6,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 20,
+        "pool_id": 6,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2335,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 3959853,
+            "OutSegs": 4140677,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp1/r1/ingress.ndjson.gz",
+          "raw_sha256": "2f280fe4209d927d5cce7ec2e608fe469074fe4fef0fd13c82c08fe7f3415113"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 4165700,
+            "OutSegs": 3975384,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp1/r1/egress.ndjson.gz",
+          "raw_sha256": "92f0de6f2ff44d031db8951d836c19440716ecdc91f2b2ea210514d271dd59da"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp1/r1/client.stdout.json",
+      "raw_sha256": "76ff4b852f55ef6072e2dfa482659056be2d99dd48831a41b0d2358cea1c766e",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_streams": 4,
+      "physical_pool_size": 4,
+      "sender_mbps": 2354.8685667744244,
+      "receiver_mbps": 2354.1559057561954,
+      "receiver_seconds": 30.009527,
+      "client_tcp_retransmits": 972,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 36.00011564895976,
+          "cpu_seconds": 80.42,
+          "cpu_core_percent": 223.3881712608436,
+          "peak_rss_bytes": 39436288
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 35.000060178979766,
+          "cpu_seconds": 90.87,
+          "cpu_core_percent": 259.6281250241234,
+          "peak_rss_bytes": 39579648
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.000084738014266,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.529407952970796,
+          "peak_rss_bytes": 49905664
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 22,
+        "pool_id": 7,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 22,
+        "pool_id": 7,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2335,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7056869,
+            "OutSegs": 7191401,
+            "RetransSegs": 1873,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp4/r1/ingress.ndjson.gz",
+          "raw_sha256": "ae6c6f3df31ca4e3e79c9daf5280fe6ae0d485f410b4fdfb35b760d64d46e053"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7332284,
+            "OutSegs": 7099812,
+            "RetransSegs": 895,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp4/r1/egress.ndjson.gz",
+          "raw_sha256": "342976ebe17d35334434daa0188ddde12e7afb351e239b08cf0062665c62b031"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/tls_simple-tcp4/r1/client.stdout.json",
+      "raw_sha256": "d37cc2f848d1c02802f6494cc7d869422172ed45a5f2d14fb7bc6deadf16690a",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "http",
+      "business_streams": 1,
+      "physical_pool_size": 4,
+      "sender_mbps": 1848.5488937375674,
+      "receiver_mbps": 1847.9253204088945,
+      "receiver_seconds": 30.001664,
+      "client_tcp_retransmits": 0,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 36.00011629803339,
+          "cpu_seconds": 55.8,
+          "cpu_core_percent": 154.99949927397384,
+          "peak_rss_bytes": 38776832
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 35.00013603398111,
+          "cpu_seconds": 56.19,
+          "cpu_core_percent": 160.54223316573962,
+          "peak_rss_bytes": 38658048
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00009021302685,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6764661400269145,
+          "peak_rss_bytes": 50262016
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 24,
+        "pool_id": 8,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 24,
+        "pool_id": 8,
+        "slots": 4,
+        "connected": 3,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "closed",
+            "connected": false
+          }
+        ]
+      },
+      "rule_id": 2336,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 5454079,
+            "OutSegs": 5469411,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp1/r1/ingress.ndjson.gz",
+          "raw_sha256": "9e7fb06e63b3e1526bc076a2730bd845d0b3b69276e50411b1eed0b5ab4d6b95"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 5424943,
+            "OutSegs": 5480430,
+            "RetransSegs": 5,
+            "OutRsts": 2
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp1/r1/egress.ndjson.gz",
+          "raw_sha256": "4d79d5b0ce4187c1d1d7a6634010016605e7ef50d0d124ee7d2d2bc748c1ede0"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp1/r1/client.stdout.json",
+      "raw_sha256": "eb1647d85fcf4c5d18f4caeedb98ce9cb803818ff15e7ee9c25aa15affee1901",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "http",
+      "business_streams": 4,
+      "physical_pool_size": 4,
+      "sender_mbps": 2508.42475904418,
+      "receiver_mbps": 2507.783906518115,
+      "receiver_seconds": 30.008124,
+      "client_tcp_retransmits": 1849,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 36.00012077100109,
+          "cpu_seconds": 76.57,
+          "cpu_core_percent": 212.6937309101442,
+          "peak_rss_bytes": 40026112
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 37.000119353993796,
+          "cpu_seconds": 76.99,
+          "cpu_core_percent": 208.08040985870412,
+          "peak_rss_bytes": 39505920
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 35.000107276951894,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6285664369244768,
+          "peak_rss_bytes": 50466816
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 26,
+        "pool_id": 9,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 26,
+        "pool_id": 9,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2336,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7496968,
+            "OutSegs": 7358998,
+            "RetransSegs": 2582,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp4/r1/ingress.ndjson.gz",
+          "raw_sha256": "37170034fb8f9c0233a5b625d9099f52802de74008814dd3c597d4b83eb11634"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7548324,
+            "OutSegs": 7559489,
+            "RetransSegs": 1172,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp4/r1/egress.ndjson.gz",
+          "raw_sha256": "b59dc00caad0ce2ad86388768d8a9ff982c1771c90438942c57b305cf07a8627"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/http-tcp4/r1/client.stdout.json",
+      "raw_sha256": "b242db773ff60969690c00c4a6d6760535e4d57d8af14dfb1aa80e40c878807b",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_streams": 1,
+      "physical_pool_size": 4,
+      "sender_mbps": 760.7910908772665,
+      "receiver_mbps": 760.7580307676883,
+      "receiver_seconds": 30.001864,
+      "client_tcp_retransmits": 0,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 38.00025999499485,
+          "cpu_seconds": 69.91,
+          "cpu_core_percent": 183.9724254760575,
+          "peak_rss_bytes": 52088832
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 37.00019037199672,
+          "cpu_seconds": 85.34,
+          "cpu_core_percent": 230.6474619238415,
+          "peak_rss_bytes": 42053632
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.00011226488277,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6388837780806882,
+          "peak_rss_bytes": 49704960
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 28,
+        "pool_id": 2,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 28,
+        "pool_id": 2,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2337,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 2200786,
+            "OutSegs": 96096,
+            "RetransSegs": 0,
+            "OutRsts": 47
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp1/r1/ingress.ndjson.gz",
+          "raw_sha256": "eede0874b1db8239c5adadadc76c4adb03fcca69287e11b03254cfbc7efb69f1"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 110542,
+            "OutSegs": 2219106,
+            "RetransSegs": 1,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp1/r1/egress.ndjson.gz",
+          "raw_sha256": "7c8a7073503b78f7fde26e6d643dee4ee6546798706fb6ee55ae33b62763b829"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp1/r1/client.stdout.json",
+      "raw_sha256": "97b59ebdf119c918173e6ab50637c6dda8cc398731b609c663acc4b5fc357659",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_streams": 4,
+      "physical_pool_size": 4,
+      "sender_mbps": 1246.5018568787982,
+      "receiver_mbps": 1245.7161778545599,
+      "receiver_seconds": 30.011668,
+      "client_tcp_retransmits": 200,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 37.00013519299682,
+          "cpu_seconds": 101.4,
+          "cpu_core_percent": 274.05305270125723,
+          "peak_rss_bytes": 42672128
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 38.00015462801093,
+          "cpu_seconds": 104.33,
+          "cpu_core_percent": 274.5515143854061,
+          "peak_rss_bytes": 48197632
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.00017383811064,
+          "cpu_seconds": 0.5,
+          "cpu_core_percent": 1.3888821822040427,
+          "peak_rss_bytes": 50298880
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 30,
+        "pool_id": 2,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 30,
+        "pool_id": 2,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2337,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 3585841,
+            "OutSegs": 122314,
+            "RetransSegs": 0,
+            "OutRsts": 4
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp4/r1/ingress.ndjson.gz",
+          "raw_sha256": "fb235e90696e2d1e62006041cd598506e64cfd1a451d49fb5510c21c402c2cd7"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 314371,
+            "OutSegs": 3618521,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp4/r1/egress.ndjson.gz",
+          "raw_sha256": "2138524f9e2289edbdab1c5f4cc12675e56b27e9a2f59cfabca9ce5f2793dd56"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/quic-tcp4/r1/client.stdout.json",
+      "raw_sha256": "a9076230ab03b8ec4b4bb4be121880bdf827fdf658f632f832b6c92a7db8b6d8",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_streams": 1,
+      "physical_pool_size": 4,
+      "sender_mbps": 898.237298603387,
+      "receiver_mbps": 897.0876429553957,
+      "receiver_seconds": 30.001316,
+      "client_tcp_retransmits": 0,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 35.00034431100357,
+          "cpu_seconds": 51.88,
+          "cpu_core_percent": 148.2271132506823,
+          "peak_rss_bytes": 42967040
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 36.00005362700904,
+          "cpu_seconds": 67.44,
+          "cpu_core_percent": 187.33305427468346,
+          "peak_rss_bytes": 48082944
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00012872507796,
+          "cpu_seconds": 0.53,
+          "cpu_core_percent": 1.5588176276788046,
+          "peak_rss_bytes": 49938432
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 32,
+        "pool_id": 10,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 32,
+        "pool_id": 10,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2338,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 2932445,
+            "OutSegs": 2893303,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp1/r1/ingress.ndjson.gz",
+          "raw_sha256": "87ee844bf45565464ce05ea05739bb48057aa998c3b7956295fafbedd5e10382"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 2923482,
+            "OutSegs": 2937266,
+            "RetransSegs": 0,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp1/r1/egress.ndjson.gz",
+          "raw_sha256": "0d3840cfd53e9ae2cf2baa63c676009f07811f4940be811d211d9221963742f2"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp1/r1/client.stdout.json",
+      "raw_sha256": "4d1842615c7e0d624c226498e95df064e17a0b1e2975c6623b3ac39ca177b1be",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_streams": 4,
+      "physical_pool_size": 4,
+      "sender_mbps": 2471.7021132300147,
+      "receiver_mbps": 2466.821618775565,
+      "receiver_seconds": 30.027325,
+      "client_tcp_retransmits": 3046,
+      "retransmit_scope": "iperf sender business TCP; client-to-ingress only for proxy paths, not all physical tunnel retransmissions",
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 36.000166554993484,
+          "cpu_seconds": 94.87,
+          "cpu_core_percent": 263.5265585648821,
+          "peak_rss_bytes": 48353280
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 35.0002489759936,
+          "cpu_seconds": 96.7,
+          "cpu_core_percent": 276.28374891368856,
+          "peak_rss_bytes": 42967040
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00009848899208,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.5882306934341124,
+          "peak_rss_bytes": 49635328
+        }
+      ],
+      "pool_before": {
+        "rule_instance": 34,
+        "pool_id": 11,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "pool_after": {
+        "rule_instance": 34,
+        "pool_id": 11,
+        "slots": 4,
+        "connected": 4,
+        "prewarm": true,
+        "warmup_finished": true,
+        "slots_state": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true
+          }
+        ]
+      },
+      "rule_id": 2338,
+      "host_tcp": [
+        {
+          "role": "ingress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7252352,
+            "OutSegs": 7210976,
+            "RetransSegs": 2762,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp4/r1/ingress.ndjson.gz",
+          "raw_sha256": "8568e852f59c302641147033df37f08d0e87cf8c0e6197a838376b75895af274"
+        },
+        {
+          "role": "egress",
+          "whole_host_tcp_delta": {
+            "InSegs": 7299611,
+            "OutSegs": 7279620,
+            "RetransSegs": 1907,
+            "OutRsts": 0
+          },
+          "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp4/r1/egress.ndjson.gz",
+          "raw_sha256": "3e560062bc752e2e7b0166da32b181f298128eba7ec766742831abb63b8d74d3"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp4/r1/client.stdout.json",
+      "raw_sha256": "7d0ee498c07b6da1a1fe7bc38fe953bfed94741090a2fdd7dfd6d19155695d06",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    }
+  ]
+}

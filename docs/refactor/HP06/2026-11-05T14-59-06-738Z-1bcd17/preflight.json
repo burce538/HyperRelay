@@ -1,0 +1,28 @@
+{
+  "hosts": [
+    {
+      "role": "master",
+      "active": true,
+      "sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+    },
+    {
+      "role": "ingress",
+      "active": true,
+      "sha256": "40a43a2a1b155535e73a075ff6fefa5662636ee0936830d58846cb85cf29a0c4"
+    },
+    {
+      "role": "egress",
+      "active": true,
+      "sha256": "40a43a2a1b155535e73a075ff6fefa5662636ee0936830d58846cb85cf29a0c4"
+    },
+    {
+      "role": "target",
+      "active": true,
+      "sha256": "40a43a2a1b155535e73a075ff6fefa5662636ee0936830d58846cb85cf29a0c4"
+    },
+    {
+      "role": "client"
+    }
+  ],
+  "original_rule_count": 8
+}

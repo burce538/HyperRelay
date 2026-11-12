@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "code": 0,
+  "tests_passed": 24,
+  "tests_failed": 0,
+  "raw": "release/bin/refactor/RF05/2026-11-03T01-18-50-002Z-cd123b/smux-result.json",
+  "raw_sha256": "4802d00e0f5ff38edad02fd7354e2c8d373e0fd783813f0906ae4a215a5c921c",
+  "binary_sha256": "a868ef741f193c19129da00783c9912da3e7770ac22ef0ce58334f068f97f56b"
+}

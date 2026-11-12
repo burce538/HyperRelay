@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "name": "佣金划转弹窗取消、超额、有效金额、流水及订单对账",
+      "status": "passed"
+    },
+    {
+      "name": "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离",
+      "status": "failed",
+      "error": "Node is either not clickable or not an Element",
+      "frames": [
+        "    at async waitAction (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:111:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:503:24",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:439:5)"
+      ]
+    }
+  ],
+  "master_sha256": "569d00970a481190da2ba0b73f5ea3f4d26bbfa5e434b07565fd757ca89ac3af"
+}

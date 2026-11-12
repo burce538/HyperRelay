@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "error": "Controlled load loss exceeds predeclared bound",
+  "runs": []
+}

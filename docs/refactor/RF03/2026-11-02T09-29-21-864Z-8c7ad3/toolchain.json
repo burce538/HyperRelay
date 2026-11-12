@@ -1,0 +1,13 @@
+{
+  "build_info": [
+    "release/bin/node_linux: go1.26.9",
+    "build\tCGO_ENABLED=0",
+    "build\tGOARCH=amd64",
+    "build\tGOOS=linux",
+    "build\tvcs=git",
+    "build\tvcs.revision=3c957aa62ea01daaf5891826214c971179b04ea9",
+    "build\tvcs.time=2026-11-02T07:07:07Z",
+    "build\tvcs.modified=true"
+  ],
+  "race_detector_executed": false
+}

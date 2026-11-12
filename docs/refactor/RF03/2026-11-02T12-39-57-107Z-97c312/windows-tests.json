@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "complete resource/Agent and CLI compile",
+    "affected authorization/pool/admission/close contracts and four protocol establishment lifetime"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Prior Windows forwarder clock/ICMP assumptions unchanged; no affected forwarder production source in this step"
+}

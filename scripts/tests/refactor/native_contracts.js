@@ -1,0 +1,12 @@
+// Cross-compile the affected fork contracts on Windows; execute only on VM1.
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
+const {root,hosts,exec,upload,sha}=require('./support');
+module.exports=async function(run,prior=[]){
+ const filters=[['github.com/quic-go/quic-go/nativebudget','^Test'],['github.com/xtaci/smux','^(TestRF05|TestHalfClose|TestStreamWaitRead|TestWriteTo|TestReadDeadline$|TestWriteDeadline$|TestReadStreamAfterSessionClose$|TestWriteAfterClose$|TestWriteStreamAfterConnectionClose$|TestConcurrentClose$|TestStreamDoubleClose$|TestOpenStreamContext|TestCanceledQueuedWrite)'],['github.com/quic-go/quic-go/internal/ackhandler','^TestRF05'],['github.com/quic-go/quic-go','^Test']],rows=[];
+ const remote='/opt/nyanpass/review-tests/'+run.task+'/'+run.id;assert.equal((await exec(hosts.ingress,'mkdir -p '+remote)).code,0);
+ for(const [pkg,filter]of filters){const name='native-'+pkg.split('/').pop()+'.test',bin=path.join(run.raw,name),unit='nyanpass-review-'+run.task.toLowerCase()+'-native-'+crypto.randomBytes(5).toString('hex');
+  run.local('build-'+name,'go',['test','-c','-o',bin,pkg],{env:{...process.env,GOOS:'linux',GOARCH:'amd64',CGO_ENABLED:'0'}});const old=prior.find(r=>r.package===pkg);if(old&&sha(bin)===old.binary_sha256){const recorded=JSON.parse(fs.readFileSync(path.join(root,old.raw)));assert(recorded.code===0&&(recorded.stdout.match(/^--- PASS:/gm)||[]).length===old.tests_passed);const row={...old,reused_from:old.raw,rebuilt_binary_sha256:sha(bin)};rows.push(row);run.write('native-tests',{passed:true,rows});run.note({package:pkg,verified_same_binary:true,tests_passed:old.tests_passed});continue}await upload(hosts.ingress,bin,remote+'/'+name);
+  let r;try{r=await exec(hosts.ingress,`chmod +x ${remote}/${name} && systemd-run --quiet --wait --pipe --collect --unit=${unit} --property=RuntimeMaxSec=120 ${remote}/${name} -test.v -test.run '${filter}' -test.count=1 -test.timeout=100s`)}finally{await exec(hosts.ingress,'systemctl stop '+unit)}
+  const raw=path.join(run.raw,name+'.json');fs.writeFileSync(raw,JSON.stringify(r,null,2));const row={package:pkg,code:r.code,tests_passed:(r.stdout.match(/^--- PASS:/gm)||[]).length,raw:run.relative(raw),raw_sha256:sha(raw),binary_sha256:sha(bin)};rows.push(row);run.write('native-tests',{passed:rows.every(r=>r.code===0&&r.tests_passed>0),rows});run.note(row);assert(r.code===0&&row.tests_passed>0,'Native contracts failed; inspect '+run.relative(raw));
+ }return rows;
+};

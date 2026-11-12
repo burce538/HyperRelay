@@ -1,0 +1,5 @@
+{
+  "tcp_connections": 16,
+  "business_measurement": false,
+  "reason": "existing W warmup on original four-slot pools; no peak measurement"
+}

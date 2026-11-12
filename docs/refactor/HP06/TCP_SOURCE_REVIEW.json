@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-05",
+  "purpose": "Source analysis for proposed TCP physical tunnel optimizations; no product implementation or traffic test",
+  "local_start_commit": "2f42b17",
+  "sources": [
+    {
+      "name": "Realm",
+      "repository": "https://github.com/zhboner/realm",
+      "version": "v2.9.6",
+      "commit": "7e9f44c4b6414079fdd7ed27eea155066df80dd9",
+      "files": [
+        {
+          "path": "Cargo.toml",
+          "sha256": "bb79ded1b16eb508eba92d6561e3eb04060f964316a4e49802aee798d0615519",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/Cargo.toml"
+        },
+        {
+          "path": "realm_core/src/tcp/plain.rs",
+          "sha256": "62f454a1faa7780342a636771b3017ca259cf9d9514475688476d589740e4b02",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_core/src/tcp/plain.rs"
+        },
+        {
+          "path": "realm_core/src/tcp/transport.rs",
+          "sha256": "3d65bb7aa0f8d8f709df43997c70c4e560bbd6ebd8ec5d373a225c2ef9a86655",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_core/src/tcp/transport.rs"
+        },
+        {
+          "path": "realm_core/src/tcp/mod.rs",
+          "sha256": "d5e07612929079c9b5208019309216e8ba849737836fe69fb9b04f9cb8409b3c",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_core/src/tcp/mod.rs"
+        },
+        {
+          "path": "realm_io/src/linux/zero_copy.rs",
+          "sha256": "4df0dd13a6345eb92ccdc12731aa6c2b6edb20d36b17500558fc5bc1d0386f01",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_io/src/linux/zero_copy.rs"
+        },
+        {
+          "path": "realm_io/src/mem_copy.rs",
+          "sha256": "f5d332cbd044d8300257264c11a6cc95361a1f014b7074f1197632c04ee530c8",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_io/src/mem_copy.rs"
+        },
+        {
+          "path": "realm_io/src/bidi_copy.rs",
+          "sha256": "912ce140aea8f778429f5546ddd75252efe3fb4ba6381ed83e85b438f541f8df",
+          "url": "https://github.com/zhboner/realm/blob/7e9f44c4b6414079fdd7ed27eea155066df80dd9/realm_io/src/bidi_copy.rs"
+        }
+      ]
+    },
+    {
+      "name": "GOST",
+      "repository": "https://github.com/go-gost/gost",
+      "version": "v3.3.3",
+      "commit": "3d514c57230bfa524aa89087da5580b314f1cd36",
+      "files": [
+        {
+          "path": "go.mod",
+          "sha256": "b287ff09c8775091a7f831487839e9b9455747cfece59358aca6c294ea81322d",
+          "url": "https://github.com/go-gost/gost/blob/3d514c57230bfa524aa89087da5580b314f1cd36/go.mod"
+        }
+      ]
+    },
+    {
+      "name": "GOST x",
+      "repository": "https://github.com/go-gost/x",
+      "version": "v0.28.1",
+      "commit": "006b432a7d0472d49ec3ca77a37a133c71e8c0f3",
+      "files": [
+        {
+          "path": "go.mod",
+          "sha256": "83058629e8679eac7e09e8dc62a1b3650ffae15f92cc61dc4f0ecbf44465ebf1",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/go.mod"
+        },
+        {
+          "path": "handler/forward/local/forward.go",
+          "sha256": "40483c54656d808c63ea4bc8970377fda4fcd467626a11abe30a1c10ea83b23f",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/handler/forward/local/forward.go"
+        },
+        {
+          "path": "internal/net/pipe.go",
+          "sha256": "14f11d7f5b24d1233919d9845a533600ad0fed9f13aa5b900c8fc87122732a1b",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/internal/net/pipe.go"
+        },
+        {
+          "path": "internal/net/transport.go",
+          "sha256": "d06a53ead665e9ceae3c859874d2d4af9fb1bb89e110d2cd9fc50b4711d996ac",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/internal/net/transport.go"
+        },
+        {
+          "path": "internal/util/ws/ws.go",
+          "sha256": "dae84e2526724022e11dfe55b2d454466f5a5095273b73e565b1c7554ad96015",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/internal/util/ws/ws.go"
+        },
+        {
+          "path": "internal/util/mux/mux.go",
+          "sha256": "9db7f8400ec5c7e2d8018f5cbcaa92c156ca5d9b1766ed75f6d6441577896634",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/internal/util/mux/mux.go"
+        },
+        {
+          "path": "dialer/quic/dialer.go",
+          "sha256": "47379ada456b1638156b645750a6588dac20e97fb9d44278cf090f2f12855146",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/dialer/quic/dialer.go"
+        },
+        {
+          "path": "observer/stats/wrapper/conn.go",
+          "sha256": "a33d92d893abaef019030a44fe72160ea0ecf2fca4c125db605bc07b9af107ff",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/observer/stats/wrapper/conn.go"
+        },
+        {
+          "path": "limiter/traffic/wrapper/conn.go",
+          "sha256": "0062939b1da3c190bda864b45487ef5c0528401ce7a2fa00db78b647d5766b09",
+          "url": "https://github.com/go-gost/x/blob/006b432a7d0472d49ec3ca77a37a133c71e8c0f3/limiter/traffic/wrapper/conn.go"
+        }
+      ]
+    }
+  ],
+  "local_files": [
+    {
+      "path": "pkg/relay/relay.go",
+      "sha256": "98791aa0ee92090371a290880f03ef4563718c3d9524f3b5b7e54588d6bd9934"
+    },
+    {
+      "path": "pkg/relay/worker_io.go",
+      "sha256": "7d8e6f785078133597d22dc6d568c92fa305bae0bce9536be27bbb3d627ccc11"
+    },
+    {
+      "path": "pkg/forwarder/counter.go",
+      "sha256": "84ef56cae560d0f9205b3ba8eb39122ae07e32ce38dc37022a0689ea5e43a935"
+    },
+    {
+      "path": "pkg/forwarder/stream_engine.go",
+      "sha256": "248382a4abf7141841384f7c2bb69b100a36e422c306e47795ec8e5c023bedf9"
+    },
+    {
+      "path": "pkg/forwarder/policy.go",
+      "sha256": "0216f8eabe079e27af5d01e0f6ba1ef26a11201c028bca25169f0f32a4cf141b"
+    },
+    {
+      "path": "pkg/limiter/limiter.go",
+      "sha256": "1572bfb73239d4d6a3820db4d6e0b548df830de40fad0e9b6022350901d153ee"
+    },
+    {
+      "path": "pkg/meter/counters.go",
+      "sha256": "30294c785ad3c9d4d8e764206e0ae6456f10e0e2923dfbd0ace9b4ae34111746"
+    },
+    {
+      "path": "pkg/tunnel/pool.go",
+      "sha256": "9e644cdbd0fe9ecf06a0e09744119276045a31d3f3ccc8be16c769dfb46c431c"
+    },
+    {
+      "path": "pkg/tunnel/pool_channel.go",
+      "sha256": "202382d0cd0f6916697bfd0ba706a21a36eb2907f457faea57d50109e87fadb3"
+    },
+    {
+      "path": "pkg/tunnel/managed_stream.go",
+      "sha256": "c4c39bd3bf8b0a2188945f10bf460b5e235dc88fc660ad2917915f2e3c3ec06c"
+    },
+    {
+      "path": "pkg/tunnel/tls.go",
+      "sha256": "ccd55da7af2e86716e71fd24869756d7de0369200ac1885418ecd3f7009089a8"
+    },
+    {
+      "path": "pkg/tunnel/tunnel.go",
+      "sha256": "0855228f6690414ed8a96a2a45e981419a15d8013786527ac136043d68530ad9"
+    },
+    {
+      "path": "pkg/tunnel/quic.go",
+      "sha256": "2b6ab1552e736cdd41dd4b579716053562c5cccfbb91c1832b7837082e02a90b"
+    },
+    {
+      "path": "pkg/tunnel/diagnostics.go",
+      "sha256": "0b90274158e2395f31db886740b74d64156893f030ef49c18eee48e26fadf5d2"
+    },
+    {
+      "path": "pkg/tunnel/socket_lowat_linux.go",
+      "sha256": "03354500ddee68504c4d0e82c6b84c818bb5b1f80d4ab14dbcc38544583305c5"
+    },
+    {
+      "path": "pkg/tunnel/socket_control.go",
+      "sha256": "f5b7b9e9919b35adeceb09545d414e0adca2bc3f6d84c8c184e0c8ba3ea37dac"
+    },
+    {
+      "path": "pkg/tunnel/security_policy.go",
+      "sha256": "7f1e58b740ff9cba80d978403a845e00c8525bc5a091d571b1913e91135b74f6"
+    },
+    {
+      "path": "pkg/wsutil/dial.go",
+      "sha256": "88ab4754ac8e461436a49a33086fae45e600c0a736546cd212a28cf7b9ed75ca"
+    },
+    {
+      "path": "third_party/smux/stream.go",
+      "sha256": "5094d4881e1b8f47bc1820c3641556d0b3925c4cac868f2afaa40366a660b3b3"
+    },
+    {
+      "path": "third_party/smux/session.go",
+      "sha256": "918669375c050f0028272011d62ac3b6704a287d56cec730bce8af7ec304d018"
+    },
+    {
+      "path": "third_party/smux/mux.go",
+      "sha256": "dd1a69c1eda9f04b8270ad034884697397ab3912008854427c6105015d1d9842"
+    },
+    {
+      "path": "third_party/quic-go/sys_conn.go",
+      "sha256": "0abf9a71d692953fedd7389b27294e75b80787704be71115ed25e73140c951ea"
+    },
+    {
+      "path": "third_party/quic-go/sys_conn_oob.go",
+      "sha256": "6b836923b8cf409afdd283e5d49cddeaa6e170c91becba5901b486207022cbba"
+    },
+    {
+      "path": "third_party/quic-go/nativebudget/credit.go",
+      "sha256": "53c1d8450e8fc6a368008635e37d72fe75c8158a4bfa69e79a8a6fa61f0051b6"
+    }
+  ],
+  "gorilla": {
+    "version": "v1.5.3",
+    "file": "conn.go",
+    "sha256": "43e43e797f891846fcf6cdb92de318ccc38f5b346a24d58f7076bd4fecc6341b",
+    "url": "https://github.com/gorilla/websocket/blob/v1.5.3/conn.go"
+  },
+  "source_copy_location": "release/bin/refactor/TCP_SOURCE_REVIEW",
+  "implementation_started": false,
+  "additional_benchmarks_run": false
+}

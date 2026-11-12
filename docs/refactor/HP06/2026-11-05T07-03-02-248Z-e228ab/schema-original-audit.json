@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "compared_pre_migration_backup": true,
+  "other_schema_objects_unchanged": true,
+  "added_order_columns": [
+    "payment_gateway",
+    "payment_p_id",
+    "payment_amount"
+  ]
+}

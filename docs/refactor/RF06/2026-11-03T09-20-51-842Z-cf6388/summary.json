@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "task": "RF06",
+  "whole_task_complete": true,
+  "scope": "RF06 a/b/c plan compilation, authenticated version/receipt rolling profiles, configuration admission/expansion and index lifecycle stage acceptance",
+  "node_release": "docs/refactor/RF06/2026-11-03T09-04-30-107Z-ba68c6",
+  "master_release": "docs/refactor/RF06/2026-11-03T09-10-25-377Z-ad33dc",
+  "compatibility": "docs/refactor/RF06/2026-11-03T09-18-07-892Z-9fa7df",
+  "legacy_master": "docs/refactor/RF06/2026-11-03T09-08-05-728Z-9748b2",
+  "deployed_gate": "docs/refactor/RF06/2026-11-03T09-17-05-925Z-a51773",
+  "tests_run": "docs/refactor/RF06/2026-11-03T09-09-50-901Z-53e860",
+  "linux_top_level_tests": 109,
+  "verified_reused_packages": 4,
+  "node_sha256": "91df5d225b58a4fc3d45833d67a19dd289df125d8979c3b2b27fbe5e1271b44c",
+  "master_sha256": "2a582412a00994907dad19a857637e42cf5874e18427a9748b88017458010f70",
+  "original_rules": 8,
+  "final_and_legacy_combinations_verified": true,
+  "negative_api_cases": 5,
+  "live_topology_packets": 16,
+  "delete_revocation_verified": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "performance_claim": false,
+  "deferred": [
+    "QUIC runtime MTU recovery",
+    "historical CPU accounting difference",
+    "historical single UDP gap"
+  ],
+  "existing_L08_normal_four_stream_peak_pending": true,
+  "next_stage": "RF07",
+  "remaining_stages": [
+    "RF07",
+    "RF08",
+    "RF09",
+    "RF10"
+  ]
+}

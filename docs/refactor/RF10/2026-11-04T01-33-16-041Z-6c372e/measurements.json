@@ -1,0 +1,1964 @@
+{
+  "phase": "packets",
+  "completed": 12,
+  "rows": [
+    {
+      "spec": {
+        "key": "quic-packet1200",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1200,
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 99.99970666658845,
+        "flow_mbps": [
+          99.99961423646229
+        ],
+        "steady_interval_mbps": [
+          100.00230590971192,
+          100.02550143691502,
+          99.98130092721425,
+          99.9912994608884,
+          100.001697937448,
+          100.00669902703338,
+          99.9832967826712,
+          100.00370069754473,
+          100.00910417558022,
+          99.9878023124859,
+          99.9832967826712,
+          100.02019418278648,
+          99.9950006391257,
+          99.91609725530886,
+          100.09810219862435,
+          99.9922053600279,
+          100.00910417558022,
+          99.99260031379775,
+          100.02219729922365,
+          100.00410006703794,
+          99.98160433405981,
+          100.04279856610964,
+          99.9300079696168,
+          100.00979888072973,
+          100.02250135069626,
+          100.00130454756938,
+          100.02089929565855,
+          99.910087855806,
+          100.04730001240921,
+          99.9965026446812
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 100.00019660980057,
+        "sender_mbps": 99.99970666658845,
+        "receiver_seconds": 30.008677,
+        "reverse_receiver_mbps": null,
+        "packets": 312591,
+        "lost_packets": 0,
+        "lost_percent": 0,
+        "jitter_ms_raw": 0.025545910991466518,
+        "weighted_flow_jitter_ms": 0.026,
+        "cpu": {
+          "host_total": 58.262344755504614,
+          "host_user": 29.682243825134837,
+          "host_system": 28.58009487274242,
+          "remote_total": 42.7916870739928,
+          "remote_user": 42.7916870739928,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.026,
+        "server_final_received_packets": 312591,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0,
+        "client_json_lost_packets": 0,
+        "client_json_packets": 312499,
+        "client_json_weighted_flow_jitter_ms": 0.025545910991466518,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00014361203648,
+          "cpu_seconds": 61.83,
+          "cpu_core_percent": 176.65641800034436,
+          "peak_rss_bytes": 52817920
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00028748397017,
+          "cpu_seconds": 40.56,
+          "cpu_core_percent": 112.66576695550039,
+          "peak_rss_bytes": 44957696
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.000000461004674,
+          "cpu_seconds": 0.5,
+          "cpu_core_percent": 1.4705882153544694,
+          "peak_rss_bytes": 47783936
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1200"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200/r1",
+      "raw_sha256": "986516c22cc431912b5a4f1c579777e129c1de09dd65f86557165c889b545ecb",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200-r1.json",
+      "ingress_udp_delta": {
+        "received_packets": 343746,
+        "forwarded_packets": 343746,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 343746,
+        "datagram_bytes": 412494004,
+        "fallback_sent": 0,
+        "fallback_bytes": 0,
+        "fallback_size": 0,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet1472",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1472,
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00043600264507,
+        "flow_mbps": [
+          100.00026623654273
+        ],
+        "steady_interval_mbps": [
+          99.9760351566572,
+          100.0156664121905,
+          99.97664296862631,
+          100.01267381701562,
+          100.00338945862335,
+          99.9995866372595,
+          100.003890165115,
+          100.01366934174698,
+          99.9769409183693,
+          100.02454510171772,
+          99.99704455106112,
+          99.99536495261664,
+          100.00259072293214,
+          99.99171459162918,
+          100.01096895243077,
+          100.0156664121905,
+          99.95478928208504,
+          100.0105636085647,
+          100.00419416793119,
+          100.0485978319433,
+          99.95379434343913,
+          99.99271589373086,
+          99.95348454622804,
+          100.0787241254294,
+          99.97345972811847,
+          100.01117162559596,
+          99.95418755035719,
+          100.01467084770171,
+          100.02644697755544,
+          100.01479369617243
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.93891774742579,
+        "sender_mbps": 100.00043600264507,
+        "receiver_seconds": 30.001906,
+        "reverse_receiver_mbps": null,
+        "packets": 254774,
+        "lost_packets": 158,
+        "lost_percent": 0.06201574728975484,
+        "jitter_ms_raw": 0.12060869881710144,
+        "weighted_flow_jitter_ms": 0.121,
+        "cpu": {
+          "host_total": 54.24854106880116,
+          "host_user": 20.539820296805463,
+          "host_system": 33.7087056246557,
+          "remote_total": 45.25901827509623,
+          "remote_user": 45.25901827509623,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.121,
+        "server_final_received_packets": 254616,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.08557241271025103,
+        "client_json_lost_packets": 218,
+        "client_json_packets": 254750,
+        "client_json_weighted_flow_jitter_ms": 0.12060869881710144,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.000156725989655,
+          "cpu_seconds": 80.1,
+          "cpu_core_percent": 222.49903135053094,
+          "peak_rss_bytes": 52453376
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.000272542994935,
+          "cpu_seconds": 56.58,
+          "cpu_core_percent": 152.9177925223472,
+          "peak_rss_bytes": 44666880
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.00016735983081,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.5999923493014607,
+          "peak_rss_bytes": 47575040
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1472"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472/r1",
+      "raw_sha256": "dbe07bf82a71b8df8dfec1678460ea378e663db566d323792d0de3d471138c47",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472-r1.json",
+      "ingress_udp_delta": {
+        "received_packets": 280231,
+        "forwarded_packets": 280013,
+        "queue_drops": 218,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 280012,
+        "fallback_bytes": 412177664,
+        "fallback_size": 280012,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet2000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 2000,
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 99.999870000169,
+        "flow_mbps": [
+          99.99978403297017
+        ],
+        "steady_interval_mbps": [
+          100.03060482445187,
+          99.95510734532503,
+          100.00619926734197,
+          99.87023236701513,
+          100.12213035954917,
+          99.9770040238664,
+          100.02500066526049,
+          100.01350227490978,
+          99.97780249294085,
+          100.02190215224807,
+          99.9971986601728,
+          99.93639909712908,
+          100.03340117700556,
+          100.0015974299974,
+          100.02949586652136,
+          99.98040058505812,
+          99.98759967411776,
+          99.9995946900583,
+          100.0645010019591,
+          99.92139960818935,
+          100.04269292183515,
+          99.99150110002942,
+          99.9811999467541,
+          100.04350385463795,
+          99.9578983754749,
+          100.02570413162928,
+          99.9863004240968,
+          100.00529443902894,
+          99.9991059383219,
+          100.00950188314926
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.99121039758302,
+        "sender_mbps": 99.999870000169,
+        "receiver_seconds": 30.001357,
+        "reverse_receiver_mbps": null,
+        "packets": 187510,
+        "lost_packets": 18,
+        "lost_percent": 0.00959948802730521,
+        "jitter_ms_raw": 0.0699477132378578,
+        "weighted_flow_jitter_ms": 0.07,
+        "cpu": {
+          "host_total": 55.72026016448534,
+          "host_user": 19.761592232049676,
+          "host_system": 35.95866793243566,
+          "remote_total": 35.312314081085354,
+          "remote_user": 35.312314081085354,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.07,
+        "server_final_received_packets": 187492,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.0096,
+        "client_json_lost_packets": 18,
+        "client_json_packets": 187500,
+        "client_json_weighted_flow_jitter_ms": 0.0699477132378578,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.0002106410102,
+          "cpu_seconds": 47.03,
+          "cpu_core_percent": 123.76247185652377,
+          "peak_rss_bytes": 44097536
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000343287945725,
+          "cpu_seconds": 69.04,
+          "cpu_core_percent": 186.59286337619582,
+          "peak_rss_bytes": 52727808
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00010844995268,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.4999954812655847,
+          "peak_rss_bytes": 47632384
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "2000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000/r1",
+      "raw_sha256": "7b7a33124921a7d4ac4da92826c87f7d9933d352517b783920c2fd1b64d9a334",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000-r1.json",
+      "ingress_udp_delta": {
+        "received_packets": 206250,
+        "forwarded_packets": 206250,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 206249,
+        "fallback_bytes": 412498000,
+        "fallback_size": 206249,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet60000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 60000,
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00006333337346,
+        "flow_mbps": [
+          99.99997377396318
+        ],
+        "steady_interval_mbps": [
+          100.31247830523799,
+          99.84668929092663,
+          99.8300153418932,
+          100.32351011159632,
+          99.8456894111083,
+          99.8407974306855,
+          100.31889977708107,
+          99.84089859817554,
+          99.83581072266408,
+          100.32250548897981,
+          99.8423982814853,
+          99.83829806368075,
+          100.317488656924,
+          99.8379053173857,
+          99.84,
+          100.32521442812569,
+          99.84129731910319,
+          99.840101165874,
+          100.31498939745933,
+          99.84469550280284,
+          99.840101165874,
+          100.31789524679621,
+          99.84129731910319,
+          99.8409997658706,
+          100.31357838730884,
+          99.843493316804,
+          99.8419995517641,
+          100.31709402872931,
+          99.83970245450003,
+          99.84329692283245
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.9954135436988,
+        "sender_mbps": 100.00006333337346,
+        "receiver_seconds": 30.001376,
+        "reverse_receiver_mbps": null,
+        "packets": 6250,
+        "lost_packets": 0,
+        "lost_percent": 0,
+        "jitter_ms_raw": 0.23617213440543008,
+        "weighted_flow_jitter_ms": 0.236,
+        "cpu": {
+          "host_total": 15.916887780920936,
+          "host_user": 0,
+          "host_system": 15.916881721889487,
+          "remote_total": 2.1330105123477145,
+          "remote_user": 2.13300748218903,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.236,
+        "server_final_received_packets": 6250,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0,
+        "client_json_lost_packets": 0,
+        "client_json_packets": 6250,
+        "client_json_weighted_flow_jitter_ms": 0.23617213440543008,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000114865018986,
+          "cpu_seconds": 14.81,
+          "cpu_core_percent": 41.13875762766178,
+          "peak_rss_bytes": 44433408
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.000379508011974,
+          "cpu_seconds": 13.98,
+          "cpu_core_percent": 39.94242404371594,
+          "peak_rss_bytes": 48381952
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.000107493950054,
+          "cpu_seconds": 0.49,
+          "cpu_core_percent": 1.4411719141981834,
+          "peak_rss_bytes": 47534080
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "60000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000/r1",
+      "raw_sha256": "7f7c09e5e67019bd2c4f925128bf4d96f8eeefa06bcf1724a1278383798165d3",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000-r1.json",
+      "ingress_udp_delta": {
+        "received_packets": 6876,
+        "forwarded_packets": 6876,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 6875,
+        "fallback_bytes": 412500000,
+        "fallback_size": 6875,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet1200",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1200,
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00017666641344,
+        "flow_mbps": [
+          100.00007025636293
+        ],
+        "steady_interval_mbps": [
+          99.99360426594804,
+          100.0108004129962,
+          100.01980247474532,
+          99.9735953225789,
+          100.03749766273546,
+          99.95289812980944,
+          100.01389919627583,
+          100.00220113956,
+          99.9991029754974,
+          100.0220049822624,
+          100.02520212432137,
+          99.95430633886154,
+          100.04499899357714,
+          99.9619043178142,
+          100.00039857052992,
+          100.02579834124175,
+          99.9626026938597,
+          100.02680488404468,
+          99.96450208256816,
+          99.99659603016367,
+          100.02870201924051,
+          99.98469726762654,
+          100.021195730976,
+          99.9937013215138,
+          99.99939724658469,
+          99.98810031157817,
+          100.0515995571834,
+          99.9463982741218,
+          100.01079968346453,
+          99.98900027961936
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 100.00224656617027,
+        "sender_mbps": 100.00017666641344,
+        "receiver_seconds": 30.001342,
+        "reverse_receiver_mbps": null,
+        "packets": 312521,
+        "lost_packets": 0,
+        "lost_percent": 0,
+        "jitter_ms_raw": 0.04418027535936307,
+        "weighted_flow_jitter_ms": 0.044,
+        "cpu": {
+          "host_total": 59.16864786178617,
+          "host_user": 15.296479443412295,
+          "host_system": 43.87216538883053,
+          "remote_total": 43.91606618433342,
+          "remote_user": 43.91606618433342,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.044,
+        "server_final_received_packets": 312521,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0,
+        "client_json_lost_packets": 0,
+        "client_json_packets": 312501,
+        "client_json_weighted_flow_jitter_ms": 0.04418027535936307,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00012704404071,
+          "cpu_seconds": 0.53,
+          "cpu_core_percent": 1.5588177047500018,
+          "peak_rss_bytes": 47775744
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00027134199627,
+          "cpu_seconds": 62.24,
+          "cpu_core_percent": 177.82719280041474,
+          "peak_rss_bytes": 50872320
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00032473297324,
+          "cpu_seconds": 41.83,
+          "cpu_core_percent": 116.19339633813712,
+          "peak_rss_bytes": 44625920
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1200"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200/r2",
+      "raw_sha256": "56cc57bd82eef5bd548b2326b348be0663c5f4e2ef2708e7a5a0ed867e9226a3",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200-r2.json",
+      "ingress_udp_delta": {
+        "received_packets": 343747,
+        "forwarded_packets": 343747,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 343747,
+        "datagram_bytes": 412495204,
+        "fallback_sent": 0,
+        "fallback_bytes": 0,
+        "fallback_size": 0,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet1472",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1472,
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00047853456158,
+        "flow_mbps": [
+          100.00038935637062
+        ],
+        "steady_interval_mbps": [
+          100.0171409950432,
+          100.05409633669504,
+          99.9216589368647,
+          100.07005021480214,
+          99.96656529401743,
+          99.99598674058835,
+          100.02196813939788,
+          100.010372859647,
+          99.95478928208504,
+          100.02564209964329,
+          99.9777394324379,
+          99.954688,
+          100.0597773958768,
+          99.9732464670718,
+          100.00769331380444,
+          100.02841524908878,
+          99.95856369905228,
+          100.01759597170312,
+          100.02914788476554,
+          99.97732308967561,
+          99.9915179096442,
+          99.99831878742737,
+          100.00379479206337,
+          99.99131526840833,
+          99.99969392292567,
+          100.03582015330353,
+          99.99361589070881,
+          99.9976912951148,
+          99.95049391036599,
+          100.02697073798818
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.90613148403895,
+        "sender_mbps": 100.00047853456158,
+        "receiver_seconds": 30.001497,
+        "reverse_receiver_mbps": null,
+        "packets": 254770,
+        "lost_packets": 241,
+        "lost_percent": 0.09459512501471916,
+        "jitter_ms_raw": 0.02679625698342797,
+        "weighted_flow_jitter_ms": 0.027,
+        "cpu": {
+          "host_total": 53.28986719921088,
+          "host_user": 28.789712089246393,
+          "host_system": 24.50015208047299,
+          "remote_total": 45.2892342661108,
+          "remote_user": 45.28923729625535,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.027,
+        "server_final_received_packets": 254529,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.09460032344674904,
+        "client_json_lost_packets": 241,
+        "client_json_packets": 254756,
+        "client_json_weighted_flow_jitter_ms": 0.02679625698342797,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.00019690301269,
+          "cpu_seconds": 55.16,
+          "cpu_core_percent": 149.08028772005986,
+          "peak_rss_bytes": 44273664
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.00010410003597,
+          "cpu_seconds": 79.9,
+          "cpu_core_percent": 221.9438026567267,
+          "peak_rss_bytes": 51847168
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.000079330056906,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6857104649283683,
+          "peak_rss_bytes": 47972352
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1472"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472/r2",
+      "raw_sha256": "ba71fa71f482e0aa0f4e19afa5cb68659796e4d4c258e799b08754bc69dc92bb",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472-r2.json",
+      "ingress_udp_delta": {
+        "received_packets": 280228,
+        "forwarded_packets": 279987,
+        "queue_drops": 241,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 279986,
+        "fallback_bytes": 412139392,
+        "fallback_size": 279986,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet2000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 2000,
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 99.99949666651567,
+        "flow_mbps": [
+          99.99940785709873
+        ],
+        "steady_interval_mbps": [
+          99.99610200818101,
+          100.00010132799879,
+          99.9999046326593,
+          100.00190142432179,
+          99.99710329817516,
+          99.98709904167066,
+          99.9821049114846,
+          100.05659291360385,
+          99.85793464379844,
+          100.11591770542023,
+          99.9879989916875,
+          100.00110269808765,
+          100.0100985442663,
+          100.01769903303531,
+          99.97099724409661,
+          100.02949586652136,
+          99.97199835174644,
+          100.01050387450621,
+          99.9827008435259,
+          100.04348708560619,
+          99.97539502578206,
+          100.00020265620293,
+          100.00010132799879,
+          99.9859011200939,
+          99.9999046326593,
+          100.03060482445187,
+          99.9621013765119,
+          100.02110323431305,
+          99.99860527076522,
+          99.98770099319916
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.80530046834483,
+        "sender_mbps": 99.99949666651567,
+        "receiver_seconds": 30.001613,
+        "reverse_receiver_mbps": null,
+        "packets": 187510,
+        "lost_packets": 365,
+        "lost_percent": 0.19465628499813342,
+        "jitter_ms_raw": 0.053657636804367165,
+        "weighted_flow_jitter_ms": 0.054,
+        "cpu": {
+          "host_total": 45.9064881472297,
+          "host_user": 19.33045092682624,
+          "host_system": 26.57603722040346,
+          "remote_total": 34.23918290245136,
+          "remote_user": 34.23918896274706,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.054,
+        "server_final_received_packets": 187145,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.1946677048944261,
+        "client_json_lost_packets": 365,
+        "client_json_packets": 187499,
+        "client_json_weighted_flow_jitter_ms": 0.053657636804367165,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.000096993055195,
+          "cpu_seconds": 69.14,
+          "cpu_core_percent": 197.5423097076529,
+          "peak_rss_bytes": 49438720
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00026086199796,
+          "cpu_seconds": 48.57,
+          "cpu_core_percent": 134.91568904510555,
+          "peak_rss_bytes": 43438080
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00006154109724,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6764675537749192,
+          "peak_rss_bytes": 47939584
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "2000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000/r2",
+      "raw_sha256": "11049201c148a8da94579fdca68d6d58284df02e9edab89e9e26c62367c84db7",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000-r2.json",
+      "ingress_udp_delta": {
+        "received_packets": 206248,
+        "forwarded_packets": 205883,
+        "queue_drops": 365,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 205882,
+        "fallback_bytes": 411764000,
+        "fallback_size": 205882,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet60000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 60000,
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00000333333345,
+        "flow_mbps": [
+          99.99991695093058
+        ],
+        "steady_interval_mbps": [
+          100.315682959372,
+          99.84069626340049,
+          99.84209477051253,
+          100.31910307732454,
+          99.840101165874,
+          99.8411009337707,
+          100.31428388742229,
+          99.84399323221795,
+          99.8415948741094,
+          100.31437954921864,
+          99.84518947870883,
+          99.84029754727347,
+          100.3021482768801,
+          99.85687373143604,
+          99.84089859817554,
+          100.31860080763167,
+          99.8404998804325,
+          99.8407974306855,
+          100.31910307732454,
+          99.8411009337707,
+          99.83460875060987,
+          100.32120190153016,
+          99.84329692283245,
+          99.8392977954662,
+          100.32,
+          99.84149965631447,
+          99.84029754727347,
+          100.31889977708107,
+          99.84,
+          99.83970245450003
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.9949069260739,
+        "sender_mbps": 100.00000333333345,
+        "receiver_seconds": 30.001528,
+        "reverse_receiver_mbps": null,
+        "packets": 6250,
+        "lost_packets": 0,
+        "lost_percent": 0,
+        "jitter_ms_raw": 0.2201461236954755,
+        "weighted_flow_jitter_ms": 0.22,
+        "cpu": {
+          "host_total": 15.95603783312459,
+          "host_user": 3.98460456510526,
+          "host_system": 11.971427209019089,
+          "remote_total": 2.09524260870548,
+          "remote_user": 2.095245638846628,
+          "remote_system": 0
+        },
+        "server_final_jitter_ms": 0.22,
+        "server_final_received_packets": 6250,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0,
+        "client_json_lost_packets": 0,
+        "client_json_packets": 6250,
+        "client_json_weighted_flow_jitter_ms": 0.2201461236954755,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.00020481797401,
+          "cpu_seconds": 14.78,
+          "cpu_core_percent": 39.94572482155599,
+          "peak_rss_bytes": 44961792
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.000174487009645,
+          "cpu_seconds": 14.01,
+          "cpu_core_percent": 38.916478043892226,
+          "peak_rss_bytes": 52588544
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.999998815124854,
+          "cpu_seconds": 0.47,
+          "cpu_core_percent": 1.34285718831766,
+          "peak_rss_bytes": 47796224
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "60000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000/r2",
+      "raw_sha256": "f63bc85387cd04668416458a7f13d0dc19149813c2550d7e14ef09fe69a3512b",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000-r2.json",
+      "ingress_udp_delta": {
+        "received_packets": 6876,
+        "forwarded_packets": 6876,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 6875,
+        "fallback_bytes": 412500000,
+        "fallback_size": 6875,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet1200",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1200,
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00061333316977,
+        "flow_mbps": [
+          100.00053251238488
+        ],
+        "steady_interval_mbps": [
+          99.9985985859091,
+          100.00389740152335,
+          99.984,
+          100.03449829618847,
+          99.98959498463691,
+          99.98299881221052,
+          100.00680036536579,
+          99.9531029004442,
+          100.03159456035912,
+          100.0147016677041,
+          99.99470262751495,
+          99.9564988160099,
+          100.04819447810549,
+          100.00580200870286,
+          100.01240409869722,
+          99.98519698916944,
+          99.9981000651806,
+          100.0138014962346,
+          99.97410205395799,
+          100.02019418278648,
+          99.9431961510748,
+          100.06559271446898,
+          99.98359475490791,
+          100.03480239326505,
+          99.97269577261262,
+          99.9983005814625,
+          99.98279684967764,
+          99.96540179862868,
+          100.0460000841097,
+          100.01480301252677
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.98953441124566,
+        "sender_mbps": 100.00061333316977,
+        "receiver_seconds": 30.012645,
+        "reverse_receiver_mbps": null,
+        "packets": 312637,
+        "lost_packets": 38,
+        "lost_percent": 0.01215467139206172,
+        "jitter_ms_raw": 0.0225940607989845,
+        "weighted_flow_jitter_ms": 0.023,
+        "cpu": {
+          "host_total": 58.64556732282915,
+          "host_user": 30.331323324486455,
+          "host_system": 28.314240969867853,
+          "remote_total": 43.25028808482613,
+          "remote_user": 38.20381920419706,
+          "remote_system": 5.046468880629074
+        },
+        "server_final_jitter_ms": 0.023,
+        "server_final_received_packets": 312599,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.01215992217649807,
+        "client_json_lost_packets": 38,
+        "client_json_packets": 312502,
+        "client_json_weighted_flow_jitter_ms": 0.0225940607989845,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00014523504069,
+          "cpu_seconds": 41.39,
+          "cpu_core_percent": 108.92063633965657,
+          "peak_rss_bytes": 44089344
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00026302295737,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6388769149374185,
+          "peak_rss_bytes": 47415296
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00022412399994,
+          "cpu_seconds": 62.2,
+          "cpu_core_percent": 168.10708981531383,
+          "peak_rss_bytes": 52486144
+        },
+        {
+          "role": "client",
+          "available": false
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1200"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200/r3",
+      "raw_sha256": "d85600f8bff28f1a514bb5bf83e470e0a519256b35dd94c53a8906543e64e12f",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1200-r3.json",
+      "ingress_udp_delta": {
+        "received_packets": 343749,
+        "forwarded_packets": 343749,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 343749,
+        "datagram_bytes": 412497604,
+        "fallback_sent": 0,
+        "fallback_bytes": 0,
+        "fallback_size": 0,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet1472",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 1472,
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 99.9974541338425,
+        "flow_mbps": [
+          99.99736823853475
+        ],
+        "steady_interval_mbps": [
+          100.00028995859638,
+          99.95366685437088,
+          100.0217713847228,
+          100.02854568310593,
+          99.99606876425719,
+          99.94703009567685,
+          100.03722136561174,
+          100.00189332981458,
+          99.99689265044411,
+          99.99641730950155,
+          99.9809220664729,
+          99.99631597885165,
+          100.013967406899,
+          99.9158509959904,
+          100.06943691033388,
+          99.99606876425719,
+          100.03034634726579,
+          99.9962146484071,
+          99.98273937392635,
+          100.04886451348158,
+          99.95650786423315,
+          100.02471916926193,
+          99.9865418095935,
+          99.9676616659295,
+          100.04259906821966,
+          99.99391390652363,
+          99.97054134848224,
+          100.02497321608367,
+          99.9993959077547,
+          99.9438115244229
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.9262434548364,
+        "sender_mbps": 99.9974541338425,
+        "receiver_seconds": 30.001351,
+        "reverse_receiver_mbps": null,
+        "packets": 254761,
+        "lost_packets": 182,
+        "lost_percent": 0.0714395060468439,
+        "jitter_ms_raw": 0.04877432218394532,
+        "weighted_flow_jitter_ms": 0.049,
+        "cpu": {
+          "host_total": 53.52923733483663,
+          "host_user": 26.244670368231972,
+          "host_system": 27.28456090753687,
+          "remote_total": 45.29402463896094,
+          "remote_user": 28.752685403844925,
+          "remote_system": 16.54133620495568
+        },
+        "server_final_jitter_ms": 0.049,
+        "server_final_received_packets": 254579,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.07144287121833648,
+        "client_json_lost_packets": 182,
+        "client_json_packets": 254749,
+        "client_json_weighted_flow_jitter_ms": 0.04877432218394532,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.00018930097576,
+          "cpu_seconds": 56.84,
+          "cpu_core_percent": 153.6208356601598,
+          "peak_rss_bytes": 44830720
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.00007673597429,
+          "cpu_seconds": 80.46,
+          "cpu_core_percent": 223.4995235985084,
+          "peak_rss_bytes": 52391936
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.000008376082405,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6285710388272792,
+          "peak_rss_bytes": 47431680
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "1472"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472/r3",
+      "raw_sha256": "30342049babea26261e6a37d39be302d6a059400b54c417b408fe5f7f2afeca7",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet1472-r3.json",
+      "ingress_udp_delta": {
+        "received_packets": 280224,
+        "forwarded_packets": 280042,
+        "queue_drops": 182,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 280041,
+        "fallback_bytes": 412220352,
+        "fallback_size": 280041,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet2000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 2000,
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.00002333333879,
+        "flow_mbps": [
+          99.99993642175266
+        ],
+        "steady_interval_mbps": [
+          100.02719455916794,
+          99.96850052130483,
+          100.00270016331518,
+          100.01269748339618,
+          99.986002435733,
+          100.01809846321696,
+          99.9719036566959,
+          100.0070994171742,
+          99.99660265067155,
+          100.0078982392053,
+          100.0118987124971,
+          99.98390464791811,
+          100.01650076163196,
+          99.98709904167066,
+          99.99769931364447,
+          100.01449774519016,
+          100.00010132799879,
+          99.9842979764282,
+          99.99460011078713,
+          100.02290379873509,
+          99.9984026210366,
+          99.98460191421471,
+          100.01520117634787,
+          99.9956013707035,
+          100.00519779518113,
+          99.98829699195214,
+          99.99879600067185,
+          99.9984026210366,
+          100.0015974299974,
+          99.99979734461846
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.98570059580851,
+        "sender_mbps": 100.00002333333879,
+        "receiver_seconds": 30.00125,
+        "reverse_receiver_mbps": null,
+        "packets": 187506,
+        "lost_packets": 25,
+        "lost_percent": 0.013332906680319563,
+        "jitter_ms_raw": 0.05834305861994918,
+        "weighted_flow_jitter_ms": 0.058,
+        "cpu": {
+          "host_total": 45.71759082537723,
+          "host_user": 18.704607306165155,
+          "host_system": 27.012971401163867,
+          "remote_total": 35.0813615875178,
+          "remote_user": 21.481709911004973,
+          "remote_system": 13.599651676512833
+        },
+        "server_final_jitter_ms": 0.058,
+        "server_final_received_packets": 187481,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.013333333333333334,
+        "client_json_lost_packets": 25,
+        "client_json_packets": 187500,
+        "client_json_weighted_flow_jitter_ms": 0.058343058619949185,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00006596802268,
+          "cpu_seconds": 46.84,
+          "cpu_core_percent": 130.1108726900833,
+          "peak_rss_bytes": 44625920
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 34.999937068030704,
+          "cpu_seconds": 69.09,
+          "cpu_core_percent": 197.40035493694504,
+          "peak_rss_bytes": 52781056
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00003266404383,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.7647041869889732,
+          "peak_rss_bytes": 47198208
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "2000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000/r3",
+      "raw_sha256": "1215fed355b74ba93ead1d181b727726ad1a8dcc411a42995f27cc76facf0ae4",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet2000-r3.json",
+      "ingress_udp_delta": {
+        "received_packets": 206248,
+        "forwarded_packets": 206223,
+        "queue_drops": 25,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 206222,
+        "fallback_bytes": 412444000,
+        "fallback_size": 206222,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    },
+    {
+      "spec": {
+        "key": "quic-packet60000",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 60000,
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": true,
+        "target_mbps": 100,
+        "actual_mbps": 100.0000066666671,
+        "flow_mbps": [
+          99.9999195337943
+        ],
+        "steady_interval_mbps": [
+          100.31759628333414,
+          99.84119615080513,
+          99.840101165874,
+          100.31899544768123,
+          99.8411009337707,
+          99.84039871375046,
+          100.31739298919777,
+          99.84089859817554,
+          99.84119615080513,
+          100.30585440805379,
+          99.8516830381038,
+          99.84169604321553,
+          100.31949772132585,
+          99.84119615080513,
+          99.8392977954662,
+          100.31949772132585,
+          99.84069626340049,
+          99.84069626340049,
+          100.31809854296823,
+          99.84039871375046,
+          99.8411009337707,
+          100.30875972817606,
+          99.8510818573486,
+          99.83720314231651,
+          100.32180585297152,
+          99.83720314231651,
+          99.8428981859336,
+          100.31879214787399,
+          99.84189838204287,
+          99.83920258205261
+        ],
+        "reason": null
+      },
+      "stats": {
+        "receiver_mbps": 99.9959001680931,
+        "sender_mbps": 100.0000066666671,
+        "receiver_seconds": 30.00123,
+        "reverse_receiver_mbps": null,
+        "packets": 6250,
+        "lost_packets": 0,
+        "lost_percent": 0,
+        "jitter_ms_raw": 0.2845392748326407,
+        "weighted_flow_jitter_ms": 0.285,
+        "cpu": {
+          "host_total": 16.2003849978209,
+          "host_user": 0.12223932259966049,
+          "host_system": 16.07814567522124,
+          "remote_total": 2.0946709465518967,
+          "remote_user": 0.38123712407323934,
+          "remote_system": 1.7134338224786578
+        },
+        "server_final_jitter_ms": 0.285,
+        "server_final_received_packets": 6250,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0,
+        "client_json_lost_packets": 0,
+        "client_json_packets": 6250,
+        "client_json_weighted_flow_jitter_ms": 0.2845392748326407,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.00009454897372,
+          "cpu_seconds": 14.8,
+          "cpu_core_percent": 39.999897785154474,
+          "peak_rss_bytes": 44527616
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.000202676979825,
+          "cpu_seconds": 14.26,
+          "cpu_core_percent": 39.61088810513419,
+          "peak_rss_bytes": 52809728
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.00015603704378,
+          "cpu_seconds": 0.53,
+          "cpu_core_percent": 1.514278963325346,
+          "peak_rss_bytes": 47124480
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "100000000",
+        "-l",
+        "60000"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000/r3",
+      "raw_sha256": "497428772c0c74de25fc7ced827bd377734cabfc6eb8a657ca8f111f6cd9173c",
+      "source_record": "docs/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000-r3.json",
+      "ingress_udp_delta": {
+        "received_packets": 6876,
+        "forwarded_packets": 6876,
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0
+      },
+      "quic_transport_delta": {
+        "datagram_sent": 1,
+        "datagram_bytes": 4,
+        "fallback_sent": 6875,
+        "fallback_bytes": 412500000,
+        "fallback_size": 6875,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "receive_drops": 0,
+        "target_write_errors": 0
+      }
+    }
+  ],
+  "skipped_conditions": [
+    {
+      "spec": {
+        "key": "quic-packet64",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 64,
+        "clientCPU": 1
+      },
+      "reason": "Direct packet-length calibration failed 100Mbps input gate; corresponding formal QUIC condition stopped"
+    }
+  ]
+}

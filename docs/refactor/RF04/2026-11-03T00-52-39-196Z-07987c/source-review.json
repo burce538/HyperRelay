@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "prior_commit": "f581eb6",
+  "tested_go_source_hashes_unchanged": true,
+  "establishment_sender_return_and_expiry_body_unchanged": true,
+  "lookup_namespace": "one non-reusable engine/table and one return-path binding, normalized IP/port/zone",
+  "lock_order": "packet admission read gate -> one shard -> rule admission; no reverse acquisition; network dial and Close outside shard/admission locks",
+  "rule_limits_not_multiplied_by_shard_count": true,
+  "known_rf05_gates_retested": false
+}

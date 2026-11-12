@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": 1,
+      "status": 200,
+      "rejected": true
+    },
+    {
+      "case": 2,
+      "status": 200,
+      "rejected": true
+    },
+    {
+      "case": 3,
+      "status": 200,
+      "rejected": true
+    },
+    {
+      "case": 4,
+      "status": 200,
+      "rejected": true
+    },
+    {
+      "case": 5,
+      "status": 413,
+      "rejected": true
+    }
+  ],
+  "persisted_fields_unchanged": true
+}

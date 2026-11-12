@@ -1,0 +1,9 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T15-04-50-143Z-de00ae",
+  "passed": 14,
+  "failed": [
+    "管理代理和单条定位、行删除和批量删除"
+  ],
+  "cleaned": true,
+  "cleanup_errors": []
+}

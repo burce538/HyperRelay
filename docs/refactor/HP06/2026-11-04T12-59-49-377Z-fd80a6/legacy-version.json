@@ -1,0 +1,9 @@
+{
+  "purpose": "user-authorized-pre-refactor-once",
+  "reference_release": "docs/refactor/HP06/2026-11-04T12-35-33-517Z-f68378",
+  "node_sha256": "f6cb94f32abd340ecc7fff4c39800b3087229cac94437dd48ef5c65ed37e3ec2",
+  "current_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+  "binary": "release/bin/refactor/RF01/2026-11-02T03-20-05-514Z-f7c689/before/node_linux",
+  "rf00_checkpoint": "e66298ab32fbccceeec44973ed246f152d158971",
+  "master_fixed_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d"
+}

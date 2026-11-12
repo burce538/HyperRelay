@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-rf03-restore-3c033609c2e5",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf03-restore-e057616ebf22",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-rf03-restore-4f3116db166b",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ]
+}

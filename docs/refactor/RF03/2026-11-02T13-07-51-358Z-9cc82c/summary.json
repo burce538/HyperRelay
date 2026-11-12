@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "substep": "RF03c6",
+  "whole_task_complete": false,
+  "awaits_deployed_verification": true,
+  "linux_top_level_tests": 211,
+  "windows_tests_passed": true,
+  "cli_cases": 70,
+  "default_authorized_udp_limit": 4096,
+  "default_outbound_slots": 1024,
+  "default_endpoint_slots": 64,
+  "default_forwarding_listeners": 1024,
+  "performance_claim": false,
+  "race_detector_executed": false
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "complete resource/Agent and CLI compile",
+    "inbound admission, authorization, all four transports and establishment lifetime; retained UDP workers and QUIC constructor error"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Prior Windows forwarder clock/ICMP assumptions unchanged; no affected forwarder production source in this step"
+}

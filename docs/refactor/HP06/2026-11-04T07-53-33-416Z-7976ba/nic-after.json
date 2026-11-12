@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "master",
+      "host": "192.168.0.194",
+      "time_ms": 1793778897683,
+      "boot_id": "c4417dce-f682-49db-9f6b-a7503ad5c6a9",
+      "kernel": "6.12.43+deb13-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens2",
+          "driver": "virtio_net",
+          "device": "/sys/devices/pci0000:00/0000:00:02.0/virtio0",
+          "mac": "88:dd:29:a5:0f:4d",
+          "mtu": 1500,
+          "tx_timeout_counters": {},
+          "ethtool_counters_available": false
+        }
+      ]
+    },
+    {
+      "role": "ingress",
+      "host": "192.168.0.235",
+      "time_ms": 1793778897655,
+      "boot_id": "f05be5d4-d1d0-4b70-9c0d-71191e20e5ae",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:2c:09:60",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "egress",
+      "host": "192.168.0.206",
+      "time_ms": 1793778897709,
+      "boot_id": "b865503e-d724-4211-9188-1d60d26efd34",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:28:53:0b",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "target",
+      "host": "192.168.0.107",
+      "time_ms": 1793778897655,
+      "boot_id": "2aa4d0dd-96e5-4fe0-8375-734d5bcb3292",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:31:7a:cb",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "client",
+      "host": "192.168.0.247",
+      "time_ms": 1793778897651,
+      "boot_id": "8161498f-0dd1-4b1a-8f90-51676db1f469",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:37:f6:f0",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    }
+  ]
+}

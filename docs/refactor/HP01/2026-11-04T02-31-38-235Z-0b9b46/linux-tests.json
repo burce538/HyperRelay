@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_pkg_relay.test.json",
+      "binary_sha256": "fbd6bfdfb149842ed572345eec1d96e55cadb55e5bf717783cc7f69839c29dd3"
+    }
+  ]
+}

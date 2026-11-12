@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "harness_only": false,
+  "test": "TestRF03FinalNativeAndBudgetCycles",
+  "error": "native charge did not return to live persistent receive baseline: 15712 -> 17120 bytes",
+  "cause": "shared receive/listener ancestor retained cached credit while persistent receive batch remained live",
+  "published": false,
+  "resolution": "explicitly enable reuse only at actual connection/channel domains; exclude Process and shared listener ancestors; focused native/budget cycles now pass"
+}

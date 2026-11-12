@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "substep": "internal-boundaries-release",
+  "tests": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 19,
+      "raw": "release/bin/refactor/HP06/2026-11-05T05-44-15-194Z-2aa5d8/_pkg_forwarder.test.json",
+      "binary_sha256": "a4117c42398c29d90b0663547ddf794eeffd3b5814fa40dca9ead2b1eb19a6bd"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP06/2026-11-05T05-44-15-194Z-2aa5d8/_pkg_relay.test.json",
+      "binary_sha256": "b0bb24bafa22457e4bc4f0d26af8bc222fc5b31374adfd9720556235769a0783"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 36,
+      "raw": "release/bin/refactor/HP06/2026-11-05T05-44-15-194Z-2aa5d8/_internal_node_agent.test.json",
+      "binary_sha256": "ea35db60b20a9f120e981685ed22437aad9a84154e17ee768e5fae0987bc6adc"
+    }
+  ]
+}

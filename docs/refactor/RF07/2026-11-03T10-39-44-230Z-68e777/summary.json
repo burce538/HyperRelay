@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "substep": "RF07a",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "scope": "Node bounded journal read/state and storage-health admission; Master additive diagnostic consumer",
+  "node_release": "docs/refactor/RF07/2026-11-03T10-34-22-943Z-a2013b",
+  "master_release": "docs/refactor/RF07/2026-11-03T10-36-10-092Z-4893e5",
+  "tests_run": "docs/refactor/RF07/2026-11-03T10-31-19-162Z-2dc211",
+  "linux_top_level_tests": 173,
+  "actual_enospc": true,
+  "node_sha256": "78b057a660e165c70e059c44039aff70ce111dfef359ed2c411fe73cf25e83b4",
+  "master_sha256": "b28ddac5f796cd5da80d3173c048f289eb47a872e8c47b635c268543d8d1c7df",
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "data_wire_and_journal_format_unchanged": true,
+  "performance_claim": false,
+  "remaining_rf07": [
+    "Master storage/reception states and historical indexes",
+    "Explicit journal directory/token migration and pending rollback takeover"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "substep": "RF00-pre-refactor-reconcile",
+  "original_run": "docs/refactor/HP06/2026-11-04T12-59-49-377Z-fd80a6",
+  "performance_run": "docs/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f",
+  "measurement_repeated": false,
+  "reason": "Parent expected summary.pre_refactor; first driver stored the flag in its manifest only. Scope, running SHA and ten raw samples already identify the legacy version."
+}

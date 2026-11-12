@@ -1,0 +1,4 @@
+{
+  "passed": false,
+  "error": "ingress compatibility command failed; inspect release/bin/refactor/RF07/2026-11-03T12-11-32-335Z-e1481e/remote-failure-ingress.json"
+}

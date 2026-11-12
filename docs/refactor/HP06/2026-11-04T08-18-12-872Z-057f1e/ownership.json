@@ -1,0 +1,66 @@
+{
+  "mode": "soak",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T08-18-12-872Z-057f1e",
+  "user_id": 454,
+  "rules": [
+    {
+      "id": 2275,
+      "proto": "tls_simple",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2276,
+      "proto": "tls_simple",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2277,
+      "proto": "http",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2278,
+      "proto": "http",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2279,
+      "proto": "quic",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2280,
+      "proto": "quic",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2281,
+      "proto": "ws",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2282,
+      "proto": "ws",
+      "kind": "tcp",
+      "paused": false
+    }
+  ],
+  "units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-c5c323bec2-target"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-c5c323bec2-client"
+    }
+  ],
+  "guards": []
+}

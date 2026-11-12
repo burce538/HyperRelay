@@ -1,0 +1,11 @@
+{
+  "build_metadata": [
+    "release/bin/node_linux: go1.26.9",
+    "\tbuild\tCGO_ENABLED=0",
+    "\tbuild\tGOARCH=amd64",
+    "\tbuild\tGOOS=linux",
+    "\tbuild\tvcs.revision=2b4d9bc260b32af3b3b7a1c235f3dbd712813481",
+    "\tbuild\tvcs.time=2026-11-02T04:27:44Z",
+    "\tbuild\tvcs.modified=true"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "name": "realm",
+      "version": "Realm 2.9.6 [brutal][batched-udp][proxy][balance][transport][multi-thread]",
+      "sha256": "74fd5f9ecd6ece01d20ced0d5b8e0ed42e7e5afc142616b674c74d24940199c3"
+    },
+    {
+      "name": "gost",
+      "version": "gost 3.3.3 (go1.27.3 linux/amd64)",
+      "sha256": "a60f87707d679d154fad93d05313284baf3dea71fdb9ec18afecaac35db946dd"
+    }
+  ]
+}

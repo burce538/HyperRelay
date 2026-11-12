@@ -1,0 +1,86 @@
+{
+  "row": {
+    "route": "tls_simple",
+    "condition": "tcp4",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-36-29-995Z-711612",
+    "spec": {
+      "key": "tls_simple-tcp4",
+      "route": "tls_simple",
+      "kind": "tcp",
+      "parallel": 4,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 2487.334743714189,
+      "sender_mbps": 2488.3004377217935,
+      "receiver_seconds": 30.011279,
+      "reverse_receiver_mbps": null,
+      "retransmits": 1645,
+      "cpu": {
+        "host_total": 15.510270140004048,
+        "host_user": 3.1254844612838983,
+        "host_system": 12.3847887077864,
+        "remote_total": 75.2986069869214,
+        "remote_user": 15.0714015570618,
+        "remote_system": 60.227208459103764
+      }
+    },
+    "resources": [
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 36.0002437820076,
+        "cpu_seconds": 80.49,
+        "cpu_core_percent": 223.5818192993119,
+        "peak_rss_bytes": 65642496
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 37.00032662198646,
+        "cpu_seconds": 76.55,
+        "cpu_core_percent": 206.89006554475168,
+        "peak_rss_bytes": 72327168
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 35.00015353411436,
+        "cpu_seconds": 0.66,
+        "cpu_core_percent": 1.8857060137084924,
+        "peak_rss_bytes": 49115136
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": false,
+      "valid": null,
+      "reason": "saturation observation; no fixed offered-rate claim"
+    },
+    "ingress_udp_delta": null,
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-36-29-995Z-711612/tls_simple-tcp4/r1/client.stdout.json",
+    "raw_sha256": "731e88476f195c5b204ca3735135d4414709ee424194a7021c9d13e508f97228"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-36-29-995Z-711612/tls-simple-tcp4-r1.json",
+      "sha256": "5af02f1cb0ed296a55648d8647f8c32fdbefd5e05e73843d63e1fedf1dbd69d6"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-36-29-995Z-711612/progress.json",
+      "sha256": "30e1099ad3cefa85b7a1c3d25e8f8f2972c9160bdc3f0bfd00f16a16394d2fd9"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

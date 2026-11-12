@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "substep": "RF06c-compatibility",
+  "whole_task_complete": false,
+  "master_release": "docs/refactor/RF06/2026-11-03T09-10-25-377Z-ad33dc",
+  "node_release": "docs/refactor/RF06/2026-11-03T09-04-30-107Z-ba68c6",
+  "legacy_node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "modern_node_sha256": "91df5d225b58a4fc3d45833d67a19dd289df125d8979c3b2b27fbe5e1271b44c",
+  "master_sha256": "2a582412a00994907dad19a857637e42cf5874e18427a9748b88017458010f70",
+  "previous_master_with_new_nodes": "docs/refactor/RF06/2026-11-03T09-04-30-107Z-ba68c6",
+  "all_three_legacy_node_roles_tested": true,
+  "upgrade_and_rollback_node_journal_format_unchanged": true,
+  "original_rules": 8
+}

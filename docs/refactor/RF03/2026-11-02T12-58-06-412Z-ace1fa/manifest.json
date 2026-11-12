@@ -1,0 +1,5 @@
+{
+  "substep": "RF03c6-investigation",
+  "release_validation": false,
+  "reason": "inbound owner remains after local close; preserve zero-baseline assertion"
+}

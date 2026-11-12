@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "memory": {
+        "charged_bytes": 33880448,
+        "reserved_bytes": 33554432,
+        "peak_charged_bytes": 37403696,
+        "limit_bytes": 536870912,
+        "rejected": 0,
+        "local_cached_bytes": 0,
+        "cache_available": true
+      },
+      "storage": {
+        "closed_cid": 0,
+        "datagram_queues": 0,
+        "other": 0,
+        "packet_buffers": 62848,
+        "reserved_state": 33554432,
+        "sent_history": 256,
+        "smux_buffers": 0,
+        "smux_state": 0,
+        "sorter_metadata": 1024,
+        "stream_frames": 0
+      },
+      "pools": [
+        {
+          "id": 1,
+          "protocol": "quic",
+          "native_memory": {
+            "charged_bytes": 33879424,
+            "reserved_bytes": 33554432,
+            "peak_charged_bytes": 34256944,
+            "limit_bytes": 268435456,
+            "rejected": 0,
+            "local_cached_bytes": 0,
+            "cache_available": true
+          },
+          "closing_slots": 0
+        }
+      ]
+    },
+    {
+      "group": 20,
+      "memory": {
+        "charged_bytes": 33570912,
+        "reserved_bytes": 33554432,
+        "peak_charged_bytes": 37680148,
+        "limit_bytes": 536870912,
+        "rejected": 0,
+        "local_cached_bytes": 0,
+        "cache_available": true
+      },
+      "storage": {
+        "closed_cid": 0,
+        "datagram_queues": 0,
+        "other": 0,
+        "packet_buffers": 15712,
+        "reserved_state": 33554432,
+        "sent_history": 768,
+        "smux_buffers": 0,
+        "smux_state": 0,
+        "sorter_metadata": 0,
+        "stream_frames": 0
+      },
+      "pools": []
+    },
+    {
+      "group": 30,
+      "memory": {
+        "charged_bytes": 15712,
+        "reserved_bytes": 0,
+        "peak_charged_bytes": 1147816,
+        "limit_bytes": 536870912,
+        "rejected": 0,
+        "local_cached_bytes": 0,
+        "cache_available": true
+      },
+      "storage": {
+        "closed_cid": 0,
+        "datagram_queues": 0,
+        "other": 0,
+        "packet_buffers": 15712,
+        "reserved_state": 0,
+        "sent_history": 0,
+        "smux_buffers": 0,
+        "smux_state": 0,
+        "sorter_metadata": 0,
+        "stream_frames": 0
+      },
+      "pools": []
+    }
+  ]
+}

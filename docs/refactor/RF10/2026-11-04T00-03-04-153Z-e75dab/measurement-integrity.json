@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "source_progress": {
+    "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/progress.json",
+    "sha256": "f99bf613aacf725e9f129afa2fe7a60d925131467ecc27cadb3727ef1a79ff6c"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp1-r1.json",
+      "sha256": "354d9f5e30c5a09818ad177e5ff6674c992e8a403fca852fa53a856274296740",
+      "bytes": 81309
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp4-r1.json",
+      "sha256": "0718c714ef8ea0d7a22987617783c9c32eb2b373159a9950ae7fb1c39d57a37d",
+      "bytes": 81339
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-udp1-unlimited-r1.json",
+      "sha256": "803d96ab20f1b0bd96481ee52284697a68141b92bf4abc3cb9c465dfe8c307e5",
+      "bytes": 83405
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp1-r1.json",
+      "sha256": "62d6a106dad07c638b6d536b6c6f6f79bd21d4c25ed4f02df3c29546db22fa33",
+      "bytes": 81318
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp4-r1.json",
+      "sha256": "c482b825c3c7070a67ba431f3b3bbbd77aac73df366686b57c3dead42b50a3e8",
+      "bytes": 81313
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-udp1-unlimited-r1.json",
+      "sha256": "275ebbd3f1580981a897ba23f278ee672d02cacbed0a4aaa1bcf57103a899ae0",
+      "bytes": 83353
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp1-r1.json",
+      "sha256": "9b7e37e3ab1968d306d00fa26087e33f7b2661504c165046717c88085cc0e6fd",
+      "bytes": 76568
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp4-r1.json",
+      "sha256": "d36bc4a0c8fb0d6a27e41d12a032f08f9204f5d4babce4b694fe53bd3cbd4e7f",
+      "bytes": 76609
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-udp1-unlimited-r1.json",
+      "sha256": "766c76b127ee593db1430cb9f31745202a711af965613bc7342fa946028853cd",
+      "bytes": 78671
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp1-r1.json",
+      "sha256": "83648523dddc3b4806cbc5094b44fbdf63d7e80fa219ae66aaae946b997fca61",
+      "bytes": 81425
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp4-r1.json",
+      "sha256": "4cdd51185057102ace0ce8e751def340998cbcfd47648d51524bb771272f27f5",
+      "bytes": 81494
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-udp1-unlimited-r1.json",
+      "sha256": "b5cada8386ae5906520dadb09495ad4bcf9944983f754685dedd57436f953145",
+      "bytes": 83568
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp1-r2.json",
+      "sha256": "33daa6b9e09a6aadf2aa2cb70b3dd6933337e77d8cf067fa82d2eac7e3a0715d",
+      "bytes": 81544
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp4-r2.json",
+      "sha256": "9337bafb1573576e819ced4a4a814fbf9ad39024f102522d22e176be98b98971",
+      "bytes": 81540
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-udp1-unlimited-r2.json",
+      "sha256": "eef3ea4aa5bde0232f9b93e325ece967228fda5a474de2ce16533d8619e71e0a",
+      "bytes": 83598
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp1-r2.json",
+      "sha256": "1f29fb6ae80537b1d87cfdb62c5ed863532dd9a289babd387ed1ca14dc79186f",
+      "bytes": 81511
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp4-r2.json",
+      "sha256": "7d8a50c07e95e2be1b9841362462495f1a75e4811ed6b764bd3c6896fbbcdaa6",
+      "bytes": 81527
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-udp1-unlimited-r2.json",
+      "sha256": "a47a05525e03a4d900859c07aea7eae6e758fa268073993fcfe1a69f33ee5bb1",
+      "bytes": 83628
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp1-r2.json",
+      "sha256": "b5a8a6af159b13582f85be78b7fe345eb7160bd200e24ffedcf231d244736950",
+      "bytes": 76751
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp4-r2.json",
+      "sha256": "8f316426c497870362c7a268f56fc5232ed66e95ebf78958fa2a45762ee6b5ba",
+      "bytes": 76727
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-udp1-unlimited-r2.json",
+      "sha256": "7548b9565242872142639d975b8c6ac5e76f93810210fd144f37bcd5ea520951",
+      "bytes": 78780
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp1-r2.json",
+      "sha256": "270e2a6004543df022b092aed3019a0abefa340448c95661b14ea02239475567",
+      "bytes": 81579
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp4-r2.json",
+      "sha256": "93902bb8c5cc700461ddd8e2bb0b5acae2a92f66d4e8699d027b9589394f663b",
+      "bytes": 81538
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-udp1-unlimited-r2.json",
+      "sha256": "0614738c9f051ae6b498b6837b349ccd12cc074cbc77c1e1f097f34cc19e6a23",
+      "bytes": 83584
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp1-r3.json",
+      "sha256": "9aa4979f82b2bc5bd552da4eac6b26bb1b9e2252fd4d57bc9627d50e426ac98b",
+      "bytes": 81579
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-tcp4-r3.json",
+      "sha256": "b1707de2bccc397f5e5f1deccf28a87142445ccdd9604ea170dff4426a7f05e4",
+      "bytes": 81585
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/tls-simple-udp1-unlimited-r3.json",
+      "sha256": "c3e8269e03af76e79c51767b181fef24922e3ff646eff789974cfa78f2dcea0d",
+      "bytes": 83637
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp1-r3.json",
+      "sha256": "7d7ee9f3cf53254f16c42caf3fb7919fcd701a4e67fbb74a1b2c0a7dd469314e",
+      "bytes": 81584
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-tcp4-r3.json",
+      "sha256": "dceedf4c5303f5376fd8a0ad625048046b5ab1292009538a779a9ecd4e41f91d",
+      "bytes": 81597
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/http-udp1-unlimited-r3.json",
+      "sha256": "666b0c6a52885639d9dc57b741bc93e2c99839d632b3fc30ceeb1fbf0c538333",
+      "bytes": 83661
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp1-r3.json",
+      "sha256": "d49bb6974ab00c84754521f842e727823e8165cb466e8cc0a14e1ed00e388eb8",
+      "bytes": 76788
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-tcp4-r3.json",
+      "sha256": "28418f115b7b6cbf924b8699d30c703df8dd38a73a40bcddab420c7e2cd4a239",
+      "bytes": 76819
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/quic-udp1-unlimited-r3.json",
+      "sha256": "0765bfe7a962581d77898df7984a6b2653955ddc24ff03388b54ded39e655a3b",
+      "bytes": 78761
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp1-r3.json",
+      "sha256": "87c5bf58ab1aa77b1e38d302c3fc1af8ed7f66d9a77a2598ff72e1a6fe7f764a",
+      "bytes": 81594
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-tcp4-r3.json",
+      "sha256": "8bae201dc02dbea9da723cfd905fe5e75722f8d0a42d9e37a29dfac9f6956b38",
+      "bytes": 81577
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-udp1-unlimited-r3.json",
+      "sha256": "8ae065b082a239de3084046f879c3eab37d4a814bdda9d481b60e393694e6ada",
+      "bytes": 83653
+    }
+  ],
+  "compact_sha256": "6c9d1d796c2ce9c6f379374c26ace58c3e3193cbb20f324b43c451e0a7176490",
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

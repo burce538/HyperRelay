@@ -1,0 +1,56 @@
+{
+  "quality_passed": true,
+  "recovery_passed": true,
+  "input_valid": true,
+  "stable_seconds": 75,
+  "stable_udp_input_fraction": 0.9999895833333333,
+  "stable_tcp_request_fraction": 1,
+  "recovery_evaluated": false,
+  "actual_sent": 95999,
+  "expected_sent": 96000,
+  "input_fraction": 0.9999895833333333,
+  "schedule_skips": 0,
+  "corrupt": 0,
+  "protocols": [
+    {
+      "name": "tls_simple",
+      "udp_sent": 24000,
+      "udp_received": 24000,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 2.014,
+      "tcp_requests": 300,
+      "tcp_failed": 0
+    },
+    {
+      "name": "http",
+      "udp_sent": 24000,
+      "udp_received": 24000,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 2.04,
+      "tcp_requests": 300,
+      "tcp_failed": 0
+    },
+    {
+      "name": "quic",
+      "udp_sent": 24000,
+      "udp_received": 24000,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 2.179,
+      "tcp_requests": 300,
+      "tcp_failed": 0
+    },
+    {
+      "name": "ws",
+      "udp_sent": 23999,
+      "udp_received": 23999,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 1.959,
+      "tcp_requests": 300,
+      "tcp_failed": 0
+    }
+  ],
+  "recoveries": [],
+  "excluded_fault_windows": [],
+  "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+  "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+}

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "path": "scripts/tests/refactor/hp06_load.js",
+      "sha256": "f7bba72ef9a746c8d9559546d73c88ef257afca55373761ce1a50fedaff03c94",
+      "archive": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/helper-sources/hp06_load.js"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_load_metrics.js",
+      "sha256": "3864a57d2871e247615bc490d51fe985eb21cec77bcd9602e952b1992373eb03",
+      "archive": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/helper-sources/hp06_load_metrics.js"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/p02_soak_client.py",
+      "sha256": "ae83b90914d7754ecc916b9536709dd21c60c24f450c7c6ba74400516052733b",
+      "archive": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/helper-sources/p02_soak_client.py"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/p04_soak_target.py",
+      "sha256": "770b4edd87ad13ec4bf84961d16ba50e7f29d5ae96e6c893cbd28492a0480bd1",
+      "archive": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/helper-sources/p04_soak_target.py"
+    }
+  ]
+}

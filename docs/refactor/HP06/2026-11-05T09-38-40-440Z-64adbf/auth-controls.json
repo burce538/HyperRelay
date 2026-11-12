@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {
+      "name": "登录空表单与单字段校验",
+      "status": "passed"
+    },
+    {
+      "name": "登录密码显示与隐藏",
+      "status": "passed"
+    },
+    {
+      "name": "未知账号、错误密码与封禁拒绝",
+      "status": "passed"
+    },
+    {
+      "name": "登录按钮、回车、刷新保持会话与注销撤销",
+      "status": "failed",
+      "error": "Node is either not clickable or not an Element"
+    }
+  ],
+  "release": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

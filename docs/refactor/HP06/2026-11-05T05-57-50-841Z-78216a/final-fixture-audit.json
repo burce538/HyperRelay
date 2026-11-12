@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "remaining": {
+    "user_sessions": 0,
+    "orders": 0,
+    "affiliate_logs": 0,
+    "user_notification_settings": 0,
+    "forward_rule_folders": 0,
+    "forward_rules": 0,
+    "device_groups": 0,
+    "users_markers": 0,
+    "plans_markers": 0,
+    "user_groups_markers": 0,
+    "device_groups_markers": 0,
+    "redeem_codes_markers": 0,
+    "kvs_markers": 0
+  },
+  "node_sha256": "b27db2804570318cc3787d82405e28b42fc18eed5096f686e16e8c2c1f8a8567"
+}

@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./internal/master/model",
+      "code": 0,
+      "tests_passed": 15,
+      "raw": "release/bin/refactor/HP06/2026-11-05T14-59-06-738Z-1bcd17/_internal_master_model.test.json",
+      "binary_sha256": "f8c980de9b6734166a92364f8dbb5ce2ae3d09214fe201c497934920c6a0317c"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 15,
+      "raw": "release/bin/refactor/HP06/2026-11-05T15-02-38-219Z-440380/_internal_master_service.test.json",
+      "binary_sha256": "46b9ad1f6c96f470c3136846730c2da65077ae04d654f01bae969dd1b3a54200"
+    },
+    {
+      "package": "./internal/master/api",
+      "code": 0,
+      "tests_passed": 7,
+      "raw": "release/bin/refactor/HP06/2026-11-05T15-12-00-189Z-b2eaf6/_internal_master_api.test.json",
+      "binary_sha256": "286e73190eee666fc4b2bbd6d9227d1503dd958d799d47dac94667b0f7ef8108"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP06/2026-11-05T15-13-37-115Z-066d5c/_pkg_relay.test.json",
+      "binary_sha256": "500531066020a54993e863638533b8ec4022b1fa5334bb46eb6abee1df4fbbc9"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 96,
+      "raw": "release/bin/refactor/HP06/2026-11-05T15-13-37-115Z-066d5c/_pkg_forwarder.test.json",
+      "binary_sha256": "866cc0f1a43085040838549335c1885b423a5920ccf767753be7a5a4de62542d"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP06/2026-11-05T15-13-37-115Z-066d5c/_internal_node_agent.test.json",
+      "binary_sha256": "0f0015884f7ce10e58e02a331f3e9d137fc7c0bd81d53162ab19a6741104c0fe"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "comparison_run": "docs/refactor/RF09/2026-11-03T22-41-11-511Z-6dfe71",
+  "input": {
+    "valid": true,
+    "reasons": [],
+    "target_mbps": 48
+  },
+  "summary": [
+    {
+      "version": "A",
+      "cpu_us": 393.18087916666667,
+      "p99_ms": 2.2035639849491417,
+      "max_loss": 0
+    },
+    {
+      "version": "B",
+      "cpu_us": 387.6097916666667,
+      "p99_ms": 2.1491600200533867,
+      "max_loss": 0
+    }
+  ],
+  "cpu_change": -0.014169273724113252,
+  "p99_change_ms": -0.05440396489575505,
+  "total_sent": 1440000,
+  "total_received": 1440000
+}

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "substep": "RF06b-checks",
+  "whole_task_complete": false,
+  "rows": [
+    {
+      "package": "./pkg/protocol",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-37-17-727Z-a23879/_pkg_protocol.test.json",
+      "binary_sha256": "89c8918826bef73ae940f57371cbb9cd62dcc425f851ef071ff8448191f29f3b"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 33,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-37-17-727Z-a23879/_internal_master_service.test.json",
+      "binary_sha256": "66d0398a26e104d290a268d6150e014057f5683ab1e9235b70435ddbded003f5"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 47,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-37-17-727Z-a23879/_internal_node_agent.test.json",
+      "binary_sha256": "2afc92575e8598e57eaeeba0a04f97aafa6026cffe59750be41529dd0a017aad"
+    }
+  ]
+}

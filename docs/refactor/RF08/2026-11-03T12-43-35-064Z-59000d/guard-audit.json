@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-rf08-restore-88403f08597d",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ]
+}

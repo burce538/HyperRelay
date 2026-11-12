@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "failed_check": "TestRF05TLSCleanEOFCyclesKeepSharedPhysicalSession",
+  "observed": "healthy sibling received EOF after generic fixture added a second grant target",
+  "cause": "Test fixture lazily changes the grant fingerprint, intentionally revoking existing streams; not a smux EOF fix failure",
+  "correction": "Authorize both target endpoints before opening live streams, then use the underlying authenticated client so the grant remains fixed",
+  "production_authorization_unchanged": true,
+  "assertions_relaxed": false,
+  "linux_raw": "release/bin/refactor/RF05/2026-11-03T01-15-13-755Z-fbe837/_pkg_tunnel.test.json"
+}

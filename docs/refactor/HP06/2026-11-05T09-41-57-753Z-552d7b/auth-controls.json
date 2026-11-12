@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "name": "登录空表单与单字段校验",
+      "status": "passed"
+    },
+    {
+      "name": "登录密码显示与隐藏",
+      "status": "passed"
+    },
+    {
+      "name": "未知账号、错误密码与封禁拒绝",
+      "status": "passed"
+    },
+    {
+      "name": "登录按钮、回车、刷新保持会话与注销撤销",
+      "status": "failed",
+      "error": "Timed out after waiting 8500ms"
+    },
+    {
+      "name": "前往注册、前往登录与确认密码重置",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "未登录账号按钮、登录下拉菜单和主题按钮",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "注册必填、两次密码不一致与两个眼睛按钮",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "普通注册、已占用用户名与错误邀请码",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "手填邀请码和链接预填邀请码",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "关闭注册时隐藏入口，直接提交仍被拒绝",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "禁止邀请模式隐藏输入、拒绝邀请链接，允许普通注册",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "仅邀请模式隐藏自助入口，拒绝无邀请，允许有效邀请链接",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "存储中的密码哈希不可用作登录密码",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    },
+    {
+      "name": "注册成功后的密码可以用于正常登录",
+      "status": "failed",
+      "error": "Waiting for selector `#username` failed"
+    }
+  ],
+  "release": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

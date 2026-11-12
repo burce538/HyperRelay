@@ -1,0 +1,59 @@
+// Private diagnostic overlay only. Compiled into a temporary binary, never release artifacts.
+package main
+
+import (
+ "encoding/json"
+ "os"
+ "path/filepath"
+ "regexp"
+ "runtime"
+ "runtime/pprof"
+ "time"
+)
+
+const hp06ProfileDir = "__PROFILE_DIR__"
+
+func init() { go hp06ProfileLoop() }
+
+func hp06ProfileLoop() {
+ until:=time.Now().Add(20*time.Minute)
+ for time.Now().Before(until) {
+  time.Sleep(250*time.Millisecond)
+  info,err:=os.Lstat(hp06ProfileDir)
+  if err!=nil || !info.IsDir() || info.Mode().Perm()!=0700 { continue }
+  request:=filepath.Join(hp06ProfileDir,"request.json")
+  info,err=os.Lstat(request)
+  if err!=nil || !info.Mode().IsRegular() || info.Mode().Perm()!=0600 { continue }
+  data,err:=os.ReadFile(request)
+  if err!=nil { continue }
+  var q struct { Label string; Seconds int }
+  if json.Unmarshal(data,&q)!=nil || !regexp.MustCompile(`^[a-z0-9-]{1,80}$`).MatchString(q.Label) || q.Seconds<5 || q.Seconds>25 { continue }
+  if os.Remove(request)!=nil { continue }
+  hp06Capture(q.Label,q.Seconds)
+ }
+}
+
+func hp06Capture(label string,seconds int) {
+ started:=time.Now()
+ status:=map[string]any{"label":label,"pid":os.Getpid(),"seconds":seconds,"mutex_fraction":5,"block_rate_ns":1000000,"started_unix_ns":started.UnixNano()}
+ // Explicit names avoid treating cumulative profiles as interval samples.
+ dump:=func(kind,suffix string) error {
+  f,err:=os.OpenFile(filepath.Join(hp06ProfileDir,label+"-"+kind+"-"+suffix+".pprof"),os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600)
+  if err!=nil {return err};defer f.Close();return pprof.Lookup(kind).WriteTo(f,0)
+ }
+ var captureErr error
+ for _,kind:=range []string{"mutex","block"} {if err:=dump(kind,"before");err!=nil {captureErr=err;break}}
+ if captureErr==nil {
+  cpu,err:=os.OpenFile(filepath.Join(hp06ProfileDir,label+"-cpu.pprof"),os.O_CREATE|os.O_EXCL|os.O_WRONLY,0600)
+  if err!=nil {captureErr=err} else {
+   old:=runtime.SetMutexProfileFraction(5);runtime.SetBlockProfileRate(1000000)
+   if err=pprof.StartCPUProfile(cpu);err!=nil {captureErr=err} else {time.Sleep(time.Duration(seconds)*time.Second);pprof.StopCPUProfile()}
+   runtime.SetMutexProfileFraction(old);runtime.SetBlockProfileRate(0);cpu.Close()
+  }
+ }
+ for _,kind:=range []string{"mutex","block"} {if err:=dump(kind,"after");err!=nil && captureErr==nil {captureErr=err}}
+ status["completed_unix_ns"]=time.Now().UnixNano();status["elapsed_seconds"]=time.Since(started).Seconds();status["passed"]=captureErr==nil
+ if captureErr!=nil {status["error"]=captureErr.Error()}
+ data,_:=json.Marshal(status);p:=filepath.Join(hp06ProfileDir,label+"-done.json")
+ if os.WriteFile(p+".tmp",data,0600)==nil {os.Rename(p+".tmp",p)}
+}

@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "task": "RF10",
+  "substep": "RF10b-core",
+  "phase": "core",
+  "substep_complete": false,
+  "whole_task_complete": false,
+  "previous_run": "docs/refactor/RF10/2026-11-03T23-18-08-163Z-3bf02e",
+  "calibration_run": "docs/refactor/RF10/2026-11-03T23-52-52-938Z-0c2224",
+  "node_sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "samples": 36,
+  "repetitions": 3,
+  "fixed_1g_input_valid": false,
+  "skipped_conditions": [
+    {
+      "spec": {
+        "key": "tls_simple-udp4-1G",
+        "route": "tls_simple",
+        "kind": "udp",
+        "parallel": 4,
+        "rate": 250000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "reason": "Direct calibration failed predeclared 1Gbps input gate; formal fixed-input condition stopped"
+    },
+    {
+      "spec": {
+        "key": "http-udp4-1G",
+        "route": "http",
+        "kind": "udp",
+        "parallel": 4,
+        "rate": 250000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "reason": "Direct calibration failed predeclared 1Gbps input gate; formal fixed-input condition stopped"
+    },
+    {
+      "spec": {
+        "key": "quic-udp4-1G",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 4,
+        "rate": 250000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "reason": "Direct calibration failed predeclared 1Gbps input gate; formal fixed-input condition stopped"
+    },
+    {
+      "spec": {
+        "key": "ws-udp4-1G",
+        "route": "ws",
+        "kind": "udp",
+        "parallel": 4,
+        "rate": 250000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "reason": "Direct calibration failed predeclared 1Gbps input gate; formal fixed-input condition stopped"
+    }
+  ],
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "scope": "Four protocols, upstream TCP and UDP1400; declared skipped inputs remain unresolved"
+}

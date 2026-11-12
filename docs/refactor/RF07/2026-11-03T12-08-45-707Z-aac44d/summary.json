@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "substep": "RF07c-master",
+  "master_sha256": "6a4375c2825ca428ba73c6a5566d2eb77aa23187e984cb1f07ca53f6929c27eb",
+  "node_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+  "tests_run": "docs/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40",
+  "node_release": "docs/refactor/RF07/2026-11-03T12-07-05-122Z-48d668",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "stage_complete": true,
+  "wire_format_unchanged": false,
+  "node_processes_unchanged": true,
+  "linux_top_level_tests": 211,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

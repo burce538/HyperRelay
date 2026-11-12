@@ -1,0 +1,40 @@
+{
+  "before_node_sha256": "07ca7f73268a87d965ee32a9728d414b2f83fa022f0e8fbe933be817fd16f782",
+  "node_sha256": "85a46b048824b4df440d59612dc8f087b86191df1a07a5c72d14ca315e49a8fc",
+  "windows_node_sha256": "78e1044ada4e9d3a3938a24c68f00613a9476f2f45da63bbe5dd9e23faab80e2",
+  "package_sha256": "4c5685b6ce82e4f77128723b2ec93c5be5d7081c5f2a2df132bf82e6fd5befb0",
+  "embedded_node_matches": true,
+  "master_sha256": "3d38303591e1d51c4ef14caa238c908b432db2b1bb5ac1019f5b4c38c14cf2f2",
+  "tests_run": "docs/refactor/RF02/2026-11-02T03-42-10-030Z-ea3e77",
+  "sources": [
+    {
+      "path": "internal/node/agent/port_manager.go",
+      "sha256": "22ec8bbb387c606c72d0afb74fd1e637d1cfd65ac9d68c35098d00477b69bb1d"
+    },
+    {
+      "path": "internal/node/agent/rule_reconcile.go",
+      "sha256": "04eaf53a5b9e115d735e792ec8148705b173b8a01a164bc7d5167abb659c7ada"
+    },
+    {
+      "path": "internal/node/agent/user_policy.go",
+      "sha256": "bd04a8a019ad932fe46f30432ec7ff6039f409e1fa856fa31049120cccdd0b94"
+    },
+    {
+      "path": "internal/node/agent/diagnostics.go",
+      "sha256": "f7da4f6e4c74b9e0a79664fdedc28ed92360a292813f1cf2d8acb280b8c11dbc"
+    },
+    {
+      "path": "internal/node/agent/rule_isolation_test.go",
+      "sha256": "f3c68ab503283b3616fa3f4835574d66f4475d083b2a62f693d3dbaf0cc989d9"
+    },
+    {
+      "path": "internal/node/agent/port_manager_test.go",
+      "sha256": "38e1055c5248c2d86027cb6dcfa139322b3710aed5270fccedcd8e9cf48e5864"
+    },
+    {
+      "path": "internal/node/agent/user_policy_test.go",
+      "sha256": "a46a00d041d0deab61a85e6efc688e175d355bd993a24597db9a50f8f7fcc154"
+    }
+  ],
+  "rollback_local": "release/bin/refactor/RF02/2026-11-02T03-46-33-921Z-275900/before"
+}

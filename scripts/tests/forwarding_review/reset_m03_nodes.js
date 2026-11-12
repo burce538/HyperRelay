@@ -1,0 +1,8 @@
+// Reset only the original lab Node processes after a clean, settled audit.
+const {hosts,save}=require('./infra');
+const {checked}=require('./deploy');
+const {audit}=require('./audit_review');
+const {login,request}=require('./api');
+async function memory(){const t=await login();try{const out=[];for(const id of [10,20]){const s=await request(t,'GET','/admin/devicegroup/'+id+'/rule_status');out.push({id,boot_id:s.diagnostics.boot_id,process:s.diagnostics.process,udp_sessions:s.diagnostics.udp_sessions,tcp_connections:s.diagnostics.rules.reduce((n,r)=>n+r.tcp_connections,0)})}return out}finally{await request(t,'POST','/auth/logout')}}
+async function main(){const label=process.argv[2]||'baseline';if(!/^[a-z0-9-]+$/.test(label))throw Error('Invalid reset label');const before=await audit('M03'),prior=await memory();if(prior.some(x=>x.udp_sessions||x.tcp_connections))throw Error('Active application connections prevent reset');const steps=[];for(const role of ['ingress','egress']){await checked(hosts[role],'systemctl restart nyanpass-node');const state=await audit('M03');steps.push({role,audit:state})}const after=await memory();if(after.some(x=>x.process.rss_bytes>=900*1024**2))throw Error('Fresh Node exceeds starting RSS margin');const proof={passed:true,label,time:new Date().toISOString(),before,prior,steps,after,scope:'Same binaries and original rules/configs; restart only original lab ingress/egress Node services after traffic is settled. Memory retention cause not established.'};save('M03-reset-'+label,proof);console.log(JSON.stringify({passed:true,label,after:after.map(x=>({id:x.id,rss_mib:x.process.rss_bytes/1024**2,heap_mib:x.process.heap_bytes/1024**2}))}))}
+main().catch(e=>{console.error(e.message);process.exitCode=1});

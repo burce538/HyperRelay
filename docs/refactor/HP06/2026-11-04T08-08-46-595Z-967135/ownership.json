@@ -1,0 +1,71 @@
+{
+  "mode": "fault",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T08-08-46-595Z-967135",
+  "user_id": 452,
+  "rules": [
+    {
+      "id": 2265,
+      "proto": "tls_simple",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2266,
+      "proto": "tls_simple",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2267,
+      "proto": "http",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2268,
+      "proto": "http",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2269,
+      "proto": "quic",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2270,
+      "proto": "quic",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2271,
+      "proto": "ws",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2272,
+      "proto": "ws",
+      "kind": "tcp",
+      "paused": false
+    }
+  ],
+  "units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-9f11655baa-target"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-9f11655baa-client"
+    }
+  ],
+  "guards": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-restore-4b2969e309b9"
+    }
+  ]
+}

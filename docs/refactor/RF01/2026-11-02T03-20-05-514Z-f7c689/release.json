@@ -1,0 +1,20 @@
+{
+  "before_node_sha256": "f6cb94f32abd340ecc7fff4c39800b3087229cac94437dd48ef5c65ed37e3ec2",
+  "node_sha256": "07ca7f73268a87d965ee32a9728d414b2f83fa022f0e8fbe933be817fd16f782",
+  "windows_node_sha256": "12692bc026ad99695b5b426feda05dd3dee5f55f920581253b21c86ce3aba65e",
+  "package_sha256": "ea6c06e49cb528ab652279a81750a74a0c65ef7c38c021c01a44867a0ba34d6a",
+  "embedded_node_matches": true,
+  "master_sha256": "3d38303591e1d51c4ef14caa238c908b432db2b1bb5ac1019f5b4c38c14cf2f2",
+  "tests_run": "docs/refactor/RF01/2026-11-02T03-17-08-390Z-55ec63",
+  "sources": [
+    {
+      "path": "pkg/tunnel/transport_contract.go",
+      "sha256": "3c8886b5df9ca6cb8d4b6ec82e88850f826fea491049b5ec222511351ec4e75d"
+    },
+    {
+      "path": "pkg/tunnel/transport_contract_test.go",
+      "sha256": "252e41560d9bb3f87d1039b8b40c9622a83e660581bfde0808b8de4f2b4848d0"
+    }
+  ],
+  "rollback_local": "release/bin/refactor/RF01/2026-11-02T03-20-05-514Z-f7c689/before"
+}

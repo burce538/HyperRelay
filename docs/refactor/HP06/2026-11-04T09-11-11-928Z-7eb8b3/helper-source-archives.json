@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "path": "scripts/tests/refactor/hp06_profile_hook.js",
+      "sha256": "9809045f53c18c05d51ce9c986c16d6969a25f45fdeba7303ed64cac8ce3215c",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/hp06_profile_hook.js"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_profile_run.js",
+      "sha256": "9f076dbc09b88e8a64d967527608f1e1173cbe6254772f805a41636763d7e079",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/hp06_profile_run.js"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_profile_probe.go.txt",
+      "sha256": "16d61775d8f51b8500958dc3cd9c01d16c6839b9ac15ef93c6dc590196d4e8c7",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/hp06_profile_probe.go.txt"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_profile_build.js",
+      "sha256": "9360ea22823cb178855ff5a7482e9f4c506b8321b3639463d264ae64e49be724",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/hp06_profile_build.js"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_elf_identity.js",
+      "sha256": "734181a1d0d789c06397e0d03992820f33085ca73efdfdae88206e9d7d15d08f",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/hp06_elf_identity.js"
+    },
+    {
+      "path": "scripts/tests/refactor/rf10_peak.js",
+      "sha256": "b6ade4d46bf9938760c475cb6a31e732663490fa32d4495e85ecae23fedb24fb",
+      "archive": "release/bin/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/helper-sources/rf10_peak.js"
+    }
+  ],
+  "scope": "Each archived version must match its original pre-run manifest SHA; earlier version reconstructed only by reversing the recorded CPU-only mode extension"
+}

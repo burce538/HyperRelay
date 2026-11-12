@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "whole_task_complete": false,
+  "windows_test_executables_run": false,
+  "linux_top_level_tests": 124,
+  "original_five_second_gate_unchanged": true,
+  "loss_timeout_is_fixture_only": true
+}

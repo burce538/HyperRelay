@@ -1,0 +1,13 @@
+{
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T07-36-29-995Z-711612",
+  "user_id": 435,
+  "rules": [
+    {
+      "id": 2234,
+      "route": "tls_simple",
+      "port": 19181,
+      "paused": false
+    }
+  ],
+  "units": []
+}

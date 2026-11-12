@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "binary_sha256": "1ac5c390694a4e621ad98cc4e5d78d1c1ff7f74c99e7e7737d3f995ced70bda0",
+  "cases": [
+    {
+      "label": "invalid bytes=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-0.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "invalid bytes=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-1.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "invalid bytes=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-2.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "invalid bytes=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-3.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "invalid bytes=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-4.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "invalid environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-5.log",
+      "raw_sha256": "6af09e512ba858bdd2e01479f5b20f5725c13df7c88dee950461ce4c89392fb9"
+    },
+    {
+      "label": "flag overrides invalid environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/cli-6.log",
+      "raw_sha256": "bf5f656ea0e468af4f1c08fd623ad4647767fb66c038be3742fc04504528ddcf"
+    }
+  ]
+}

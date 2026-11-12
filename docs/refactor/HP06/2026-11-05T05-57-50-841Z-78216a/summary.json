@@ -1,0 +1,60 @@
+{
+  "release": "docs/refactor/HP06/2026-11-05T05-44-24-854Z-45f994",
+  "evidence": "docs/refactor/HP06/2026-11-05T05-57-50-841Z-78216a",
+  "pages": 20,
+  "ui_passed": 19,
+  "business_passed": 17,
+  "failed": [
+    "/admin/orders",
+    "/admin/push_settings",
+    "/tz2.html"
+  ],
+  "cleaned": true,
+  "assets": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/dayjs/1.11.10/dayjs.min.js",
+      "sha256": "9cfdb93f38afcf2d076abecd66d32bfd3383cdf1967654ebc26a26605daf4173"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js",
+      "sha256": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js",
+      "sha256": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/antd/5.12.8/antd.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/antd@5.12.8/dist/antd.min.js",
+      "sha256": "567a3f6c302126fc1bbceb013836a1ed32d153183c97ee80b81f58f1ca057eb8"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js",
+      "sha256": "a9705dfc47c0763380d851ab1801be6f76019f6b67e40e9b873f8b4a0603f7a9"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/@ant-design/charts@2.0.3/dist/charts.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/@ant-design/charts@2.0.3/dist/charts.min.js",
+      "sha256": "efa1faddcff85b99fe7036cb9a4dcd1b5461b0553a1e84ed01f97f200c29e7b0"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.min.css",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.min.css",
+      "sha256": "986f4d70129f76cdaf4ebfc50da090d52d6026993587463a8158d48e5aff7698"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js",
+      "source": "https://fastly.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js",
+      "sha256": "effab18afbb4297a23d9d98be95672e4088c735a0677993c329cf29b48914aed"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.js",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.js",
+      "sha256": "a79692b8eabd24e0662310c8505d91ab8b85f17db997e4b8f8838980b25bf6df"
+    }
+  ]
+}

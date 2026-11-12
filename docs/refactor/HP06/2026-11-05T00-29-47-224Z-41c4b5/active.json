@@ -1,0 +1,14 @@
+{
+  "phase": "current",
+  "spec": {
+    "key": "ws-tcp1-reverse",
+    "route": "ws",
+    "kind": "tcp",
+    "parallel": 1,
+    "direction": "reverse",
+    "clientCPU": 1
+  },
+  "rep": 1,
+  "index": 22,
+  "folder": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-tcp1-reverse/r1"
+}

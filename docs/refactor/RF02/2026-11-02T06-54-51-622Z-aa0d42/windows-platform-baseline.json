@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "original_udp_sha256": "444ba40cdbf88341f471fb4aaf454b9579bbf2ae97646e49a899cab4ef691c9c",
+  "raw": "release/bin/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42/windows-before-icmp.log",
+  "raw_sha256": "f00751488b140dcc6139e73c952a53a60b2ffd162afe803c7c5162f477e8db60",
+  "same_failure_reproduced": true
+}

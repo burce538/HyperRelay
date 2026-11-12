@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "plan_version": 1,
+      "phase": "applied",
+      "storage": {
+        "admission_allowed": true,
+        "reason": "healthy",
+        "available_bytes": 6260359168,
+        "available_inodes": 1203438,
+        "journal_bytes": 75,
+        "checked_at_ms": 1793708260789,
+        "last_durable_ms": 1793708254790,
+        "durability_uncertain": false,
+        "min_free_bytes": 67108864,
+        "resume_free_bytes": 134217728,
+        "journal_limit_bytes": 2097152
+      },
+      "master_traffic": {
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 21,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 103,
+        "db_wait_ns": 15717818409,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      }
+    },
+    {
+      "group": 20,
+      "plan_version": 1,
+      "phase": "applied",
+      "storage": {
+        "admission_allowed": true,
+        "reason": "healthy",
+        "available_bytes": 13805256704,
+        "available_inodes": 1204122,
+        "journal_bytes": 71,
+        "checked_at_ms": 1793708260311,
+        "last_durable_ms": 1793708230313,
+        "durability_uncertain": false,
+        "min_free_bytes": 67108864,
+        "resume_free_bytes": 134217728,
+        "journal_limit_bytes": 2097152
+      },
+      "master_traffic": {
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 21,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 103,
+        "db_wait_ns": 15717818409,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      }
+    },
+    {
+      "group": 30,
+      "plan_version": 1,
+      "phase": "applied",
+      "storage": {
+        "admission_allowed": true,
+        "reason": "healthy",
+        "available_bytes": 14938730496,
+        "available_inodes": 1204413,
+        "journal_bytes": 71,
+        "checked_at_ms": 1793708261232,
+        "last_durable_ms": 1793708237244,
+        "durability_uncertain": false,
+        "min_free_bytes": 67108864,
+        "resume_free_bytes": 134217728,
+        "journal_limit_bytes": 2097152
+      },
+      "master_traffic": {
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 21,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 103,
+        "db_wait_ns": 15717818409,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      }
+    }
+  ]
+}

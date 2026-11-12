@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "complete Agent",
+    "complete lifecycle",
+    "TCP and UDP close-focused forwarder"
+  ],
+  "full_forwarder_passed": false
+}

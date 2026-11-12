@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "raw_result": "release/bin/refactor/RF03/2026-11-02T12-41-07-852Z-ef4560/deployed-halfclose.json",
+  "raw_result_sha256": "7c280b8e9c02bcac2b04dbe26f2667a9e1776345d92122b87101061a8e4c5c1e",
+  "raw": "release/bin/refactor/RF03/2026-11-02T12-41-07-852Z-ef4560/deployed-halfclose.log",
+  "cases": 12
+}

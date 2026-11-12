@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP06/2026-11-05T04-43-52-313Z-d5a057/githubcom_xtaci_smux.test.json",
+      "binary_sha256": "d3b0fc3649b606082eed3b7ded8b9918bb83e0b75c4be7ec6cedd3fb2568a6ca"
+    }
+  ]
+}

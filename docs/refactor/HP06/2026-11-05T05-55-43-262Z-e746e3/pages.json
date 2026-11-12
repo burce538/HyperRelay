@@ -1,0 +1,351 @@
+{
+  "release": "docs/refactor/HP06/2026-11-05T05-44-24-854Z-45f994",
+  "rows": [
+    {
+      "route": "/login",
+      "ui": "passed",
+      "business": "passed",
+      "description": "页面登录、错误密码、匿名访问拦截"
+    },
+    {
+      "route": "/",
+      "description": "主页显示会话归属和站点公告",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/kv/site_notice",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/userinfo",
+      "description": "资料更新、非法字段拒绝、通知归属和密码修改",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/aff/config",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/info",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/forward_rules",
+      "description": "规则创建、跨用户隔离、双向实流、计费与暂停",
+      "ui": "passed",
+      "business": "failed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/devicegroup",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/forward/folder",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/forward",
+          "http": 200
+        }
+      ],
+      "business_error": "Waiting failed: 9000ms exceeded"
+    },
+    {
+      "route": "/device_group",
+      "description": "单端隧道归属、跨账户拒绝和凭据轮换",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/devicegroup",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/plans",
+      "description": "套餐保存、价格和额度持久化、空名拒绝",
+      "ui": "passed",
+      "business": "failed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/guest/kv/site_info",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/system/info",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/info",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/plan",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/usergroup",
+          "http": 200
+        }
+      ],
+      "business_error": "Waiting failed: 9000ms exceeded"
+    },
+    {
+      "route": "/shop",
+      "description": "余额不足拒绝、实际购买扣款、续期与额度",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/shop/plan",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/user/shop/payment_info",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/orders",
+      "description": "订单归属、筛选结果和他人不可见",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/shop/order",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/redeem",
+      "description": "真实导入、一次兑换、重复兑换拒绝",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/plan",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/redeem",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/users",
+      "description": "真实保存备注、限制校验、普通用户越权拒绝",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/devicegroup",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/plan",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/user",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/usergroup",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/user_group",
+      "description": "创建、更新、关联用户及读回",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/usergroup",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/device_group",
+      "description": "设备组建档、更新、列表回读和节点规则状态",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/devicegroup",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/devicegroup/folder",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/usergroup",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/afflog",
+      "description": "佣金划转、余额一致、超额拒绝和订单记录",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/aff/log",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/orders",
+      "description": "已支付订单重复补单应保持余额",
+      "ui": "passed",
+      "business": "failed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/shop/order",
+          "http": 200
+        }
+      ],
+      "business_error": "已完成的测试充值订单重复补单导致余额增加\n\n'4.00' !== '2.00'\n"
+    },
+    {
+      "route": "/admin/settings",
+      "description": "配置保存与读取、普通用户不能写入",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/kv/payment_info",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/kv/invite_config",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/kv/site_notice",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/admin/push_settings",
+      "description": "通知配置可读取且敏感配置受权限保护",
+      "ui": "passed",
+      "business": "failed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/kv/telegram-bot-config",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/devicegroup",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/kv/device-offline-notify-config",
+          "http": 200
+        }
+      ],
+      "business_error": "Unexpected acceptance of GET /guest/kv/telegram-bot-config"
+    },
+    {
+      "route": "/admin/main",
+      "description": "仪表盘用户、规则和设备组统计对账",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/system/info/queue",
+          "http": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/admin/statistic",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/looking_glass",
+      "description": "真实 ICMP 拨测与非法目标拒绝",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/system/node/status",
+          "http": 200
+        }
+      ]
+    },
+    {
+      "route": "/tz.html",
+      "description": "节点状态页面与真实在线节点核对",
+      "ui": "passed",
+      "business": "passed",
+      "requests": []
+    },
+    {
+      "route": "/tz2.html",
+      "description": "节点状态页面与真实在线节点核对",
+      "ui": "passed",
+      "business": "passed",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/user/info",
+          "http": 200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "installer_has_service_exec": true,
+  "installer_sets_tunnel_port": false,
+  "installer_sets_private_control_opt_in": false,
+  "artifacts": [
+    {
+      "label": "node_linux_amd64 (Linux x86_64)",
+      "status": 206,
+      "magic": "7f454c46"
+    },
+    {
+      "label": "node_linux_arm64 (Linux aarch64)",
+      "status": 206,
+      "magic": "3c21646f"
+    }
+  ]
+}

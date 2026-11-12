@@ -1,0 +1,24 @@
+{
+  "load": "TLS UDP; ingress only switched; VM2 remains enabled",
+  "rate_pps": 5000,
+  "payload_bytes": 1200,
+  "seconds": 24,
+  "cpu_accounting": "single-process service cgroup microseconds; /proc ticks retained and checked within 30ms",
+  "order": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+  ],
+  "repetitions_per_mode": 3,
+  "max_cpu_added_us_per_sent_packet": 10,
+  "max_on_median_p99": "off median * 2 + 2 ms",
+  "max_loss_per_run": 0.001,
+  "max_added_loss": 0.001,
+  "max_fd_growth_within_run": 4,
+  "max_pidfd_growth_within_run": 2,
+  "offered_rate_tolerance": 0.05,
+  "peak_claim": false
+}

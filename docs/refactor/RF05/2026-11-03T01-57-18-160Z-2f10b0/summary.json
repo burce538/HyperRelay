@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "task": "RF05",
+  "node_sha256": "3a7c7428f66adca05e75c256c1c34492f27ad83fbd386595193644749fe14bdd",
+  "tests_run": "docs/refactor/RF05/2026-11-03T01-56-21-483Z-dc930e",
+  "linux_top_level_tests": 124,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "RF05a2",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": true,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": []
+}

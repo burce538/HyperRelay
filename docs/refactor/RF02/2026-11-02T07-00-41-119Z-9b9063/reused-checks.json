@@ -1,0 +1,35 @@
+{
+  "source_run": "docs/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42",
+  "unchanged_sources_verified": true,
+  "reused_linux_packages": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 33,
+      "raw": "release/bin/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42/_pkg_forwarder.test.json",
+      "binary_sha256": "6d5e625ee5f941c71c0ccfc08d7c3b734e75a061c8daa06594cc8b03d6b9f28a"
+    },
+    {
+      "package": "./pkg/diagnostics",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42/_pkg_diagnostics.test.json",
+      "binary_sha256": "51e559f4bb7596a813a952e9bd0bbc0acb75a061dc9477d50a050bf0dece9a50"
+    },
+    {
+      "package": "./pkg/lifecycle",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42/_pkg_lifecycle.test.json",
+      "binary_sha256": "a2980d4e310605838af43baa9979dca0183d5943833ddd1c4946105a4966d816"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF02/2026-11-02T06-54-51-622Z-aa0d42/_pkg_relay.test.json",
+      "binary_sha256": "fbd6bfdfb149842ed572345eec1d96e55cadb55e5bf717783cc7f69839c29dd3"
+    }
+  ],
+  "windows": "Other Windows package results unchanged; focused security/Agent checks rerun"
+}

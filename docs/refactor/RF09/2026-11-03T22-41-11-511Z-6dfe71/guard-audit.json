@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf09-restore-05cfbf9be59f",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ]
+}

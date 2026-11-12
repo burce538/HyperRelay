@@ -1,0 +1,15 @@
+{
+  "rows": [
+    {
+      "name": "Proxy Protocol 接受与发送选项、报头和实际 TCP/UDP",
+      "status": "failed",
+      "error": "Proxy Protocol 的关闭状态或实际报头行为不符合选项",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:479:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:395:5)"
+      ]
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

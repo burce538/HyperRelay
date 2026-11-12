@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "name": "restart-1",
+      "phase": "requested",
+      "monotonic_ns": 379942875916704
+    },
+    {
+      "name": "restart-1",
+      "phase": "command_completed",
+      "monotonic_ns": 379943508603154
+    },
+    {
+      "name": "rules-1",
+      "phase": "requested",
+      "monotonic_ns": 379988403887355
+    },
+    {
+      "name": "rules-1",
+      "phase": "command_completed",
+      "monotonic_ns": 379998927774191
+    },
+    {
+      "name": "rollback-upgrade-1",
+      "phase": "requested",
+      "monotonic_ns": 380031431714075
+    },
+    {
+      "name": "rollback-upgrade-1",
+      "phase": "command_completed",
+      "monotonic_ns": 380034452246662
+    },
+    {
+      "name": "restart-2",
+      "phase": "requested",
+      "monotonic_ns": 380091419908684
+    },
+    {
+      "name": "restart-2",
+      "phase": "command_completed",
+      "monotonic_ns": 380091959953764
+    },
+    {
+      "name": "rules-2",
+      "phase": "requested",
+      "monotonic_ns": 380137900414050
+    },
+    {
+      "name": "rules-2",
+      "phase": "command_completed",
+      "monotonic_ns": 380153340928176
+    },
+    {
+      "name": "rollback-upgrade-2",
+      "phase": "requested",
+      "monotonic_ns": 380182723614728
+    },
+    {
+      "name": "rollback-upgrade-2",
+      "phase": "command_completed",
+      "monotonic_ns": 380185731970205
+    }
+  ]
+}

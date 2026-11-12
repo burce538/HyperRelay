@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "raw": "release/bin/refactor/RF06/2026-11-03T09-18-07-892Z-9fa7df/legacy-payload.json",
+  "raw_sha256": "9400d80543da4827d574eafa579ed47204367f7168636af0221e355e3fa96b8a",
+  "cases": 12
+}

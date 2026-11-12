@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "focused regression after restricting cache to actual connection/channel domains",
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-25-48-350Z-e298d9/_internal_node_agent.test.json",
+      "binary_sha256": "2714831e1b3607a8094264815d54bca27f2f076894e54472da1d77f975aabcbc"
+    }
+  ]
+}

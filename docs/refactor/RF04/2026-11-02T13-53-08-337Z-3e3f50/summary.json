@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "substep": "RF04b",
+  "whole_task_complete": false,
+  "awaits_deployed_verification": true,
+  "linux_top_level_tests": 218,
+  "windows_tests_passed": true,
+  "new_packet_engine_tests": 6,
+  "queue_helper_gate_passed": true,
+  "performance_claim": false,
+  "race_detector_executed": false,
+  "remaining": [
+    "RF04c sharded UDP session index preserving rule/listener generation isolation"
+  ]
+}

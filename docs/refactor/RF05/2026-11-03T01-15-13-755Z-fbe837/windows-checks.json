@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "test_executables_run": true,
+  "network_tests_run": false,
+  "scope": [
+    "cross-compilation prepares Linux executables",
+    "Windows tunnel test binary compile only",
+    "static go vet for affected packages/local smux"
+  ],
+  "windows_test_executables_run": true,
+  "windows_inventory_only_executable_invoked": true,
+  "actual_windows_test_functions_run": false,
+  "execution_note": "go test -list invoked the Agent test program solely to enumerate test names; no test methods or network tests ran. Subsequent validation reads test names from source without invoking a Windows test program."
+}

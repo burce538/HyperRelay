@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "substep": "full",
+  "tests": [
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 87,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/githubcom_xtaci_smux.test.json",
+      "binary_sha256": "e13f1c097769ceb3b5522ceb71546ee4e62b98e0855753999bd4db97aef3eba4",
+      "newly_run_tests": 30,
+      "reused_completed_tests": 57
+    },
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 20,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_pkg_resource.test.json",
+      "binary_sha256": "ed4bcafd559c3d63197c1e76323b3c985927181f6b76f67edb7bd428f52eb848"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 13,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_pkg_pool.test.json",
+      "binary_sha256": "1a3f0c16c9ffce7ad2d56f5dd8a0ff2a8edc3e7634b217cf913a21a3cb0eb0d0"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_pkg_relay.test.json",
+      "binary_sha256": "b0bb24bafa22457e4bc4f0d26af8bc222fc5b31374adfd9720556235769a0783"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 101,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_pkg_tunnel.test.json",
+      "binary_sha256": "41073e16c8e988e54051897efbf096034aeec49f34a63f2f6cd1c6510d2562f3"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 95,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_pkg_forwarder.test.json",
+      "binary_sha256": "431be7c2aa7993dbf6bdc822e8259487727537af357c116bd67f16b11e642ad4"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_internal_node_agent.test.json",
+      "binary_sha256": "2592dcf03e9cde371fcc6f2d1a88d3bc6cec7b4031ca8af32960f57fd98cb678"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663/_internal_master_service.test.json",
+      "binary_sha256": "8f6dcae8c96ce9971702f8d16c2909bc45a8bdb2be5ee4ffb2edcb57028c2697"
+    }
+  ],
+  "linux_top_level_tests": 436,
+  "windows_network_executables_run": false
+}

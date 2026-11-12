@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "source_files": 480,
+  "linux_top_level_tests": 211,
+  "rows": [
+    {
+      "package": "./pkg/meter",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_pkg_meter.test.json",
+      "binary_sha256": "99e5acef419d12f70bfbab66481b2f5ab763141ea14400838b8f324879115736",
+      "raw_sha256": "9be7b4e09b5c5af66159f3a2722989f0d527cb409be593d888020281ae6a5cd4"
+    },
+    {
+      "package": "./pkg/protocol",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_pkg_protocol.test.json",
+      "binary_sha256": "73d33f29c80f9ab746ff04b1cc5827fa9adb163acfbbccbb8c9aee19d2ac2dcf",
+      "raw_sha256": "083b21c417abec51b1fe5f1f147ce66aa36b74d208eded07d9a9cc8abe26a427"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 61,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_internal_node_agent.test.json",
+      "binary_sha256": "f7d1c1f2561308609dea00fab37d6f7dc2f72f46f95b78fb221c1143c6459ac5",
+      "raw_sha256": "0eb96ba6a2ea3959ebf3d94f56bf6c2728907491e6f6c6ff058d29a1642eaa05"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 78,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_pkg_forwarder.test.json",
+      "binary_sha256": "d4d4ef14aebb4d67b73e5368afbf518baf4ab6a3df8fecabd3e56f8656a74ed0",
+      "raw_sha256": "0e659382efb0bdee9473c0ff7aa717eb113107a75703e7310d4997c2fc1e0ba9"
+    },
+    {
+      "package": "./pkg/diagnostics",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_pkg_diagnostics.test.json",
+      "binary_sha256": "873ad08b21402f08d5837995e3a699c1cadcd7092b866ab52452a1b7069e1171",
+      "raw_sha256": "6b57554f08fd15e48121a40a2ba15b8ca10746c395caa65a29a45bc0b8e35cc3"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 41,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_internal_master_service.test.json",
+      "binary_sha256": "3cbab0b04233cafac11b468d194a2eb412d7c5cebd9539af8bba513ea9a787d9",
+      "raw_sha256": "033d428cc7e290d40cc8838b6ff37a74333ddc84ac225881cd8bc60471ddbb69"
+    },
+    {
+      "package": "./internal/master/model",
+      "code": 0,
+      "tests_passed": 15,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_internal_master_model.test.json",
+      "binary_sha256": "764e266012d71114322a0ed875b43968f1ac482180a074309dc76e31ed084387",
+      "raw_sha256": "a08408eaf866031b00156264c0a15f83297a882bdadd44b78eb84e1d376dcbc0"
+    },
+    {
+      "package": "./internal/master/middleware",
+      "code": 0,
+      "tests_passed": 4,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_internal_master_middleware.test.json",
+      "binary_sha256": "d85c7846cb0197b621612797fa69fe59ded276c70b050afd2b16b9fc10e80690",
+      "raw_sha256": "542d7a8b7db5218f617a9893809e777443403006a07dd9f4f349e4a3c2c404c8"
+    },
+    {
+      "package": "./internal/master/api",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_internal_master_api.test.json",
+      "binary_sha256": "96f5baa8bc99e763eb894a33e568f708b1bdf067458309d671d79f7f638bf040",
+      "raw_sha256": "2e5845c6e20bdc21ec15e34c103b7e9116c7d558b37b3a95f0d81985f189db97"
+    },
+    {
+      "package": "./cmd/node",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/_cmd_node.test.json",
+      "binary_sha256": "95b540691007fa932675787e3ee60061930854419cce42700a3b805e31db7290",
+      "raw_sha256": "36889aefeb2c3ef991a01d56231d798d829b58034a845756989a178cd0914771"
+    },
+    {
+      "check": "real-enospc",
+      "passed": true,
+      "tests": 1,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/real-enospc.json",
+      "raw_sha256": "ecfdd58ee66c569c22e18cddab9371d3056689b22b39dd20dbf864a65928f29e",
+      "binary_sha256": "f7d1c1f2561308609dea00fab37d6f7dc2f72f46f95b78fb221c1143c6459ac5",
+      "actual_filesystem": "owned 16 MiB tmpfs on original VM1",
+      "separate_space_probe_stub": true
+    },
+    {
+      "check": "previous-journal-takeover",
+      "passed": true,
+      "tests": 1,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/previous-journal-takeover.json",
+      "raw_sha256": "bf4834d5bca4167f779bd30e6a1c982881a31301ac6b39af7397b9dbfae2a21f",
+      "current_reader_sha256": "f7d1c1f2561308609dea00fab37d6f7dc2f72f46f95b78fb221c1143c6459ac5",
+      "previous_reader": {
+        "revision": "3af6e6e",
+        "source_files": [
+          {
+            "path": "internal/node/agent/traffic_journal.go",
+            "sha256": "7deb0b972f9f2ba4d022ecdd8b10fa84fa3acfb30de3bbfbe5cfcd645f40dfca",
+            "revision": "3af6e6e"
+          },
+          {
+            "path": "internal/node/agent/traffic_storage.go",
+            "sha256": "744047790d700ee00d393fffecd4ff4542966c6b3f04999a731215b8004092d3",
+            "revision": "3af6e6e"
+          },
+          {
+            "path": "internal/node/agent/traffic_space_unix.go",
+            "sha256": "2a9660a8a223118f52c8e70918067e742d7371811b71be96197bce167d3a1212",
+            "revision": "3af6e6e"
+          },
+          {
+            "path": "internal/node/agent/traffic_lock_unix.go",
+            "sha256": "b788951d9656d2566bd9af509754b70efe67464c7d1ae045a853b56c1ba47460",
+            "revision": "3af6e6e"
+          }
+        ],
+        "binary_sha256": "3bd7a046f2ff306d78ba92420990bb25981f1bd9c01e196a2eb6ec18aa5f395f",
+        "remote_binary": "/opt/nyanpass/review-tests/RF07/2026-11-03T11-53-26-071Z-fb973c/legacy-reader.test",
+        "evidence": "docs/refactor/RF07/2026-11-03T11-53-26-071Z-fb973c"
+      },
+      "scope": "exact previous release journal component, pending ACK/backlog continuation and fenced-source rejection"
+    }
+  ]
+}

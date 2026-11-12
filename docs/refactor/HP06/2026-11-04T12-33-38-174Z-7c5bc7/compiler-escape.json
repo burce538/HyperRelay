@@ -1,0 +1,10 @@
+{
+  "linux_amd64_build_passed": true,
+  "syscall_callbacks": [
+    "pkg\\relay/packet_batch_linux_amd64.go:199:16: func literal does not escape",
+    "pkg\\relay/packet_batch_linux_amd64.go:34:15: func literal does not escape"
+  ],
+  "syscall_arrays_moved_to_heap": [],
+  "raw": "release/bin/refactor/ub-relay-linux-escape.log",
+  "raw_sha256": "c3f34354f1084207d58430a7ed971d19561e187c9a22e68be13c61f454f0b1f3"
+}

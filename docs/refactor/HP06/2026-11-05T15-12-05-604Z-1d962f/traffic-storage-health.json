@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "admission_allowed": true,
+      "reason": "healthy",
+      "available_bytes": 426143744,
+      "available_inodes": 1202602,
+      "journal_bytes": 75,
+      "checked_at_ms": 1793891575402,
+      "last_durable_ms": 1793891545405,
+      "durability_uncertain": false,
+      "min_free_bytes": 67108864,
+      "resume_free_bytes": 134217728,
+      "journal_limit_bytes": 2097152
+    },
+    {
+      "group": 20,
+      "admission_allowed": true,
+      "reason": "healthy",
+      "available_bytes": 12432478208,
+      "available_inodes": 1203573,
+      "journal_bytes": 72,
+      "checked_at_ms": 1793891574743,
+      "last_durable_ms": 1793891547757,
+      "durability_uncertain": false,
+      "min_free_bytes": 67108864,
+      "resume_free_bytes": 134217728,
+      "journal_limit_bytes": 2097152
+    },
+    {
+      "group": 30,
+      "admission_allowed": true,
+      "reason": "healthy",
+      "available_bytes": 13956796416,
+      "available_inodes": 1203864,
+      "journal_bytes": 71,
+      "checked_at_ms": 1793891574012,
+      "last_durable_ms": 1793891555343,
+      "durability_uncertain": false,
+      "min_free_bytes": 67108864,
+      "resume_free_bytes": 134217728,
+      "journal_limit_bytes": 2097152
+    }
+  ]
+}

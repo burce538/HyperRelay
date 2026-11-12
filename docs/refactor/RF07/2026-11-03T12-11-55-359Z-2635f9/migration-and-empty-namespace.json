@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "deployed_cli_forward_retry_reverse": true,
+  "pending_bytes": 100,
+  "backlog_bytes": 23,
+  "identity_preserved": true,
+  "empty_namespace_auth_rejected": true,
+  "original_pid_unchanged": true,
+  "fixture_removed": true
+}

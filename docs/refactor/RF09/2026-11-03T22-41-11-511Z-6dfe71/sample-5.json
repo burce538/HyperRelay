@@ -1,0 +1,42 @@
+{
+  "version": "B",
+  "first": {
+    "pid": 232300,
+    "ticks": 10,
+    "hz": 100,
+    "time": 346480.738810365,
+    "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+    "fd": 21,
+    "pidfd": 0,
+    "service_cpu_us": 103364,
+    "service_processes": 1
+  },
+  "last": {
+    "pid": 232300,
+    "ticks": 9362,
+    "hz": 100,
+    "time": 346529.397368661,
+    "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+    "fd": 21,
+    "pidfd": 0,
+    "service_cpu_us": 93629667,
+    "service_processes": 1
+  },
+  "load": {
+    "send_span_seconds": 48.000016056001186,
+    "offered_pps": 5000,
+    "duration_seconds": 48,
+    "payload_bytes": 1200,
+    "sent": 240000,
+    "received": 240000,
+    "duplicates": 0,
+    "corrupt": 0,
+    "elapsed_seconds": 48.00106413400499,
+    "received_mbps": 47.998935889585766,
+    "rtt_ms": {
+      "p50": 1.3736030086874962,
+      "p95": 1.9708470208570361,
+      "p99": 2.646696986630559
+    }
+  }
+}

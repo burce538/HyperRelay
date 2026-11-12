@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "scope": "Endpoint observations; not a Node-capacity verdict",
+  "samples": [
+    {
+      "condition": "direct-udp1-unlimited",
+      "rep": 1,
+      "tx_mbps": 554.1373161237926,
+      "rx_mbps": 179.35376422429434,
+      "loss_percent": 67.63369352338361,
+      "iperf_cpu": {
+        "host_total": 99.85088110778086,
+        "host_user": 46.827956233327875,
+        "host_system": 53.02291881406437,
+        "remote_total": 99.83286230276147,
+        "remote_user": 99.83286230276147,
+        "remote_system": 0
+      },
+      "target_rcvbuf_errors": 1056930,
+      "reused_from": "docs/refactor/RF10/2026-11-03T23-48-46-124Z-cce874"
+    },
+    {
+      "condition": "direct-udp4-1G",
+      "rep": 1,
+      "tx_mbps": 367.51841583947197,
+      "rx_mbps": 313.5876846117747,
+      "loss_percent": 14.642050356532051,
+      "iperf_cpu": {
+        "host_total": 99.851359578829,
+        "host_user": 37.7540185409798,
+        "host_system": 62.09733800777233,
+        "remote_total": 97.19237110870387,
+        "remote_user": 93.94238453276567,
+        "remote_system": 3.2499865759381907
+      },
+      "target_rcvbuf_errors": 144158,
+      "reused_from": null
+    },
+    {
+      "condition": "direct-udp1-unlimited",
+      "rep": 2,
+      "tx_mbps": 556.0974061792127,
+      "rx_mbps": 350.053771152256,
+      "loss_percent": 37.05214454363035,
+      "iperf_cpu": {
+        "host_total": 99.86840883227724,
+        "host_user": 46.34642624090362,
+        "host_system": 53.521921987985074,
+        "remote_total": 99.8650924257791,
+        "remote_user": 99.86508939551013,
+        "remote_system": 0
+      },
+      "target_rcvbuf_errors": 606869,
+      "reused_from": null
+    },
+    {
+      "condition": "direct-udp4-1G",
+      "rep": 2,
+      "tx_mbps": 397.44022419221676,
+      "rx_mbps": 397.4380441622019,
+      "loss_percent": 0,
+      "iperf_cpu": {
+        "host_total": 99.85639067844177,
+        "host_user": 41.58531310007662,
+        "host_system": 58.27107757836516,
+        "remote_total": 87.3671730636482,
+        "remote_user": 87.3671700333874,
+        "remote_system": 0
+      },
+      "target_rcvbuf_errors": 0,
+      "reused_from": null
+    },
+    {
+      "condition": "direct-udp1-unlimited",
+      "rep": 3,
+      "tx_mbps": 395.5484354427706,
+      "rx_mbps": 353.7562706119749,
+      "loss_percent": 10.566467616332131,
+      "iperf_cpu": {
+        "host_total": 99.85621147228338,
+        "host_user": 31.816372244414314,
+        "host_system": 68.03979680522328,
+        "remote_total": 99.9487250923447,
+        "remote_user": 99.9487250923447,
+        "remote_system": 0
+      },
+      "target_rcvbuf_errors": 122826,
+      "reused_from": null
+    },
+    {
+      "condition": "direct-udp4-1G",
+      "rep": 3,
+      "tx_mbps": 400.5114931628356,
+      "rx_mbps": 400.50951493881826,
+      "loss_percent": 0,
+      "iperf_cpu": {
+        "host_total": 99.8445050219451,
+        "host_user": 38.2799625917571,
+        "host_system": 61.56453940010094,
+        "remote_total": 85.0110478900283,
+        "remote_user": 85.0110478900283,
+        "remote_system": 0
+      },
+      "target_rcvbuf_errors": 8371,
+      "reused_from": null
+    }
+  ]
+}

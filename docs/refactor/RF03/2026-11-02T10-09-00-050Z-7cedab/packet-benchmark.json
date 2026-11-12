@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "scope": "isolated helpers in one candidate binary, not end-to-end or whole-version peak performance",
+  "raw": "release/bin/refactor/RF03/2026-11-02T10-09-00-050Z-7cedab/packet-benchmark.json",
+  "raw_sha256": "084f79b0ea6867983db9e9c9e175a47d1751f10e3042e0c0aeb0992310b1bcdd",
+  "observations": [
+    {
+      "name": "BenchmarkRF03Packet/0/udp_legacy-4",
+      "ns_op": 22.96,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_legacy-4",
+      "ns_op": 22.96,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_legacy-4",
+      "ns_op": 22.96,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_ticket-4",
+      "ns_op": 52.84,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_ticket-4",
+      "ns_op": 52.43,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_ticket-4",
+      "ns_op": 52.89,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_legacy-4",
+      "ns_op": 19.54,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_legacy-4",
+      "ns_op": 19.62,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_legacy-4",
+      "ns_op": 19.53,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_ticket-4",
+      "ns_op": 46.81,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_ticket-4",
+      "ns_op": 46.84,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_ticket-4",
+      "ns_op": 46.66,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_legacy-4",
+      "ns_op": 29.51,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_legacy-4",
+      "ns_op": 29.63,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_legacy-4",
+      "ns_op": 29.44,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_ticket-4",
+      "ns_op": 59.18,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_ticket-4",
+      "ns_op": 58.83,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_ticket-4",
+      "ns_op": 59.31,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_legacy-4",
+      "ns_op": 411.3,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_legacy-4",
+      "ns_op": 427.1,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_legacy-4",
+      "ns_op": 414.4,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_ticket-4",
+      "ns_op": 435.5,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_ticket-4",
+      "ns_op": 425.9,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_ticket-4",
+      "ns_op": 439.9,
+      "bytes_op": 1408,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_legacy-4",
+      "ns_op": 972.1,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_legacy-4",
+      "ns_op": 972,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_legacy-4",
+      "ns_op": 979.9,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_ticket-4",
+      "ns_op": 1008,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_ticket-4",
+      "ns_op": 1002,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_ticket-4",
+      "ns_op": 1016,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_legacy-4",
+      "ns_op": 17266,
+      "bytes_op": 65536,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_legacy-4",
+      "ns_op": 18107,
+      "bytes_op": 65536,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_legacy-4",
+      "ns_op": 17801,
+      "bytes_op": 65536,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_ticket-4",
+      "ns_op": 18079,
+      "bytes_op": 65548,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_ticket-4",
+      "ns_op": 18205,
+      "bytes_op": 65549,
+      "allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_ticket-4",
+      "ns_op": 18203,
+      "bytes_op": 65549,
+      "allocs_op": 1
+    }
+  ],
+  "cases": [
+    {
+      "name": "BenchmarkRF03Packet/0/udp_legacy-4",
+      "median_ns_op": 22.96,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/udp_ticket-4",
+      "median_ns_op": 52.84,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_legacy-4",
+      "median_ns_op": 19.54,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/0/quic_ticket-4",
+      "median_ns_op": 46.81,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_legacy-4",
+      "median_ns_op": 29.51,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/udp_ticket-4",
+      "median_ns_op": 59.18,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_legacy-4",
+      "median_ns_op": 414.4,
+      "median_bytes_op": 1408,
+      "median_allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/1400/quic_ticket-4",
+      "median_ns_op": 435.5,
+      "median_bytes_op": 1408,
+      "median_allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_legacy-4",
+      "median_ns_op": 972.1,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/udp_ticket-4",
+      "median_ns_op": 1008,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_legacy-4",
+      "median_ns_op": 17801,
+      "median_bytes_op": 65536,
+      "median_allocs_op": 1
+    },
+    {
+      "name": "BenchmarkRF03Packet/65507/quic_ticket-4",
+      "median_ns_op": 18203,
+      "median_bytes_op": 65549,
+      "median_allocs_op": 1
+    }
+  ],
+  "packet_metadata_bytes": 88,
+  "pooled_packet_bytes": 67696,
+  "udp_ticket_steady_state_allocations": 0,
+  "quic_ticket_displayed_allocs_not_increased": true,
+  "allocation_reporting_note": "allocs/op is the integer displayed by benchmem; rare metadata pool misses and allocation bytes are reported separately"
+}

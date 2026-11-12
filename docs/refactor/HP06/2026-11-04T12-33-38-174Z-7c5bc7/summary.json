@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "UB06",
+  "tests": [
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 20,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_resource.test.json",
+      "binary_sha256": "ed4bcafd559c3d63197c1e76323b3c985927181f6b76f67edb7bd428f52eb848",
+      "reused": true,
+      "raw_sha256": "1b21ba93633fefd23bf8ff96da7daab548e1c5015838a6b7390f3aec214c12d8"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 13,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_pool.test.json",
+      "binary_sha256": "1a3f0c16c9ffce7ad2d56f5dd8a0ff2a8edc3e7634b217cf913a21a3cb0eb0d0",
+      "reused": true,
+      "raw_sha256": "41acbc3c27fc9357518f605fb435334369d2a161ba9cae3f16c8680f89cd061f"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7/_pkg_relay.test.json",
+      "binary_sha256": "1c4f50eb3599080fb7e3b2a111e6d524a70e4efbc6ab83a7574cd14e0e7145c6"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 97,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7/_pkg_tunnel.test.json",
+      "binary_sha256": "e60d64c7fd3761d9774b5ae816503ed5f1157de1fc1a1a203c017d7d1851ab59"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 93,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7/_pkg_forwarder.test.json",
+      "binary_sha256": "5a4571576cbd337a129992e71fd6765ce30b7cf83cf669dd4fc61f681d641558"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7/_internal_node_agent.test.json",
+      "binary_sha256": "cc82447736890e868fa172430bbae1e3f72ada46e5271d353e0720a36ccce0b8"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7/_internal_master_service.test.json",
+      "binary_sha256": "d1e2a18aed7eb5c4d5209ca704654d3741d4f7c6e89578f4361e40e92296b90c"
+    }
+  ],
+  "linux_top_level_tests": 343,
+  "tests_reused": 33,
+  "whole_plan_complete": false
+}

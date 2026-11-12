@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "substep": "HP04a-master",
+  "master_sha256": "e4956901f5c18dc103bde329828d64af4041319df6ac76cecc88ac55fdf7b7a7",
+  "node_sha256": "074a41ff78277645de5ba54678a15c3e3475db777dc27e9f8c5da5f0d481bda7",
+  "tests_run": "docs/refactor/HP04/2026-11-04T03-26-13-276Z-4fafae",
+  "node_release": "docs/refactor/HP04/2026-11-04T03-27-57-570Z-6cd0b9",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "stage_complete": true,
+  "wire_format_unchanged": false,
+  "node_processes_unchanged": true,
+  "linux_top_level_tests": 351,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

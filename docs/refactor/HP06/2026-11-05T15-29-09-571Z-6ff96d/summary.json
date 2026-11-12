@@ -1,0 +1,12 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T15-29-09-571Z-6ff96d",
+  "passed": 7,
+  "failed": [
+    "高级编辑取消、帮助、无效 JSON 和保存读回",
+    "两条安装命令、离线弹窗复制和调试配置新页",
+    "凭据轮换取消、旧凭据失效和新凭据重新上线"
+  ],
+  "confirmed_defects": 3,
+  "cleaned": true,
+  "cleanup_errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "row": {
+    "package": "github.com/xtaci/smux",
+    "code": 0,
+    "tests_passed": 0,
+    "raw": "release/bin/refactor/RF05/2026-11-03T06-33-20-666Z-5b1069/smux.test-bench.json",
+    "raw_sha256": "587b4a4f9e08ef5a5fd9e540eb1ba4d558e2cb1c251d1fb4d5014d5fa635a38a",
+    "binary_sha256": "5383ea528dcc5ac4ef9a9c2a60d578e1e6fcc79f9fcae7d5947f97d2cddd2589",
+    "measurements": [
+      "BenchmarkRF05Allocator/unbounded-4         \t 1000000\t         9.779 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/unbounded-4         \t 1000000\t        10.02 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/unbounded-4         \t 1000000\t        10.24 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/bounded-4           \t 1000000\t        25.27 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/bounded-4           \t 1000000\t        26.73 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/bounded-4           \t 1000000\t        26.98 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/production-hierarchy-4         \t 1000000\t        54.00 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/production-hierarchy-4         \t 1000000\t        53.62 ns/op\t       0 B/op\t       0 allocs/op",
+      "BenchmarkRF05Allocator/production-hierarchy-4         \t 1000000\t        54.80 ns/op\t       0 B/op\t       0 allocs/op"
+    ]
+  },
+  "scope": "Linux allocator microbenchmark; bounded vs unbounded, not forwarding throughput or RSS",
+  "performance_claim": false
+}

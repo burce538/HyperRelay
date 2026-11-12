@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "name": "TLS 入站子弹窗模式、开关、取消、必填与保存读回",
+      "status": "failed",
+      "error": "TLS 入站配置提交成功，但规则落库时丢失",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:451:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:389:5)"
+      ]
+    },
+    {
+      "name": "分组抽屉新增取消、保存、重命名、移动、筛选与删除",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n\nnull !== '14'\n",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:524:14",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:483:5)"
+      ]
+    },
+    {
+      "name": "表头排序、状态筛选、分页和每页条数",
+      "status": "failed",
+      "error": "规则名降序未生效，或状态筛选返回不匹配的规则",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:724:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:683:5)"
+      ]
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

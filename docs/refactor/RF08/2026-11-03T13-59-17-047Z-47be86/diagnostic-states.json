@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "states": [
+    {
+      "group": 10,
+      "rule_id": 101,
+      "instance": 1,
+      "state": "running"
+    },
+    {
+      "group": 10,
+      "rule_id": 102,
+      "instance": 3,
+      "state": "running"
+    },
+    {
+      "group": 10,
+      "rule_id": 103,
+      "instance": 2,
+      "state": "running"
+    },
+    {
+      "group": 10,
+      "rule_id": 104,
+      "instance": 4,
+      "state": "running"
+    }
+  ]
+}

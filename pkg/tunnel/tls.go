@@ -1,0 +1,372 @@
+package tunnel
+
+import (
+	"bytes"
+	"context"
+	"crypto/tls"
+	"errors"
+	"fmt"
+	"github.com/quic-go/quic-go/nativebudget"
+	"io"
+	"net"
+	"net/http"
+	"sync"
+	"time"
+
+	"github.com/gorilla/websocket"
+	"github.com/sirupsen/logrus"
+	"github.com/xtaci/smux"
+
+	"hyperrelay/pkg/relay"
+	"hyperrelay/pkg/resource"
+)
+
+// PeekConn 包装带有探测前缀字节的 net.Conn
+type PeekConn struct {
+	net.Conn
+	r io.Reader
+}
+
+func (c *PeekConn) Read(b []byte) (int, error) {
+	return c.r.Read(b)
+}
+
+// NewTLSTunnelClient 兼容旧版调用的 TLS/tls_simple 客户端构造函数
+func NewTLSTunnelClient(serverAddr string) (Client, error) {
+	return NewClient("tls_simple", serverAddr, DefaultPoolSize)
+}
+
+// TLSTunnelServer 出口服务端 TLS 1.3 + smux 多路复用监听器
+type TLSTunnelServer struct {
+	nativeBudget *nativebudget.Budget
+	security     *ServerSecurity
+	ownsSecurity bool
+	connections  map[net.Conn]struct{}
+	listenPort   int
+	tlsConfig    *tls.Config
+	listener     net.Listener
+	mu           sync.Mutex
+	closed       bool
+	dialerFunc   func(network, addr string) (net.Conn, error)
+	inbound      *resource.InboundBudget
+}
+
+func NewTLSTunnelServer(listenPort int, dialerFunc ...func(network, addr string) (net.Conn, error)) *TLSTunnelServer {
+	var dialer func(network, addr string) (net.Conn, error)
+	if len(dialerFunc) > 0 && dialerFunc[0] != nil {
+		dialer = dialerFunc[0]
+	} else {
+		dialer = func(network, addr string) (net.Conn, error) {
+			return net.DialTimeout(network, addr, 5*time.Second)
+		}
+	}
+
+	security := NewServerSecurity(NewIdentity())
+	tlsConf, err := security.Identity.TLSConfig()
+	if err != nil {
+		logrus.Errorf("GenerateTLSConfig for TLSTunnelServer failed: %v", err)
+	}
+	if tlsConf != nil {
+		tlsConf.NextProtos = []string{"hyperrelay-tls"}
+	}
+	return &TLSTunnelServer{
+		nativeBudget: nativebudget.New(nativebudget.Process, nativebudget.PoolLimit),
+		listenPort:   listenPort, security: security, ownsSecurity: true, connections: make(map[net.Conn]struct{}),
+		inbound:    resource.ProcessInbound(),
+		tlsConfig:  tlsConf,
+		dialerFunc: dialer,
+	}
+}
+
+func (ts *TLSTunnelServer) Start() error {
+	ts.mu.Lock()
+	defer ts.mu.Unlock()
+
+	if ts.closed {
+		return net.ErrClosed
+	}
+	lc := net.ListenConfig{Control: tunnelTCPListenControl}
+	l, err := lc.Listen(context.Background(), "tcp", fmt.Sprintf(":%d", ts.listenPort))
+	if err != nil {
+		return err
+	}
+	ts.listener = l
+	logrus.Infof("[TLS Tunnel Server] 出口 TLS/tls_simple (TCP) 多路复用隧道已监听: 0.0.0.0:%d (ALPN: hyperrelay-tls)", ts.listenPort)
+
+	go func() {
+		for {
+			rawConn, err := l.Accept()
+			if err != nil {
+				break
+			}
+			if tcpConn, ok := rawConn.(*net.TCPConn); ok {
+				_ = tcpConn.SetNoDelay(true)
+				tuneAcceptedTunnelTCP(tcpConn)
+			}
+			if admission := ts.admitIncoming(rawConn); admission != nil {
+				go ts.serveIncoming(rawConn, admission)
+			}
+		}
+	}()
+
+	return nil
+}
+
+var wsUpgrader = websocket.Upgrader{
+	CheckOrigin: func(r *http.Request) bool { return true },
+}
+
+type singleConnListener struct {
+	conn net.Conn
+	once sync.Once
+}
+
+func (l *singleConnListener) Accept() (net.Conn, error) {
+	var c net.Conn
+	l.once.Do(func() { c = l.conn })
+	if c != nil {
+		return c, nil
+	}
+	return nil, io.EOF
+}
+func (l *singleConnListener) Close() error   { return nil }
+func (l *singleConnListener) Addr() net.Addr { return l.conn.LocalAddr() }
+
+func (ts *TLSTunnelServer) handleIncomingConn(conn net.Conn) {
+	if admission := ts.admitIncoming(conn); admission != nil {
+		ts.serveIncoming(conn, admission)
+	}
+}
+
+func (ts *TLSTunnelServer) admitIncoming(conn net.Conn) *resource.InboundTransport {
+	ts.mu.Lock()
+	if ts.closed {
+		ts.mu.Unlock()
+		conn.Close()
+		return nil
+	}
+	admission, err := ts.inbound.BeginTransport()
+	if err != nil {
+		ts.mu.Unlock()
+		ts.inbound.ReportRejection(err)
+		conn.Close()
+		return nil
+	}
+	ts.connections[conn] = struct{}{}
+	ts.mu.Unlock()
+	return admission
+}
+
+func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.InboundTransport) {
+	defer admission.Release()
+	defer func() { conn.Close(); ts.mu.Lock(); delete(ts.connections, conn); ts.mu.Unlock() }()
+	_ = conn.SetDeadline(time.Now().Add(EstablishmentTimeout))
+	// 探测首字节判断协议类型:
+	// 0x16: TLS 握手 (tls / tls_simple)
+	// 'G' (0x47) / 'P' (0x50): WebSocket HTTP 握手请求 (ws)
+	// 其他 (如 0x01 / 0x02): 内网明文 smux (http)
+	firstByte := make([]byte, 1)
+	if _, err := io.ReadFull(conn, firstByte); err != nil {
+		_ = conn.Close()
+		return
+	}
+	peekConn := &PeekConn{Conn: conn, r: io.MultiReader(bytes.NewReader(firstByte), conn)}
+
+	if firstByte[0] == 0x16 {
+		// TLS 握手 (tls / tls_simple)
+		tlsConn := tls.Server(peekConn, ts.tlsConfig)
+		if err := tlsConn.Handshake(); err != nil {
+			logrus.Debugf("[TLS Tunnel Server] Handshake failed: %v", err)
+			_ = conn.Close()
+			return
+		}
+		ts.serveSmux(tlsConn, admission)
+		return
+	}
+
+	if !ts.security.AllowPlaintext || !PrivateAddress(conn.RemoteAddr().String()) {
+		conn.Close()
+		return
+	}
+	if firstByte[0] == 'G' || firstByte[0] == 'P' {
+		// WebSocket HTTP 升级请求 (ws)
+		ts.serveWebSocket(peekConn, admission)
+		return
+	}
+
+	// 内网明文 smux (http)
+	ts.serveSmux(withTCPVectorWrites(peekConn, conn), admission)
+}
+
+func (ts *TLSTunnelServer) serveWebSocket(conn net.Conn, admission *resource.InboundTransport) {
+	done := make(chan struct{})
+	var finished sync.Once
+	finish := func() { finished.Do(func() { close(done) }) }
+	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		defer finish()
+		ws, err := wsUpgrader.Upgrade(w, r, nil)
+		if err != nil {
+			return
+		}
+		rawConn := NewWsConnWrapper(ws)
+		ts.serveSmux(rawConn, admission)
+	})
+	srv := &http.Server{Handler: handler, ReadHeaderTimeout: EstablishmentTimeout, ConnState: func(_ net.Conn, state http.ConnState) {
+		if state == http.StateClosed {
+			finish()
+		}
+	}}
+	_ = srv.Serve(&singleConnListener{conn: conn})
+	<-done // Serve returns after its one Accept; the hijacked handler owns the socket until it finishes.
+}
+
+func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundTransport) {
+	_ = conn.SetDeadline(time.Time{})
+	smuxCfg := smux.DefaultConfig()
+	smuxCfg.NativeMemoryBudget = ts.nativeBudget
+	smuxCfg.MaxReceiveBuffer = 4 * 1024 * 1024
+	smuxCfg.MaxStreamBuffer = 2 * 1024 * 1024
+	sess, err := smux.Server(conn, smuxCfg)
+	if err != nil {
+		_ = conn.Close()
+		return
+	}
+	defer sess.Close()
+
+	for {
+		stream, err := sess.AcceptStream()
+		if err != nil {
+			break
+		}
+		authorizing, err := admission.BeginAuthorize()
+		if err != nil {
+			ts.inbound.ReportRejection(err)
+			stream.Close()
+			continue
+		}
+		go ts.handleStream(stream, authorizing)
+	}
+}
+
+// NewHTTPTunnelClient 兼容旧版调用的 HTTP 客户端构造函数
+func NewHTTPTunnelClient(serverAddr string) (Client, error) {
+	return NewClient("http", serverAddr, DefaultPoolSize)
+}
+
+func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resource.InboundAuthorization) {
+	defer authorizing.Release()
+	_ = stream.SetDeadline(time.Now().Add(EstablishmentTimeout))
+	defer stream.Close()
+
+	request, err := serverAuthorize(stream, ts.security)
+	if err != nil || request.mode == 2 {
+		_, _ = stream.Write([]byte{2})
+		return
+	}
+	isUDP := request.mode == 1
+
+	if isUDP {
+		udpConn, err := ts.security.Dial(request, ts.dialerFunc)
+		if err != nil {
+			_, _ = stream.Write([]byte{dialReply(err)})
+			return
+		}
+		defer udpConn.Close()
+
+		if _, err := stream.Write([]byte{0x00}); err != nil {
+			return
+		}
+		authorizing.Accept()
+
+		_ = stream.SetDeadline(time.Time{})
+		framed := NewFramedPacketConn(stream)
+		errChan := make(chan error, 2)
+		forwardWork, returnWork := authorizing.RetainTransport(), authorizing.RetainTransport()
+		// Stream -> UDP
+		go func() {
+			defer forwardWork.Release()
+			udpIO, releaseIO, err := relay.BorrowIO(udpConn)
+			if err != nil {
+				errChan <- err
+				return
+			}
+			defer releaseIO()
+			errChan <- copyFramesToPackets(framed.Conn, udpIO)
+		}()
+		// UDP -> Stream
+		go func() {
+			defer returnWork.Release()
+			udpIO, releaseIO, err := relay.BorrowIO(udpConn)
+			if err != nil {
+				errChan <- err
+				return
+			}
+			defer releaseIO()
+			errChan <- copyPacketsToFrames(udpIO, framed)
+		}()
+		<-errChan
+		return
+	}
+
+	targetConn, err := ts.security.Dial(request, ts.dialerFunc)
+	if err != nil {
+		_, _ = stream.Write([]byte{dialReply(err)})
+		return
+	}
+	defer targetConn.Close()
+
+	if _, err := stream.Write([]byte{0x00}); err != nil {
+		return
+	}
+	authorizing.Accept()
+
+	_ = stream.SetDeadline(time.Time{})
+	relay.Streams(stream, targetConn)
+
+}
+
+func (ts *TLSTunnelServer) Close() error {
+	ts.mu.Lock()
+	if ts.closed {
+		ts.mu.Unlock()
+		return nil
+	}
+	ts.closed = true
+	listener := ts.listener
+	connections := make([]net.Conn, 0, len(ts.connections))
+	for conn := range ts.connections {
+		connections = append(connections, conn)
+	}
+	ts.mu.Unlock()
+	if ts.ownsSecurity {
+		ts.security.Close()
+	}
+	var e error
+	if listener != nil {
+		e = listener.Close()
+	}
+	for _, conn := range connections {
+		conn.Close()
+	}
+	return e
+}
+
+func (ts *TLSTunnelServer) SetSecurity(security *ServerSecurity) error {
+	ts.mu.Lock()
+	defer ts.mu.Unlock()
+	if ts.listener != nil || security == nil || security.Identity == nil {
+		return errors.New("security must be configured before start")
+	}
+	config, e := security.Identity.TLSConfig()
+	if e != nil {
+		return e
+	}
+	config.NextProtos = []string{"hyperrelay-tls"}
+	if ts.ownsSecurity {
+		ts.security.Close()
+	}
+	ts.security = security
+	ts.ownsSecurity = false
+	ts.tlsConfig = config
+	return nil
+}

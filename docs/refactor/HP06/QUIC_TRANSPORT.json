@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "condition": "udp1",
+      "evidence": "docs/refactor/HP06/2026-11-04T07-47-28-454Z-d6ef0d",
+      "delta": {
+        "datagram_sent": 773136,
+        "datagram_received": 1,
+        "fallback_sent": 0,
+        "fallback_received": 0,
+        "fallback_size": 0,
+        "fallback_other": 0,
+        "fallback_errors": 0
+      },
+      "source": {
+        "path": "docs/refactor/HP06/2026-11-04T07-47-28-454Z-d6ef0d/quic-udp1-unlimited-r1.json",
+        "sha256": "e19bee5dc420ebfce919c82772f99aef9dcfd86bb24e13eb65ce81d73b42b4c3"
+      }
+    },
+    {
+      "condition": "udp100",
+      "evidence": "docs/refactor/HP06/2026-11-04T07-48-39-412Z-530468",
+      "delta": {
+        "datagram_sent": 294639,
+        "datagram_received": 1,
+        "fallback_sent": 0,
+        "fallback_received": 0,
+        "fallback_size": 0,
+        "fallback_other": 0,
+        "fallback_errors": 0
+      },
+      "source": {
+        "path": "docs/refactor/HP06/2026-11-04T07-48-39-412Z-530468/quic-udp1-100m-r1.json",
+        "sha256": "598620fb4db2a459881913854b831918418ad05dc389036993101928d995bc76"
+      }
+    }
+  ],
+  "scope": "ingress whole-round diagnostic deltas include omit and tails; not server steady packet counts"
+}

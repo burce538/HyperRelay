@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 2,
+      "tests_passed": 34,
+      "raw": "release/bin/refactor/RF05/2026-11-03T02-39-42-679Z-3656d5/_pkg_tunnel.test.json",
+      "binary_sha256": "4312647465ba862a5dc016f27c41304f59e6eadca40b59b065e285ccefa3356a"
+    }
+  ]
+}

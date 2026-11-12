@@ -1,0 +1,86 @@
+{
+  "row": {
+    "route": "quic",
+    "condition": "tcp4",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-46-10-839Z-f6c64f",
+    "spec": {
+      "key": "quic-tcp4",
+      "route": "quic",
+      "kind": "tcp",
+      "parallel": 4,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 1267.4263500222116,
+      "sender_mbps": 1269.1760892523344,
+      "receiver_seconds": 30.004673,
+      "reverse_receiver_mbps": null,
+      "retransmits": 252,
+      "cpu": {
+        "host_total": 9.90340580237449,
+        "host_user": 2.5902746984650693,
+        "host_system": 7.313134132121056,
+        "remote_total": 77.10368312817175,
+        "remote_user": 20.901967038854245,
+        "remote_system": 56.20169791027686
+      }
+    },
+    "resources": [
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 36.0003017319832,
+        "cpu_seconds": 100.73,
+        "cpu_core_percent": 279.8032104006228,
+        "peak_rss_bytes": 65634304
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 37.000053743016906,
+        "cpu_seconds": 103.98,
+        "cpu_core_percent": 281.0266188319371,
+        "peak_rss_bytes": 72396800
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 35.0001745079644,
+        "cpu_seconds": 0.6,
+        "cpu_core_percent": 1.7142771669994616,
+        "peak_rss_bytes": 48992256
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": false,
+      "valid": null,
+      "reason": "saturation observation; no fixed offered-rate claim"
+    },
+    "ingress_udp_delta": null,
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-46-10-839Z-f6c64f/quic-tcp4/r1/client.stdout.json",
+    "raw_sha256": "5a9ff193316df3c316e1433a82c1140c6563a317fa20057565e77603f9b48c7a"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-46-10-839Z-f6c64f/quic-tcp4-r1.json",
+      "sha256": "cddfd29418ae3bebdcc1063228bfe128e2b6d9ff99a0ecf16060d91a6d8bd6d8"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-46-10-839Z-f6c64f/progress.json",
+      "sha256": "dd60ed0090b3851b491409d55d2ac2141490eb9056677525a453bcdde3e4aed7"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

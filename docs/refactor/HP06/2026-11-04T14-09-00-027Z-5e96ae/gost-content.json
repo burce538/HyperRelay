@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "tcp_content": true,
+  "udp_payload": 1400,
+  "udp_packets": 35,
+  "scope": "short content fixture, not high-load hash/P99"
+}

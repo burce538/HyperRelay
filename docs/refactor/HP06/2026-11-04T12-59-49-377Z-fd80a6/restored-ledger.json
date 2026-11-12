@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "rows": {
+    "master": {
+      "owner_hash": "f2901c757770398e89768f3e16ed23e9b7cec7e8a39e80ea7f7ebb67a505343e",
+      "streams": [
+        {
+          "group": 10,
+          "stream_hash": "1027153e4ae6775b2120bd907d594afb3ce779460bbce74a1ab55dfc671a3812",
+          "through": 15991
+        },
+        {
+          "group": 20,
+          "stream_hash": "02d3c9148360310c551182cdeebffb5358739b3ae18677f888f6662ea3d63dd3",
+          "through": 0
+        },
+        {
+          "group": 30,
+          "stream_hash": "6a305f1314d9c94744179b6b8da0517fbcdf2b94d9f304aec56e44f876c4a381",
+          "through": 0
+        }
+      ]
+    },
+    "ingress": {
+      "entries": [
+        {
+          "group": 10,
+          "namespace_hash": "fb2ae03552db872279d86ee90f3d19822111ada02bc537f7f9fd6a9f69daf948",
+          "stream_hash": "1027153e4ae6775b2120bd907d594afb3ce779460bbce74a1ab55dfc671a3812",
+          "owner_hash": "f2901c757770398e89768f3e16ed23e9b7cec7e8a39e80ea7f7ebb67a505343e",
+          "sidecar_sha256": "170917a9ae90ba3e32263f445d8c086a3eeec6f9e4aed78608e725f0553dc670",
+          "sequence": 15991,
+          "pending": false,
+          "backlog": false
+        }
+      ]
+    },
+    "egress": {
+      "entries": [
+        {
+          "group": 20,
+          "namespace_hash": "abedb68926f3110093caaf8bf72b4676283c32e72c0534ebb18d8ac7b1130c72",
+          "stream_hash": "02d3c9148360310c551182cdeebffb5358739b3ae18677f888f6662ea3d63dd3",
+          "owner_hash": "f2901c757770398e89768f3e16ed23e9b7cec7e8a39e80ea7f7ebb67a505343e",
+          "sidecar_sha256": "9f8a33ce6ee758a866f875f989d1034ad9478c64de105a5df6a6b19f6ce030f3",
+          "sequence": 0,
+          "pending": false,
+          "backlog": false
+        }
+      ]
+    },
+    "target": {
+      "entries": [
+        {
+          "group": 30,
+          "namespace_hash": "2392a2ff8dac6e8bc3f4c8e4e5c5f62de523e58bddf311a6075449de8b4ee5cf",
+          "stream_hash": "6a305f1314d9c94744179b6b8da0517fbcdf2b94d9f304aec56e44f876c4a381",
+          "owner_hash": "f2901c757770398e89768f3e16ed23e9b7cec7e8a39e80ea7f7ebb67a505343e",
+          "sidecar_sha256": "917196c692d508192f5d5ba5c1f07dae4328d633b58cbe6052d0ab6ff7babc3b",
+          "sequence": 0,
+          "pending": false,
+          "backlog": false
+        }
+      ]
+    }
+  }
+}

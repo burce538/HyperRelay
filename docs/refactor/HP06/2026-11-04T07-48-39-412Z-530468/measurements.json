@@ -1,0 +1,143 @@
+{
+  "row": {
+    "route": "quic",
+    "condition": "udp100",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-48-39-412Z-530468",
+    "spec": {
+      "key": "quic-udp1-100M",
+      "route": "quic",
+      "kind": "udp",
+      "parallel": 1,
+      "rate": 100000000,
+      "length": 1400,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 99.9990733691013,
+      "sender_mbps": 99.99956666669557,
+      "receiver_seconds": 30.001158,
+      "reverse_receiver_mbps": null,
+      "packets": 267865,
+      "lost_packets": 0,
+      "lost_percent": 0,
+      "jitter_ms_raw": 0.0361130235373634,
+      "weighted_flow_jitter_ms": 0.036,
+      "cpu": {
+        "host_total": 49.96236014793224,
+        "host_user": 23.41731685248374,
+        "host_system": 26.545040265962232,
+        "remote_total": 35.827366892185466,
+        "remote_user": 17.727836711832747,
+        "remote_system": 18.099533210528392
+      },
+      "server_final_jitter_ms": 0.036,
+      "server_final_received_packets": 267865,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 0,
+      "client_json_lost_packets": 0,
+      "client_json_packets": 267856,
+      "client_json_weighted_flow_jitter_ms": 0.0361130235373634,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "resources": [
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 35.000246084004175,
+        "cpu_seconds": 57.51,
+        "cpu_core_percent": 164.31313043334072,
+        "peak_rss_bytes": 67137536
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 36.0000748320017,
+        "cpu_seconds": 35.67,
+        "cpu_core_percent": 99.08312737253456,
+        "peak_rss_bytes": 71950336
+      },
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 34.000127486884594,
+        "cpu_seconds": 0.58,
+        "cpu_core_percent": 1.705875956564376,
+        "peak_rss_bytes": 49504256
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": true,
+      "valid": true,
+      "target_mbps": 100,
+      "actual_mbps": 99.99956666669557,
+      "flow_mbps": [
+        99.99948015188974
+      ],
+      "steady_interval_mbps": [
+        100.00240383568156,
+        99.9936,
+        99.9941006494793,
+        100.00450196335922,
+        99.9942019720077,
+        100.00420392849489,
+        100.00030579604088,
+        100.00179587195399,
+        100.02440034366157,
+        99.98139882823209,
+        99.9937013215138,
+        100.00519937188375,
+        100.0017005057655,
+        99.99539997746905,
+        99.99489931497877,
+        99.9912041040391,
+        100.00670151559017,
+        100.0129955355078,
+        99.99449998063427,
+        100.00470462808168,
+        100.00689822822667,
+        99.98250131016506,
+        100.0048,
+        99.99339735758839,
+        100.00519937188375,
+        100.016,
+        99.99319471599813,
+        100.00149785321886,
+        99.99449998063427,
+        99.98449775824612
+      ],
+      "reason": null
+    },
+    "ingress_udp_delta": {
+      "received_packets": 294639,
+      "forwarded_packets": 294639,
+      "queue_drops": 0,
+      "resource_drops": 0,
+      "expired_drops": 0
+    },
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-48-39-412Z-530468/quic-udp1-100M/r1/client.stdout.json",
+    "raw_sha256": "c289c0c71cd1946cd0fdf9f11f97e1bfffbf1683d493d2544b306e3c8d5c37fa"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-48-39-412Z-530468/quic-udp1-100m-r1.json",
+      "sha256": "598620fb4db2a459881913854b831918418ad05dc389036993101928d995bc76"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-48-39-412Z-530468/progress.json",
+      "sha256": "a2df29b0ea34a8dcd51ecf961856b49765f891ddbff78d78b83e3b562e83ff79"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

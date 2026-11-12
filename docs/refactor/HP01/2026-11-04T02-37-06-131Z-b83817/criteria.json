@@ -1,0 +1,15 @@
+{
+  "current_candidate_only": true,
+  "no_ab_tests": true,
+  "rate_pps": 5000,
+  "payload_bytes": 1200,
+  "duration_seconds": 24,
+  "sent": 120000,
+  "sender_rate_tolerance": 0.05,
+  "loss_max": 0.001,
+  "p99_ms_max": 100,
+  "fd_growth_max": 4,
+  "pidfd_growth_max": 2,
+  "cpu_crosscheck_seconds": 0.03,
+  "scope": "one TLS UDP workpoint; not a peak, capacity or soak test"
+}

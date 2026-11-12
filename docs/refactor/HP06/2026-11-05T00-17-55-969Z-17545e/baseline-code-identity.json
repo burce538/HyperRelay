@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "executable_text_identical": true,
+  "metadata_only_differences": true,
+  "replacements": [
+    [
+      "v0.0.0-20261105001348-97e53f777fdb",
+      "v0.0.0-20261105001755-71a4272ca935"
+    ],
+    [
+      "97e53f777fdb2e7aa002df0e5003f9ab6b74af3f",
+      "71a4272ca935bb39f6d188242bad9dbba8390167"
+    ],
+    [
+      "2026-11-05T00:13:48Z",
+      "2026-11-05T00:17:55Z"
+    ]
+  ],
+  "sections": [
+    {
+      "name": ".note.go.buildid",
+      "equal": false,
+      "metadata_only": false,
+      "original_sha256": "8c188a3b67be93900c5df06c8d44b0cea651a3b92ad41957c27813d64f5379b8",
+      "rebuilt_sha256": "0840aa9c1c0baf72a68eddd513054fff197974b631c14bdfbd46bd8ae2b2c1e1"
+    },
+    {
+      "name": ".note.gnu.build-id",
+      "equal": false,
+      "metadata_only": false,
+      "original_sha256": "10bbeca694f3f36aa3d55635d775a0477d8d10dac4d769257fa26393123c3203",
+      "rebuilt_sha256": "5deca0250bee024e68210c103d4045b285ded5abbf0caf021a38f41d398afd3c"
+    },
+    {
+      "name": ".text",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "bf5febea995ba2ac0b4bb13813fec1e4eee1e07274848b07ecfb6b162d5361c3",
+      "rebuilt_sha256": "bf5febea995ba2ac0b4bb13813fec1e4eee1e07274848b07ecfb6b162d5361c3"
+    },
+    {
+      "name": ".rodata",
+      "equal": false,
+      "metadata_only": true,
+      "original_sha256": "3542e5ea7311854109d17f7e4c23ed905759d5806ab64b0f7fe7f843e54da82c",
+      "rebuilt_sha256": "374cb1af8c6f3a887f74a0f6772c7b43db8bbce3d9b8e176c966a34289d9c95d"
+    },
+    {
+      "name": ".gopclntab",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "1a342bb7ec5d2f2403cacda6ceccc082bae16827362907546fa4623cc46e6629",
+      "rebuilt_sha256": "1a342bb7ec5d2f2403cacda6ceccc082bae16827362907546fa4623cc46e6629"
+    },
+    {
+      "name": ".typelink",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "d596fa16b531e17cea8213a250fec4af80b9f2a2ad7079f393f45ff796b0b55c",
+      "rebuilt_sha256": "d596fa16b531e17cea8213a250fec4af80b9f2a2ad7079f393f45ff796b0b55c"
+    },
+    {
+      "name": ".itablink",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "7e596e3401da15fe14c0fb06499a4e8438ef045065065bdc452a50776057c75c",
+      "rebuilt_sha256": "7e596e3401da15fe14c0fb06499a4e8438ef045065065bdc452a50776057c75c"
+    },
+    {
+      "name": ".go.buildinfo",
+      "equal": false,
+      "metadata_only": true,
+      "original_sha256": "8b4478aca1296b148726aa1f94e39f1a47531fb0831bc26ede0c706aac11ca85",
+      "rebuilt_sha256": "3227c238850d918f947ac973938c07e0c031cfafeacdc66565fe76ef6179ce36"
+    },
+    {
+      "name": ".go.fipsinfo",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "98e62a03b521f7b881c3a6b3756a8dfed31d5ca1ab9f62451007bfb9b8e78c67",
+      "rebuilt_sha256": "98e62a03b521f7b881c3a6b3756a8dfed31d5ca1ab9f62451007bfb9b8e78c67"
+    },
+    {
+      "name": ".go.module",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "92cd70ae3f76482280588b79156e5b8cf5d6a66708d3bd1d27a8e9cd87b958b3",
+      "rebuilt_sha256": "92cd70ae3f76482280588b79156e5b8cf5d6a66708d3bd1d27a8e9cd87b958b3"
+    },
+    {
+      "name": ".noptrdata",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "ccf16eded6323caff88acdda4a6841ea653861a9066e19ba8d0ccdcff4d39ab2",
+      "rebuilt_sha256": "ccf16eded6323caff88acdda4a6841ea653861a9066e19ba8d0ccdcff4d39ab2"
+    },
+    {
+      "name": ".data",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "dbb635e7486c59a598af12d339655d9e0d916fc14b5eac659dcfe157e9d99a42",
+      "rebuilt_sha256": "dbb635e7486c59a598af12d339655d9e0d916fc14b5eac659dcfe157e9d99a42"
+    },
+    {
+      "name": ".shstrtab",
+      "equal": true,
+      "metadata_only": false,
+      "original_sha256": "73e0886219198c5230322deebfcbb077c26c32e64ab41decefaf2ff3f2166bdf",
+      "rebuilt_sha256": "73e0886219198c5230322deebfcbb077c26c32e64ab41decefaf2ff3f2166bdf"
+    }
+  ]
+}

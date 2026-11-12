@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-hp06-restore-e82e2198051f",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ]
+}

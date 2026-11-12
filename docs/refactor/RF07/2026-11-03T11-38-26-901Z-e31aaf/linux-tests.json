@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./internal/master/service",
+      "code": 2,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/RF07/2026-11-03T11-38-26-901Z-e31aaf/_internal_master_service.test.json",
+      "binary_sha256": "a970ffacfbaabea30ef69d782cb42f22b860fcedbea961a791fc7ecd86a6c272"
+    }
+  ]
+}

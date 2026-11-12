@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "substep": "RF09a-comparison",
+  "whole_task_complete": false,
+  "baseline_sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+  "candidate_sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+  "tests_run": "docs/refactor/RF09/2026-11-03T22-38-53-896Z-ff3ea7",
+  "original_rules": 8,
+  "master_unchanged": true,
+  "baseline_restored": true,
+  "performance_claim": "fixed TLS UDP input only; no peak extrapolation"
+}

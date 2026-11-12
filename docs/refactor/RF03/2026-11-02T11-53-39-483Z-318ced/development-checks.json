@@ -1,0 +1,6 @@
+{
+  "accepted_as_release_validation": false,
+  "failure": "Existing partial-start rollback fixture selected a UDP ephemeral port unavailable to TCP on Windows; now verifies both actual bindings before holding only UDP; rollback assertion retained",
+  "raw": "release/bin/refactor/RF03/2026-11-02T11-53-05-049Z-d21fe8/windows-pool-agent.log",
+  "raw_sha256": "2be6033336457e52d239fe37128608896132cfe688d91bb72ddf80119d5c368b"
+}

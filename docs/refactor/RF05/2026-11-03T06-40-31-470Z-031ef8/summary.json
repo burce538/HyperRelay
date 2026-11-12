@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "substep": "RF05d-master",
+  "master_sha256": "f1ee052fa11a12974fddc7480c4e05d7fba22cbfe6a6822984465353790457a8",
+  "node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "tests_run": "docs/refactor/RF05/2026-11-03T06-33-20-666Z-5b1069",
+  "node_release": "docs/refactor/RF05/2026-11-03T06-37-55-111Z-3c5ee8",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

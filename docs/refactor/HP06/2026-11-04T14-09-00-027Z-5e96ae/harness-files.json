@@ -1,0 +1,33 @@
+{
+  "purpose": "source identities for the accepted resumed run; packet data unchanged",
+  "files": [
+    {
+      "path": "scripts/tests/refactor/external_relays_benchmark.js",
+      "sha256": "cf567aba82bce047486c010b81fe8c89d6f334998c95200fc01bdc7403be80c7"
+    },
+    {
+      "path": "scripts/tests/refactor/external_echo.py",
+      "sha256": "cd4d799d2e6822a7b187e8c0b41ca2063703468b8c2a16bd81184e967a4f311e"
+    },
+    {
+      "path": "scripts/tests/refactor/external_cleanup.py",
+      "sha256": "65b0f6717de069f7c0a375fbdcf9c60996ca57b3e23a2d4b6ca7bc864d9f334e"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/perf_sampler.py",
+      "sha256": "86c67ccd6eacf12290d050449624d7d2d4cd141e905a281b97af71ae1757088f"
+    },
+    {
+      "path": "scripts/tests/refactor/rf10_peak_metrics.js",
+      "sha256": "f00d10682965ab1490fde9261f2d157b25e29ed52f51e84933f16b8b8b49087b"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/normalize_p01_results.js",
+      "sha256": "ba2f197537f55ac0efb4905274843ed846a8ad7aae3609d49c576ce59aeff8d3"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/run_p05.js",
+      "sha256": "187505811ef538a1eaead7ea09f29e7a97712492cb9569b48518094dd6b8ee2a"
+    }
+  ]
+}

@@ -1,0 +1,2827 @@
+{
+  "phase": "directions",
+  "completed": 30,
+  "rows": [
+    {
+      "spec": {
+        "key": "direct-tcp-reverse",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 7706.078632811393,
+        "sender_mbps": 7706.413065807185,
+        "receiver_seconds": 30.00025,
+        "reverse_receiver_mbps": null,
+        "retransmits": 8,
+        "cpu": {
+          "host_total": 99.84132363246133,
+          "host_user": 14.356785753178997,
+          "host_system": 85.48453484919912,
+          "remote_total": 62.4846565377974,
+          "remote_user": 1.6372238142714521,
+          "remote_system": 60.8474387837939
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 7706.078632811393
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000068226014264,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.48648558943316855,
+          "peak_rss_bytes": 51404800
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000182914955076,
+          "cpu_seconds": 0.19,
+          "cpu_core_percent": 0.49999759323586035,
+          "peak_rss_bytes": 44806144
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00012332107872,
+          "cpu_seconds": 0.42,
+          "cpu_core_percent": 1.166662670163917,
+          "peak_rss_bytes": 47108096
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse/r1",
+      "raw_sha256": "d08fdc958de1c96857cd0b78c37ef8c1919ff385be3a4b0d3419706158a55785",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r1.json"
+    },
+    {
+      "spec": {
+        "key": "direct-tcp-bidir",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 4527.389911025914,
+        "sender_mbps": 4530.08746220217,
+        "receiver_seconds": 30.00087,
+        "reverse_receiver_mbps": 4269.7566079917015,
+        "retransmits": 92,
+        "cpu": {
+          "host_total": 96.61723665587265,
+          "host_user": 12.070899171940663,
+          "host_system": 84.54633748393198,
+          "remote_total": 99.40128134180273,
+          "remote_user": 10.875181971074253,
+          "remote_system": 88.5261024008652
+        },
+        "upstream_receiver_mbps": 4527.389911025914,
+        "downstream_receiver_mbps": 4269.7566079917015,
+        "downstream_sender_mbps": 4271.445017789733,
+        "downstream_receiver_bytes": 16012051616,
+        "downstream_receiver_seconds": 30.00087,
+        "simultaneous_receiver_sum_mbps": 8797.146519017617
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000120045035146,
+          "cpu_seconds": 0.19,
+          "cpu_core_percent": 0.49999842046505377,
+          "peak_rss_bytes": 44806144
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000059313024394,
+          "cpu_seconds": 0.2,
+          "cpu_core_percent": 0.5405396740258684,
+          "peak_rss_bytes": 51404800
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00018540001474,
+          "cpu_seconds": 0.4,
+          "cpu_core_percent": 1.1111053889179032,
+          "peak_rss_bytes": 47054848
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir/r1",
+      "raw_sha256": "e381ebf4aa742d15ad734cc7095d1da6596e8a2f9daa1df6e759626f9be50b55",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r1.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-reverse",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1408.2452849125837,
+        "sender_mbps": 1408.554791930061,
+        "receiver_seconds": 29.999921,
+        "reverse_receiver_mbps": null,
+        "retransmits": 2,
+        "cpu": {
+          "host_total": 42.7059615452955,
+          "host_user": 10.25780019696296,
+          "host_system": 32.44816437787937,
+          "remote_total": 7.728224001412756,
+          "remote_user": 1.7180153934824063,
+          "remote_system": 6.01020860793035
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1408.2452849125837
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000165409990586,
+          "cpu_seconds": 54.81,
+          "cpu_core_percent": 144.23621426024098,
+          "peak_rss_bytes": 44589056
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00017358898185,
+          "cpu_seconds": 51.48,
+          "cpu_core_percent": 139.13448237261795,
+          "peak_rss_bytes": 50122752
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000110139139,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.694439260442188,
+          "peak_rss_bytes": 47529984
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-reverse/r1",
+      "raw_sha256": "5ec4bfcab2ea83bb360c8a7583e8b470a5fe32c757b2f5467ab53d8511dc11e9",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r1.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-bidir",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1166.0609698907544,
+        "sender_mbps": 1166.549019311106,
+        "receiver_seconds": 30.002678,
+        "reverse_receiver_mbps": 1279.061161140349,
+        "retransmits": 92,
+        "cpu": {
+          "host_total": 51.920710482121954,
+          "host_user": 9.56524428593698,
+          "host_system": 42.355478313257464,
+          "remote_total": 53.383146691055515,
+          "remote_user": 9.40135494094457,
+          "remote_system": 43.9818462905048
+        },
+        "upstream_receiver_mbps": 1166.0609698907544,
+        "downstream_receiver_mbps": 1279.061161140349,
+        "downstream_sender_mbps": 1281.354664863613,
+        "downstream_receiver_bytes": 4796907520,
+        "downstream_receiver_seconds": 30.002678,
+        "simultaneous_receiver_sum_mbps": 2445.1221310311034
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00016147195129,
+          "cpu_seconds": 87.82,
+          "cpu_core_percent": 250.91312813050277,
+          "peak_rss_bytes": 52879360
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00025803601602,
+          "cpu_seconds": 86.73,
+          "cpu_core_percent": 240.9149398685755,
+          "peak_rss_bytes": 44544000
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.000286178896204,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.5882219260118322,
+          "peak_rss_bytes": 46948352
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-bidir/r1",
+      "raw_sha256": "54ffd8f9f83baf448f76f800c347400880343fe94a0583185cb63c0ee6575d40",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r1.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-reverse",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1833.46200241158,
+        "sender_mbps": 1833.795041380491,
+        "receiver_seconds": 30.000246,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 47.50427721561617,
+          "host_user": 7.82879880469102,
+          "host_system": 39.67548446962602,
+          "remote_total": 10.422179937776455,
+          "remote_user": 1.571356880850198,
+          "remote_system": 8.850829116992056
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1833.46200241158
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000279065046925,
+          "cpu_seconds": 58.3,
+          "cpu_core_percent": 161.94318909212046,
+          "peak_rss_bytes": 44969984
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.0001121731475,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.6470533895540354,
+          "peak_rss_bytes": 46981120
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00014466396533,
+          "cpu_seconds": 55.58,
+          "cpu_core_percent": 158.79934364163591,
+          "peak_rss_bytes": 51879936
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse/r1",
+      "raw_sha256": "b468afb124b263e1e7f7187a8efd143b33c85a06cb1bda58f54094c7ce9c45e0",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r1.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-bidir",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1457.6106032560049,
+        "sender_mbps": 1458.2162881619943,
+        "receiver_seconds": 30.002105,
+        "reverse_receiver_mbps": 1395.9586603673308,
+        "retransmits": 179,
+        "cpu": {
+          "host_total": 54.91275130782917,
+          "host_user": 9.48206966142303,
+          "host_system": 45.43069376364894,
+          "remote_total": 52.85122514128309,
+          "remote_user": 8.84465009574922,
+          "remote_system": 44.00657201544726
+        },
+        "upstream_receiver_mbps": 1457.6106032560049,
+        "downstream_receiver_mbps": 1395.9586603673308,
+        "downstream_sender_mbps": 1396.6999730333962,
+        "downstream_receiver_bytes": 5235212288,
+        "downstream_receiver_seconds": 30.002105,
+        "simultaneous_receiver_sum_mbps": 2853.5692636233357
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.00017900101375,
+          "cpu_seconds": 85.19,
+          "cpu_core_percent": 230.24212936284965,
+          "peak_rss_bytes": 44658688
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.00007240701234,
+          "cpu_seconds": 86.83,
+          "cpu_core_percent": 241.19395932961137,
+          "peak_rss_bytes": 53624832
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.000080870930105,
+          "cpu_seconds": 0.5,
+          "cpu_core_percent": 1.4285681277247655,
+          "peak_rss_bytes": 46977024
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir/r1",
+      "raw_sha256": "4fbdd39be50b61c56191ac7931ce59f9829014bb37bcddde392424950a8ae17b",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r1.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-reverse",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 849.673186342544,
+        "sender_mbps": 849.860248224134,
+        "receiver_seconds": 30.000111,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 47.52535682346211,
+          "host_user": 11.518484229195009,
+          "host_system": 36.006854417929915,
+          "remote_total": 6.126715064790108,
+          "remote_user": 1.882998012308669,
+          "remote_system": 4.243726142810401
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 849.673186342544
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00009189598495,
+          "cpu_seconds": 88.03,
+          "cpu_core_percent": 237.91832800705163,
+          "peak_rss_bytes": 52269056
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000183514959645,
+          "cpu_seconds": 82.35,
+          "cpu_core_percent": 216.70947975180442,
+          "peak_rss_bytes": 42926080
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 35.99998819292523,
+          "cpu_seconds": 0.5,
+          "cpu_core_percent": 1.388889344408898,
+          "peak_rss_bytes": 47190016
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse/r1",
+      "raw_sha256": "3be39a4f0953f78b483bf50c32604401c61df63d23319d2c8ef87fb76ba20be5",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r1.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-bidir",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 442.9382118906536,
+        "sender_mbps": 443.15218617376587,
+        "receiver_seconds": 30.004608,
+        "reverse_receiver_mbps": 639.0635795675119,
+        "retransmits": 548,
+        "cpu": {
+          "host_total": 43.896634508709035,
+          "host_user": 10.832666289335592,
+          "host_system": 33.06400154001969,
+          "remote_total": 35.39661011444081,
+          "remote_user": 9.5113020424052,
+          "remote_system": 25.885329280938212
+        },
+        "upstream_receiver_mbps": 442.9382118906536,
+        "downstream_receiver_mbps": 639.0635795675119,
+        "downstream_sender_mbps": 639.3074963100443,
+        "downstream_receiver_bytes": 2396856524,
+        "downstream_receiver_seconds": 30.004608,
+        "simultaneous_receiver_sum_mbps": 1082.0017914581654
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000064454972744,
+          "cpu_seconds": 93.85,
+          "cpu_core_percent": 253.6482067868039,
+          "peak_rss_bytes": 53178368
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.0003332880442,
+          "cpu_seconds": 95.43,
+          "cpu_core_percent": 251.12937635740295,
+          "peak_rss_bytes": 44711936
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000065681990236,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.5833304445473664,
+          "peak_rss_bytes": 47591424
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir/r1",
+      "raw_sha256": "9510bdcc31445b93b22069386f28a3b1b5356348aaf78effd9085ccc141e4642",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r1.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-reverse",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1295.5096154016028,
+        "sender_mbps": 1296.026893735666,
+        "receiver_seconds": 29.999735,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 43.272292776548674,
+          "host_user": 10.003519065421534,
+          "host_system": 33.26877371112714,
+          "remote_total": 8.87326085225406,
+          "remote_user": 1.7434383840729575,
+          "remote_system": 7.1298254982927745
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1295.5096154016028
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00028082897188,
+          "cpu_seconds": 52.53,
+          "cpu_core_percent": 150.08451005489562,
+          "peak_rss_bytes": 53354496
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00006894796388,
+          "cpu_seconds": 54.79,
+          "cpu_core_percent": 152.1941529589733,
+          "peak_rss_bytes": 44187648
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00012063491158,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.647052979644395,
+          "peak_rss_bytes": 47357952
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse/r1",
+      "raw_sha256": "e4e6a4a91f752cc9818390a5576ffaabb8a9df10d09f73fdc8a63d25adc3d035",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r1.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-bidir",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 1,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 690.8762053231577,
+        "sender_mbps": 691.3179872343322,
+        "receiver_seconds": 30.003883,
+        "reverse_receiver_mbps": 1256.6777962705696,
+        "retransmits": 90,
+        "cpu": {
+          "host_total": 49.92533202529066,
+          "host_user": 8.292043995214076,
+          "host_system": 41.63328500070403,
+          "remote_total": 43.872116652845634,
+          "remote_user": 8.614949554519784,
+          "remote_system": 35.2572125472976
+        },
+        "upstream_receiver_mbps": 690.8762053231577,
+        "downstream_receiver_mbps": 1256.6777962705696,
+        "downstream_sender_mbps": 1257.4221596329141,
+        "downstream_receiver_bytes": 4713151696,
+        "downstream_receiver_seconds": 30.003883,
+        "simultaneous_receiver_sum_mbps": 1947.5540015937272
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.000063144019805,
+          "cpu_seconds": 84.2,
+          "cpu_core_percent": 240.57099455372443,
+          "peak_rss_bytes": 53334016
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000253594014794,
+          "cpu_seconds": 93.06,
+          "cpu_core_percent": 258.4981790669154,
+          "peak_rss_bytes": 44453888
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00007937802002,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.5294081940766397,
+          "peak_rss_bytes": 47562752
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir/r1",
+      "raw_sha256": "9d70431340acae0dc64a708f45311cea9b0be0bc39a7e352a85674848ee5920e",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r1.json"
+    },
+    {
+      "spec": {
+        "key": "direct-tcp-reverse",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 7232.479313386209,
+        "sender_mbps": 7232.393144279165,
+        "receiver_seconds": 29.99998,
+        "reverse_receiver_mbps": null,
+        "retransmits": 14,
+        "cpu": {
+          "host_total": 99.80553731856637,
+          "host_user": 13.042392694866972,
+          "host_system": 86.763129473203,
+          "remote_total": 45.8571568786005,
+          "remote_user": 2.57278683033357,
+          "remote_system": 43.28437004826693
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 7232.479313386209
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00013083295198,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.48648476626383613,
+          "peak_rss_bytes": 53334016
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000116606999654,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.47368275698091894,
+          "peak_rss_bytes": 44494848
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00014473404735,
+          "cpu_seconds": 0.4,
+          "cpu_core_percent": 1.1111066440288437,
+          "peak_rss_bytes": 47644672
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse/r2",
+      "raw_sha256": "202569312ca87d497cbca606c2ef20ad421e5f858929f87c38e8cba0e605fc2c",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r2.json"
+    },
+    {
+      "spec": {
+        "key": "direct-tcp-bidir",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 6271.857723223592,
+        "sender_mbps": 6270.590243955448,
+        "receiver_seconds": 30.001242,
+        "reverse_receiver_mbps": 2451.993463470612,
+        "retransmits": 262,
+        "cpu": {
+          "host_total": 97.7089216467638,
+          "host_user": 8.041826765034223,
+          "host_system": 89.6670888216537,
+          "remote_total": 99.5398125239572,
+          "remote_user": 13.099084739959183,
+          "remote_system": 86.44072778399803
+        },
+        "upstream_receiver_mbps": 6271.857723223592,
+        "downstream_receiver_mbps": 2451.993463470612,
+        "downstream_sender_mbps": 2451.6120385230497,
+        "downstream_receiver_bytes": 9195356160,
+        "downstream_receiver_seconds": 30.001242,
+        "simultaneous_receiver_sum_mbps": 8723.851186694204
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000233890954405,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.44736566750571205,
+          "peak_rss_bytes": 44494848
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00009843095904,
+          "cpu_seconds": 0.2,
+          "cpu_core_percent": 0.5405391025464253,
+          "peak_rss_bytes": 53334016
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00012164679356,
+          "cpu_seconds": 0.42,
+          "cpu_core_percent": 1.166662724422789,
+          "peak_rss_bytes": 47128576
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir/r2",
+      "raw_sha256": "6b466086796793b9c05dfbe5470f4d6aee931e74ea90b0c76d8583e916c7bb77",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r2.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-reverse",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1441.1462371214363,
+        "sender_mbps": 1441.85672193747,
+        "receiver_seconds": 29.999852,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 44.8407590016454,
+          "host_user": 10.02947287728529,
+          "host_system": 34.81128915383756,
+          "remote_total": 9.870683199124457,
+          "remote_user": 1.969945942427696,
+          "remote_system": 7.9007342265468
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1441.1462371214363
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00006416597171,
+          "cpu_seconds": 55.08,
+          "cpu_core_percent": 144.94712366649904,
+          "peak_rss_bytes": 44957696
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00019059499027,
+          "cpu_seconds": 52.69,
+          "cpu_core_percent": 142.40467184818795,
+          "peak_rss_bytes": 52957184
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00014774012379,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.5555491717492445,
+          "peak_rss_bytes": 47099904
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-reverse/r2",
+      "raw_sha256": "98589437b27667e043b84aa2ffd2c60930440ba1a576082e0b43be6e5f05359f",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r2.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-bidir",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1080.99867309138,
+        "sender_mbps": 1081.6299966547306,
+        "receiver_seconds": 30.002066,
+        "reverse_receiver_mbps": 1191.0237168333674,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 52.85432243494935,
+          "host_user": 9.41951167424351,
+          "host_system": 43.43486225748237,
+          "remote_total": 53.75013979881636,
+          "remote_user": 11.46100618241801,
+          "remote_system": 42.28913058635085
+        },
+        "upstream_receiver_mbps": 1080.99867309138,
+        "downstream_receiver_mbps": 1191.0237168333674,
+        "downstream_sender_mbps": 1191.8364223188812,
+        "downstream_receiver_bytes": 4466646520,
+        "downstream_receiver_seconds": 30.002066,
+        "simultaneous_receiver_sum_mbps": 2272.0223899247476
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00014237203868,
+          "cpu_seconds": 83.52,
+          "cpu_core_percent": 219.78865021688918,
+          "peak_rss_bytes": 44601344
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000110174994916,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6388838732215998,
+          "peak_rss_bytes": 47669248
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000103058991954,
+          "cpu_seconds": 80.1,
+          "cpu_core_percent": 216.48588349143444,
+          "peak_rss_bytes": 53460992
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-bidir/r2",
+      "raw_sha256": "11bcda5d62a94dc602c6ed9b2e8bbf41def05537d3fe93d8983cf977d5e5322a",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r2.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-reverse",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1750.217627821835,
+        "sender_mbps": 1750.617460895099,
+        "receiver_seconds": 29.999804,
+        "reverse_receiver_mbps": null,
+        "retransmits": 1,
+        "cpu": {
+          "host_total": 45.04509905778686,
+          "host_user": 9.34937151607427,
+          "host_system": 35.695727541712586,
+          "remote_total": 11.179526686139683,
+          "remote_user": 2.2758200003411924,
+          "remote_system": 8.9037551678453
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1750.217627821835
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00015465897741,
+          "cpu_seconds": 54.01,
+          "cpu_core_percent": 154.31360382902375,
+          "peak_rss_bytes": 53276672
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00007253000513,
+          "cpu_seconds": 57.78,
+          "cpu_core_percent": 160.49967663771196,
+          "peak_rss_bytes": 44699648
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.0001496009063,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.5294050352829598,
+          "peak_rss_bytes": 47308800
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse/r2",
+      "raw_sha256": "7c20909b6eabeefc1bd601bc04ac9a6e5484f60173678903f74d17c62c6fb7ea",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r2.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-bidir",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1368.8963987850873,
+        "sender_mbps": 1369.3422538593911,
+        "receiver_seconds": 30.002486,
+        "reverse_receiver_mbps": 1398.3000336705431,
+        "retransmits": 104,
+        "cpu": {
+          "host_total": 56.3281061739147,
+          "host_user": 10.457806471156212,
+          "host_system": 45.8702966735455,
+          "remote_total": 55.757346980923884,
+          "remote_user": 9.66066542427245,
+          "remote_system": 46.09668458668415
+        },
+        "upstream_receiver_mbps": 1368.8963987850873,
+        "downstream_receiver_mbps": 1398.3000336705431,
+        "downstream_sender_mbps": 1398.4566855695234,
+        "downstream_receiver_bytes": 5244059648,
+        "downstream_receiver_seconds": 30.002486,
+        "simultaneous_receiver_sum_mbps": 2767.19643245563
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 36.00008327898104,
+          "cpu_seconds": 90.03,
+          "cpu_core_percent": 250.08275481563902,
+          "peak_rss_bytes": 53276672
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 37.000235344981775,
+          "cpu_seconds": 89.96,
+          "cpu_core_percent": 243.13358864135165,
+          "peak_rss_bytes": 44331008
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.99998657312244,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6285720533325012,
+          "peak_rss_bytes": 47435776
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir/r2",
+      "raw_sha256": "b622ca3d2a312f9825c29da7f55f8c0a7a2c410caf07be667e8ac2e91b1a3406",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r2.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-reverse",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 870.4793457872929,
+        "sender_mbps": 870.4430485625636,
+        "receiver_seconds": 30.000151,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 48.42667930781015,
+          "host_user": 10.953429043463382,
+          "host_system": 37.47324723493163,
+          "remote_total": 5.070501317790137,
+          "remote_user": 1.49641145353252,
+          "remote_system": 3.5740898642576164
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 870.4793457872929
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00007542897947,
+          "cpu_seconds": 82.81,
+          "cpu_core_percent": 217.9206200650006,
+          "peak_rss_bytes": 44486656
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00016524101375,
+          "cpu_seconds": 88.05,
+          "cpu_core_percent": 237.97191019676526,
+          "peak_rss_bytes": 51511296
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000133452005684,
+          "cpu_seconds": 0.55,
+          "cpu_core_percent": 1.5277721143263088,
+          "peak_rss_bytes": 47644672
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse/r2",
+      "raw_sha256": "ec89174896b55746ec17e35922a4311d29a763c51ccacacf3e443725d77254dc",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r2.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-bidir",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 445.1451213746721,
+        "sender_mbps": 445.1228763535099,
+        "receiver_seconds": 30.001976,
+        "reverse_receiver_mbps": 626.3103848893154,
+        "retransmits": 493,
+        "cpu": {
+          "host_total": 45.38748900864906,
+          "host_user": 9.31085948804797,
+          "host_system": 36.076626491220274,
+          "remote_total": 35.67477893703427,
+          "remote_user": 9.199510036747244,
+          "remote_system": 26.475265870211253
+        },
+        "upstream_receiver_mbps": 445.1451213746721,
+        "downstream_receiver_mbps": 626.3103848893154,
+        "downstream_sender_mbps": 626.4769560857808,
+        "downstream_receiver_bytes": 2348818642,
+        "downstream_receiver_seconds": 30.001976,
+        "simultaneous_receiver_sum_mbps": 1071.4555062639874
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00012575899018,
+          "cpu_seconds": 96.37,
+          "cpu_core_percent": 267.6935093092942,
+          "peak_rss_bytes": 44683264
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00027602299815,
+          "cpu_seconds": 94.72,
+          "cpu_core_percent": 270.62643716798385,
+          "peak_rss_bytes": 52232192
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00015967711806,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.5882278351869543,
+          "peak_rss_bytes": 47202304
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir/r2",
+      "raw_sha256": "230eb2a3efbb05c23164c6a3049319b0cc203a132f684296a2e41a03f3c7cbd6",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r2.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-reverse",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1443.323376598355,
+        "sender_mbps": 1443.3518124056832,
+        "receiver_seconds": 30.000062,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 44.995308630096964,
+          "host_user": 11.157702007916011,
+          "host_system": 33.837594504474886,
+          "remote_total": 10.439511042522117,
+          "remote_user": 2.0089703230182283,
+          "remote_system": 8.430543749588477
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1443.323376598355
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00011168298079,
+          "cpu_seconds": 58.15,
+          "cpu_core_percent": 157.16168777606063,
+          "peak_rss_bytes": 52416512
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00006248796126,
+          "cpu_seconds": 55.42,
+          "cpu_core_percent": 145.84186543787268,
+          "peak_rss_bytes": 44322816
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.0001401740592,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6388825075329547,
+          "peak_rss_bytes": 47144960
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse/r2",
+      "raw_sha256": "19ded7a7220b2145f9bc45331666f05191597cb3706b91e10cacda4deb56ffb3",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r2.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-bidir",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 2,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1034.3986248713534,
+        "sender_mbps": 1034.7358660270615,
+        "receiver_seconds": 30.005629,
+        "reverse_receiver_mbps": 1102.13493714796,
+        "retransmits": 31,
+        "cpu": {
+          "host_total": 49.43898925395248,
+          "host_user": 9.268212646691754,
+          "host_system": 40.170779636697254,
+          "remote_total": 50.818127467654875,
+          "remote_user": 10.866363126515868,
+          "remote_system": 39.95176737086483
+        },
+        "upstream_receiver_mbps": 1034.3986248713534,
+        "downstream_receiver_mbps": 1102.13493714796,
+        "downstream_sender_mbps": 1102.4040404841753,
+        "downstream_receiver_bytes": 4133781504,
+        "downstream_receiver_seconds": 30.005629,
+        "simultaneous_receiver_sum_mbps": 2136.5335620193136
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00023202801822,
+          "cpu_seconds": 85.36,
+          "cpu_core_percent": 243.8840974873196,
+          "peak_rss_bytes": 53157888
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00011754903244,
+          "cpu_seconds": 95.79,
+          "cpu_core_percent": 266.08246450732634,
+          "peak_rss_bytes": 44548096
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.000193343963474,
+          "cpu_seconds": 0.5,
+          "cpu_core_percent": 1.4705798727134942,
+          "peak_rss_bytes": 47742976
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir/r2",
+      "raw_sha256": "e3e5549e1226bb48ef1f8b5953b7a33ba09b8245cc7995378b36648b78bbd3bf",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r2.json"
+    },
+    {
+      "spec": {
+        "key": "direct-tcp-reverse",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 7824.685659772146,
+        "sender_mbps": 7826.080086617099,
+        "receiver_seconds": 30.000395,
+        "reverse_receiver_mbps": null,
+        "retransmits": 2,
+        "cpu": {
+          "host_total": 99.8355426373325,
+          "host_user": 14.1410212415887,
+          "host_system": 85.69451533559226,
+          "remote_total": 53.36805576493503,
+          "remote_user": 3.2456123312560092,
+          "remote_system": 50.12244646389454
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 7824.685659772146
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.000173297012225,
+          "cpu_seconds": 0.2,
+          "cpu_core_percent": 0.526313389249004,
+          "peak_rss_bytes": 44429312
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00012741598766,
+          "cpu_seconds": 0.19,
+          "cpu_core_percent": 0.5135117451457788,
+          "peak_rss_bytes": 53157888
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000135777983814,
+          "cpu_seconds": 0.41,
+          "cpu_core_percent": 1.138884593459614,
+          "peak_rss_bytes": 47570944
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse/r3",
+      "raw_sha256": "03b19279facc1f2d0827f0131a9d0c7e90c374ea96408ff5a97900227298f8f5",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r3.json"
+    },
+    {
+      "spec": {
+        "key": "direct-tcp-bidir",
+        "route": "direct",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 4695.170143818824,
+        "sender_mbps": 4699.805205036987,
+        "receiver_seconds": 29.99955,
+        "reverse_receiver_mbps": 5041.123045112344,
+        "retransmits": 142,
+        "cpu": {
+          "host_total": 98.2054335048711,
+          "host_user": 13.331880916131844,
+          "host_system": 84.87354955866162,
+          "remote_total": 97.57874558568365,
+          "remote_user": 11.039963540034751,
+          "remote_system": 86.5387820456489
+        },
+        "upstream_receiver_mbps": 4695.170143818824,
+        "downstream_receiver_mbps": 5041.123045112344,
+        "downstream_sender_mbps": 5042.695946234465,
+        "downstream_receiver_bytes": 18903927856,
+        "downstream_receiver_seconds": 29.99955,
+        "simultaneous_receiver_sum_mbps": 9736.293188931168
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00011845299741,
+          "cpu_seconds": 0.2,
+          "cpu_core_percent": 0.5263141488555655,
+          "peak_rss_bytes": 44584960
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.000405429978855,
+          "cpu_seconds": 0.19,
+          "cpu_core_percent": 0.5135078867164418,
+          "peak_rss_bytes": 53157888
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.00031036417931,
+          "cpu_seconds": 0.4,
+          "cpu_core_percent": 1.1111015320523576,
+          "peak_rss_bytes": 47497216
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir/r3",
+      "raw_sha256": "137d60ec1c90e2d2e3f643f12ed9b9bf84ccebf7004219f4e2dd0bd4d5ad2591",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r3.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-reverse",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1338.72806698573,
+        "sender_mbps": 1339.6420590203545,
+        "receiver_seconds": 30.000539,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 44.4635967272075,
+          "host_user": 11.51231841382018,
+          "host_system": 32.951360108963826,
+          "remote_total": 8.87101201937615,
+          "remote_user": 1.8786085307767368,
+          "remote_system": 6.992403488599415
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1338.72806698573
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00025236501824,
+          "cpu_seconds": 53.78,
+          "cpu_core_percent": 153.65603493119835,
+          "peak_rss_bytes": 52342784
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00012867501937,
+          "cpu_seconds": 54.11,
+          "cpu_core_percent": 150.30501831941268,
+          "peak_rss_bytes": 44572672
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.000232357066125,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.5294013127293544,
+          "peak_rss_bytes": 47177728
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-reverse/r3",
+      "raw_sha256": "4541c0b4ac6670fa586d55a32cb1f5471216db3e8effff661b72b46c946cc6e5",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r3.json"
+    },
+    {
+      "spec": {
+        "key": "tls_simple-tcp-bidir",
+        "route": "tls_simple",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1095.316687670766,
+        "sender_mbps": 1096.297919699752,
+        "receiver_seconds": 30.005254,
+        "reverse_receiver_mbps": 1124.0775856121732,
+        "retransmits": 19,
+        "cpu": {
+          "host_total": 50.6705603474324,
+          "host_user": 8.688569605450546,
+          "host_system": 41.98199982945835,
+          "remote_total": 50.9619356560024,
+          "remote_user": 10.031435940409265,
+          "remote_system": 40.93063605636558
+        },
+        "upstream_receiver_mbps": 1095.316687670766,
+        "downstream_receiver_mbps": 1124.0775856121732,
+        "downstream_sender_mbps": 1125.047707797689,
+        "downstream_receiver_bytes": 4216029184,
+        "downstream_receiver_seconds": 30.005254,
+        "simultaneous_receiver_sum_mbps": 2219.394273282939
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000069259956945,
+          "cpu_seconds": 83.49,
+          "cpu_core_percent": 231.91622048590426,
+          "peak_rss_bytes": 44617728
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00005112896906,
+          "cpu_seconds": 80.32,
+          "cpu_core_percent": 229.4853790471187,
+          "peak_rss_bytes": 52482048
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00010186084546,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.5294071827438622,
+          "peak_rss_bytes": 47095808
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls_simple-tcp-bidir/r3",
+      "raw_sha256": "7c2725aedd8d77df4c36b2a0c0b8bd3ab0727aa6fc6dcb6c7218042b50e7429d",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r3.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-reverse",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1866.0871171027445,
+        "sender_mbps": 1866.6983001953354,
+        "receiver_seconds": 29.999758,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 48.42536604398056,
+          "host_user": 7.67153604505744,
+          "host_system": 40.753829998923116,
+          "remote_total": 10.638240883160446,
+          "remote_user": 1.7011874928265514,
+          "remote_system": 8.93705036036618
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1866.0871171027445
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000211097998545,
+          "cpu_seconds": 57.24,
+          "cpu_core_percent": 158.99906765597353,
+          "peak_rss_bytes": 43139072
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.000098993012216,
+          "cpu_seconds": 57.6,
+          "cpu_core_percent": 164.57096310356113,
+          "peak_rss_bytes": 52912128
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00001078797504,
+          "cpu_seconds": 0.52,
+          "cpu_core_percent": 1.5294112794338026,
+          "peak_rss_bytes": 47419392
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse/r3",
+      "raw_sha256": "e7267ad5a4f2a300f30ca0f2d31efb0504db9a3f0e2fa38567ba3e19742d3b96",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r3.json"
+    },
+    {
+      "spec": {
+        "key": "http-tcp-bidir",
+        "route": "http",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1304.8848888545517,
+        "sender_mbps": 1304.7878987355039,
+        "receiver_seconds": 30.003298,
+        "reverse_receiver_mbps": 1566.2867611420584,
+        "retransmits": 43,
+        "cpu": {
+          "host_total": 53.182914358671965,
+          "host_user": 9.680089174720317,
+          "host_system": 43.502825183951636,
+          "remote_total": 53.57444957383728,
+          "remote_user": 9.437737052703515,
+          "remote_system": 44.13675797089597
+        },
+        "upstream_receiver_mbps": 1304.8848888545517,
+        "downstream_receiver_mbps": 1566.2867611420584,
+        "downstream_sender_mbps": 1566.9338735685144,
+        "downstream_receiver_bytes": 5874221056,
+        "downstream_receiver_seconds": 30.003298,
+        "simultaneous_receiver_sum_mbps": 2871.17164999661
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 34.00009697402129,
+          "cpu_seconds": 82.33,
+          "cpu_core_percent": 242.14636817920402,
+          "peak_rss_bytes": 52846592
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 35.00024730502628,
+          "cpu_seconds": 84.5,
+          "cpu_core_percent": 241.42686554064784,
+          "peak_rss_bytes": 44449792
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 33.000050014816225,
+          "cpu_seconds": 0.51,
+          "cpu_core_percent": 1.5454522031664264,
+          "peak_rss_bytes": 47755264
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir/r3",
+      "raw_sha256": "47062c370ff6810f8109d67aa8ce4e3fe41c94b18e0b2b1264aeae67194404e6",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r3.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-reverse",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 859.86744573931,
+        "sender_mbps": 859.908905962975,
+        "receiver_seconds": 29.999941,
+        "reverse_receiver_mbps": null,
+        "retransmits": 0,
+        "cpu": {
+          "host_total": 46.68142456063148,
+          "host_user": 11.093728115175304,
+          "host_system": 35.58769341641469,
+          "remote_total": 8.958372546564714,
+          "remote_user": 2.4609860415238276,
+          "remote_system": 6.497386505040888
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 859.86744573931
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.000065909000114,
+          "cpu_seconds": 84.86,
+          "cpu_core_percent": 235.7217906614576,
+          "peak_rss_bytes": 44535808
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.000117148971185,
+          "cpu_seconds": 87.69,
+          "cpu_core_percent": 250.54201855029393,
+          "peak_rss_bytes": 51703808
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00015044189058,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.6470515357192084,
+          "peak_rss_bytes": 47034368
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse/r3",
+      "raw_sha256": "3a45c5ac055b8eb1d337659458eef17552a1f0f7ed6bf280cbfb838ab06295bf",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r3.json"
+    },
+    {
+      "spec": {
+        "key": "quic-tcp-bidir",
+        "route": "quic",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 439.8140343961097,
+        "sender_mbps": 439.80488891059264,
+        "receiver_seconds": 30.003742,
+        "reverse_receiver_mbps": 637.6989411520736,
+        "retransmits": 331,
+        "cpu": {
+          "host_total": 41.8644050390655,
+          "host_user": 9.73391145140731,
+          "host_system": 32.13049358765819,
+          "remote_total": 33.66625890767757,
+          "remote_user": 7.921288749084845,
+          "remote_system": 25.745012577728144
+        },
+        "upstream_receiver_mbps": 439.8140343961097,
+        "downstream_receiver_mbps": 637.6989411520736,
+        "downstream_sender_mbps": 637.8395899857783,
+        "downstream_receiver_bytes": 2391669313,
+        "downstream_receiver_seconds": 30.003742,
+        "simultaneous_receiver_sum_mbps": 1077.5129755481835
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00019512797007,
+          "cpu_seconds": 95.3,
+          "cpu_core_percent": 264.72078737694784,
+          "peak_rss_bytes": 44130304
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00008264899952,
+          "cpu_seconds": 94.3,
+          "cpu_core_percent": 269.4279352014489,
+          "peak_rss_bytes": 53018624
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 33.999992499826476,
+          "cpu_seconds": 0.51,
+          "cpu_core_percent": 1.5000003308900813,
+          "peak_rss_bytes": 46915584
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir/r3",
+      "raw_sha256": "441dd4659b1ab0937cbe85844b97a7274483b707e775361786baa3c021709f3f",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r3.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-reverse",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "reverse",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 1397.945295326842,
+        "sender_mbps": 1399.4547777642117,
+        "receiver_seconds": 30.000033,
+        "reverse_receiver_mbps": null,
+        "retransmits": 2,
+        "cpu": {
+          "host_total": 44.49821877026818,
+          "host_user": 8.646252377045647,
+          "host_system": 35.85196639322254,
+          "remote_total": 8.795383222091806,
+          "remote_user": 1.807205149350659,
+          "remote_system": 6.988178072741147
+        },
+        "upstream_receiver_mbps": null,
+        "downstream_receiver_mbps": 1397.945295326842
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 38.00004941900261,
+          "cpu_seconds": 55.5,
+          "cpu_core_percent": 146.05244163773702,
+          "peak_rss_bytes": 44015616
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 36.000192650128156,
+          "cpu_seconds": 0.62,
+          "cpu_core_percent": 1.7222130059845469,
+          "peak_rss_bytes": 46972928
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 37.00038076302735,
+          "cpu_seconds": 56.58,
+          "cpu_core_percent": 152.91734526293737,
+          "peak_rss_bytes": 52404224
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse/r3",
+      "raw_sha256": "e49794035b65e511046748413ca51f98b4ba25ef7ab2798522e76cd9e84c7a1b",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r3.json"
+    },
+    {
+      "spec": {
+        "key": "ws-tcp-bidir",
+        "route": "ws",
+        "kind": "tcp",
+        "parallel": 1,
+        "direction": "bidir",
+        "clientCPU": 1
+      },
+      "rep": 3,
+      "valid": true,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "stats": {
+        "receiver_mbps": 836.8836899264194,
+        "sender_mbps": 837.9557560937855,
+        "receiver_seconds": 30.002311,
+        "reverse_receiver_mbps": 1360.064326244735,
+        "retransmits": 178,
+        "cpu": {
+          "host_total": 47.82183659156276,
+          "host_user": 8.905374382144897,
+          "host_system": 38.916465238713336,
+          "remote_total": 47.090551981783214,
+          "remote_user": 8.79911553376548,
+          "remote_system": 38.29143644801773
+        },
+        "upstream_receiver_mbps": 836.8836899264194,
+        "downstream_receiver_mbps": 1360.064326244735,
+        "downstream_sender_mbps": 1360.345614225847,
+        "downstream_receiver_bytes": 5100634112,
+        "downstream_receiver_seconds": 30.002311,
+        "simultaneous_receiver_sum_mbps": 2196.9480161711544
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 233099,
+          "sampled_seconds": 35.00017793598818,
+          "cpu_seconds": 86.11,
+          "cpu_core_percent": 246.02732065387377,
+          "peak_rss_bytes": 52547584
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 213249,
+          "sampled_seconds": 36.00006247300189,
+          "cpu_seconds": 93.07,
+          "cpu_core_percent": 258.52732913949103,
+          "peak_rss_bytes": 44527616
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2500756,
+          "sampled_seconds": 34.00021424214356,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6764600244591403,
+          "peak_rss_bytes": 47181824
+        }
+      ],
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "--bidir"
+      ],
+      "folder": "release/bin/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir/r3",
+      "raw_sha256": "726c34f4a0604c341edc22bfca5c09259d53fbcd3352b956ededebeafaa0bc2a",
+      "source_record": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r3.json"
+    }
+  ],
+  "skipped_conditions": []
+}

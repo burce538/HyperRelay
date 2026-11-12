@@ -1,0 +1,12 @@
+{
+  "remote": "/opt/nyanpass/review-tests/RF08/2026-11-03T13-44-08-454Z-27243f",
+  "target_unit": "nyanpass-review-rf08-cost-9f061da917",
+  "user_id": 366,
+  "rule_id": 1925,
+  "guards": [
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf08-restore-51279be7296d"
+    }
+  ]
+}

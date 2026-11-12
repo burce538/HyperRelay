@@ -1,0 +1,24 @@
+{
+  "diagnostic_only": true,
+  "purpose": "tc-quic-tcp",
+  "profile_mode": "cpu-only",
+  "reference": "docs/refactor/HP06/2026-11-05T00-13-49-359Z-ce6b78",
+  "baseline_sha256": "a4a89ad0dd44c40b1d314ad8fff766db6581f9301b7366e1b80c75bf9978d2db",
+  "sha256": "b382dd97a2eb19e88bce04fafc908b9600ca107a2e2e34e9d92d887a6d8efdfd",
+  "binary": "release/bin/refactor/HP06/2026-11-05T00-17-55-969Z-17545e/node-profile",
+  "overlay": "release/bin/refactor/HP06/2026-11-05T00-17-55-969Z-17545e/overlay.json",
+  "probe": "release/bin/refactor/HP06/2026-11-05T00-17-55-969Z-17545e/hp06_profile_probe.go",
+  "probe_sha256": "192e5c39d0644bf1bc5f9154cbe326a9c9b36a078f951c89f51bc2e7e5d9ac84",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-05T00-17-55-969Z-17545e",
+  "profile_dir": "/opt/nyanpass/review-tests/HP06/2026-11-05T00-17-55-969Z-17545e/profiles",
+  "seconds": 10,
+  "roles": [
+    "ingress",
+    "egress"
+  ],
+  "source_count": 531,
+  "baseline_reproduced": false,
+  "executable_text_identical": true,
+  "metadata_only_differences": true,
+  "no_network_listener": true
+}

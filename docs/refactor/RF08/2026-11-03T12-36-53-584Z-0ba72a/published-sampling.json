@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "boot_id": "8ab6d4e5bc5b8738a037431a922ee459",
+      "sampled_at_ms": 1793709416228,
+      "received_at_ms": 1793709418726,
+      "sequence_before": 117,
+      "collection": {
+        "sequence": 118,
+        "available": true,
+        "age_ms": 2515,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 3830,
+      "rules": 4,
+      "rules_total": 4,
+      "pools": 1,
+      "pools_total": 1
+    },
+    {
+      "group": 20,
+      "boot_id": "50c4b6cbd8ced812c655e9b61ab33a84",
+      "sampled_at_ms": 1793709415832,
+      "received_at_ms": 1793709418739,
+      "sequence_before": 118,
+      "collection": {
+        "sequence": 119,
+        "available": true,
+        "age_ms": 2903,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 1898,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    },
+    {
+      "group": 30,
+      "boot_id": "90b7cae3cbdc5eebefcfc063d0f42f8a",
+      "sampled_at_ms": 1793709416708,
+      "received_at_ms": 1793709418731,
+      "sequence_before": 116,
+      "collection": {
+        "sequence": 117,
+        "available": true,
+        "age_ms": 2025,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 1871,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    }
+  ]
+}

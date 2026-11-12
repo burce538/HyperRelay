@@ -1,0 +1,153 @@
+{
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T14-09-00-027Z-5e96ae",
+  "units": [],
+  "all_units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-ext-echo-5e96ae"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-gost-egress-5e96ae"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-gost-ingress-5e96ae"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-8694c4eac5"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-8694c4eac5"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-8694c4eac5"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-178e49dfb8"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-178e49dfb8"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-178e49dfb8"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-fd1101307d"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-fd1101307d"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-fd1101307d"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-a208da02dc"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-a208da02dc"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-a208da02dc"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-5c4d1d3802"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-5c4d1d3802"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-5c4d1d3802"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-7fbb5593b4"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-7fbb5593b4"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-7fbb5593b4"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-1120b3df64"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-1120b3df64"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-1120b3df64"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-ext-s-ingress-6174817d71"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-ext-s-egress-6174817d71"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-ext-c-6174817d71"
+    }
+  ],
+  "guards": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-hp06-restore-e82e2198051f"
+    }
+  ],
+  "user_id": 471,
+  "rules": [
+    {
+      "id": 2331,
+      "group": 20,
+      "port": 19182
+    },
+    {
+      "id": 2332,
+      "group": 20,
+      "port": 19192
+    },
+    {
+      "id": 2333,
+      "group": 10,
+      "port": 19181
+    },
+    {
+      "id": 2334,
+      "group": 10,
+      "port": 19191
+    }
+  ],
+  "groups": [
+    {
+      "id": 10,
+      "original_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "id": 20,
+      "original_sha256": "1224860075f03571f8d97f75f1c02badaa18beead39f617ee43f1150a3422307"
+    }
+  ]
+}

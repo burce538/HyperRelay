@@ -1,0 +1,17 @@
+{
+  "node_release": "docs/refactor/RF07/2026-11-03T12-07-05-122Z-48d668",
+  "guards": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-rf07-restore-43f4d382d9f3"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf07-restore-ec8ee72b3b97"
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-rf07-restore-0935f8705274"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "substep": "RF03c6-investigation",
+  "release_validation": false,
+  "reason": "warm existing fixed cleanup pool using actual grant revocation; keep original resource/FD/worker thresholds"
+}

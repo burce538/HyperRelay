@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 18,
+      "raw": "release/bin/refactor/RF02/2026-11-02T03-42-10-030Z-ea3e77/_internal_node_agent.test.json",
+      "binary_sha256": "2718709dc8769a83b3bf78b01a91b81834ac5caa223dc47ab26162f2c7d0a41f"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 16,
+      "raw": "release/bin/refactor/RF02/2026-11-02T03-42-10-030Z-ea3e77/_pkg_tunnel.test.json",
+      "binary_sha256": "462cc0d934010ff3d20df9dc08b8bae547c631b25a9f404f9f7087004b059f5a"
+    }
+  ]
+}

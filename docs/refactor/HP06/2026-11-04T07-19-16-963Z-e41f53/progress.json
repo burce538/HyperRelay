@@ -1,0 +1,12 @@
+{
+  "mode": "capacity",
+  "elapsed_seconds": 63,
+  "planned_seconds": 75,
+  "udp_sent": 80804,
+  "udp_received": 80803,
+  "tcp_success": 1010,
+  "rss_mib": [
+    65,
+    77
+  ]
+}

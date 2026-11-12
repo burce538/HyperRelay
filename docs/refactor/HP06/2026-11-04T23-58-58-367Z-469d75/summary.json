@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "substep": "TC01",
+  "tests": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 12,
+      "raw": "release/bin/refactor/HP06/2026-11-04T23-58-58-367Z-469d75/_pkg_forwarder.test.json",
+      "binary_sha256": "29eb497de467c26d73320dc34d0996ea06254cdfca5801d16364b08c0a2abb78"
+    }
+  ],
+  "linux_top_level_tests": 12,
+  "windows_network_executables_run": false
+}

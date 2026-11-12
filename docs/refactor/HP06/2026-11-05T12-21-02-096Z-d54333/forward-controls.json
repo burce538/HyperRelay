@@ -1,0 +1,9 @@
+{
+  "rows": [
+    {
+      "name": "分组抽屉新增取消、保存、重命名、移动、筛选与删除",
+      "status": "passed"
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

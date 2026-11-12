@@ -1,0 +1,4420 @@
+{
+  "summary": {
+    "passed": true,
+    "date": "2026-11-05",
+    "release": "docs/refactor/HP06/2026-11-05T00-27-28-891Z-aad650",
+    "tests_run": "docs/refactor/HP06/2026-11-05T00-25-45-783Z-f72517",
+    "quality_run": "docs/refactor/HP06/2026-11-05T00-28-59-591Z-3d63bc",
+    "evidence": "docs/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5",
+    "node_sha256": "9acf3f9ab103e34f0cb62dc33c7cdcf2be1781cd6d853fd719cada44ca0cfaaf",
+    "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+    "samples": 23,
+    "business_flow_counts": [
+      1,
+      4
+    ],
+    "physical_pool_size": 4,
+    "repetitions": 1,
+    "steady_seconds": 30,
+    "omit_seconds": 3,
+    "linux_top_level_tests": 436,
+    "reused_unchanged_binary_tests": 221,
+    "udp_targets_qualified": false,
+    "pool_state_observations": [
+      {
+        "route": "http",
+        "protocol": "udp",
+        "flows": 1,
+        "direction": "upstream",
+        "connected": 3
+      }
+    ],
+    "long_soak_paused": true,
+    "maximum_capacity_established": false
+  },
+  "rows": [
+    {
+      "route": "direct",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 7553.849095246068,
+      "receiver_mbps": 7552.905110604373,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 5,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.0001466620015,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.4594576382438696,
+          "peak_rss_bytes": 42733568,
+          "cpu_seconds_per_received_gib_approx": 0.0052254212154319345
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.00004771800013,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.42105210284830785,
+          "peak_rss_bytes": 38416384,
+          "cpu_seconds_per_received_gib_approx": 0.004788634267644877
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.00028428399992,
+          "cpu_seconds": 0.45,
+          "cpu_core_percent": 1.249990129105729,
+          "peak_rss_bytes": 48807936,
+          "cpu_seconds_per_received_gib_approx": 0.014216163572065135
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/direct-tcp1/r1/client.stdout.json",
+      "raw_sha256": "c3b0e04bf62b75bb0d141140025a435961fcc77c784c78570ca915dd4f3b5ea2",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "direct",
+      "business_protocol": "tcp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 8162.824101459931,
+      "receiver_mbps": 8162.332703601736,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 4756,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.00023575196974,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.48648338677252223,
+          "peak_rss_bytes": 42733568,
+          "cpu_seconds_per_received_gib_approx": 0.0051196889715444055
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.000117518997286,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.4473670375230087,
+          "peak_rss_bytes": 38502400,
+          "cpu_seconds_per_received_gib_approx": 0.004708033512581208
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.00015399499989,
+          "cpu_seconds": 0.42,
+          "cpu_core_percent": 1.1666616761093143,
+          "peak_rss_bytes": 48566272,
+          "cpu_seconds_per_received_gib_approx": 0.01227779833619127
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/direct-tcp4/r1/client.stdout.json",
+      "raw_sha256": "0822d7cc9e6062fbc53f5bbce7428c06606d84c1a14eddf798d44ab86c34084e",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "direct",
+      "business_protocol": "udp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 231.89673893677536,
+      "receiver_mbps": 231.5053432264688,
+      "loss_percent": 0.15392740294200993,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 231.89673893677536,
+        "flow_mbps": [
+          231.89653058100853
+        ],
+        "steady_interval_mbps": [
+          229.9947005734947,
+          230.83846675106125,
+          229.88115096668488,
+          229.43655371463862,
+          230.75266473271836,
+          229.29645196078036,
+          231.31984584497022,
+          229.86833415850631,
+          233.49620825414505,
+          231.27884203536922,
+          233.53003076413964,
+          231.3469793703276,
+          233.141534581483,
+          231.8164393437323,
+          231.19953291509523,
+          233.27429521157507,
+          233.96031417059726,
+          230.72,
+          232.28545246629392,
+          233.02556105011678,
+          233.34779603208327,
+          232.85220494722762,
+          232.14332706697664,
+          232.24436279879063,
+          231.10727428148462,
+          233.14386866498754,
+          233.83195537846478,
+          233.68940682638225,
+          232.40394792110666,
+          231.66852025299644
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.00004871399142,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.4324318630950792,
+          "peak_rss_bytes": 41033728,
+          "cpu_seconds_per_received_gib_approx": 0.16045251343722464
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.00006301602116,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.44736767917549647,
+          "peak_rss_bytes": 38899712,
+          "cpu_seconds_per_received_gib_approx": 0.16599440207879348
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.00015374200029,
+          "cpu_seconds": 0.41,
+          "cpu_core_percent": 1.1388840251581074,
+          "peak_rss_bytes": 49225728,
+          "cpu_seconds_per_received_gib_approx": 0.4225794164246015
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/direct-udp1/r1/client.stdout.json",
+      "raw_sha256": "bd1808d16391a1e9b4c7f5ae8d1498c4354d22d68613d2ce248247cc6aecb3fc",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "350000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "direct",
+      "business_protocol": "udp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 367.9902058562196,
+      "receiver_mbps": 320.65760170136343,
+      "loss_percent": 12.859767610084907,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 367.9902058562196,
+        "flow_mbps": [
+          91.9523461120916,
+          92.01241674696247,
+          92.01241638133824,
+          92.01241528446553
+        ],
+        "steady_interval_mbps": [
+          366.5846216827536,
+          368.525898292763,
+          365.5354493097503,
+          366.4525531527915,
+          365.7693263872002,
+          367.56564057691077,
+          366.60095658101557,
+          365.6457092157433,
+          367.35045343412776,
+          366.54075365152676,
+          367.39376321912636,
+          368.55465392658033,
+          367.95428753324404,
+          366.27785746801646,
+          366.28152518797054,
+          366.94025777608437,
+          368.1413850524092,
+          368.50985029736484,
+          367.4890843415264,
+          364.802399119196,
+          366.885919097778,
+          367.6970533755071,
+          373.4976,
+          371.27171863306097,
+          369.2246102086615,
+          370.44563576930676,
+          370.0302180116334,
+          368.6477739778001,
+          371.0502978225026,
+          372.024410979973
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.000374587019905,
+          "cpu_seconds": 0.18,
+          "cpu_core_percent": 0.48648156136004567,
+          "peak_rss_bytes": 42737664,
+          "cpu_seconds_per_received_gib_approx": 0.13032108922802618
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.0000650259899,
+          "cpu_seconds": 0.15,
+          "cpu_core_percent": 0.3947361666286846,
+          "peak_rss_bytes": 38920192,
+          "cpu_seconds_per_received_gib_approx": 0.10574387865581032
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.00016334300017,
+          "cpu_seconds": 0.42,
+          "cpu_core_percent": 1.1666613731675313,
+          "peak_rss_bytes": 49266688,
+          "cpu_seconds_per_received_gib_approx": 0.312531024786224
+        }
+      ],
+      "pool_before": null,
+      "pool_after": null,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/direct-udp4/r1/client.stdout.json",
+      "raw_sha256": "179b6f265a43f03e79381155d9714ac621f1b30b6269e8664c2e9839ff6c3c17",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.107",
+        "-p",
+        "5201",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "250000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 1972.0100328728015,
+      "receiver_mbps": 1970.7231214510164,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 2,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00022859999444,
+          "cpu_seconds": 59.86,
+          "cpu_core_percent": 171.02745437499658,
+          "peak_rss_bytes": 42778624,
+          "cpu_seconds_per_received_gib_approx": 7.45469838216439
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.00007188797463,
+          "cpu_seconds": 61.03,
+          "cpu_core_percent": 169.52743925043748,
+          "peak_rss_bytes": 39964672,
+          "cpu_seconds_per_received_gib_approx": 7.389316128986752
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.000244330999976,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.7352816475558765,
+          "peak_rss_bytes": 49119232,
+          "cpu_seconds_per_received_gib_approx": 0.07563698669262034
+        }
+      ],
+      "pool_before": {
+        "pool_id": 14,
+        "instance": 30,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 14,
+        "instance": 30,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3348,
+            "write_bytes": 479
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 8105885733
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/tls_simple-tcp1/r1/client.stdout.json",
+      "raw_sha256": "515116c664ad848aa6c6c5c017147b1f9850adde57866c13e16ae1151d7625e5",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_protocol": "tcp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 2499.4180736984463,
+      "receiver_mbps": 2497.5088339516965,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 1848,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 37.00029058603104,
+          "cpu_seconds": 76.26,
+          "cpu_core_percent": 206.10648941441266,
+          "peak_rss_bytes": 40841216,
+          "cpu_seconds_per_received_gib_approx": 7.088828832109696
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 36.00010051904246,
+          "cpu_seconds": 76.73,
+          "cpu_core_percent": 213.13829376507775,
+          "peak_rss_bytes": 42811392,
+          "cpu_seconds_per_received_gib_approx": 7.330680787205211
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 35.0000176540002,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6857134354404189,
+          "peak_rss_bytes": 49180672,
+          "cpu_seconds_per_received_gib_approx": 0.05797844617981788
+        }
+      ],
+      "pool_before": {
+        "pool_id": 15,
+        "instance": 32,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 15,
+        "instance": 32,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2477630845
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 15871,
+            "write_bytes": 2674769636
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2730218517
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2419312645
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/tls_simple-tcp4/r1/client.stdout.json",
+      "raw_sha256": "fbfd90928e9f9751047b65883b04a0484cf279852da4e1a22cea9ceecf228133",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_protocol": "udp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 252.37217127130478,
+      "receiver_mbps": 252.18074947200455,
+      "loss_percent": 0.07544021584777053,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 252.37217127130478,
+        "flow_mbps": [
+          252.3719445732834
+        ],
+        "steady_interval_mbps": [
+          250.2119518958675,
+          247.81343039555486,
+          251.6709097840191,
+          252.2539628604483,
+          253.65632999598267,
+          253.15562195962326,
+          252.14181273655834,
+          251.92033868772685,
+          250.87482618187377,
+          248.7831087903573,
+          250.52285431536214,
+          243.843231546755,
+          249.00138316943747,
+          252.0572619978194,
+          252.309810213174,
+          257.03408631579174,
+          256.23616584142815,
+          257.1514788676333,
+          255.08433320015442,
+          253.538255539978,
+          255.93734778704393,
+          253.318308429382,
+          249.18483320327817,
+          251.44616424727516,
+          251.79638889660168,
+          255.67256372948088,
+          253.39387475983617,
+          254.72924716716784,
+          256.40314356464745,
+          250.0153646884499
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00012512400281,
+          "cpu_seconds": 65.41,
+          "cpu_core_percent": 186.88504617699877,
+          "peak_rss_bytes": 49999872,
+          "cpu_seconds_per_received_gib_approx": 63.65792497026155
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.000104349979665,
+          "cpu_seconds": 54.18,
+          "cpu_core_percent": 150.49956376037727,
+          "peak_rss_bytes": 41144320,
+          "cpu_seconds_per_received_gib_approx": 51.264079892414244
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.000094608999916,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.647054240407221,
+          "peak_rss_bytes": 48345088,
+          "cpu_seconds_per_received_gib_approx": 0.5610296671810351
+        }
+      ],
+      "pool_before": {
+        "pool_id": 16,
+        "instance": 34,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 16,
+        "instance": 34,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3795,
+            "write_bytes": 495
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 1040005404
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/tls_simple-udp1/r1/client.stdout.json",
+      "raw_sha256": "ab02edd892defe77be455a9759f0e83736b78d90a8cb57fa8f6dc1872f39393f",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "350000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_protocol": "udp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 349.0658704686694,
+      "receiver_mbps": 349.0415580662467,
+      "loss_percent": 0.004491944980091058,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 349.0658704686694,
+        "flow_mbps": [
+          87.2709186356088,
+          87.27088690487966,
+          87.27088690487966,
+          87.25259389445104
+        ],
+        "steady_interval_mbps": [
+          350.61733283708696,
+          349.5043821594733,
+          339.59451105112305,
+          343.6462327775705,
+          344.4265264135724,
+          349.64966156821504,
+          350.55720009179043,
+          345.2684139405064,
+          347.03883743041985,
+          354.4713395500197,
+          342.07776855886556,
+          357.4000845821834,
+          354.34603450370525,
+          346.29798437952104,
+          346.19397157898766,
+          345.7722737455617,
+          352.45674681067766,
+          351.6561052155527,
+          345.928651219505,
+          342.761473256988,
+          364.54958943834004,
+          347.9425578287615,
+          345.80637687009647,
+          354.9567894361502,
+          361.3763123842991,
+          354.887493080826,
+          353.7402143219371,
+          347.7931197396724,
+          342.60957439720283,
+          338.6285344634267
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.000154499022756,
+          "cpu_seconds": 98.17,
+          "cpu_core_percent": 280.4844761549296,
+          "peak_rss_bytes": 52600832,
+          "cpu_seconds_per_received_gib_approx": 69.0274051488432
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.00011324599973,
+          "cpu_seconds": 0.57,
+          "cpu_core_percent": 1.6764650043248404,
+          "peak_rss_bytes": 49569792,
+          "cpu_seconds_per_received_gib_approx": 0.41257908693480494
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.00039708195254,
+          "cpu_seconds": 89.52,
+          "cpu_core_percent": 248.6639238900993,
+          "peak_rss_bytes": 41254912,
+          "cpu_seconds_per_received_gib_approx": 61.196347318636874
+        }
+      ],
+      "pool_before": {
+        "pool_id": 17,
+        "instance": 36,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 17,
+        "instance": 36,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 358650604
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 17557,
+            "write_bytes": 358582909
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 358650604
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 358650604
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/tls_simple-udp4/r1/client.stdout.json",
+      "raw_sha256": "4e87c28e7058f3ff449f0f2ce8bba08236453616addb1008d76588fa4cbbf4c5",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "250000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "http",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 2297.7578658174657,
+      "receiver_mbps": 2296.128724554319,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 82,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.000338206999004,
+          "cpu_seconds": 54.78,
+          "cpu_core_percent": 148.0527007443348,
+          "peak_rss_bytes": 49549312,
+          "cpu_seconds_per_received_gib_approx": 5.538726997153159
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.00008692697156,
+          "cpu_seconds": 51.85,
+          "cpu_core_percent": 136.44705629133205,
+          "peak_rss_bytes": 41213952,
+          "cpu_seconds_per_received_gib_approx": 5.1045539227814185
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.000106376000076,
+          "cpu_seconds": 0.62,
+          "cpu_core_percent": 1.7222171332619471,
+          "peak_rss_bytes": 49467392,
+          "cpu_seconds_per_received_gib_approx": 0.06442902076761116
+        }
+      ],
+      "pool_before": {
+        "pool_id": 18,
+        "instance": 38,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 18,
+        "instance": 38,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3346,
+            "write_bytes": 482
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 9427615781
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/http-tcp1/r1/client.stdout.json",
+      "raw_sha256": "506ac4fe0c66abb2580e68b5b780464a6d1a61f1a7fb8478ef339715842b52ba",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "http",
+      "business_protocol": "tcp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 2526.1439642818777,
+      "receiver_mbps": 2525.557220555919,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 1820,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00045466795564,
+          "cpu_seconds": 69.83,
+          "cpu_core_percent": 199.5116939550281,
+          "peak_rss_bytes": 48668672,
+          "cpu_seconds_per_received_gib_approx": 6.785799139548213
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.0002545339521,
+          "cpu_seconds": 75.37,
+          "cpu_core_percent": 209.3596308573819,
+          "peak_rss_bytes": 41213952,
+          "cpu_seconds_per_received_gib_approx": 7.1207475349709926
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.00029021199998,
+          "cpu_seconds": 0.58,
+          "cpu_core_percent": 1.7058677922557737,
+          "peak_rss_bytes": 49643520,
+          "cpu_seconds_per_received_gib_approx": 0.058020038662402976
+        }
+      ],
+      "pool_before": {
+        "pool_id": 19,
+        "instance": 40,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 19,
+        "instance": 40,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 2,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2664038437
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 15865,
+            "write_bytes": 2713846628
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2467788789
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 2,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2571823245
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/http-tcp4/r1/client.stdout.json",
+      "raw_sha256": "f70cc74486da4f6da14ee2cdf98e0096246b0b5ab63906fc8a60d83be7440340",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "http",
+      "business_protocol": "udp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 214.50544386811836,
+      "receiver_mbps": 214.46127806404152,
+      "loss_percent": 0.018622135976400358,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 214.50544386811836,
+        "flow_mbps": [
+          214.50522897873498
+        ],
+        "steady_interval_mbps": [
+          214.41564177002206,
+          211.19523128227937,
+          213.89959492643254,
+          217.31195916797316,
+          216.4145815604636,
+          216.20566341973836,
+          217.7062488151813,
+          216.58126249226348,
+          216.19122897574118,
+          214.14956523862148,
+          216.2399080016396,
+          215.33808738953098,
+          214.99842935606227,
+          218.480366389139,
+          212.5816755071091,
+          217.53053609987592,
+          217.20736244157402,
+          216.7133468269636,
+          216.1175830981775,
+          205.5948952385403,
+          211.58047372907677,
+          215.52246069136064,
+          213.7942258879644,
+          211.3011017735939,
+          208.5738455450681,
+          212.6205972291973,
+          214.41644236152607,
+          214.55346368416656,
+          214.45845644224772,
+          213.46293752827074
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.000284261011984,
+          "cpu_seconds": 65.97,
+          "cpu_core_percent": 188.484183465579,
+          "peak_rss_bytes": 48668672,
+          "cpu_seconds_per_received_gib_approx": 75.49459847536545
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.0000576779712,
+          "cpu_seconds": 51.78,
+          "cpu_core_percent": 143.8331028888454,
+          "peak_rss_bytes": 41164800,
+          "cpu_seconds_per_received_gib_approx": 57.61025753146185
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 33.999989325000115,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.7352946624785388,
+          "peak_rss_bytes": 48971776,
+          "cpu_seconds_per_received_gib_approx": 0.6950470398710474
+        }
+      ],
+      "pool_before": {
+        "pool_id": 20,
+        "instance": 42,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 20,
+        "instance": 42,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 3,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "closed",
+            "connected": false,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3776,
+            "write_bytes": 498
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 883545604
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/http-udp1/r1/client.stdout.json",
+      "raw_sha256": "d393f4cf4e4ccdf1a06f9272f84ddeac719bfe0777729d2d3889fd198c104b43",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "350000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "http",
+      "business_protocol": "udp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 377.371096395061,
+      "receiver_mbps": 376.844184506062,
+      "loss_percent": 0.13898918753153225,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 377.371096395061,
+        "flow_mbps": [
+          94.34260741059163,
+          94.3425732961188,
+          94.3425806063609,
+          94.3425806063609
+        ],
+        "steady_interval_mbps": [
+          383.61855860475026,
+          371.80356695508516,
+          375.25079427299886,
+          384.21595281397225,
+          383.83642500287885,
+          378.34242702530037,
+          383.3302773691134,
+          387.49131441757044,
+          382.90217658776714,
+          382.1547057518782,
+          386.239723822223,
+          386.2447420855326,
+          381.5905993294564,
+          383.97425441837527,
+          375.1973611063593,
+          380.919914467631,
+          380.91841602715954,
+          373.526743482877,
+          367.137094153804,
+          378.9635839958267,
+          371.0347057695918,
+          370.6314591142031,
+          377.43923509752796,
+          379.81632651874634,
+          352.03453914756756,
+          371.5170994592087,
+          370.15388241331704,
+          373.45017339493864,
+          367.9772862137455,
+          379.40093166619863
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.000207417993806,
+          "cpu_seconds": 98.51,
+          "cpu_core_percent": 281.4554748877158,
+          "peak_rss_bytes": 52826112,
+          "cpu_seconds_per_received_gib_approx": 64.1560681907481
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.000287180009764,
+          "cpu_seconds": 97.42,
+          "cpu_core_percent": 270.6089524032891,
+          "peak_rss_bytes": 41164800,
+          "cpu_seconds_per_received_gib_approx": 61.683669185466805
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.00009673700015,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.5882307752740958,
+          "peak_rss_bytes": 48844800,
+          "cpu_seconds_per_received_gib_approx": 0.3620275710102267
+        }
+      ],
+      "pool_before": {
+        "pool_id": 21,
+        "instance": 44,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 21,
+        "instance": 44,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 388208804
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 17857,
+            "write_bytes": 388209709
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 2,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 388208804
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 388208804
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/http-udp4/r1/client.stdout.json",
+      "raw_sha256": "4dfa4b0702eaa7aff2bc82ec87901fa83994ad9ce14662aa2a86ae15bbf8863d",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "250000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 978.9157968793323,
+      "receiver_mbps": 978.7509455198949,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 2,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00031456403667,
+          "cpu_seconds": 89.32,
+          "cpu_core_percent": 255.1977063994093,
+          "peak_rss_bytes": 55619584,
+          "cpu_seconds_per_received_gib_approx": 22.397236151173523
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.000081183970906,
+          "cpu_seconds": 74.62,
+          "cpu_core_percent": 207.27731034457966,
+          "peak_rss_bytes": 41164800,
+          "cpu_seconds_per_received_gib_approx": 18.191538372612815
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.0001452409997,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.7646983439249517,
+          "peak_rss_bytes": 49475584,
+          "cpu_seconds_per_received_gib_approx": 0.1548774324899789
+        }
+      ],
+      "pool_before": {
+        "pool_id": 1,
+        "instance": 46,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 563964,
+            "write_bytes": 301781
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 631722,
+            "write_bytes": 369539
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 298867,
+            "write_bytes": 298867
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 1,
+        "instance": 46,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 4021914485
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 563964,
+            "write_bytes": 301781
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 631722,
+            "write_bytes": 369539
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302215,
+            "write_bytes": 299346
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/quic-tcp1/r1/client.stdout.json",
+      "raw_sha256": "16d487a204548c39193b0faddcbd1ff3aa170935663fa610ec39adc5ebecfb06",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_protocol": "tcp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 1425.5456989911293,
+      "receiver_mbps": 1425.0230105436885,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 328,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 37.00010445603402,
+          "cpu_seconds": 95.95,
+          "cpu_core_percent": 259.3235922185413,
+          "peak_rss_bytes": 40636416,
+          "cpu_seconds_per_received_gib_approx": 15.631836670973225
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 36.00024921604199,
+          "cpu_seconds": 107.62,
+          "cpu_core_percent": 298.9423749656813,
+          "peak_rss_bytes": 55619584,
+          "cpu_seconds_per_received_gib_approx": 18.020027948549494
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 35.00034735600002,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.6856975560811334,
+          "peak_rss_bytes": 49434624,
+          "cpu_seconds_per_received_gib_approx": 0.10161261706999823
+        }
+      ],
+      "pool_before": {
+        "pool_id": 1,
+        "instance": 48,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 4021914485
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 563964,
+            "write_bytes": 301781
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 631722,
+            "write_bytes": 369539
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302215,
+            "write_bytes": 299346
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 1,
+        "instance": 48,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 5491727146
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 579838,
+            "write_bytes": 1453159796
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 631722,
+            "write_bytes": 1476707896
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302215,
+            "write_bytes": 1476787439
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/quic-tcp4/r1/client.stdout.json",
+      "raw_sha256": "d9d9ad61b3b0e89bd2653fe88ed7721aa10b26315f52b1fe7378666db55d7d30",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_protocol": "udp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 207.4787555127467,
+      "receiver_mbps": 207.4373557312901,
+      "loss_percent": 0.019972254759604225,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 207.4787555127467,
+        "flow_mbps": [
+          207.4785576417254
+        ],
+        "steady_interval_mbps": [
+          208.69517748073213,
+          211.60054056049543,
+          209.0536446374071,
+          204.35091254722974,
+          209.65594911002967,
+          207.6368,
+          210.4600404745288,
+          207.981917356365,
+          209.21683550977582,
+          206.24861466877064,
+          207.62581038286547,
+          206.04104548255023,
+          208.53864203968993,
+          209.996019677266,
+          199.98638943199626,
+          200.50020106323984,
+          210.7292686047631,
+          211.032928287088,
+          209.52582840880277,
+          206.6393841666455,
+          206.6207035195164,
+          208.34261110918456,
+          206.2405124535299,
+          202.94501610310988,
+          209.93916984703773,
+          206.14535691688434,
+          204.4558050157499,
+          206.85156706858237,
+          207.90043482197277,
+          209.39971007930026
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00011079903925,
+          "cpu_seconds": 81.35,
+          "cpu_core_percent": 232.4278356348319,
+          "peak_rss_bytes": 54820864,
+          "cpu_seconds_per_received_gib_approx": 96.24784785868596
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.00011080299737,
+          "cpu_seconds": 66.66,
+          "cpu_core_percent": 185.1660967511519,
+          "peak_rss_bytes": 41316352,
+          "cpu_seconds_per_received_gib_approx": 76.67686729523886
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.00011589199994,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.764699867217738,
+          "peak_rss_bytes": 49537024,
+          "cpu_seconds_per_received_gib_approx": 0.7307582754548633
+        }
+      ],
+      "pool_before": {
+        "pool_id": 1,
+        "instance": 50,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 5491727146
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 579838,
+            "write_bytes": 1453159796
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 631722,
+            "write_bytes": 1476707896
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302215,
+            "write_bytes": 1476787439
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 1,
+        "instance": 50,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 5491727146
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 579838,
+            "write_bytes": 1453159796
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 635503,
+            "write_bytes": 1476708392
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302219,
+            "write_bytes": 2332494043
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/quic-udp1/r1/client.stdout.json",
+      "raw_sha256": "2eed6b72160832328a69edd59bacb7587aa257b67bc3af36a03ab46848ebb6dc",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "350000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "quic",
+      "business_protocol": "udp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 341.9184105211302,
+      "receiver_mbps": 341.7592770515291,
+      "loss_percent": 0.044874580460887055,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 341.9184105211302,
+        "flow_mbps": [
+          85.47947499439861,
+          85.47944459441543,
+          85.47944340558972,
+          85.47944323575747
+        ],
+        "steady_interval_mbps": [
+          339.44486559719144,
+          346.03140498546855,
+          342.20427381226034,
+          338.41411689458744,
+          346.12964826966186,
+          330.57293422902313,
+          335.1719342971275,
+          342.9665177867658,
+          343.6290674448627,
+          346.57833625787003,
+          334.80512748423115,
+          337.89361203324853,
+          343.3719236063311,
+          344.7766488414844,
+          340.78372822556986,
+          344.7842525248065,
+          351.3537508414323,
+          341.33325484978803,
+          338.6849719203837,
+          342.18582650525883,
+          338.97035702337996,
+          344.8442222115352,
+          339.028778894377,
+          338.8614234535749,
+          348.90414688984987,
+          341.662232145519,
+          337.72727118711026,
+          353.89148424083197,
+          343.8406899406663,
+          338.686333829208
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.00015669397544,
+          "cpu_seconds": 108.69,
+          "cpu_core_percent": 293.75551271029474,
+          "peak_rss_bytes": 59457536,
+          "cpu_seconds_per_received_gib_approx": 73.83385937583186
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.00015077798162,
+          "cpu_seconds": 96.14,
+          "cpu_core_percent": 252.9989961400529,
+          "peak_rss_bytes": 41209856,
+          "cpu_seconds_per_received_gib_approx": 63.5899293629721
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.00009093400013,
+          "cpu_seconds": 0.58,
+          "cpu_core_percent": 1.6111070415442246,
+          "peak_rss_bytes": 49623040,
+          "cpu_seconds_per_received_gib_approx": 0.40494304139954274
+        }
+      ],
+      "pool_before": {
+        "pool_id": 1,
+        "instance": 52,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 3,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 262183,
+            "write_bytes": 5491727146
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 579838,
+            "write_bytes": 1453159796
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 635503,
+            "write_bytes": 1476708392
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 4,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302219,
+            "write_bytes": 2332494043
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 1,
+        "instance": 52,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 5,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 279845,
+            "write_bytes": 5843237255
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 5,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 579842,
+            "write_bytes": 1804639600
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 5,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 635507,
+            "write_bytes": 1828217596
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 5,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 302223,
+            "write_bytes": 2684003247
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/quic-udp4/r1/client.stdout.json",
+      "raw_sha256": "9ae05c4c28d5a41177b4356ed905eda32fd03cd4fc0f2480fb7135aa7c2dddae",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19183",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "250000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 987.7727739984304,
+      "receiver_mbps": 985.704856361457,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 1,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 36.000081236998085,
+          "cpu_seconds": 52.03,
+          "cpu_core_percent": 144.5274516395469,
+          "peak_rss_bytes": 53231616,
+          "cpu_seconds_per_received_gib_approx": 12.594858880120004
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 37.00008046498988,
+          "cpu_seconds": 67.14,
+          "cpu_core_percent": 181.45906483508608,
+          "peak_rss_bytes": 40595456,
+          "cpu_seconds_per_received_gib_approx": 15.813267916854972
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 35.000023604000035,
+          "cpu_seconds": 0.56,
+          "cpu_core_percent": 1.5999989209607262,
+          "peak_rss_bytes": 49926144,
+          "cpu_seconds_per_received_gib_approx": 0.13943206213933215
+        }
+      ],
+      "pool_before": {
+        "pool_id": 22,
+        "instance": 54,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 22,
+        "instance": 54,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3346,
+            "write_bytes": 481
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 4061397029
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-tcp1/r1/client.stdout.json",
+      "raw_sha256": "8d52e206b4efc974e3601a3ec8341ae00a3227a9d2d97c1b59787ad9d6b14107",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_protocol": "tcp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 2591.4537699262155,
+      "receiver_mbps": 2591.50152524842,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 2749,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.00031459500315,
+          "cpu_seconds": 95.1,
+          "cpu_core_percent": 264.1643582003583,
+          "peak_rss_bytes": 40914944,
+          "cpu_seconds_per_received_gib_approx": 8.756138232491361
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.000277728016954,
+          "cpu_seconds": 84.96,
+          "cpu_core_percent": 242.7409309726459,
+          "peak_rss_bytes": 54648832,
+          "cpu_seconds_per_received_gib_approx": 8.046025439465392
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.0001199469998,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.794111317697945,
+          "peak_rss_bytes": 49442816,
+          "cpu_seconds_per_received_gib_approx": 0.05946860813950306
+        }
+      ],
+      "pool_before": {
+        "pool_id": 23,
+        "instance": 56,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 23,
+        "instance": 56,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2594439205
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 15875,
+            "write_bytes": 2522481506
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 3075342373
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 2365496277
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-tcp4/r1/client.stdout.json",
+      "raw_sha256": "0ea9fc963d249c371d139174cdf5a857bc4f7a30c8bb4f299a04bd8622bf9b20",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_protocol": "udp",
+      "flows": 1,
+      "direction": "upstream",
+      "sender_mbps": 213.60973863902615,
+      "receiver_mbps": 213.55686697710934,
+      "loss_percent": 0.024642250449153077,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 213.60973863902615,
+        "flow_mbps": [
+          213.60951214808165
+        ],
+        "steady_interval_mbps": [
+          214.08223234647392,
+          211.522771336852,
+          213.21972502322106,
+          211.96758660372683,
+          213.661763238325,
+          211.5863895329552,
+          212.4775429599671,
+          213.89673305176214,
+          208.24888619672046,
+          213.74624139850664,
+          213.84588272584654,
+          215.30772199941586,
+          218.60667591256623,
+          217.1602689278646,
+          214.16341295860812,
+          216.40683856099312,
+          215.9185677233184,
+          211.69141450245658,
+          211.6248451261892,
+          216.5300388106656,
+          215.4236024782645,
+          211.4574746501764,
+          213.7711126275147,
+          210.3455199656203,
+          215.53731954680893,
+          215.0841589992553,
+          214.06232340653153,
+          213.68031680853863,
+          211.568,
+          211.68971111257602
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 36.000225775002036,
+          "cpu_seconds": 67.72,
+          "cpu_core_percent": 188.10993137444058,
+          "peak_rss_bytes": 57331712,
+          "cpu_seconds_per_received_gib_approx": 75.66378124404928
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 37.00006905500777,
+          "cpu_seconds": 50.98,
+          "cpu_core_percent": 137.78352663128373,
+          "peak_rss_bytes": 40914944,
+          "cpu_seconds_per_received_gib_approx": 55.420904903267726
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 35.000213237000025,
+          "cpu_seconds": 0.55,
+          "cpu_core_percent": 1.5714189975807764,
+          "peak_rss_bytes": 49127424,
+          "cpu_seconds_per_received_gib_approx": 0.6320745662227727
+        }
+      ],
+      "pool_before": {
+        "pool_id": 24,
+        "instance": 58,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 24,
+        "instance": 58,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3780,
+            "write_bytes": 494
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 878434204
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-udp1/r1/client.stdout.json",
+      "raw_sha256": "b244d603bb7578d4f2efdf607fe1680489f285420773fde5ad811deb35066628",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "350000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_protocol": "udp",
+      "flows": 4,
+      "direction": "upstream",
+      "sender_mbps": 329.7404295409897,
+      "receiver_mbps": 329.7383205861892,
+      "loss_percent": 0,
+      "tcp_sender_retransmits": null,
+      "tcp_retransmit_scope": "client-to-ingress TCP leg (direct: client-to-target)",
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 329.7404295409897,
+        "flow_mbps": [
+          82.43738854920741,
+          82.43735333481207,
+          82.43735251587302,
+          82.42764636965211
+        ],
+        "steady_interval_mbps": [
+          325.5501902695728,
+          336.5413109936794,
+          331.38129409357833,
+          331.9039313424869,
+          333.4484073824612,
+          307.36144149488644,
+          318.6472288536198,
+          326.49771059415656,
+          316.2789428118927,
+          324.50199384263146,
+          332.6420025278482,
+          323.9764136558441,
+          331.627508485096,
+          342.83771817528066,
+          339.2758471777792,
+          334.06221176458246,
+          331.4045627473787,
+          334.0595433566417,
+          335.216261665611,
+          333.7914302108108,
+          334.46810796819483,
+          327.78663392417445,
+          332.7724165218322,
+          332.64166546701784,
+          330.39007483734383,
+          335.39880815279105,
+          329.2460720257224,
+          324.9808271108077,
+          318.535651440354,
+          334.96792288589944
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 37.000130905013066,
+          "cpu_seconds": 98.66,
+          "cpu_core_percent": 266.64770525617996,
+          "peak_rss_bytes": 57638912,
+          "cpu_seconds_per_received_gib_approx": 69.4637597227277
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 38.00009305099957,
+          "cpu_seconds": 88.22,
+          "cpu_core_percent": 232.15732625075617,
+          "peak_rss_bytes": 43028480,
+          "cpu_seconds_per_received_gib_approx": 60.47875309131195
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 36.000034863999645,
+          "cpu_seconds": 0.67,
+          "cpu_core_percent": 1.8611093087301591,
+          "peak_rss_bytes": 49360896,
+          "cpu_seconds_per_received_gib_approx": 0.484833161099808
+        }
+      ],
+      "pool_before": {
+        "pool_id": 25,
+        "instance": 60,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 25,
+        "instance": 60,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 339963404
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 2,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 17516,
+            "write_bytes": 339927909
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 339963404
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 4,
+            "write_bytes": 339963404
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-udp4/r1/client.stdout.json",
+      "raw_sha256": "a2c32d10aa96c2abfc6e787d56c2527c316fe4d4eebc1e35eb724deed139848f",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "4",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-u",
+        "-b",
+        "250000000",
+        "-l",
+        "1400"
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "reverse",
+      "sender_mbps": 1793.0322628122774,
+      "receiver_mbps": 1793.0270739621542,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 0,
+      "tcp_retransmit_scope": "target-to-egress TCP leg",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00010566000128,
+          "cpu_seconds": 58.1,
+          "cpu_core_percent": 165.99949887122105,
+          "peak_rss_bytes": 61644800,
+          "cpu_seconds_per_received_gib_approx": 7.952611861334693
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.000051972980145,
+          "cpu_seconds": 54.88,
+          "cpu_core_percent": 152.44422436164874,
+          "peak_rss_bytes": 43114496,
+          "cpu_seconds_per_received_gib_approx": 7.303213293378163
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.00011999800017,
+          "cpu_seconds": 0.59,
+          "cpu_core_percent": 1.7352879932032672,
+          "peak_rss_bytes": 49401856,
+          "cpu_seconds_per_received_gib_approx": 0.08313321408449424
+        }
+      ],
+      "pool_before": {
+        "pool_id": 26,
+        "instance": 62,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 26,
+        "instance": 62,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3530,
+            "write_bytes": 534
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 7381971432,
+            "write_bytes": 37
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/tls_simple-tcp1-reverse/r1/client.stdout.json",
+      "raw_sha256": "0bffa16f2d2132fd71eed535e328b7a1b8b619eccae59fa4c4aee08db0633740",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19181",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ]
+    },
+    {
+      "route": "http",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "reverse",
+      "sender_mbps": 2430.272232669311,
+      "receiver_mbps": 2431.288883792612,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 0,
+      "tcp_retransmit_scope": "target-to-egress TCP leg",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 35.00020597904222,
+          "cpu_seconds": 61.41,
+          "cpu_core_percent": 175.45611027767006,
+          "peak_rss_bytes": 61706240,
+          "cpu_seconds_per_received_gib_approx": 6.199002188094093
+        },
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 36.000069794012234,
+          "cpu_seconds": 55.32,
+          "cpu_core_percent": 153.66636875021052,
+          "peak_rss_bytes": 43094016,
+          "cpu_seconds_per_received_gib_approx": 5.429153505178675
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 34.000218500999836,
+          "cpu_seconds": 0.55,
+          "cpu_core_percent": 1.617636663081522,
+          "peak_rss_bytes": 49934336,
+          "cpu_seconds_per_received_gib_approx": 0.05715237387922301
+        }
+      ],
+      "pool_before": {
+        "pool_id": 27,
+        "instance": 64,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 27,
+        "instance": 64,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 2,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3531,
+            "write_bytes": 530
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 2,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 9945175736,
+            "write_bytes": 37
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/http-tcp1-reverse/r1/client.stdout.json",
+      "raw_sha256": "b7917b3ab6c0f721b0f6cc798587a28d47569c6f45c397af33596f1aee8ba00e",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19182",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ]
+    },
+    {
+      "route": "ws",
+      "business_protocol": "tcp",
+      "flows": 1,
+      "direction": "reverse",
+      "sender_mbps": 2450.5244735355436,
+      "receiver_mbps": 2449.4995577855593,
+      "loss_percent": null,
+      "tcp_sender_retransmits": 0,
+      "tcp_retransmit_scope": "target-to-egress TCP leg",
+      "input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 269726,
+          "sampled_seconds": 36.000321784988046,
+          "cpu_seconds": 61.18,
+          "cpu_core_percent": 169.9429254143827,
+          "peak_rss_bytes": 61706240,
+          "cpu_seconds_per_received_gib_approx": 5.95957900479229
+        },
+        {
+          "role": "client",
+          "available": false,
+          "cpu_seconds_per_received_gib_approx": null
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 244007,
+          "sampled_seconds": 37.00004936597543,
+          "cpu_seconds": 58.06,
+          "cpu_core_percent": 156.91870955553622,
+          "peak_rss_bytes": 43053056,
+          "cpu_seconds_per_received_gib_approx": 5.502844232238497
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 1401,
+          "sampled_seconds": 35.00014225399991,
+          "cpu_seconds": 0.58,
+          "cpu_core_percent": 1.6571361218788074,
+          "peak_rss_bytes": 49410048,
+          "cpu_seconds_per_received_gib_approx": 0.058112649384791874
+        }
+      ],
+      "pool_before": {
+        "pool_id": 28,
+        "instance": 66,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "pool_after": {
+        "pool_id": 28,
+        "instance": 66,
+        "prewarm": true,
+        "warmup_finished": true,
+        "connected": 4,
+        "slots": [
+          {
+            "slot": 0,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          },
+          {
+            "slot": 1,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 3532,
+            "write_bytes": 532
+          },
+          {
+            "slot": 2,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 1,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 10072329864,
+            "write_bytes": 37
+          },
+          {
+            "slot": 3,
+            "state": "connected",
+            "connected": true,
+            "dials": 1,
+            "dial_errors": 0,
+            "opens": 0,
+            "open_errors": 0,
+            "timeouts": 0,
+            "read_bytes": 0,
+            "write_bytes": 0
+          }
+        ]
+      },
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-29-47-224Z-41c4b5/ws-tcp1-reverse/r1/client.stdout.json",
+      "raw_sha256": "6a31beb24ae163e0caeb0a5322f7016afd32f365adbaba991de54142edd74d35",
+      "command": [
+        "iperf3",
+        "-c",
+        "192.168.0.235",
+        "-p",
+        "19184",
+        "-t",
+        "30",
+        "-O",
+        "3",
+        "-P",
+        "1",
+        "-A",
+        "1",
+        "-J",
+        "--get-server-output",
+        "-R"
+      ]
+    }
+  ]
+}

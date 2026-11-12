@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "task": "HP04",
+  "substep": "HP04b",
+  "substep_complete": true,
+  "whole_task_complete": true,
+  "whole_plan_complete": false,
+  "next": "HP05",
+  "baseline_run": "docs/refactor/HP00/2026-11-04T02-26-48-837Z-92ed73",
+  "tests_run": "docs/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a",
+  "release_run": "docs/refactor/HP04/2026-11-04T06-42-28-088Z-0d5825",
+  "quality_run": "docs/refactor/HP04/2026-11-04T06-48-08-329Z-7e9ee0",
+  "node_sha256": "be72f9a619a32760176c0346796ca78119541f69e49cadb68c53d8c3dc92e703",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "master_release": "docs/refactor/HP04/2026-11-04T06-44-59-308Z-3af960",
+  "linux_top_level_tests": 353,
+  "udp_payload_packets": 420,
+  "tcp_halfclose_cases": 12,
+  "exact_billing_cases": 8,
+  "quality": {
+    "sent": 120000,
+    "received": 120000,
+    "loss": 0,
+    "p99_ms": 2.1554609993472695,
+    "fd_growth": 0,
+    "pidfd_growth": 0,
+    "cpu_seconds": 46.157634,
+    "rule_bytes": 288000008,
+    "user_bytes": 576000016
+  },
+  "no_ab_tests": true,
+  "no_throughput_improvement_claim": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "HP04 item only; not peak, capacity or final soak acceptance",
+  "limitations": [
+    "Local cached credit is included in charged bytes; ancestors report only their own local cache, not a recursive idle sum"
+  ]
+}

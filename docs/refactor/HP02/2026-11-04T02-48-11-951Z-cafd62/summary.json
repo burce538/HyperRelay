@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "HP02",
+  "node_sha256": "396157531e30f0e53d051e55cf585249e45f82bce014e616b4330d56bb0fdad3",
+  "tests_run": "docs/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa",
+  "linux_top_level_tests": 249,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "HP02",
+  "whole_task_complete": true,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "Unknown provider/internal I/O and shared QUIC Datagram dispatch retain per-operation protection"
+  ],
+  "full_linux_agent_package_passed": true
+}

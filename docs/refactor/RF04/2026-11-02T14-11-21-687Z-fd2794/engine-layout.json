@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/_pkg_forwarder.test.json",
+  "raw_sha256": "80b7f9ccb69ca4672e95e9e9cc4bf2e0c2fb212be457432a60f4d80ea665364f",
+  "buffer_capacity": 67584,
+  "listener_readers": 2,
+  "packet_engine_struct": 512,
+  "packet_metadata": 88,
+  "pooled_packet_charge": 67696,
+  "process_packet_bytes": 134217728,
+  "queue_slots": 128,
+  "queued_packet_slot": 48,
+  "rule_bytes": 33554432,
+  "rule_pending": 128,
+  "rule_policy_struct": 40,
+  "rule_sessions": 1024,
+  "udp_forwarder_struct": 120,
+  "udp_session_struct": 152,
+  "user_bytes": 67108864,
+  "full_process_rss_guarantee": false
+}

@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "role": "client",
+      "version": "iperf 3.12 (cJSON 1.7.15)",
+      "sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909",
+      "hz": 100
+    },
+    {
+      "role": "target",
+      "version": "iperf 3.12 (cJSON 1.7.15)",
+      "sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909",
+      "hz": 100
+    }
+  ]
+}

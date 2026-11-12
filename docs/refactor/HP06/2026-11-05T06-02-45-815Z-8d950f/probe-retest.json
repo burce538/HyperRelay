@@ -1,0 +1,41 @@
+{
+  "route": "/tz2.html",
+  "passed": false,
+  "outcome": {
+    "title": "管理员@192.168.0.194:18888",
+    "online": true,
+    "node": false,
+    "visible_characters": 137,
+    "root_children": 11,
+    "beer": "function",
+    "backend_reports_nodes": true
+  },
+  "errors": [],
+  "assets": [
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js",
+      "sha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js",
+      "source": "https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js",
+      "sha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.css",
+      "source": "https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.css",
+      "sha256": "0a09b06c23582058b4be4455b54559ea38ac4aed3ce706c6264af7334e1076e5"
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.js",
+      "source": "https://cdn.jsdelivr.net/npm/beercss@3.7.10/dist/cdn/beer.min.js",
+      "sha256": "e4d7c32282858cc2da6d74dfffbf39f77cd5177459f4cb783bdd3dc6c0df5155"
+    },
+    {
+      "url": "https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.1.0/css/flag-icons.min.css",
+      "source": "https://cdn.jsdelivr.net/npm/flag-icons@7.1.0/css/flag-icons.min.css",
+      "sha256": "e9a4bf82c214c04e00460ebac02596a2a0d2703fe7a50927c5f6bf134f9f7474"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const {root,createRun,sha}=require('./support');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p)));
+const tcReference=process.env.TC_CURRENT_RELEASE;
+if(tcReference)assert(/^docs\/refactor\/HP06\/[0-9TZ-]+-[0-9a-f]{6}$/.test(tcReference));
+const reference=tcReference||read('docs/refactor/HP05/final-latest.json').run,v=read(reference+'/summary.json'),m=read(v.tests_run+'/manifest.json');
+if(tcReference)assert(v.passed&&v.substep==='TC-final');
+for(const s of m.sources)assert.equal(sha(path.join(root,s.path)),s.sha256);
+const cpuOnly=process.argv[2]==='cpu-only';const run=createRun('HP06'),env={...process.env,CGO_ENABLED:'0',GOOS:'linux',GOARCH:'amd64'};
+const rebuilt=path.join(run.raw,'node-rebuilt');run.local('reproduce-node','go',['build','-ldflags','-s -w','-o',rebuilt,'./cmd/node'],{env});const oldInfo=run.local('accepted-build-info','go',['version','-m',path.join(root,'release/bin/node_linux')]),newInfo=run.local('rebuilt-build-info','go',['version','-m',rebuilt]);const identity=require('./hp06_elf_identity')(path.join(root,'release/bin/node_linux'),rebuilt,oldInfo,newInfo);run.write('baseline-code-identity',identity);
+const remote='/opt/nyanpass/review-tests/HP06/'+run.id,profileDir=remote+'/profiles',probe=path.join(run.raw,'hp06_profile_probe.go');
+let probeSource=fs.readFileSync(path.join(__dirname,'hp06_profile_probe.go.txt'),'utf8').replace('__PROFILE_DIR__',profileDir);if(cpuOnly)probeSource=probeSource.replaceAll('SetMutexProfileFraction(5)','SetMutexProfileFraction(0)').replaceAll('SetBlockProfileRate(1000000)','SetBlockProfileRate(0)').replaceAll('\"mutex_fraction\":5','\"mutex_fraction\":0').replaceAll('\"block_rate_ns\":1000000','\"block_rate_ns\":0');fs.writeFileSync(probe,probeSource);
+const overlay=path.join(run.raw,'overlay.json');fs.writeFileSync(overlay,JSON.stringify({Replace:{[path.join(root,'cmd/node/hp06_profile_probe.go')]:probe}}));
+const binary=path.join(run.raw,'node-profile');run.local('build-profile-node','go',['build','-overlay',overlay,'-ldflags','-s -w','-o',binary,'./cmd/node'],{env});
+const meta={diagnostic_only:true,purpose:tcReference?'tc-quic-tcp':'udp350',profile_mode:cpuOnly?'cpu-only':'cpu-mutex-block',reference,baseline_sha256:v.node_sha256,sha256:sha(binary),binary:run.relative(binary),overlay:run.relative(overlay),probe:run.relative(probe),probe_sha256:sha(probe),remote,profile_dir:profileDir,seconds:tcReference?10:20,roles:['ingress','egress'],source_count:m.sources.length,baseline_reproduced:false,executable_text_identical:true,metadata_only_differences:true,no_network_listener:true};
+run.write('build',meta);fs.writeFileSync(path.join(root,'docs/refactor/HP06/'+(tcReference?'tc-profile-build-latest':'profile-build-latest')+'.json'),JSON.stringify({run:run.relative(run.evidence)},null,2)+'\n');run.note({built:true,evidence:run.relative(run.evidence),baseline_reproduced:false,executable_text_identical:true,metadata_only_differences:true,sha256:meta.sha256});

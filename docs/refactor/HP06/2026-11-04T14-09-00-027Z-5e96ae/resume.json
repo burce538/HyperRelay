@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca",
+  "reused_samples": 8,
+  "reason": "GOST startup CLI flag corrected from -c to -C; no GOST packets previously sent; original app PIDs/boots, artifacts, tools, NIC and raw eight samples unchanged"
+}

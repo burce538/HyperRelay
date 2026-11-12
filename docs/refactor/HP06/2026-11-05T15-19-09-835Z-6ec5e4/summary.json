@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "page-forward-repair-master",
+  "master_sha256": "18ea15d86a0bb372cccfb0d7a218946e756a4bbd4ecbe9d953d0c1540ed4129c",
+  "node_sha256": "c512b7d6ce58687f6ab47247b18a22a016a205016189d675fc16b9909ec31da6",
+  "master_release": "docs/refactor/HP06/2026-11-05T15-12-05-604Z-1d962f",
+  "node_release": "docs/refactor/HP06/2026-11-05T15-17-38-082Z-ef99ce",
+  "tests_run": "docs/refactor/HP06/2026-11-05T15-13-37-115Z-066d5c",
+  "linux_top_level_tests": 145,
+  "full_page": {
+    "evidence": "docs/refactor/HP06/2026-11-05T15-14-06-544Z-2f733e",
+    "passed": 15,
+    "failed": [],
+    "cleaned": true,
+    "cleanup_errors": []
+  },
+  "after_final_node": {
+    "evidence": "docs/refactor/HP06/2026-11-05T15-19-10-356Z-b0c398",
+    "passed": 2,
+    "failed": [],
+    "cleaned": true,
+    "cleanup_errors": []
+  },
+  "original_rules": 8,
+  "tls_inbound_enabled": false
+}

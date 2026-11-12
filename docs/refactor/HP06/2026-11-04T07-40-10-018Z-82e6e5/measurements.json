@@ -1,0 +1,86 @@
+{
+  "row": {
+    "route": "http",
+    "condition": "tcp1",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-40-10-018Z-82e6e5",
+    "spec": {
+      "key": "http-tcp1",
+      "route": "http",
+      "kind": "tcp",
+      "parallel": 1,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 1772.0940310067365,
+      "sender_mbps": 1772.9813996546775,
+      "receiver_seconds": 30.002061,
+      "reverse_receiver_mbps": null,
+      "retransmits": 3,
+      "cpu": {
+        "host_total": 10.86427234650398,
+        "host_user": 1.773672257202517,
+        "host_system": 9.091099944843213,
+        "remote_total": 46.96958508594954,
+        "remote_user": 7.236046886266724,
+        "remote_system": 39.73352910941528
+      }
+    },
+    "resources": [
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 35.000113990856335,
+        "cpu_seconds": 0.64,
+        "cpu_core_percent": 1.8285654731501673,
+        "peak_rss_bytes": 48697344
+      },
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 35.99995454400778,
+        "cpu_seconds": 57.17,
+        "cpu_core_percent": 158.8057560742559,
+        "peak_rss_bytes": 68009984
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 37.000089597015176,
+        "cpu_seconds": 54.23,
+        "cpu_core_percent": 146.5672126490601,
+        "peak_rss_bytes": 72552448
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": false,
+      "valid": null,
+      "reason": "saturation observation; no fixed offered-rate claim"
+    },
+    "ingress_udp_delta": null,
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-40-10-018Z-82e6e5/http-tcp1/r1/client.stdout.json",
+    "raw_sha256": "97ddc94b445d0434bc78fad28c1369d4e24d53c2a00dfff6da15a13a24ef3e0b"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-40-10-018Z-82e6e5/http-tcp1-r1.json",
+      "sha256": "1b614abd1c117d6af85234e36122136d85458e20ef1e7b21d8cd996e9f4d2bd3"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-40-10-018Z-82e6e5/progress.json",
+      "sha256": "c926e0340400fcad0a390276c01027b29272fd61db18667f89078464cfd72f57"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "task": "RF00",
+  "run_id": "2026-11-02T03-07-15-288Z-9df6a5",
+  "checkpoint_commit": "e66298ab32fbccceeec44973ed246f152d158971",
+  "original_rules": 8,
+  "source_files": 374,
+  "contracts": 8,
+  "new_helper_tests": 3,
+  "environment_unchanged": true,
+  "performance_baseline_established": false,
+  "next": "RF01",
+  "raw_directory": "release/bin/refactor/RF00/2026-11-02T03-07-15-288Z-9df6a5"
+}

@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "changed": false,
+  "rows": [
+    {
+      "vmx": "D:\\Virtual Machines\\Debian 12.1\\Debian 12.1.vmx",
+      "vmx_sha256": "ef6cec9894dc06059baeda867460751a3be3c871756fcc06a4dc63fccbd368d0",
+      "settings": [],
+      "log": "D:\\Virtual Machines\\Debian 12.1\\vmware.log",
+      "selected_log_lines": [
+        "2026-11-02T01:34:21.006Z In(05) vmx PTSC: tscOffset 0",
+        "2026-11-02T01:34:21.092Z In(05) vmx Monitor Mode: ULM",
+        "2026-11-02T01:34:21.287Z In(05) vmx TSC offsetting enabled.",
+        "2026-11-02T01:34:23.901Z In(05) vmx Disabling TSC offsetting since TSC rates differ: 3494401615 (guest) vs 3494398658 (host)"
+      ]
+    },
+    {
+      "vmx": "D:\\Virtual Machines\\Debian 12.2\\Debian 12.2.vmx",
+      "vmx_sha256": "f0b0c4958debdd0c72a390de3f1c496ee6d6185d624bfc32142aa54be57bf79b",
+      "settings": [],
+      "log": "D:\\Virtual Machines\\Debian 12.2\\vmware.log",
+      "selected_log_lines": [
+        "2026-11-02T01:34:28.299Z In(05) vmx PTSC: tscOffset 0",
+        "2026-11-02T01:34:28.404Z In(05) vmx Monitor Mode: ULM",
+        "2026-11-02T01:34:28.492Z In(05) vmx TSC offsetting enabled.",
+        "2026-11-02T01:34:31.116Z In(05) vmx Disabling TSC offsetting since TSC rates differ: 3494401615 (guest) vs 3494398658 (host)"
+      ]
+    },
+    {
+      "vmx": "D:\\Virtual Machines\\Debian 12.3\\Debian 12.3.vmx",
+      "vmx_sha256": "af52bbae91212cabf20893f608324e042b7eed4de1dd7dd6aef10ef68c63f91f",
+      "settings": [],
+      "log": "D:\\Virtual Machines\\Debian 12.3\\vmware.log",
+      "selected_log_lines": [
+        "2026-11-02T01:34:35.094Z In(05) vmx PTSC: tscOffset 0",
+        "2026-11-02T01:34:35.156Z In(05) vmx Monitor Mode: ULM",
+        "2026-11-02T01:34:35.260Z In(05) vmx TSC offsetting enabled.",
+        "2026-11-02T01:34:37.976Z In(05) vmx Disabling TSC offsetting since TSC rates differ: 3494401615 (guest) vs 3494398658 (host)"
+      ]
+    },
+    {
+      "vmx": "D:\\Virtual Machines\\Debian 12.4\\Debian 12.4.vmx",
+      "vmx_sha256": "ebefc35428ac380a6bbd9a219298f6166192a3531751da7e3df1c57cc0624614",
+      "settings": [],
+      "log": "D:\\Virtual Machines\\Debian 12.4\\vmware.log",
+      "selected_log_lines": [
+        "2026-11-02T01:34:41.588Z In(05) vmx PTSC: tscOffset 0",
+        "2026-11-02T01:34:41.660Z In(05) vmx Monitor Mode: ULM",
+        "2026-11-02T01:34:41.758Z In(05) vmx TSC offsetting enabled.",
+        "2026-11-02T01:34:44.372Z In(05) vmx Disabling TSC offsetting since TSC rates differ: 3494401615 (guest) vs 3494398658 (host)"
+      ]
+    }
+  ],
+  "scope": "read-only original VM timing configuration and selected clock/monitor log lines; no old timing baseline"
+}

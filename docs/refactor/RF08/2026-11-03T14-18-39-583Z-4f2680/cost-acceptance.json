@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "runtime_cost": "docs/refactor/RF08/2026-11-03T14-13-55-059Z-7eaa59",
+  "micro_cost": "docs/refactor/RF08/2026-11-03T13-55-33-481Z-3f582d",
+  "fixture_calibration": "docs/refactor/RF08/2026-11-03T13-43-48-050Z-a7d8f1",
+  "summary": [
+    {
+      "enabled": false,
+      "median_cpu_us_per_packet": 391.401525,
+      "median_rtt_p99_ms": 2.1628550020977855,
+      "max_loss": 0,
+      "sent": 360000,
+      "received": 360000
+    },
+    {
+      "enabled": true,
+      "median_cpu_us_per_packet": 399.227475,
+      "median_rtt_p99_ms": 3.687863005325198,
+      "max_loss": 0,
+      "sent": 360000,
+      "received": 360000
+    }
+  ],
+  "added_cpu_us_per_sent_packet": 7.825950000000034
+}

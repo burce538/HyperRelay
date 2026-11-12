@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 12,
+  "raw": "release/bin/refactor/RF08/2026-11-03T13-59-17-047Z-47be86/deployed-payload.json",
+  "raw_sha256": "1c95686e85cef2a2c9929d6b55cca1fb940570f272f9288fdcf754892a35c5b6"
+}

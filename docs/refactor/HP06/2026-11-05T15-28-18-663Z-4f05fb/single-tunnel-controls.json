@@ -1,0 +1,104 @@
+{
+  "master_sha256": "18ea15d86a0bb372cccfb0d7a218946e756a4bbd4ecbe9d953d0c1540ed4129c",
+  "cases": [
+    {
+      "name": "页面、刷新、空选择和添加取消",
+      "passed": false,
+      "error": "Waiting for selector `.ant-modal-content` failed",
+      "lines": [
+        "    at async cancel (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:72:67)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:159:7",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:152:5)"
+      ]
+    },
+    {
+      "name": "名称校验、创建、协议选项和完整读回",
+      "passed": false,
+      "error": "Timed out after waiting 14000ms",
+      "lines": []
+    },
+    {
+      "name": "编辑取消、协议选项、故障转移组选择和恢复",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:179:43",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:178:5)"
+      ]
+    },
+    {
+      "name": "拖拽排序、刷新持久化和外部设备组越权边界",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:202:41",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:198:5)"
+      ]
+    },
+    {
+      "name": "高级编辑取消、帮助、无效 JSON 和保存读回",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:219:54",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:218:5)"
+      ]
+    },
+    {
+      "name": "两条安装命令、离线弹窗复制和调试配置新页",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:238:52",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:237:5)"
+      ]
+    },
+    {
+      "name": "归属隔离、跨账户写入和公共节点凭据暴露检查",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:276:52",
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:276:27",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:274:5)"
+      ]
+    },
+    {
+      "name": "单端临时节点真实上线、TCP/UDP 转发与清空流量",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:304:53",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:298:5)"
+      ]
+    },
+    {
+      "name": "凭据轮换取消、旧凭据失效和新凭据重新上线",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:353:50",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:352:5)"
+      ]
+    },
+    {
+      "name": "删除弹窗取消、确认与在线节点退出",
+      "passed": false,
+      "error": "Cannot read properties of undefined (reading 'id')",
+      "lines": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:372:43",
+        "    at async check (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:28:54)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_single_tunnel_controls.js:370:5)"
+      ]
+    }
+  ],
+  "defects": []
+}

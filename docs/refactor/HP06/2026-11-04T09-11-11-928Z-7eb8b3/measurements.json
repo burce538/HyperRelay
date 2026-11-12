@@ -1,0 +1,920 @@
+{
+  "rows": [
+    {
+      "route": "tls_simple",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d",
+      "spec": {
+        "key": "tls_simple-udp1-350M",
+        "route": "tls_simple",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 112.65764495689633,
+        "sender_mbps": 250.22966167432207,
+        "receiver_seconds": 30.001039,
+        "reverse_receiver_mbps": null,
+        "packets": 670273,
+        "lost_packets": 368501,
+        "lost_percent": 54.97774787288164,
+        "jitter_ms_raw": 0.08000641974475432,
+        "weighted_flow_jitter_ms": 0.08,
+        "cpu": {
+          "host_total": 99.87704621783745,
+          "host_user": 51.15422351770634,
+          "host_system": 48.7228227001311,
+          "remote_total": 59.17417940465589,
+          "remote_user": 43.76828489461198,
+          "remote_system": 15.405894510043913
+        },
+        "server_final_jitter_ms": 0.08,
+        "server_final_received_packets": 301772,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 58.44689656818718,
+        "client_json_lost_packets": 391745,
+        "client_json_packets": 670054,
+        "client_json_weighted_flow_jitter_ms": 0.08000641974475432,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 250.22966167432207,
+        "flow_mbps": [
+          250.22943657104028
+        ],
+        "steady_interval_mbps": [
+          250.7786917824554,
+          244.84853316784302,
+          237.0680261002788,
+          250.94352357198932,
+          252.14874432932373,
+          246.9057218571578,
+          254.23337635400648,
+          250.50965342305474,
+          245.4219136719319,
+          254.0686747100144,
+          252.19856349443043,
+          250.98646481514086,
+          246.4713868892469,
+          245.1587580884924,
+          254.9904,
+          254.1827273604215,
+          257.709419406029,
+          256.42759180474724,
+          253.49011371239817,
+          249.2689383376232,
+          254.2341507350097,
+          249.177095028184,
+          250.40116113836828,
+          251.14723338097056,
+          252.40933816951778,
+          240.83024102337365,
+          248.63154162502292,
+          251.0032,
+          245.4976200998805,
+          255.74182130782768
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 256581,
+          "sampled_seconds": 34.00016049499391,
+          "cpu_seconds": 80.93,
+          "cpu_core_percent": 238.02828816621596,
+          "peak_rss_bytes": 50552832
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 233581,
+          "sampled_seconds": 35.00029856298352,
+          "cpu_seconds": 55.49,
+          "cpu_core_percent": 158.54150472500967,
+          "peak_rss_bytes": 31436800
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 33.00035840505734,
+          "cpu_seconds": 0.54,
+          "cpu_core_percent": 1.6363458644050497,
+          "peak_rss_bytes": 49573888
+        }
+      ],
+      "ingress_udp_delta": {
+        "received_packets": 735150,
+        "forwarded_packets": 343351,
+        "queue_drops": 391695,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "buffer_denied": 0
+      },
+      "profiles": {
+        "passed": true,
+        "diagnostic_only": true,
+        "profile_build": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1/build.json",
+        "sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+        "route": "tls_simple",
+        "rows": [
+          {
+            "role": "ingress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783525336616400,
+            "elapsed_seconds": 20.009581932,
+            "label": "udp350-tls-simple-95038cc0da",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 256581,
+            "seconds": 20,
+            "started_unix_ns": 1793783505327039000,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-done.json",
+                "sha256": "a06962c503e8c613ec1b47404dc0d6f713c0f4bdfa32664ffd8ce82371fe1e11"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-cpu.pprof",
+                "sha256": "eebed7bd44ebddc2098bd16732aaa2bac4813bd577db400ed73cd7d6a5576f3b"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-mutex-before.pprof",
+                "sha256": "b8c474058abc4cda636dc4d8513c05d91c0b8d37ad1c7a6dea753091d8848196"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-mutex-after.pprof",
+                "sha256": "2bf2d7344f999765598da8e67f19501830207e91b5d774ae33a27a3a032e5443"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-block-before.pprof",
+                "sha256": "26eacb918f8c40f98702b3ba1ca0cb650d74db6c623a89f584a4803115bab332"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/udp350-tls-simple-95038cc0da-block-after.pprof",
+                "sha256": "b13254e18f9fd4df58845b46466f3ec075dd8ed04700eb1a802a686ce058e095"
+              }
+            ]
+          },
+          {
+            "role": "egress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783525142191000,
+            "elapsed_seconds": 20.014564802,
+            "label": "udp350-tls-simple-95038cc0da",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 233581,
+            "seconds": 20,
+            "started_unix_ns": 1793783505127631400,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-done.json",
+                "sha256": "7cd00bae85114173e6433a7149eefb18a114a16507027c484ac6ca5f1dde5717"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-cpu.pprof",
+                "sha256": "304ea74c4d824f683e1d7adccee4de0df2ec3dea82c231df7c6ced3f2ab9df96"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-mutex-before.pprof",
+                "sha256": "95a6b78d2fc4890122da189923f178d56359f6b3dd69b7c04533e14dc5ca6be7"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-mutex-after.pprof",
+                "sha256": "ae36419c1006adb0380c5cfca0b61c7eff39b8da785b3e3cc3fe6a64764d81cc"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-block-before.pprof",
+                "sha256": "e345267187cd54624947e8a47f1b7a2162bbdefa43842a9f85ac04948df4a014"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/udp350-tls-simple-95038cc0da-block-after.pprof",
+                "sha256": "035b82003448aa8f4ca42145ee4f1c6fb15943e869f4a54212f2f39bc081fa8a"
+              }
+            ]
+          }
+        ],
+        "sampling_overhead_included": true,
+        "mutex_profile_is_cumulative_subtract_before": true,
+        "block_profile_is_cumulative_subtract_before": true
+      },
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/tls_simple-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "5d975e36bbf664a4cde17b01fede42badca56c38f449599971a3c75461a86f29"
+    },
+    {
+      "route": "http",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-12-39-293Z-584a10",
+      "spec": {
+        "key": "http-udp1-350M",
+        "route": "http",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 116.84504475568419,
+        "sender_mbps": 212.30958153972102,
+        "receiver_seconds": 30.000882,
+        "reverse_receiver_mbps": null,
+        "packets": 568552,
+        "lost_packets": 255565,
+        "lost_percent": 44.95015407561665,
+        "jitter_ms_raw": 0.048548064413620654,
+        "weighted_flow_jitter_ms": 0.049,
+        "cpu": {
+          "host_total": 99.84482035446047,
+          "host_user": 49.3758443925819,
+          "host_system": 50.4689608141251,
+          "remote_total": 59.301878980854084,
+          "remote_user": 43.722692125426434,
+          "remote_system": 15.579189885616726
+        },
+        "server_final_jitter_ms": 0.049,
+        "server_final_received_packets": 312987,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 44.981940824989536,
+        "client_json_lost_packets": 255806,
+        "client_json_packets": 568519,
+        "client_json_weighted_flow_jitter_ms": 0.048548064413620654,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 212.30958153972102,
+        "flow_mbps": [
+          212.3093771486958
+        ],
+        "steady_interval_mbps": [
+          211.0817448626042,
+          206.5088987824007,
+          216.45548466078174,
+          213.21483209220713,
+          209.3685135520761,
+          214.6243207393602,
+          215.74431406367978,
+          213.2370160685821,
+          210.89789814463973,
+          214.72879440254277,
+          212.91413203276286,
+          214.67663151776486,
+          214.04669406099242,
+          212.83508425727237,
+          209.7497387084378,
+          210.90954988308445,
+          213.1742885795883,
+          216.0126747019285,
+          214.89655188388326,
+          216.7103112821114,
+          214.52629605134953,
+          213.02986702078888,
+          212.28628043005529,
+          211.47683569347302,
+          209.41858660629666,
+          213.32553536689252,
+          211.61153869694058,
+          211.30131588269882,
+          209.11750590931135,
+          201.3984
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 256581,
+          "sampled_seconds": 35.000083553022705,
+          "cpu_seconds": 78.71,
+          "cpu_core_percent": 224.88517743324752,
+          "peak_rss_bytes": 51879936
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 233581,
+          "sampled_seconds": 36.0000522339833,
+          "cpu_seconds": 56.68,
+          "cpu_core_percent": 157.44421600170696,
+          "peak_rss_bytes": 32378880
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00014804513194,
+          "cpu_seconds": 0.58,
+          "cpu_core_percent": 1.7058749251035776,
+          "peak_rss_bytes": 49786880
+        }
+      ],
+      "ingress_udp_delta": {
+        "received_packets": 622659,
+        "forwarded_packets": 366779,
+        "queue_drops": 255765,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "buffer_denied": 0
+      },
+      "profiles": {
+        "passed": true,
+        "diagnostic_only": true,
+        "profile_build": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1/build.json",
+        "sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+        "route": "http",
+        "rows": [
+          {
+            "role": "ingress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783599740519400,
+            "elapsed_seconds": 20.005142139,
+            "label": "udp350-http-acd8e923c4",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 256581,
+            "seconds": 20,
+            "started_unix_ns": 1793783579735381200,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-done.json",
+                "sha256": "a9ab00b0b4978dbdc24c0c7cb43886c3921d57de8e34e0c3b7e97ad728a6f311"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-cpu.pprof",
+                "sha256": "e9343e5c8a5921fd26fe844288edc4828a046d6f9d398e6a4af9ee5d9cdd95c0"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-mutex-before.pprof",
+                "sha256": "567fbe1e166a3c10a52d7e9903e4a190979f91aa89b8ac6c49d9f0eea7392985"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-mutex-after.pprof",
+                "sha256": "5a2598a7aecf601b7263a473442fa3193c8108fc4339cb248bdd4af6560135ff"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-block-before.pprof",
+                "sha256": "0ce66300ec2030177446a8434e903bf73b5bb776cd0f2343c5e7124a4706ff5f"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/udp350-http-acd8e923c4-block-after.pprof",
+                "sha256": "f8cae1da8b372ce255ce01cc32f3f043a9b59db448ea893ff5a5a6332e64b88b"
+              }
+            ]
+          },
+          {
+            "role": "egress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783599814235100,
+            "elapsed_seconds": 20.011863389,
+            "label": "udp350-http-acd8e923c4",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 233581,
+            "seconds": 20,
+            "started_unix_ns": 1793783579802376400,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-done.json",
+                "sha256": "592692029f422b7eff9a172adbda014e03c81df24de491696719f1985cd37590"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-cpu.pprof",
+                "sha256": "0395c652179d055de5b3f4eb6efb602ba9a5acec5354dffdc8c7c10f6c7ae97c"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-mutex-before.pprof",
+                "sha256": "4a7c16c2047de73e53a2bee8fcb6da08dc708eff25df246bdea7d2eb7017bc7b"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-mutex-after.pprof",
+                "sha256": "f1dce191f7c5680d3a33aba04bf6eae6273d0d9da42bba0ad154cd1b975ce2c4"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-block-before.pprof",
+                "sha256": "6dec376d643ccae9a87bf1c632dbfb77dbd6b11c247f325a52ba3814a38deafc"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/udp350-http-acd8e923c4-block-after.pprof",
+                "sha256": "16bb8766787834d9f0c2ad0c46dde2d7d062268393d304038eb6fc851cd7a3b7"
+              }
+            ]
+          }
+        ],
+        "sampling_overhead_included": true,
+        "mutex_profile_is_cumulative_subtract_before": true,
+        "block_profile_is_cumulative_subtract_before": true
+      },
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/http-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "0c13c4f34e1d8b0ce7a4bf388686730a220e2d807d4a144ed93e96ecfdffe8fe"
+    },
+    {
+      "route": "quic",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-13-56-678Z-14a277",
+      "spec": {
+        "key": "quic-udp1-350M",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 235.08920426575335,
+        "sender_mbps": 241.03515179296966,
+        "receiver_seconds": 30.00361,
+        "reverse_receiver_mbps": null,
+        "packets": 645682,
+        "lost_packets": 15903,
+        "lost_percent": 2.4629771311574427,
+        "jitter_ms_raw": 0.021454263755911564,
+        "weighted_flow_jitter_ms": 0.021,
+        "cpu": {
+          "host_total": 99.8848313960901,
+          "host_user": 52.2848285970741,
+          "host_system": 47.60000885749225,
+          "remote_total": 84.91092946087913,
+          "remote_user": 71.56668002470742,
+          "remote_system": 13.344246406221433
+        },
+        "server_final_jitter_ms": 0.021,
+        "server_final_received_packets": 629779,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 2.5116552824373093,
+        "client_json_lost_packets": 16216,
+        "client_json_packets": 645581,
+        "client_json_weighted_flow_jitter_ms": 0.021454263755911564,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 241.03515179296966,
+        "flow_mbps": [
+          241.0348810570741
+        ],
+        "steady_interval_mbps": [
+          238.61432174241747,
+          242.87810421457985,
+          235.0691308254342,
+          241.934098499596,
+          240.04118714902143,
+          237.84870115028792,
+          243.51867892112207,
+          244.8929045095393,
+          243.23820743829367,
+          243.40180935142024,
+          242.7933684542003,
+          247.80248139005144,
+          239.7283411374778,
+          240.59888758758174,
+          240.62561904792787,
+          241.0256808512604,
+          233.381871947522,
+          239.7226567124303,
+          230.5867544994937,
+          237.52651362500367,
+          239.28350333186185,
+          244.77305289860453,
+          242.7376,
+          246.9166864555199,
+          235.73501463406726,
+          243.8612628865151,
+          245.97847453063596,
+          244.66962921028585,
+          238.95818645772738,
+          242.904383828721
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 233581,
+          "sampled_seconds": 36.00012339896057,
+          "cpu_seconds": 74.81,
+          "cpu_core_percent": 207.8048432527317,
+          "peak_rss_bytes": 31252480
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 256581,
+          "sampled_seconds": 35.00019368703943,
+          "cpu_seconds": 98.15,
+          "cpu_core_percent": 280.42701956916585,
+          "peak_rss_bytes": 51568640
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.000009746989235,
+          "cpu_seconds": 0.51,
+          "cpu_core_percent": 1.4999995699858923,
+          "peak_rss_bytes": 49426432
+        }
+      ],
+      "ingress_udp_delta": {
+        "received_packets": 705480,
+        "forwarded_packets": 700937,
+        "queue_drops": 4543,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "buffer_denied": 0
+      },
+      "profiles": {
+        "passed": true,
+        "diagnostic_only": true,
+        "profile_build": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1/build.json",
+        "sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+        "route": "quic",
+        "rows": [
+          {
+            "role": "ingress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783675160157400,
+            "elapsed_seconds": 20.011919522,
+            "label": "udp350-quic-9e0e90dfe5",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 256581,
+            "seconds": 20,
+            "started_unix_ns": 1793783655148242700,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-done.json",
+                "sha256": "9f54d7c62213fdeaec86070a94c6c61b10418b568dd3dd4628ff274ecba0b71d"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-cpu.pprof",
+                "sha256": "9b1a921e1d36772b9bf75e4936e45fdb3dbf0f98fb4e458f837b67a8cf74bbb5"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-mutex-before.pprof",
+                "sha256": "91e1c1aa66c41f536c70b29b1562fcfadcc116b62bd328f07e51cc787e55dfda"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-mutex-after.pprof",
+                "sha256": "ef5e8ba1fe6ce4689a3b1410d9a147edf289bd651d6eb6344761f3cbe91faee0"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-block-before.pprof",
+                "sha256": "89e10a781737649fe2c2b343f584ce6e95e18996d1c3eab68bcc362477161dff"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/udp350-quic-9e0e90dfe5-block-after.pprof",
+                "sha256": "be868b2f7ab87e0e252ae4eff3095bbcea96e26f913a92f35378367a98e87fed"
+              }
+            ]
+          },
+          {
+            "role": "egress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783675242446300,
+            "elapsed_seconds": 20.018041377,
+            "label": "udp350-quic-9e0e90dfe5",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 233581,
+            "seconds": 20,
+            "started_unix_ns": 1793783655224409600,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-done.json",
+                "sha256": "52c553d3fc930f497254c6efedaf47ab20135080399d2426fb910c552b3a9dfd"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-cpu.pprof",
+                "sha256": "9f911a6fd7c0967238d610aa8ac2533dbb203b5a1faa28de3ab50c1b4fc3a35d"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-mutex-before.pprof",
+                "sha256": "187ed580bc31164ffc0b05e0b5787a5fe9215631e5b7d88d5b038d5f245894d9"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-mutex-after.pprof",
+                "sha256": "1f547b62167fb5c4a17a1b3f3cb060d8ed2d01e7820a1ff4e715559411b0e952"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-block-before.pprof",
+                "sha256": "86f6b26406b2021dcff5eb80995a72e2992b368b1f1cd7f71198913ab7513dc4"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/udp350-quic-9e0e90dfe5-block-after.pprof",
+                "sha256": "53e4ca43382946c28450ef762361610de090c4be1089b075c7daff14a2547957"
+              }
+            ]
+          }
+        ],
+        "sampling_overhead_included": true,
+        "mutex_profile_is_cumulative_subtract_before": true,
+        "block_profile_is_cumulative_subtract_before": true
+      },
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/quic-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "d011a3ad122fe11b3f513e0a963316a4545711656334c443f03f075a4f869b97"
+    },
+    {
+      "route": "ws",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813",
+      "spec": {
+        "key": "ws-udp1-350M",
+        "route": "ws",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 109.55716758069991,
+        "sender_mbps": 249.86566999104463,
+        "receiver_seconds": 30.001462,
+        "reverse_receiver_mbps": null,
+        "packets": 669293,
+        "lost_packets": 375822,
+        "lost_percent": 56.152088845991216,
+        "jitter_ms_raw": 0.04994400723100317,
+        "weighted_flow_jitter_ms": 0.05,
+        "cpu": {
+          "host_total": 99.83940850465416,
+          "host_user": 53.036136570327926,
+          "host_system": 46.80327193432623,
+          "remote_total": 58.925128686844964,
+          "remote_user": 42.71971758966415,
+          "remote_system": 16.205380795642636
+        },
+        "server_final_jitter_ms": 0.05,
+        "server_final_received_packets": 293471,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 59.447946533828,
+        "client_json_lost_packets": 397875,
+        "client_json_packets": 669068,
+        "client_json_weighted_flow_jitter_ms": 0.04994400723100317,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 249.86566999104463,
+        "flow_mbps": [
+          249.8654388721069
+        ],
+        "steady_interval_mbps": [
+          245.3271679262264,
+          249.0992,
+          252.31814187863156,
+          253.92258598868435,
+          253.6693140755581,
+          254.70888181675784,
+          254.318157463305,
+          251.493481649821,
+          244.3504,
+          245.80281851463482,
+          251.94739103793268,
+          253.26839275492785,
+          253.17726760545247,
+          252.53120159838855,
+          250.52805142190743,
+          258.6553900665242,
+          256.5156487962328,
+          249.209209560461,
+          251.7225206436794,
+          247.92246113348864,
+          242.70429240743667,
+          228.27198933693447,
+          231.7011256956228,
+          248.43715612729105,
+          247.43319354446407,
+          254.65185170690256,
+          257.82502962714346,
+          252.52236619640942,
+          252.18988892258267,
+          249.7383442782649
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 233581,
+          "sampled_seconds": 38.00018024700694,
+          "cpu_seconds": 55.37,
+          "cpu_core_percent": 145.70983516416658,
+          "peak_rss_bytes": 32927744
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 256581,
+          "sampled_seconds": 37.00016652996419,
+          "cpu_seconds": 79.04,
+          "cpu_core_percent": 213.62066015565176,
+          "peak_rss_bytes": 53071872
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.00004433305003,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.6666646142131745,
+          "peak_rss_bytes": 49471488
+        }
+      ],
+      "ingress_udp_delta": {
+        "received_packets": 734741,
+        "forwarded_packets": 336686,
+        "queue_drops": 397944,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "buffer_denied": 0
+      },
+      "profiles": {
+        "passed": true,
+        "diagnostic_only": true,
+        "profile_build": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1/build.json",
+        "sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+        "route": "ws",
+        "rows": [
+          {
+            "role": "ingress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783756092110800,
+            "elapsed_seconds": 20.009023965,
+            "label": "udp350-ws-6f1e9bf9be",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 256581,
+            "seconds": 20,
+            "started_unix_ns": 1793783736083092700,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-done.json",
+                "sha256": "d9466f279a55cbe073bb1f6b6da237a2f5c7789bd90a9e152f6d73d2aa6f91f2"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-cpu.pprof",
+                "sha256": "50ebde2026ea565b297b04843c8333848673f8bf112729cfd0d1ec288d67acc3"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-mutex-before.pprof",
+                "sha256": "dc2438a1059cc674330c3236796c5576a6e94b14ef1cc0472635f6242633d6ef"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-mutex-after.pprof",
+                "sha256": "19c3c39dee6a9e2eeea0c44953f5d58cea2ccecf2a67e1f0ed4cfb5dc79a6c6a"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-block-before.pprof",
+                "sha256": "3402f8d5a151dc8194bc5fce06aa1e72081342ddcb02ffe44bf9c2380b540af1"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/udp350-ws-6f1e9bf9be-block-after.pprof",
+                "sha256": "1b84015dd378d7528b4792472abbab020b7de318f4c09d2e82bf801c2fc000dc"
+              }
+            ]
+          },
+          {
+            "role": "egress",
+            "block_rate_ns": 1000000,
+            "completed_unix_ns": 1793783756175990300,
+            "elapsed_seconds": 20.010919207,
+            "label": "udp350-ws-6f1e9bf9be",
+            "mutex_fraction": 5,
+            "passed": true,
+            "pid": 233581,
+            "seconds": 20,
+            "started_unix_ns": 1793783736165075500,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-done.json",
+                "sha256": "b9e67449e291011fffe0e1cdc94e52b9c4bb4b6f5fbcaf2f30b88b9edbba9497"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-cpu.pprof",
+                "sha256": "f4b9770e9408fff81a945fab09f9c10f163c063de4fbfb08779be7b10761bb01"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-mutex-before.pprof",
+                "sha256": "95f00d5402729a8c3e1f44614869190ee43bc51907d203301f14d0d6639bcf63"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-mutex-after.pprof",
+                "sha256": "cd3d2e808a359b92fa9d848f1b34e20a043e40cce80749cca24b075112b01756"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-block-before.pprof",
+                "sha256": "2d226a77ce6383297c278476c8f5ad6ddc0d4ff67cc2fd13f558dafa73d35d1f"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/udp350-ws-6f1e9bf9be-block-after.pprof",
+                "sha256": "d8af788f80423b260b65de4d23d10799b34142dbf599508c6e40ff363893ab9f"
+              }
+            ]
+          }
+        ],
+        "sampling_overhead_included": true,
+        "mutex_profile_is_cumulative_subtract_before": true,
+        "block_profile_is_cumulative_subtract_before": true
+      },
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/ws-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "8419ae82c47f948cba85b418a47b5397a7689651eccbf388503232051b6b3ad7"
+    }
+  ]
+}

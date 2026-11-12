@@ -1,0 +1,18 @@
+{
+  "prior_commit": "d0af932",
+  "baseline_binary": "release/bin/refactor/RF04/2026-11-02T13-46-55-845Z-542f58/baseline-forwarder.test",
+  "scope": "BenchmarkDiagnosticsUDPQueue off/on, 1400-byte copied enqueue/dequeue, not end-to-end throughput",
+  "order": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "benchtime": "300ms",
+  "observations_per_mode_per_version": 3,
+  "max_median_ns_ratio": 1.15,
+  "max_additional_allocs_op": 0,
+  "max_additional_bytes_op": 0
+}

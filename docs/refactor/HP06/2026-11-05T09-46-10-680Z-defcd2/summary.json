@@ -1,0 +1,11 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T09-46-10-680Z-defcd2",
+  "passed": 1,
+  "failed": [
+    "未登录账号按钮和登录下拉菜单",
+    "登录页亮暗按钮和无效令牌入口"
+  ],
+  "pending": [],
+  "cleanup": true,
+  "cleanup_errors": []
+}

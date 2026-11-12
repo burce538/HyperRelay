@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./internal/master/model",
+      "code": 0,
+      "tests_passed": 15,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-55-47-613Z-655dc1/_internal_master_model.test.json",
+      "binary_sha256": "18747aa2fa1db8c875299b43eea38f8fa0dacaf70757da7d660392c90db1e00c"
+    },
+    {
+      "package": "./internal/master/middleware",
+      "code": 0,
+      "tests_passed": 4,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-55-47-613Z-655dc1/_internal_master_middleware.test.json",
+      "binary_sha256": "d7ae662d32effffd4930d74dab1455f935289dce8f2a187ffc508cacc785d5ce"
+    }
+  ]
+}

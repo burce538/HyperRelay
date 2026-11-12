@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "task": "HP00",
+  "substep_complete": true,
+  "whole_plan_complete": false,
+  "read_only": true,
+  "source_files": 502,
+  "original_rules": 8,
+  "node_sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "environment_unchanged": true,
+  "tests_run": false,
+  "next": "HP01"
+}

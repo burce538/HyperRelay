@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "error": "ingress external benchmark command failed",
+  "completed": 0,
+  "stopped_by_user": false
+}

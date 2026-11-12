@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "github.com/quic-go/quic-go/nativebudget",
+      "code": 0,
+      "tests_passed": 5,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-nativebudget.test.json",
+      "raw_sha256": "0deb85e571ada127ea68bb1c573c353db46048e6f5e4725694f68808a3dc9109",
+      "binary_sha256": "526708162d47f9f41bd4d7b7bceae5ea23e571280080b6ac5eaf620b53254ba0",
+      "reused_from": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-nativebudget.test.json",
+      "rebuilt_binary_sha256": "526708162d47f9f41bd4d7b7bceae5ea23e571280080b6ac5eaf620b53254ba0"
+    },
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 27,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-smux.test.json",
+      "raw_sha256": "c45feb4dc07157a84312177b6220bd2da1ff51ad4e8006c780dd75678df5dd9c",
+      "binary_sha256": "a3cba1e705924dc73cb794174c4b582ad48326793b410a969ded24471b652e7f",
+      "reused_from": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-smux.test.json",
+      "rebuilt_binary_sha256": "a3cba1e705924dc73cb794174c4b582ad48326793b410a969ded24471b652e7f"
+    },
+    {
+      "package": "github.com/quic-go/quic-go/internal/ackhandler",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-ackhandler.test.json",
+      "raw_sha256": "02cff592044afae6e392cd8973d1105990d9392e10d8f0d776436763d2776aa6",
+      "binary_sha256": "f79c40126098feffc77ac48b963c7a16fe45abe2f9f5d2169ae08c40af0b60e0",
+      "reused_from": "release/bin/refactor/HP04/2026-11-04T03-18-19-460Z-29e40a/native-ackhandler.test.json",
+      "rebuilt_binary_sha256": "f79c40126098feffc77ac48b963c7a16fe45abe2f9f5d2169ae08c40af0b60e0"
+    },
+    {
+      "package": "github.com/quic-go/quic-go",
+      "code": 0,
+      "tests_passed": 10,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-19-29-262Z-c54cfc/native-quic-go.test.json",
+      "raw_sha256": "5cf80903d80afca6e106d07fbc5b9c0be868f85e5c0a54a0cb5120ca04ca226b",
+      "binary_sha256": "2558d409cf2a4487c892a500486e3434e9244f5213e7fe66f038abf1ae84e7c4"
+    }
+  ]
+}

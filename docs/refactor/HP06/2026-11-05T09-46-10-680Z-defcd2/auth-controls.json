@@ -1,0 +1,19 @@
+{
+  "rows": [
+    {
+      "name": "未登录账号按钮和登录下拉菜单",
+      "status": "failed",
+      "error": "点击登录菜单后地址切到 /login，仍显示注册表单"
+    },
+    {
+      "name": "登录页亮暗按钮和无效令牌入口",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n\n'0' !== '1'\n"
+    },
+    {
+      "name": "已登录账号下拉菜单退出",
+      "status": "passed"
+    }
+  ],
+  "release": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

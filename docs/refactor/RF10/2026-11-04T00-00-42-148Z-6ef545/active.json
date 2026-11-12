@@ -1,0 +1,13 @@
+{
+  "phase": "core",
+  "spec": {
+    "key": "tls_simple-tcp1",
+    "route": "tls_simple",
+    "kind": "tcp",
+    "parallel": 1,
+    "clientCPU": 1
+  },
+  "rep": 1,
+  "index": 0,
+  "folder": "release/bin/refactor/RF10/2026-11-04T00-00-42-148Z-6ef545/tls_simple-tcp1/r1"
+}

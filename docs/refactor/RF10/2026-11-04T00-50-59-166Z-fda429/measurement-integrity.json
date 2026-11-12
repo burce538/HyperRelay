@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "source_progress": {
+    "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/progress.json",
+    "sha256": "45c2f47afc8428e1079d227a6be583d0723aa690bf02db80a6945da581437d1d"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r1.json",
+      "sha256": "264057eb24be7744ea0fad8c56554febc5cf67ca5ad7055e3709e75ea94c5017",
+      "bytes": 76609
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r1.json",
+      "sha256": "9db6fac32a471750b742a98ffb6c6fae7f24707383a27eabea8036a2ecc111a2",
+      "bytes": 72081
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r1.json",
+      "sha256": "1af90d6daada2caacc06bdc24a635a64f9c8a19c1b0af191ced3c4757edf91fc",
+      "bytes": 81851
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r1.json",
+      "sha256": "33a52f01d08d696cf9fe1dbb5a9bf2895e60eef044736c26a9bea3b69ea216c6",
+      "bytes": 82301
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r1.json",
+      "sha256": "1e04407de2f6b83ce6319065f183da59200e1aef6036b21f2b7094b816770ed7",
+      "bytes": 81798
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r1.json",
+      "sha256": "74f5f0713e41930163f0ad94d54ffc336a975ed007476ea796cd9c844cf27e1a",
+      "bytes": 82267
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r1.json",
+      "sha256": "938d017fd1cecefd0473b32ca1e5d8e11ef218b556ba9eeb9a3d8eeb0df58502",
+      "bytes": 76992
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r1.json",
+      "sha256": "f68cff42d53aa968faa69d2ffc4598993ebbbae7252f80b155268b0eed1d5d5a",
+      "bytes": 77443
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r1.json",
+      "sha256": "8359cd2587a7c915de5774be81afd3a8d9f11c17f821202878377cb1377f84f1",
+      "bytes": 81787
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r1.json",
+      "sha256": "69762fd18fa2e746b54796ac97f355169a2b08c74bfbe3ccb4926164e7f24e3b",
+      "bytes": 82282
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r2.json",
+      "sha256": "7afe0a056dbf8c2b75c66b1a1d7848867cb50fe3d4af00bf5c1326a4844ed47d",
+      "bytes": 71649
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r2.json",
+      "sha256": "4c3773c553eca5f784056df30d2410146ae07dcf23d4ff970d59660bfdd50084",
+      "bytes": 72101
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r2.json",
+      "sha256": "aa374540bd4fb4058c835c2c71beb760e21de06dcae9d1b25601cd4f8bfd5c7d",
+      "bytes": 81820
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r2.json",
+      "sha256": "c766ae883253529bd84810d9c91dcb38d0ac4d0d1e71fd95e450bb6cd6493cba",
+      "bytes": 82316
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r2.json",
+      "sha256": "7462ae53c22d3faca52d6b9063edbe0b7a70995a19a6b8960feda0ef3505b987",
+      "bytes": 81786
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r2.json",
+      "sha256": "38087d460eb37f06c640bf2b04910d966e586658b90f66ea3e144cb770ef1227",
+      "bytes": 82324
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r2.json",
+      "sha256": "2cfa30fea2824cf990e11aef7ae2375237758eae365ae0eba17700aa1f923650",
+      "bytes": 77000
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r2.json",
+      "sha256": "8ef3f5564acf809e468544e863313285a52daed65aa95786a4ce4a9a1e45f2dc",
+      "bytes": 77464
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r2.json",
+      "sha256": "705292087ac6a3d3665731bb4bbaf133ffbb3e3297c7fce9ac433d222dd40d6e",
+      "bytes": 81818
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r2.json",
+      "sha256": "d657ffeadd22af26e42712491b1263771b47278fef23e87e317ca4a31a988224",
+      "bytes": 82251
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-reverse-r3.json",
+      "sha256": "7c1442c17a5a42d6f42bc208d7cd6c62b71697e2872a7b3fc6cea209bca211ed",
+      "bytes": 71680
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/direct-tcp-bidir-r3.json",
+      "sha256": "d24f27143f8578e6e26f71d3eb3cf0c0ad987b3e3bbe3b3fe3ec9ad033cf6b1f",
+      "bytes": 72106
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-reverse-r3.json",
+      "sha256": "0eed51f45c27e1c6201c06684d29021bb3dc412ccd3a7bc070995cba6556d118",
+      "bytes": 81883
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/tls-simple-tcp-bidir-r3.json",
+      "sha256": "96dc3e27330ca4e92f7e7148297d2efbcd59e6606d0cb3676c86882015d442b9",
+      "bytes": 82316
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-reverse-r3.json",
+      "sha256": "959730ba75b9062c11d6db33b40adfc0fbfe3aa14559b36d809068dfbe00b1d4",
+      "bytes": 81846
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/http-tcp-bidir-r3.json",
+      "sha256": "7f60199ffa929b85f4d5f5d1369dafdba9a2421a19a47d424a68d23af0bbf961",
+      "bytes": 82313
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-reverse-r3.json",
+      "sha256": "7c307fbf7d0a1c14497088875b0fe3c803afd95d08a522683aa485f90a53ce9a",
+      "bytes": 77002
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/quic-tcp-bidir-r3.json",
+      "sha256": "3fc577dd2ad00d2a356d1d29add2505f46cd0124c88a109b03b23cb9d4407ac3",
+      "bytes": 77474
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-reverse-r3.json",
+      "sha256": "efc79c62914fa2aa0ec64ece9a296dc2928228a3672e3ff4eff821dd2bcfb5a7",
+      "bytes": 81815
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T00-50-59-166Z-fda429/ws-tcp-bidir-r3.json",
+      "sha256": "e9075e0e97a4aa5140c8297bb14a6007f02a371ffe9463b326c39d552d3dd9d1",
+      "bytes": 82316
+    }
+  ],
+  "compact_sha256": "31e968afec2bd0aa4fd304c4aba6ce791f12be767a8e4894de1a1a0df591753c",
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

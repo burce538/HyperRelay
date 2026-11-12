@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "status": "stopped_by_user",
+  "mode": "soak",
+  "qualifying_soak": false,
+  "required_send_seconds": 3660,
+  "last_observed_seconds": 1561,
+  "cleanup_completed": true,
+  "whole_plan_complete": false
+}

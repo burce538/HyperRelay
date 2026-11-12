@@ -1,0 +1,426 @@
+{
+  "passed": true,
+  "binary_sha256": "72c50093616c5ea92a015adf4f9eeabd148907aa114959866625080ee031de9d",
+  "cases": [
+    {
+      "label": "process-tcp-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-0.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "process-tcp-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-1.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "process-tcp-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-2.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "process-tcp-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-3.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "process-tcp-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-4.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "NYANPASS_PROCESS_TCP_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-5.log",
+      "raw_sha256": "2bdaf5767528f720caf2a9e5e0e5f06b6b1d844d0599499fc0d536a98fc071b4"
+    },
+    {
+      "label": "process-tcp-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-6.log",
+      "raw_sha256": "766b206602c51e0bd515ac376c1e59b2f943c1c39b040da786a11d39c09ef042"
+    },
+    {
+      "label": "process-pending-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-7.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "process-pending-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-8.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "process-pending-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-9.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "process-pending-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-10.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "process-pending-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-11.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "NYANPASS_PROCESS_PENDING_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-12.log",
+      "raw_sha256": "573ddd2300d77f085a5d80824bade89ae05b5248207c7672a027489eeafbf0ea"
+    },
+    {
+      "label": "process-pending-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-13.log",
+      "raw_sha256": "c20852933bfb6f38cc8c73085a684d0526e3a50e8ddb146c7434cb2c1f168a65"
+    },
+    {
+      "label": "peer-pending-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-14.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "peer-pending-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-15.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "peer-pending-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-16.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "peer-pending-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-17.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "peer-pending-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-18.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "NYANPASS_PEER_PENDING_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-19.log",
+      "raw_sha256": "6e2107afd49ef2ddec5c861e31d16303dd6f6edc37aaa456527d7dca6f259e94"
+    },
+    {
+      "label": "peer-pending-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-20.log",
+      "raw_sha256": "c9ce24c6da9642f48b0c7fece5e41d43b11baa4210652fb404b25e90099aaa6b"
+    },
+    {
+      "label": "user-udp-buffer-bytes=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-21.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "user-udp-buffer-bytes=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-22.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "user-udp-buffer-bytes=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-23.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "user-udp-buffer-bytes=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-24.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "user-udp-buffer-bytes=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-25.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "NYANPASS_USER_UDP_BUFFER_BYTES invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-26.log",
+      "raw_sha256": "190b4c7b2b394ccd1432c59a87abbcf54b31d080c6227ad07e8eab36865cdf2e"
+    },
+    {
+      "label": "user-udp-buffer-bytes overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-27.log",
+      "raw_sha256": "45ac8ae6631898afe48469b35434055e180da4d6b15fd20bd8499799a7dc7608"
+    },
+    {
+      "label": "inbound-transport-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-28.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "inbound-transport-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-29.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "inbound-transport-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-30.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "inbound-transport-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-31.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "inbound-transport-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-32.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "NYANPASS_INBOUND_TRANSPORT_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-33.log",
+      "raw_sha256": "774400e21332c5b7f5fe19e0dc4bb5dc444d268a6f0ce6631051a8e763f7ed5d"
+    },
+    {
+      "label": "inbound-transport-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-34.log",
+      "raw_sha256": "830de97eea668d7b3366ea9d362ec0e4e478eecc5b297f7cc52427cd3973a922"
+    },
+    {
+      "label": "inbound-auth-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-35.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "inbound-auth-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-36.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "inbound-auth-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-37.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "inbound-auth-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-38.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "inbound-auth-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-39.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "NYANPASS_INBOUND_AUTH_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-40.log",
+      "raw_sha256": "0cffe78c862158c45940e6254e065d39a5c4ba8d58fbf8c5701cff1cdb7d0660"
+    },
+    {
+      "label": "inbound-auth-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-41.log",
+      "raw_sha256": "5302e2e6364a23e3b753acf0bced543d554273ef5d4e46812c9cddfa6f277be4"
+    },
+    {
+      "label": "authorized-udp-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-42.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "authorized-udp-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-43.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "authorized-udp-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-44.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "authorized-udp-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-45.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "authorized-udp-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-46.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "NYANPASS_AUTHORIZED_UDP_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-47.log",
+      "raw_sha256": "5bfd6ad7de36a3edbf816a4049d9de8eb3255d47ce8dc9db4044a9bc052c5a3a"
+    },
+    {
+      "label": "authorized-udp-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-48.log",
+      "raw_sha256": "61bff31e71bfe0b6f08cd7a794ba9ba0d5891a4e38bbdf55cbce5834c1c3d560"
+    },
+    {
+      "label": "outbound-slot-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-49.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "outbound-slot-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-50.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "outbound-slot-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-51.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "outbound-slot-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-52.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "outbound-slot-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-53.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "NYANPASS_OUTBOUND_SLOT_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-54.log",
+      "raw_sha256": "7abd7800be5a2e621e662e91a951f596bf1300cb1cd5e9928095e011f507dc56"
+    },
+    {
+      "label": "outbound-slot-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-55.log",
+      "raw_sha256": "c0f3d52a6d0e1c1f31300d41acfb7731dfc4f31d65a879feac92ad8b0307ad5f"
+    },
+    {
+      "label": "peer-outbound-slot-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-56.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "peer-outbound-slot-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-57.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "peer-outbound-slot-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-58.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "peer-outbound-slot-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-59.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "peer-outbound-slot-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-60.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "NYANPASS_PEER_OUTBOUND_SLOT_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-61.log",
+      "raw_sha256": "621f25e4521426cbecaa37d3de8206bff7d7158805075ec3839da67ac7577188"
+    },
+    {
+      "label": "peer-outbound-slot-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-62.log",
+      "raw_sha256": "7e4eed19fea8e7dcb81557c5b5deadedb8814f284e3e1948fc99ffe107c44779"
+    },
+    {
+      "label": "listener-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-63.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "listener-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-64.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "listener-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-65.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "listener-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-66.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "listener-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-67.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "NYANPASS_LISTENER_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-68.log",
+      "raw_sha256": "fefb7f619a6d1d90976070d90456df6451b2f853dc2b0f35e0ee95f1700d84cb"
+    },
+    {
+      "label": "listener-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/cli-69.log",
+      "raw_sha256": "451bd1a011dce8b1d94da9c265be5b23d5a3bfe6fd7f87f4cf97e07b118de06f"
+    }
+  ]
+}

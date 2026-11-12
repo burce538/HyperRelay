@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "kind": "tunnel",
+      "code": 0,
+      "passed": true,
+      "invocations": 20,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-56-21-483Z-dc930e/tunnel-repeat.json",
+      "raw_sha256": "bcdc35981ed10c8e460332b8f921c1fe9481cd1861f9e4cfe649d1bb61d142d9"
+    },
+    {
+      "kind": "agent",
+      "code": 0,
+      "passed": true,
+      "invocations": 3,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-56-21-483Z-dc930e/agent-repeat.json",
+      "raw_sha256": "5d291f3a08a9a63a1361c9fe3370af174fe77a3cd4abf4ba41c431a6f4a7f7db"
+    }
+  ]
+}

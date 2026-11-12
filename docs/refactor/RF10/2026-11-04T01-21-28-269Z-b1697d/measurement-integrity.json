@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "source_progress": {
+    "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/progress.json",
+    "sha256": "124c13f8fb59e81b3a721686ee8275d2705eda865897f7d482ed6cf7a067fd9b"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet64-r1.json",
+      "sha256": "3501d9fd5eb851f18a45f1bf53503eda66a7a845e7c76ad055e33e17a0bdf6a4",
+      "bytes": 69703
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1200-r1.json",
+      "sha256": "ca4ff638bf514613ff976fa7f33db1931a15dd470537acdb0019f0cc1bee7eab",
+      "bytes": 69631
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1472-r1.json",
+      "sha256": "de0d77843d469e6fbdc894eaf9489672e7d4380fb1244ac20bf22c91627a347a",
+      "bytes": 69518
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet2000-r1.json",
+      "sha256": "19694c4ab264b4f85da3c292718bd5d2e7639df155a29a01add352797571e994",
+      "bytes": 69477
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet60000-r1.json",
+      "sha256": "3054bc164d6bb8f896f19ac16f186dba4c56099d68b55ca6e517dff74110eefa",
+      "bytes": 69499
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet64-r2.json",
+      "sha256": "2ad0e035ab92c5857cef2b46717ec5ca3b8e2785c63d9b3199ed7406cb88cb70",
+      "bytes": 69675
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1200-r2.json",
+      "sha256": "c2035f9896fc1c43770d30fce43102ef320f51a78427732e1f29cde2182cabde",
+      "bytes": 69548
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1472-r2.json",
+      "sha256": "7e62a58674a00d12045d01b8e3d4e11a616d14fc1104b27dd9cfd1248d16d6b4",
+      "bytes": 69481
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet2000-r2.json",
+      "sha256": "7b49e4b42f6cd35b064190b03772c710ffdb281dc9507a96a4db99b9a8228925",
+      "bytes": 69415
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet60000-r2.json",
+      "sha256": "00274151e71227a29f757be1bbbd2dcfe4bc16044b4b66913b77727657fbe838",
+      "bytes": 69456
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet64-r3.json",
+      "sha256": "5b74cdd6f3e90930ab96c3add77bca469f8dc9c3cb5eacd28b0c182faaddb0db",
+      "bytes": 69534
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1200-r3.json",
+      "sha256": "1a99e9d5a3f7de90dc7415c34fe9e5cd3b4bad974b4594a4f863049bbee39257",
+      "bytes": 69575
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet1472-r3.json",
+      "sha256": "7a969490635c6196796e5724dfa87d08752a6785cb92decdbd562d23886a2140",
+      "bytes": 69484
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet2000-r3.json",
+      "sha256": "3639f891fa525a97134e262fd3fa13214f38abc6be809c20db0654a1dce598ee",
+      "bytes": 69422
+    },
+    {
+      "path": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d/direct-packet60000-r3.json",
+      "sha256": "6d99315643402253fa85130a3d41e259c60ca7fbb307cf9636cf9499b478baef",
+      "bytes": 69454
+    }
+  ],
+  "compact_sha256": "d766d536dce5572fae1f5d89c9e8b31d49c86272b7a7601649ffdf25fd1d32ca",
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

@@ -1,0 +1,4 @@
+{
+  "passed": false,
+  "error": "The expression evaluated to a falsy value:\n\n  assert(bound.every(c=>c[2]==='TEXT'&&c[3]===1&&c[4]===\"''\"&&c[5]===0))\n"
+}

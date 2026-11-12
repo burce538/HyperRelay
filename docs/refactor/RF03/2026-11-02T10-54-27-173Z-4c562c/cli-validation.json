@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "binary_sha256": "5cd4e685d574873e9554f8a7f4e5dd7756a263053ca8d6558255a8814eaaa4b3",
+  "invalid_startup_cases": [
+    {
+      "value": "0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T10-54-27-173Z-4c562c/cli-0.log",
+      "raw_sha256": "0a2d6d9ac96d7ce1905291b590637dd66b15c1f4f41fdb864ae3a2821b08f8b0"
+    },
+    {
+      "value": "-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T10-54-27-173Z-4c562c/cli-1.log",
+      "raw_sha256": "0a2d6d9ac96d7ce1905291b590637dd66b15c1f4f41fdb864ae3a2821b08f8b0"
+    },
+    {
+      "value": "invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T10-54-27-173Z-4c562c/cli-2.log",
+      "raw_sha256": "0a2d6d9ac96d7ce1905291b590637dd66b15c1f4f41fdb864ae3a2821b08f8b0"
+    }
+  ]
+}

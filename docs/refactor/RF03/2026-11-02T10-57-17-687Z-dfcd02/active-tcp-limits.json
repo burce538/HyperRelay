@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": "effective startup configuration; live internal counter is not a new admin API field",
+  "rows": [
+    {
+      "role": "ingress",
+      "pid": 209700,
+      "tcp_work_limit": 16384,
+      "source": "default"
+    },
+    {
+      "role": "egress",
+      "pid": 204570,
+      "tcp_work_limit": 16384,
+      "source": "default"
+    },
+    {
+      "role": "target",
+      "pid": 102280,
+      "tcp_work_limit": 16384,
+      "source": "default"
+    }
+  ]
+}

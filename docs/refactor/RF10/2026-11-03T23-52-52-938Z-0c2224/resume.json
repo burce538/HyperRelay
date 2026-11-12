@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "from": "docs/refactor/RF10/2026-11-03T23-48-46-124Z-cce874",
+  "reused_samples": 3,
+  "reason": "Only evidence-name persistence fix; unchanged Go/artifacts, iperf tools/parser/sampler, host boot/PID and NIC; incomplete fourth sample is not reused"
+}

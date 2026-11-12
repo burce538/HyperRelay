@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "purchase_charged_cents": 250,
+  "purchase_term_days": 2,
+  "existing_opt_ins": 1,
+  "existing_balance_and_expiry_unchanged": true,
+  "fixtures_remaining": 0
+}

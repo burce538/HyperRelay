@@ -1,0 +1,2380 @@
+{
+  "spec": {
+    "key": "direct-tcp1",
+    "route": "direct",
+    "kind": "tcp",
+    "parallel": 1,
+    "clientCPU": 1
+  },
+  "rep": 2,
+  "valid": true,
+  "offered_input": {
+    "fixed_rate": false,
+    "valid": null,
+    "reason": "saturation observation; no fixed offered-rate claim"
+  },
+  "stats": {
+    "receiver_mbps": 7657.348501178865,
+    "sender_mbps": 7657.569554106204,
+    "receiver_seconds": 30.001712,
+    "reverse_receiver_mbps": null,
+    "retransmits": 195,
+    "cpu": {
+      "host_total": 33.6025212455413,
+      "host_user": 4.205174694786856,
+      "host_system": 29.39734655075445,
+      "remote_total": 99.89891480375427,
+      "remote_user": 17.263733428398666,
+      "remote_system": 82.6351844054874
+    }
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 7657.348501178865,
+      "sender_mbps": 7657.569554106204,
+      "receiver_seconds": 30.001712,
+      "reverse_receiver_mbps": null,
+      "retransmits": 195,
+      "cpu": {
+        "host_total": 33.6025212455413,
+        "host_user": 4.205174694786856,
+        "host_system": 29.39734655075445,
+        "remote_total": 99.89891480375427,
+        "remote_user": 17.263733428398666,
+        "remote_system": 82.6351844054874
+      }
+    },
+    "source": "client JSON; TCP",
+    "notes": []
+  },
+  "resources": [
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 213249,
+      "sampled_seconds": 38.00014769699192,
+      "cpu_seconds": 0.16,
+      "cpu_core_percent": 0.4210509950535418,
+      "peak_rss_bytes": 36556800
+    },
+    {
+      "role": "target",
+      "available": false
+    },
+    {
+      "role": "client",
+      "available": false
+    },
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 233099,
+      "sampled_seconds": 37.00009122904157,
+      "cpu_seconds": 0.16,
+      "cpu_core_percent": 0.4324313662081329,
+      "peak_rss_bytes": 36630528
+    },
+    {
+      "role": "master",
+      "available": true,
+      "pid": 2500756,
+      "sampled_seconds": 36.00022826716304,
+      "cpu_seconds": 0.4,
+      "cpu_core_percent": 1.1111040658729734,
+      "peak_rss_bytes": 44756992
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.107",
+    "-p",
+    "5201",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "1",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output"
+  ],
+  "folder": "release/bin/refactor/RF10/2026-11-03T23-52-52-938Z-0c2224/direct-tcp1/r2",
+  "raw_sha256": "45d9107a2ee91c31473b8899a9013bcb786283a2363dc2c93c3907379f957585",
+  "node_before": {
+    "ingress": {
+      "plan_version": 1,
+      "plan_phase": "applied",
+      "prepared_version": 87,
+      "diagnostics": {
+        "resources": {
+          "work": {
+            "authorized_udp": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 4096,
+              "denied": 0
+            },
+            "listeners": {
+              "available": true,
+              "used": 5,
+              "peak": 13,
+              "limit": 1024,
+              "denied": 0
+            },
+            "provider_physical": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 1024,
+              "denied": 0
+            },
+            "tcp_work": {
+              "available": true,
+              "used": 0,
+              "peak": 4,
+              "limit": 16384,
+              "denied": 0
+            }
+          },
+          "pending": {
+            "available": true,
+            "used": 0,
+            "peak": 4,
+            "process_limit": 1024,
+            "rule_limit": 128,
+            "peer_limit": 128,
+            "rule_entries": 0,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "rule_denied": 0,
+            "peer_denied": 0
+          },
+          "inbound": {
+            "available": true,
+            "transports": 0,
+            "authorizing": 0,
+            "peak_transports": 0,
+            "peak_authorizing": 0,
+            "transport_limit": 1024,
+            "auth_limit": 1024,
+            "connection_auth_limit": 128,
+            "transport_denied": 0,
+            "auth_denied": 0,
+            "connection_denied": 0
+          },
+          "outbound": {
+            "available": true,
+            "reserved": 4,
+            "peak": 16,
+            "limit": 1024,
+            "peer_limit": 64,
+            "peer_entries": 1,
+            "process_denied": 0,
+            "peer_denied": 0
+          }
+        },
+        "buffers": {
+          "quic_receive_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 120176,
+            "limit": 67108864,
+            "denied": 0
+          },
+          "udp_buffer_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 270784,
+            "limit": 134217728,
+            "denied": 0
+          },
+          "udp_sessions": {
+            "available": true,
+            "used": 0,
+            "peak": 12,
+            "limit": 4096,
+            "denied": 0
+          }
+        },
+        "timings": {
+          "ack_persist": {
+            "count": 5,
+            "total_ns": 21053513,
+            "max_ns": 5953129,
+            "last_ns": 5953129,
+            "active": 0
+          },
+          "checkpoint": {
+            "count": 623,
+            "total_ns": 336978987,
+            "max_ns": 15051491,
+            "last_ns": 40903,
+            "active": 0
+          },
+          "control_auth": {
+            "count": 11,
+            "total_ns": 55004257,
+            "max_ns": 19335890,
+            "last_ns": 13308160,
+            "active": 0
+          },
+          "control_queue": {
+            "count": 105,
+            "total_ns": 9397386,
+            "max_ns": 349825,
+            "last_ns": 101907,
+            "active": 0
+          },
+          "outbound_prepare": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "last_ns": 0,
+            "active": 0
+          },
+          "plan_complete": {
+            "count": 105,
+            "total_ns": 57067014,
+            "max_ns": 2146555,
+            "last_ns": 177013,
+            "active": 0
+          },
+          "reconcile": {
+            "count": 105,
+            "total_ns": 66222366,
+            "max_ns": 2669992,
+            "last_ns": 220016,
+            "active": 0
+          },
+          "rule_build": {
+            "count": 28,
+            "total_ns": 11495526,
+            "max_ns": 616344,
+            "last_ns": 384428,
+            "active": 0
+          },
+          "rule_close": {
+            "count": 24,
+            "total_ns": 20601688,
+            "max_ns": 1753226,
+            "last_ns": 1527210,
+            "active": 0
+          }
+        },
+        "lifecycle": {
+          "available": true,
+          "active": 4,
+          "preparing": 0,
+          "retiring": 0,
+          "build_workers_limit": 8,
+          "close_workers_limit": 8,
+          "unreclaimed_limit": 16,
+          "pool_counts_available": true,
+          "active_pools": 1,
+          "retiring_pools": 0
+        },
+        "control": {
+          "available": true,
+          "received_version": 87,
+          "current_version": 0,
+          "pending_version": 0,
+          "queued": 0
+        },
+        "collection": {
+          "sequence": 624,
+          "available": true,
+          "age_ms": 259,
+          "in_flight": false,
+          "in_flight_ms": 0,
+          "duration_ms": 1,
+          "duration_ns": 1079780,
+          "budget_ms": 200,
+          "interval_ms": 3000,
+          "stale": false,
+          "over_budget": false,
+          "rules_truncated": false,
+          "pools_truncated": false
+        },
+        "native_storage": {
+          "closed_cid": 0,
+          "datagram_queues": 0,
+          "other": 0,
+          "packet_buffers": 62848,
+          "reserved_state": 33554432,
+          "sent_history": 256,
+          "smux_buffers": 0,
+          "smux_state": 0,
+          "sorter_metadata": 1024,
+          "stream_frames": 0
+        },
+        "native_memory": {
+          "charged_bytes": 33618560,
+          "reserved_bytes": 33554432,
+          "peak_charged_bytes": 37173968,
+          "limit_bytes": 536870912,
+          "rejected": 0
+        },
+        "udp_buffer_bytes": 0,
+        "udp_buffer_peak_bytes": 270784,
+        "udp_sessions": 0,
+        "version": 1,
+        "enabled": true,
+        "boot_id": "1390df76f59c5054dd441aeb9d264e68",
+        "sampled_at_ms": 1793750021544,
+        "process": {
+          "goroutines": 39,
+          "heap_bytes": 2203416,
+          "total_alloc_bytes": 74402456,
+          "gc_count": 32,
+          "gc_pause_ns": 14656783,
+          "rss_available": true,
+          "rss_bytes": 36630528,
+          "cpu_available": true,
+          "cpu_seconds": 15.989999999999998
+        },
+        "rules": [
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 0,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "instance": 1,
+            "rule_id": 101,
+            "tcp_connections": 0
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 0,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 2,
+            "rule_id": 102,
+            "tcp_connections": 0,
+            "udp": {
+              "owned_sessions": 0,
+              "session_limit": 1024,
+              "pending_limit": 128,
+              "queue_depth": 128,
+              "buffer_limit_bytes": 33554432,
+              "buffer_denied": 0,
+              "user_buffer": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 67108864,
+                "denied": 0
+              },
+              "sessions": 0,
+              "pending": 0,
+              "queued_packets": 0,
+              "queued_buffer_bytes": 0,
+              "peak_buffer_bytes": 0,
+              "policy_drops": 0,
+              "resource_drops": 0,
+              "queue_drops": 0,
+              "packet_max_wait_ms": 5000,
+              "expired_drops": 0,
+              "return_expired_drops": 0,
+              "forward_wait_max_ns": 0,
+              "return_wait_max_ns": 0,
+              "dial_errors": 0,
+              "read_errors": 0,
+              "write_errors": 0,
+              "received_packets": 0,
+              "received_bytes": 0,
+              "forwarded_packets": 0,
+              "forwarded_bytes": 0,
+              "return_packets": 0,
+              "return_bytes": 0,
+              "sessions_created": 0,
+              "sessions_closed": 0,
+              "closed_idle": 0,
+              "closed_dial": 0,
+              "closed_read": 0,
+              "closed_write": 0,
+              "closed_shutdown": 0,
+              "queue_wait_samples": 0,
+              "queue_wait_ns": 0,
+              "queue_wait_max_ns": 0,
+              "socket": {
+                "available": true,
+                "read_bytes": 33554432,
+                "write_bytes": 33554432,
+                "read_set_failed": false,
+                "write_set_failed": false
+              }
+            }
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 50,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 3,
+            "rule_id": 103,
+            "tcp_connections": 0
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 200,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 4,
+            "rule_id": 104,
+            "tcp_connections": 0
+          }
+        ],
+        "rules_total": 4,
+        "pools": [
+          {
+            "timings": {
+              "logical_open": {
+                "count": 3,
+                "total_ns": 8674724,
+                "max_ns": 3288936,
+                "last_ns": 3043019,
+                "active": 0
+              },
+              "physical_dial": {
+                "count": 4,
+                "total_ns": 8182885,
+                "max_ns": 2414773,
+                "last_ns": 1911836,
+                "active": 0
+              }
+            },
+            "native_memory": {
+              "charged_bytes": 33617536,
+              "reserved_bytes": 33554432,
+              "peak_charged_bytes": 34000160,
+              "limit_bytes": 268435456,
+              "rejected": 0
+            },
+            "udp_mode": "auto",
+            "prewarm": true,
+            "warmup_finished": true,
+            "id": 1,
+            "protocol": "quic",
+            "references": 3,
+            "slots": [
+              {
+                "slot": 0,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 1,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 262183,
+                "write_bytes": 0
+              },
+              {
+                "slot": 1,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 2,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 563964,
+                "write_bytes": 301781
+              },
+              {
+                "slot": 2,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 2,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 631722,
+                "write_bytes": 369539
+              },
+              {
+                "slot": 3,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 1,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 298867,
+                "write_bytes": 298867
+              }
+            ]
+          }
+        ],
+        "pools_total": 1,
+        "quic": {
+          "datagram_sizes": [
+            19,
+            4,
+            3,
+            0
+          ],
+          "fallback_sizes": [
+            0,
+            0,
+            4,
+            75
+          ],
+          "datagram_sent": 26,
+          "datagram_received": 26,
+          "datagram_bytes": 8510,
+          "fallback_sent": 79,
+          "fallback_received": 79,
+          "fallback_bytes": 860277,
+          "fallback_size": 79,
+          "fallback_other": 0,
+          "fallback_errors": 0,
+          "channel_init_failures": 0,
+          "stream_only_channels": 0,
+          "receive_drops": 0,
+          "unknown_channels": 0,
+          "target_write_errors": 0,
+          "receive_buffer_bytes": 0,
+          "receive_peak_bytes": 120176
+        },
+        "traffic": {
+          "storage": {
+            "admission_allowed": true,
+            "reason": "healthy",
+            "available_bytes": 4391456768,
+            "available_inodes": 1203295,
+            "journal_bytes": 75,
+            "checked_at_ms": 1793750019712,
+            "last_durable_ms": 1793750007713,
+            "durability_uncertain": false,
+            "min_free_bytes": 67108864,
+            "resume_free_bytes": 134217728,
+            "journal_limit_bytes": 2097152
+          },
+          "pending_bytes": 0,
+          "backlog_bytes": 0,
+          "pending_sequence": 0,
+          "pending_age_ms": 0,
+          "ack_count": 5,
+          "ack_last_ms": 3294,
+          "checkpoint_errors": 0,
+          "ack_persist_errors": 0,
+          "send_attempts": 5
+        }
+      },
+      "diagnostics_received_at_ms": 1793750021782,
+      "master_traffic": {
+        "available": true,
+        "boot_id": "a4fdb80f119fd1325523230545744235",
+        "sampled_at_ms": 1793750020419,
+        "age_ms": 2332,
+        "sequence": 577,
+        "stale": false,
+        "duration_ms": 1,
+        "duration_ns": 1340232,
+        "budget_ms": 200,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "over_budget": false,
+        "timings": {
+          "plan_compile": {
+            "count": 335,
+            "total_ns": 161042301,
+            "max_ns": 2584558,
+            "last_ns": 781968,
+            "active": 0
+          },
+          "plan_encode": {
+            "count": 329,
+            "total_ns": 29042508,
+            "max_ns": 899067,
+            "last_ns": 41338,
+            "active": 0
+          },
+          "plan_enqueue": {
+            "count": 329,
+            "total_ns": 5149812,
+            "max_ns": 295206,
+            "last_ns": 20824,
+            "active": 0
+          },
+          "plan_lock_wait": {
+            "count": 335,
+            "total_ns": 18704578,
+            "max_ns": 7564246,
+            "last_ns": 455,
+            "active": 0
+          },
+          "plan_snapshot": {
+            "count": 335,
+            "total_ns": 10400587869,
+            "max_ns": 1800329219,
+            "last_ns": 2821521,
+            "active": 0
+          },
+          "traffic_apply": {
+            "count": 346,
+            "total_ns": 7291940428,
+            "max_ns": 1970004889,
+            "last_ns": 1588317,
+            "active": 0
+          },
+          "traffic_receive": {
+            "count": 1,
+            "total_ns": 1190160470,
+            "max_ns": 1190160470,
+            "last_ns": 1190160470,
+            "active": 0
+          }
+        },
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "storage_sample_available": true,
+        "storage_age_ms": 1696634,
+        "storage_stale": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 64,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 135,
+        "db_wait_ns": 16609558790,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      },
+      "tunnel_public_key": "Tj6nn/DkhINxD5Z36AhOFyF9+dwXPQJI0M6savEn1hQ",
+      "security_version": 1,
+      "tunnel_status": {
+        "pending_grants": 0,
+        "grant_count": 0,
+        "active_targets": 0,
+        "ready": false,
+        "fingerprint": "",
+        "lease_until": 0
+      },
+      "traffic_version": 2,
+      "policy_version": 1,
+      "outbound_version": 1,
+      "outbound_generation": 0,
+      "pending": false,
+      "desired_version": 87,
+      "applied_version": 87,
+      "reported_version": 87,
+      "results": [
+        {
+          "rule_id": 101,
+          "state": "running",
+          "active_port": 19001
+        },
+        {
+          "rule_id": 102,
+          "state": "running",
+          "active_port": 19002
+        },
+        {
+          "rule_id": 103,
+          "state": "running",
+          "active_port": 19003
+        },
+        {
+          "rule_id": 104,
+          "state": "running",
+          "active_port": 19004
+        }
+      ]
+    },
+    "egress": {
+      "plan_version": 1,
+      "plan_phase": "applied",
+      "prepared_version": 328,
+      "diagnostics": {
+        "resources": {
+          "work": {
+            "authorized_udp": {
+              "available": true,
+              "used": 0,
+              "peak": 12,
+              "limit": 4096,
+              "denied": 0
+            },
+            "listeners": {
+              "available": true,
+              "used": 0,
+              "peak": 1,
+              "limit": 1024,
+              "denied": 0
+            },
+            "provider_physical": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 1024,
+              "denied": 0
+            },
+            "tcp_work": {
+              "available": true,
+              "used": 0,
+              "peak": 4,
+              "limit": 16384,
+              "denied": 0
+            }
+          },
+          "pending": {
+            "available": true,
+            "used": 0,
+            "peak": 2,
+            "process_limit": 1024,
+            "rule_limit": 128,
+            "peer_limit": 128,
+            "rule_entries": 0,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "rule_denied": 0,
+            "peer_denied": 0
+          },
+          "inbound": {
+            "available": true,
+            "transports": 4,
+            "authorizing": 0,
+            "peak_transports": 16,
+            "peak_authorizing": 3,
+            "transport_limit": 1024,
+            "auth_limit": 1024,
+            "connection_auth_limit": 128,
+            "transport_denied": 0,
+            "auth_denied": 0,
+            "connection_denied": 0
+          },
+          "outbound": {
+            "available": true,
+            "reserved": 0,
+            "peak": 4,
+            "limit": 1024,
+            "peer_limit": 64,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "peer_denied": 0
+          }
+        },
+        "buffers": {
+          "quic_receive_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 67108864,
+            "denied": 0
+          },
+          "udp_buffer_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 134217728,
+            "denied": 0
+          },
+          "udp_sessions": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 4096,
+            "denied": 0
+          }
+        },
+        "timings": {
+          "ack_persist": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "last_ns": 0,
+            "active": 0
+          },
+          "checkpoint": {
+            "count": 624,
+            "total_ns": 454458390,
+            "max_ns": 17156359,
+            "last_ns": 45104,
+            "active": 0
+          },
+          "control_auth": {
+            "count": 11,
+            "total_ns": 64565434,
+            "max_ns": 21418671,
+            "last_ns": 21418671,
+            "active": 0
+          },
+          "control_queue": {
+            "count": 113,
+            "total_ns": 9036865,
+            "max_ns": 169812,
+            "last_ns": 37103,
+            "active": 0
+          },
+          "outbound_prepare": {
+            "count": 116,
+            "total_ns": 1483208,
+            "max_ns": 63404,
+            "last_ns": 6800,
+            "active": 0
+          },
+          "plan_complete": {
+            "count": 113,
+            "total_ns": 19943860,
+            "max_ns": 2240365,
+            "last_ns": 59704,
+            "active": 0
+          },
+          "reconcile": {
+            "count": 113,
+            "total_ns": 27267794,
+            "max_ns": 2426278,
+            "last_ns": 105707,
+            "active": 0
+          },
+          "rule_build": {
+            "count": 2,
+            "total_ns": 794559,
+            "max_ns": 404430,
+            "last_ns": 404430,
+            "active": 0
+          },
+          "rule_close": {
+            "count": 2,
+            "total_ns": 3304242,
+            "max_ns": 1753729,
+            "last_ns": 1753729,
+            "active": 0
+          }
+        },
+        "lifecycle": {
+          "available": true,
+          "active": 0,
+          "preparing": 0,
+          "retiring": 0,
+          "build_workers_limit": 8,
+          "close_workers_limit": 8,
+          "unreclaimed_limit": 16,
+          "pool_counts_available": true,
+          "active_pools": 0,
+          "retiring_pools": 0
+        },
+        "control": {
+          "available": true,
+          "received_version": 328,
+          "current_version": 0,
+          "pending_version": 0,
+          "queued": 0
+        },
+        "collection": {
+          "sequence": 625,
+          "available": true,
+          "age_ms": 1347,
+          "in_flight": false,
+          "in_flight_ms": 0,
+          "duration_ms": 2,
+          "duration_ns": 2391873,
+          "budget_ms": 200,
+          "interval_ms": 3000,
+          "stale": false,
+          "over_budget": false,
+          "rules_truncated": false,
+          "pools_truncated": false
+        },
+        "native_storage": {
+          "closed_cid": 0,
+          "datagram_queues": 0,
+          "other": 0,
+          "packet_buffers": 15712,
+          "reserved_state": 33554432,
+          "sent_history": 768,
+          "smux_buffers": 0,
+          "smux_state": 0,
+          "sorter_metadata": 0,
+          "stream_frames": 0
+        },
+        "native_memory": {
+          "charged_bytes": 33570912,
+          "reserved_bytes": 33554432,
+          "peak_charged_bytes": 37182260,
+          "limit_bytes": 536870912,
+          "rejected": 0
+        },
+        "udp_buffer_bytes": 0,
+        "udp_buffer_peak_bytes": 0,
+        "udp_sessions": 0,
+        "version": 1,
+        "enabled": true,
+        "boot_id": "ce1cf05c977da42c74a7562052f1c05e",
+        "sampled_at_ms": 1793750020457,
+        "process": {
+          "goroutines": 40,
+          "heap_bytes": 3404320,
+          "total_alloc_bytes": 62391656,
+          "gc_count": 25,
+          "gc_pause_ns": 9330687,
+          "rss_available": true,
+          "rss_bytes": 36556800,
+          "cpu_available": true,
+          "cpu_seconds": 15.649999999999999
+        },
+        "rules": null,
+        "rules_total": 0,
+        "pools": null,
+        "pools_total": 0,
+        "quic": {
+          "datagram_sizes": [
+            19,
+            4,
+            3,
+            0
+          ],
+          "fallback_sizes": [
+            0,
+            0,
+            4,
+            75
+          ],
+          "datagram_sent": 26,
+          "datagram_received": 26,
+          "datagram_bytes": 8510,
+          "fallback_sent": 79,
+          "fallback_received": 79,
+          "fallback_bytes": 860277,
+          "fallback_size": 79,
+          "fallback_other": 0,
+          "fallback_errors": 0,
+          "channel_init_failures": 0,
+          "stream_only_channels": 0,
+          "receive_drops": 0,
+          "unknown_channels": 0,
+          "target_write_errors": 0,
+          "receive_buffer_bytes": 0,
+          "receive_peak_bytes": 0
+        },
+        "traffic": {
+          "storage": {
+            "admission_allowed": true,
+            "reason": "healthy",
+            "available_bytes": 13555978240,
+            "available_inodes": 1204071,
+            "journal_bytes": 71,
+            "checked_at_ms": 1793750018658,
+            "last_durable_ms": 1793749991660,
+            "durability_uncertain": false,
+            "min_free_bytes": 67108864,
+            "resume_free_bytes": 134217728,
+            "journal_limit_bytes": 2097152
+          },
+          "pending_bytes": 0,
+          "backlog_bytes": 0,
+          "pending_sequence": 0,
+          "pending_age_ms": 0,
+          "ack_count": 0,
+          "ack_last_ms": 0,
+          "checkpoint_errors": 0,
+          "ack_persist_errors": 0,
+          "send_attempts": 0
+        }
+      },
+      "diagnostics_received_at_ms": 1793750021790,
+      "master_traffic": {
+        "available": true,
+        "boot_id": "a4fdb80f119fd1325523230545744235",
+        "sampled_at_ms": 1793750020419,
+        "age_ms": 2334,
+        "sequence": 577,
+        "stale": false,
+        "duration_ms": 1,
+        "duration_ns": 1340232,
+        "budget_ms": 200,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "over_budget": false,
+        "timings": {
+          "plan_compile": {
+            "count": 335,
+            "total_ns": 161042301,
+            "max_ns": 2584558,
+            "last_ns": 781968,
+            "active": 0
+          },
+          "plan_encode": {
+            "count": 329,
+            "total_ns": 29042508,
+            "max_ns": 899067,
+            "last_ns": 41338,
+            "active": 0
+          },
+          "plan_enqueue": {
+            "count": 329,
+            "total_ns": 5149812,
+            "max_ns": 295206,
+            "last_ns": 20824,
+            "active": 0
+          },
+          "plan_lock_wait": {
+            "count": 335,
+            "total_ns": 18704578,
+            "max_ns": 7564246,
+            "last_ns": 455,
+            "active": 0
+          },
+          "plan_snapshot": {
+            "count": 335,
+            "total_ns": 10400587869,
+            "max_ns": 1800329219,
+            "last_ns": 2821521,
+            "active": 0
+          },
+          "traffic_apply": {
+            "count": 346,
+            "total_ns": 7291940428,
+            "max_ns": 1970004889,
+            "last_ns": 1588317,
+            "active": 0
+          },
+          "traffic_receive": {
+            "count": 1,
+            "total_ns": 1190160470,
+            "max_ns": 1190160470,
+            "last_ns": 1190160470,
+            "active": 0
+          }
+        },
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "storage_sample_available": true,
+        "storage_age_ms": 1696634,
+        "storage_stale": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 64,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 135,
+        "db_wait_ns": 16609558790,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      },
+      "tunnel_public_key": "MyYtS6+mrFD5pFd+ncQPnXZQNvgBmWSfyxScE9agyhA",
+      "security_version": 1,
+      "tunnel_status": {
+        "pending_grants": 0,
+        "grant_count": 3,
+        "active_targets": 0,
+        "ready": true,
+        "fingerprint": "ec519f3f4d00ff0f0c3ad627afc07cf0c900343b79945ddc703951e287e7de9b",
+        "lease_until": 1793750105
+      },
+      "traffic_version": 2,
+      "policy_version": 1,
+      "outbound_version": 1,
+      "outbound_generation": 1,
+      "pending": false,
+      "desired_version": 328,
+      "applied_version": 328,
+      "reported_version": 328,
+      "results": null
+    }
+  },
+  "node_after": {
+    "ingress": {
+      "plan_version": 1,
+      "plan_phase": "applied",
+      "prepared_version": 87,
+      "diagnostics": {
+        "resources": {
+          "work": {
+            "authorized_udp": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 4096,
+              "denied": 0
+            },
+            "listeners": {
+              "available": true,
+              "used": 5,
+              "peak": 13,
+              "limit": 1024,
+              "denied": 0
+            },
+            "provider_physical": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 1024,
+              "denied": 0
+            },
+            "tcp_work": {
+              "available": true,
+              "used": 0,
+              "peak": 4,
+              "limit": 16384,
+              "denied": 0
+            }
+          },
+          "pending": {
+            "available": true,
+            "used": 0,
+            "peak": 4,
+            "process_limit": 1024,
+            "rule_limit": 128,
+            "peer_limit": 128,
+            "rule_entries": 0,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "rule_denied": 0,
+            "peer_denied": 0
+          },
+          "inbound": {
+            "available": true,
+            "transports": 0,
+            "authorizing": 0,
+            "peak_transports": 0,
+            "peak_authorizing": 0,
+            "transport_limit": 1024,
+            "auth_limit": 1024,
+            "connection_auth_limit": 128,
+            "transport_denied": 0,
+            "auth_denied": 0,
+            "connection_denied": 0
+          },
+          "outbound": {
+            "available": true,
+            "reserved": 4,
+            "peak": 16,
+            "limit": 1024,
+            "peer_limit": 64,
+            "peer_entries": 1,
+            "process_denied": 0,
+            "peer_denied": 0
+          }
+        },
+        "buffers": {
+          "quic_receive_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 120176,
+            "limit": 67108864,
+            "denied": 0
+          },
+          "udp_buffer_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 270784,
+            "limit": 134217728,
+            "denied": 0
+          },
+          "udp_sessions": {
+            "available": true,
+            "used": 0,
+            "peak": 12,
+            "limit": 4096,
+            "denied": 0
+          }
+        },
+        "timings": {
+          "ack_persist": {
+            "count": 5,
+            "total_ns": 21053513,
+            "max_ns": 5953129,
+            "last_ns": 5953129,
+            "active": 0
+          },
+          "checkpoint": {
+            "count": 638,
+            "total_ns": 340267027,
+            "max_ns": 15051491,
+            "last_ns": 148011,
+            "active": 0
+          },
+          "control_auth": {
+            "count": 11,
+            "total_ns": 55004257,
+            "max_ns": 19335890,
+            "last_ns": 13308160,
+            "active": 0
+          },
+          "control_queue": {
+            "count": 105,
+            "total_ns": 9397386,
+            "max_ns": 349825,
+            "last_ns": 101907,
+            "active": 0
+          },
+          "outbound_prepare": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "last_ns": 0,
+            "active": 0
+          },
+          "plan_complete": {
+            "count": 105,
+            "total_ns": 57067014,
+            "max_ns": 2146555,
+            "last_ns": 177013,
+            "active": 0
+          },
+          "reconcile": {
+            "count": 105,
+            "total_ns": 66222366,
+            "max_ns": 2669992,
+            "last_ns": 220016,
+            "active": 0
+          },
+          "rule_build": {
+            "count": 28,
+            "total_ns": 11495526,
+            "max_ns": 616344,
+            "last_ns": 384428,
+            "active": 0
+          },
+          "rule_close": {
+            "count": 24,
+            "total_ns": 20601688,
+            "max_ns": 1753226,
+            "last_ns": 1527210,
+            "active": 0
+          }
+        },
+        "lifecycle": {
+          "available": true,
+          "active": 4,
+          "preparing": 0,
+          "retiring": 0,
+          "build_workers_limit": 8,
+          "close_workers_limit": 8,
+          "unreclaimed_limit": 16,
+          "pool_counts_available": true,
+          "active_pools": 1,
+          "retiring_pools": 0
+        },
+        "control": {
+          "available": true,
+          "received_version": 87,
+          "current_version": 0,
+          "pending_version": 0,
+          "queued": 0
+        },
+        "collection": {
+          "sequence": 639,
+          "available": true,
+          "age_ms": 234,
+          "in_flight": false,
+          "in_flight_ms": 0,
+          "duration_ms": 2,
+          "duration_ns": 2175861,
+          "budget_ms": 200,
+          "interval_ms": 3000,
+          "stale": false,
+          "over_budget": false,
+          "rules_truncated": false,
+          "pools_truncated": false
+        },
+        "native_storage": {
+          "closed_cid": 0,
+          "datagram_queues": 0,
+          "other": 0,
+          "packet_buffers": 62848,
+          "reserved_state": 33554432,
+          "sent_history": 768,
+          "smux_buffers": 0,
+          "smux_state": 0,
+          "sorter_metadata": 1024,
+          "stream_frames": 0
+        },
+        "native_memory": {
+          "charged_bytes": 33619072,
+          "reserved_bytes": 33554432,
+          "peak_charged_bytes": 37173968,
+          "limit_bytes": 536870912,
+          "rejected": 0
+        },
+        "udp_buffer_bytes": 0,
+        "udp_buffer_peak_bytes": 270784,
+        "udp_sessions": 0,
+        "version": 1,
+        "enabled": true,
+        "boot_id": "1390df76f59c5054dd441aeb9d264e68",
+        "sampled_at_ms": 1793750066568,
+        "process": {
+          "goroutines": 39,
+          "heap_bytes": 3341096,
+          "total_alloc_bytes": 75540136,
+          "gc_count": 32,
+          "gc_pause_ns": 14656783,
+          "rss_available": true,
+          "rss_bytes": 36630528,
+          "cpu_available": true,
+          "cpu_seconds": 16.200000000000003
+        },
+        "rules": [
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 0,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "instance": 1,
+            "rule_id": 101,
+            "tcp_connections": 0
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 0,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 2,
+            "rule_id": 102,
+            "tcp_connections": 0,
+            "udp": {
+              "owned_sessions": 0,
+              "session_limit": 1024,
+              "pending_limit": 128,
+              "queue_depth": 128,
+              "buffer_limit_bytes": 33554432,
+              "buffer_denied": 0,
+              "user_buffer": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 67108864,
+                "denied": 0
+              },
+              "sessions": 0,
+              "pending": 0,
+              "queued_packets": 0,
+              "queued_buffer_bytes": 0,
+              "peak_buffer_bytes": 0,
+              "policy_drops": 0,
+              "resource_drops": 0,
+              "queue_drops": 0,
+              "packet_max_wait_ms": 5000,
+              "expired_drops": 0,
+              "return_expired_drops": 0,
+              "forward_wait_max_ns": 0,
+              "return_wait_max_ns": 0,
+              "dial_errors": 0,
+              "read_errors": 0,
+              "write_errors": 0,
+              "received_packets": 0,
+              "received_bytes": 0,
+              "forwarded_packets": 0,
+              "forwarded_bytes": 0,
+              "return_packets": 0,
+              "return_bytes": 0,
+              "sessions_created": 0,
+              "sessions_closed": 0,
+              "closed_idle": 0,
+              "closed_dial": 0,
+              "closed_read": 0,
+              "closed_write": 0,
+              "closed_shutdown": 0,
+              "queue_wait_samples": 0,
+              "queue_wait_ns": 0,
+              "queue_wait_max_ns": 0,
+              "socket": {
+                "available": true,
+                "read_bytes": 33554432,
+                "write_bytes": 33554432,
+                "read_set_failed": false,
+                "write_set_failed": false
+              }
+            }
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 50,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 3,
+            "rule_id": 103,
+            "tcp_connections": 0
+          },
+          {
+            "policy": {
+              "connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_connections": {
+                "available": true,
+                "used": 0,
+                "peak": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "user_ips": {
+                "available": true,
+                "tracked": false,
+                "used": 0,
+                "limit": 0,
+                "denied": 0
+              },
+              "guard_denied": 0,
+              "parent_denied": 0,
+              "connection_limit": 0,
+              "ip_limit": 0,
+              "speed_limit_bytes_per_second": 200,
+              "user_connection_limit": 0,
+              "user_ip_limit": 0,
+              "user_speed_limit_bytes_per_second": 0
+            },
+            "state": "running",
+            "pool_id": 1,
+            "instance": 4,
+            "rule_id": 104,
+            "tcp_connections": 0
+          }
+        ],
+        "rules_total": 4,
+        "pools": [
+          {
+            "timings": {
+              "logical_open": {
+                "count": 3,
+                "total_ns": 8674724,
+                "max_ns": 3288936,
+                "last_ns": 3043019,
+                "active": 0
+              },
+              "physical_dial": {
+                "count": 4,
+                "total_ns": 8182885,
+                "max_ns": 2414773,
+                "last_ns": 1911836,
+                "active": 0
+              }
+            },
+            "native_memory": {
+              "charged_bytes": 33618048,
+              "reserved_bytes": 33554432,
+              "peak_charged_bytes": 34000160,
+              "limit_bytes": 268435456,
+              "rejected": 0
+            },
+            "udp_mode": "auto",
+            "prewarm": true,
+            "warmup_finished": true,
+            "id": 1,
+            "protocol": "quic",
+            "references": 3,
+            "slots": [
+              {
+                "slot": 0,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 1,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 262183,
+                "write_bytes": 0
+              },
+              {
+                "slot": 1,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 2,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 563964,
+                "write_bytes": 301781
+              },
+              {
+                "slot": 2,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 2,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 631722,
+                "write_bytes": 369539
+              },
+              {
+                "slot": 3,
+                "state": "connected",
+                "connected": true,
+                "dials": 1,
+                "dial_errors": 0,
+                "opens": 1,
+                "open_errors": 0,
+                "timeouts": 0,
+                "read_bytes": 298867,
+                "write_bytes": 298867
+              }
+            ]
+          }
+        ],
+        "pools_total": 1,
+        "quic": {
+          "datagram_sizes": [
+            19,
+            4,
+            3,
+            0
+          ],
+          "fallback_sizes": [
+            0,
+            0,
+            4,
+            75
+          ],
+          "datagram_sent": 26,
+          "datagram_received": 26,
+          "datagram_bytes": 8510,
+          "fallback_sent": 79,
+          "fallback_received": 79,
+          "fallback_bytes": 860277,
+          "fallback_size": 79,
+          "fallback_other": 0,
+          "fallback_errors": 0,
+          "channel_init_failures": 0,
+          "stream_only_channels": 0,
+          "receive_drops": 0,
+          "unknown_channels": 0,
+          "target_write_errors": 0,
+          "receive_buffer_bytes": 0,
+          "receive_peak_bytes": 120176
+        },
+        "traffic": {
+          "storage": {
+            "admission_allowed": true,
+            "reason": "healthy",
+            "available_bytes": 4391297024,
+            "available_inodes": 1203294,
+            "journal_bytes": 75,
+            "checked_at_ms": 1793750064711,
+            "last_durable_ms": 1793750040714,
+            "durability_uncertain": false,
+            "min_free_bytes": 67108864,
+            "resume_free_bytes": 134217728,
+            "journal_limit_bytes": 2097152
+          },
+          "pending_bytes": 0,
+          "backlog_bytes": 0,
+          "pending_sequence": 0,
+          "pending_age_ms": 0,
+          "ack_count": 5,
+          "ack_last_ms": 3294,
+          "checkpoint_errors": 0,
+          "ack_persist_errors": 0,
+          "send_attempts": 5
+        }
+      },
+      "diagnostics_received_at_ms": 1793750066780,
+      "master_traffic": {
+        "available": true,
+        "boot_id": "a4fdb80f119fd1325523230545744235",
+        "sampled_at_ms": 1793750065450,
+        "age_ms": 1577,
+        "sequence": 592,
+        "stale": false,
+        "duration_ms": 1,
+        "duration_ns": 1685948,
+        "budget_ms": 200,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "over_budget": false,
+        "timings": {
+          "plan_compile": {
+            "count": 341,
+            "total_ns": 164731988,
+            "max_ns": 2584558,
+            "last_ns": 378217,
+            "active": 0
+          },
+          "plan_encode": {
+            "count": 335,
+            "total_ns": 29370463,
+            "max_ns": 899067,
+            "last_ns": 41324,
+            "active": 0
+          },
+          "plan_enqueue": {
+            "count": 335,
+            "total_ns": 5207022,
+            "max_ns": 295206,
+            "last_ns": 2849,
+            "active": 0
+          },
+          "plan_lock_wait": {
+            "count": 341,
+            "total_ns": 18708707,
+            "max_ns": 7564246,
+            "last_ns": 849,
+            "active": 0
+          },
+          "plan_snapshot": {
+            "count": 341,
+            "total_ns": 10432005022,
+            "max_ns": 1800329219,
+            "last_ns": 3058803,
+            "active": 0
+          },
+          "traffic_apply": {
+            "count": 355,
+            "total_ns": 7305177179,
+            "max_ns": 1970004889,
+            "last_ns": 1109625,
+            "active": 0
+          },
+          "traffic_receive": {
+            "count": 1,
+            "total_ns": 1190160470,
+            "max_ns": 1190160470,
+            "last_ns": 1190160470,
+            "active": 0
+          }
+        },
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "storage_sample_available": true,
+        "storage_age_ms": 1741665,
+        "storage_stale": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 64,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 135,
+        "db_wait_ns": 16609558790,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      },
+      "tunnel_public_key": "Tj6nn/DkhINxD5Z36AhOFyF9+dwXPQJI0M6savEn1hQ",
+      "security_version": 1,
+      "tunnel_status": {
+        "pending_grants": 0,
+        "grant_count": 0,
+        "active_targets": 0,
+        "ready": false,
+        "fingerprint": "",
+        "lease_until": 0
+      },
+      "traffic_version": 2,
+      "policy_version": 1,
+      "outbound_version": 1,
+      "outbound_generation": 0,
+      "pending": false,
+      "desired_version": 87,
+      "applied_version": 87,
+      "reported_version": 87,
+      "results": [
+        {
+          "rule_id": 101,
+          "state": "running",
+          "active_port": 19001
+        },
+        {
+          "rule_id": 102,
+          "state": "running",
+          "active_port": 19002
+        },
+        {
+          "rule_id": 103,
+          "state": "running",
+          "active_port": 19003
+        },
+        {
+          "rule_id": 104,
+          "state": "running",
+          "active_port": 19004
+        }
+      ]
+    },
+    "egress": {
+      "plan_version": 1,
+      "plan_phase": "applied",
+      "prepared_version": 333,
+      "diagnostics": {
+        "resources": {
+          "work": {
+            "authorized_udp": {
+              "available": true,
+              "used": 0,
+              "peak": 12,
+              "limit": 4096,
+              "denied": 0
+            },
+            "listeners": {
+              "available": true,
+              "used": 0,
+              "peak": 1,
+              "limit": 1024,
+              "denied": 0
+            },
+            "provider_physical": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 1024,
+              "denied": 0
+            },
+            "tcp_work": {
+              "available": true,
+              "used": 0,
+              "peak": 4,
+              "limit": 16384,
+              "denied": 0
+            }
+          },
+          "pending": {
+            "available": true,
+            "used": 0,
+            "peak": 2,
+            "process_limit": 1024,
+            "rule_limit": 128,
+            "peer_limit": 128,
+            "rule_entries": 0,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "rule_denied": 0,
+            "peer_denied": 0
+          },
+          "inbound": {
+            "available": true,
+            "transports": 4,
+            "authorizing": 0,
+            "peak_transports": 16,
+            "peak_authorizing": 3,
+            "transport_limit": 1024,
+            "auth_limit": 1024,
+            "connection_auth_limit": 128,
+            "transport_denied": 0,
+            "auth_denied": 0,
+            "connection_denied": 0
+          },
+          "outbound": {
+            "available": true,
+            "reserved": 0,
+            "peak": 4,
+            "limit": 1024,
+            "peer_limit": 64,
+            "peer_entries": 0,
+            "process_denied": 0,
+            "peer_denied": 0
+          }
+        },
+        "buffers": {
+          "quic_receive_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 67108864,
+            "denied": 0
+          },
+          "udp_buffer_bytes": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 134217728,
+            "denied": 0
+          },
+          "udp_sessions": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 4096,
+            "denied": 0
+          }
+        },
+        "timings": {
+          "ack_persist": {
+            "count": 0,
+            "total_ns": 0,
+            "max_ns": 0,
+            "last_ns": 0,
+            "active": 0
+          },
+          "checkpoint": {
+            "count": 639,
+            "total_ns": 472982232,
+            "max_ns": 17156359,
+            "last_ns": 43703,
+            "active": 0
+          },
+          "control_auth": {
+            "count": 11,
+            "total_ns": 64565434,
+            "max_ns": 21418671,
+            "last_ns": 21418671,
+            "active": 0
+          },
+          "control_queue": {
+            "count": 114,
+            "total_ns": 9068267,
+            "max_ns": 169812,
+            "last_ns": 31402,
+            "active": 0
+          },
+          "outbound_prepare": {
+            "count": 117,
+            "total_ns": 1489208,
+            "max_ns": 63404,
+            "last_ns": 6000,
+            "active": 0
+          },
+          "plan_complete": {
+            "count": 114,
+            "total_ns": 20007765,
+            "max_ns": 2240365,
+            "last_ns": 63905,
+            "active": 0
+          },
+          "reconcile": {
+            "count": 114,
+            "total_ns": 27360001,
+            "max_ns": 2426278,
+            "last_ns": 92207,
+            "active": 0
+          },
+          "rule_build": {
+            "count": 2,
+            "total_ns": 794559,
+            "max_ns": 404430,
+            "last_ns": 404430,
+            "active": 0
+          },
+          "rule_close": {
+            "count": 2,
+            "total_ns": 3304242,
+            "max_ns": 1753729,
+            "last_ns": 1753729,
+            "active": 0
+          }
+        },
+        "lifecycle": {
+          "available": true,
+          "active": 0,
+          "preparing": 0,
+          "retiring": 0,
+          "build_workers_limit": 8,
+          "close_workers_limit": 8,
+          "unreclaimed_limit": 16,
+          "pool_counts_available": true,
+          "active_pools": 0,
+          "retiring_pools": 0
+        },
+        "control": {
+          "available": true,
+          "received_version": 333,
+          "current_version": 0,
+          "pending_version": 0,
+          "queued": 0
+        },
+        "collection": {
+          "sequence": 640,
+          "available": true,
+          "age_ms": 1320,
+          "in_flight": false,
+          "in_flight_ms": 0,
+          "duration_ms": 1,
+          "duration_ns": 1041576,
+          "budget_ms": 200,
+          "interval_ms": 3000,
+          "stale": false,
+          "over_budget": false,
+          "rules_truncated": false,
+          "pools_truncated": false
+        },
+        "native_storage": {
+          "closed_cid": 0,
+          "datagram_queues": 0,
+          "other": 0,
+          "packet_buffers": 15712,
+          "reserved_state": 33554432,
+          "sent_history": 768,
+          "smux_buffers": 0,
+          "smux_state": 0,
+          "sorter_metadata": 0,
+          "stream_frames": 0
+        },
+        "native_memory": {
+          "charged_bytes": 33570912,
+          "reserved_bytes": 33554432,
+          "peak_charged_bytes": 37182260,
+          "limit_bytes": 536870912,
+          "rejected": 0
+        },
+        "udp_buffer_bytes": 0,
+        "udp_buffer_peak_bytes": 0,
+        "udp_sessions": 0,
+        "version": 1,
+        "enabled": true,
+        "boot_id": "ce1cf05c977da42c74a7562052f1c05e",
+        "sampled_at_ms": 1793750065483,
+        "process": {
+          "goroutines": 40,
+          "heap_bytes": 2241680,
+          "total_alloc_bytes": 63336728,
+          "gc_count": 26,
+          "gc_pause_ns": 9461597,
+          "rss_available": true,
+          "rss_bytes": 36556800,
+          "cpu_available": true,
+          "cpu_seconds": 15.850000000000001
+        },
+        "rules": null,
+        "rules_total": 0,
+        "pools": null,
+        "pools_total": 0,
+        "quic": {
+          "datagram_sizes": [
+            19,
+            4,
+            3,
+            0
+          ],
+          "fallback_sizes": [
+            0,
+            0,
+            4,
+            75
+          ],
+          "datagram_sent": 26,
+          "datagram_received": 26,
+          "datagram_bytes": 8510,
+          "fallback_sent": 79,
+          "fallback_received": 79,
+          "fallback_bytes": 860277,
+          "fallback_size": 79,
+          "fallback_other": 0,
+          "fallback_errors": 0,
+          "channel_init_failures": 0,
+          "stream_only_channels": 0,
+          "receive_drops": 0,
+          "unknown_channels": 0,
+          "target_write_errors": 0,
+          "receive_buffer_bytes": 0,
+          "receive_peak_bytes": 0
+        },
+        "traffic": {
+          "storage": {
+            "admission_allowed": true,
+            "reason": "healthy",
+            "available_bytes": 13555834880,
+            "available_inodes": 1204070,
+            "journal_bytes": 71,
+            "checked_at_ms": 1793750063658,
+            "last_durable_ms": 1793750057673,
+            "durability_uncertain": false,
+            "min_free_bytes": 67108864,
+            "resume_free_bytes": 134217728,
+            "journal_limit_bytes": 2097152
+          },
+          "pending_bytes": 0,
+          "backlog_bytes": 0,
+          "pending_sequence": 0,
+          "pending_age_ms": 0,
+          "ack_count": 0,
+          "ack_last_ms": 0,
+          "checkpoint_errors": 0,
+          "ack_persist_errors": 0,
+          "send_attempts": 0
+        }
+      },
+      "diagnostics_received_at_ms": 1793750066790,
+      "master_traffic": {
+        "available": true,
+        "boot_id": "a4fdb80f119fd1325523230545744235",
+        "sampled_at_ms": 1793750065450,
+        "age_ms": 1583,
+        "sequence": 592,
+        "stale": false,
+        "duration_ms": 1,
+        "duration_ns": 1685948,
+        "budget_ms": 200,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "over_budget": false,
+        "timings": {
+          "plan_compile": {
+            "count": 341,
+            "total_ns": 164731988,
+            "max_ns": 2584558,
+            "last_ns": 378217,
+            "active": 0
+          },
+          "plan_encode": {
+            "count": 335,
+            "total_ns": 29370463,
+            "max_ns": 899067,
+            "last_ns": 41324,
+            "active": 0
+          },
+          "plan_enqueue": {
+            "count": 335,
+            "total_ns": 5207022,
+            "max_ns": 295206,
+            "last_ns": 2849,
+            "active": 0
+          },
+          "plan_lock_wait": {
+            "count": 341,
+            "total_ns": 18708707,
+            "max_ns": 7564246,
+            "last_ns": 849,
+            "active": 0
+          },
+          "plan_snapshot": {
+            "count": 341,
+            "total_ns": 10432005022,
+            "max_ns": 1800329219,
+            "last_ns": 3058803,
+            "active": 0
+          },
+          "traffic_apply": {
+            "count": 355,
+            "total_ns": 7305177179,
+            "max_ns": 1970004889,
+            "last_ns": 1109625,
+            "active": 0
+          },
+          "traffic_receive": {
+            "count": 1,
+            "total_ns": 1190160470,
+            "max_ns": 1190160470,
+            "last_ns": 1190160470,
+            "active": 0
+          }
+        },
+        "receipt_semantics": "durable_receive",
+        "local_storage_known": true,
+        "storage_admission_allowed": true,
+        "storage_sample_available": true,
+        "storage_age_ms": 1741665,
+        "storage_stale": true,
+        "streams": 3,
+        "stream_limit": 65536,
+        "retained_receipts": 64,
+        "receipt_limit": 4096,
+        "pending_limit": 4096,
+        "db_driver": "sqlite",
+        "db_max_open": 1,
+        "db_in_use": 0,
+        "db_wait_count": 135,
+        "db_wait_ns": 16609558790,
+        "receive_errors": 0,
+        "applied_batches": 1,
+        "apply_errors": 0,
+        "pending_batches": 0,
+        "pending_oldest_ms": 0,
+        "query_ok": true
+      },
+      "tunnel_public_key": "MyYtS6+mrFD5pFd+ncQPnXZQNvgBmWSfyxScE9agyhA",
+      "security_version": 1,
+      "tunnel_status": {
+        "pending_grants": 0,
+        "grant_count": 3,
+        "active_targets": 0,
+        "ready": true,
+        "fingerprint": "ec519f3f4d00ff0f0c3ad627afc07cf0c900343b79945ddc703951e287e7de9b",
+        "lease_until": 1793750138
+      },
+      "traffic_version": 2,
+      "policy_version": 1,
+      "outbound_version": 1,
+      "outbound_generation": 1,
+      "pending": false,
+      "desired_version": 333,
+      "applied_version": 333,
+      "reported_version": 333,
+      "results": null
+    }
+  }
+}

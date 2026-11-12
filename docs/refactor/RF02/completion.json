@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "task": "RF02",
+  "whole_task_complete": true,
+  "substep": "RF02c",
+  "completed_at": "2026-11-02T07:06:15.548Z",
+  "node_sha256": "eda2bd8430913692a60089120569562dbe5c7dd7bc8e5468e1591607c5c352a8",
+  "master_sha256": "1bd30171b27e750c45210f21563f1ec927231ab193650f61e9aa5e1f2674c789",
+  "node_release": "docs/refactor/RF02/2026-11-02T07-02-51-581Z-cd6221",
+  "master_release": "docs/refactor/RF02/2026-11-02T06-39-36-564Z-79f1ea",
+  "tests": [
+    "docs/refactor/RF02/2026-11-02T07-00-41-119Z-9b9063",
+    "docs/refactor/RF02/2026-11-02T06-35-19-896Z-30fcc9"
+  ],
+  "linux_top_level_tests": 162,
+  "udp_packets": 420,
+  "tcp_halfclose_cases": 12,
+  "billing_cases": 8,
+  "master_billing_cases": 8,
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "cleanup_passed": true,
+  "restore_guards": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-rf02-restore-6267b99785f9",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf02-restore-a76982258070",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-rf02-restore-0f6c03832fce",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "master",
+      "unit": "nyanpass-review-rf02-restore-b8287254290b",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ],
+  "performance_claim": false,
+  "race_detector_executed": false,
+  "next": "RF03"
+}

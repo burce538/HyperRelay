@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "same-binary 1400-byte packet borrow/release helper, 2 vs 3 budgets; one byte touched, no forwarding/payload copy; not an end-to-end performance comparison",
+  "raw": "release/bin/refactor/RF03/2026-11-02T11-53-39-483Z-318ced/user-buffer-benchmark.json",
+  "raw_sha256": "c650af3a3fc6f2c6a0e4117892c85ca0f28e718c3ef11ace7a746be706a82154",
+  "observations": [
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_rule-4",
+      "ns_op": 51.3,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_rule-4",
+      "ns_op": 51.26,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_rule-4",
+      "ns_op": 50.92,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_user_rule-4",
+      "ns_op": 60.21,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_user_rule-4",
+      "ns_op": 59.9,
+      "bytes_op": 0,
+      "allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_user_rule-4",
+      "ns_op": 60.1,
+      "bytes_op": 0,
+      "allocs_op": 0
+    }
+  ],
+  "cases": [
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_rule-4",
+      "median_ns_op": 51.26,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    },
+    {
+      "name": "BenchmarkRF03UserUDPBuffer/process_user_rule-4",
+      "median_ns_op": 60.1,
+      "median_bytes_op": 0,
+      "median_allocs_op": 0
+    }
+  ],
+  "steady_state_displayed_allocs": 0
+}

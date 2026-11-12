@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "raw": "release/bin/refactor/RF04/2026-11-02T13-59-06-448Z-752924/baseline-directed-cycles.json",
+  "raw_sha256": "6f8c5f087018e39a91a7be2e418098396caa953e9ab414e1eab7039290375eb2",
+  "baseline_tests": "docs/refactor/RF04/2026-11-02T13-38-27-802Z-a24aa5",
+  "unchanged_prior_binary": true,
+  "invocations": 2,
+  "rounds_each": 20,
+  "exit": 1
+}

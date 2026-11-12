@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "substep": "RF03c3",
+  "whole_task_complete": false,
+  "linux_top_level_tests": 104,
+  "windows_tests_passed": true,
+  "cli_cases": 7,
+  "default_user_udp_buffer_bytes": 67108864,
+  "helper_cases": 2,
+  "performance_claim": false,
+  "race_detector_executed": false
+}

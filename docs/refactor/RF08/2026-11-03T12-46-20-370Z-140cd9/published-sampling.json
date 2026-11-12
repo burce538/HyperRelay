@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "boot_id": "ec88b790174a4b778f3f0b042a0f5f3c",
+      "sampled_at_ms": 1793709985308,
+      "received_at_ms": 1793709987459,
+      "sequence_before": 92,
+      "collection": {
+        "sequence": 93,
+        "available": true,
+        "age_ms": 2156,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 2,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 3814,
+      "rules": 4,
+      "rules_total": 4,
+      "pools": 1,
+      "pools_total": 1
+    },
+    {
+      "group": 20,
+      "boot_id": "5f2cde29b07031eeb3ec3a27cc3069c4",
+      "sampled_at_ms": 1793709984871,
+      "received_at_ms": 1793709987467,
+      "sequence_before": 93,
+      "collection": {
+        "sequence": 94,
+        "available": true,
+        "age_ms": 2589,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 1898,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    },
+    {
+      "group": 30,
+      "boot_id": "6d3ce5ca8d4cf263e903c693531deae9",
+      "sampled_at_ms": 1793709985931,
+      "received_at_ms": 1793709987469,
+      "sequence_before": 91,
+      "collection": {
+        "sequence": 92,
+        "available": true,
+        "age_ms": 1536,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 3,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 1854,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    }
+  ]
+}

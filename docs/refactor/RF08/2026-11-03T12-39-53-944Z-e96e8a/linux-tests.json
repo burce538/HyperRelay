@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 65,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_internal_node_agent.test.json",
+      "binary_sha256": "6d087641ed3494786ddf22b311da86338dfd8269f3c79bfbcfb44a7cb592515f"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 79,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_pkg_forwarder.test.json",
+      "binary_sha256": "94a08a702724ef7563ed14f361b4d8e75bdfe4ba4c94c05f7dd49d7a63d973e7"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 88,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_pkg_tunnel.test.json",
+      "binary_sha256": "71194926fd6ff45641316335909d59b7f8dfa9062697723f31f7863cb2f58b37"
+    },
+    {
+      "package": "./pkg/diagnostics",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_pkg_diagnostics.test.json",
+      "binary_sha256": "8026f72681a2a49f4a21d39c0f3e74bbc5ba6ffc8d3865392b25a3a109fe6bbf"
+    },
+    {
+      "package": "./pkg/protocol",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_pkg_protocol.test.json",
+      "binary_sha256": "b171a787e8ddcb92cb6653e90c83d349de39bef5bba6e20e6f214e59109bc438"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 42,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_internal_master_service.test.json",
+      "binary_sha256": "8e996a5f66c4d8309c0853865126bafd114969bea6a7bf69f56635cd6d62229c"
+    },
+    {
+      "package": "./internal/master/api",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_internal_master_api.test.json",
+      "binary_sha256": "664b76649fb808bf1f000eb8dec23a3a7f954d189b5fec89450ab647448a09cb"
+    },
+    {
+      "package": "./internal/master/middleware",
+      "code": 0,
+      "tests_passed": 4,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-39-53-944Z-e96e8a/_internal_master_middleware.test.json",
+      "binary_sha256": "0f57de9d763985a5a3e6ed9dc37bed224e82ad11c2a382629e2d871d218640dd"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 12,
+  "raw": "release/bin/refactor/RF10/2026-11-03T23-18-08-163Z-3bf02e/all-previous-node-payload.json",
+  "raw_sha256": "845816d3d7d0829eb13b87038fa18b3098b8db82442b54e8700ca8ba23139c3d"
+}

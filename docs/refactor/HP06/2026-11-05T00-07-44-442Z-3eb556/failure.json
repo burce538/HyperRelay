@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "step": "TC05",
+  "error": "Linux contract regression failed; inspect release/bin/refactor/HP06/2026-11-05T00-07-44-442Z-3eb556/_pkg_relay.test.json"
+}

@@ -1,0 +1,7 @@
+{
+  "task": "RF05",
+  "substep": "RF05a1-baseline",
+  "scope": "Controlled simultaneous FIN/cleanup reader wake on unchanged smux production source",
+  "smux_stream_sha256": "b5e5081e5b988865168d16d9cf210271c943d616f51d69993e6d2d8cfe25c865",
+  "windows_test_executables_run": false
+}

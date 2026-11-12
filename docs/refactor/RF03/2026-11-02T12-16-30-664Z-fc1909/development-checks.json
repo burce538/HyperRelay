@@ -1,0 +1,4 @@
+{
+  "accepted_as_release_validation": false,
+  "note": "Initial directed Windows fixture attempted dialing the wildcard QUIC bind address, which Windows rejects before server admission; fixture now dials explicit loopback while preserving admission assertions. Directed resource/tunnel checks then passed."
+}

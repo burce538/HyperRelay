@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "tests": 1,
+  "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/previous-journal-takeover.json",
+  "raw_sha256": "bf4834d5bca4167f779bd30e6a1c982881a31301ac6b39af7397b9dbfae2a21f",
+  "current_reader_sha256": "f7d1c1f2561308609dea00fab37d6f7dc2f72f46f95b78fb221c1143c6459ac5",
+  "previous_reader": {
+    "revision": "3af6e6e",
+    "source_files": [
+      {
+        "path": "internal/node/agent/traffic_journal.go",
+        "sha256": "7deb0b972f9f2ba4d022ecdd8b10fa84fa3acfb30de3bbfbe5cfcd645f40dfca",
+        "revision": "3af6e6e"
+      },
+      {
+        "path": "internal/node/agent/traffic_storage.go",
+        "sha256": "744047790d700ee00d393fffecd4ff4542966c6b3f04999a731215b8004092d3",
+        "revision": "3af6e6e"
+      },
+      {
+        "path": "internal/node/agent/traffic_space_unix.go",
+        "sha256": "2a9660a8a223118f52c8e70918067e742d7371811b71be96197bce167d3a1212",
+        "revision": "3af6e6e"
+      },
+      {
+        "path": "internal/node/agent/traffic_lock_unix.go",
+        "sha256": "b788951d9656d2566bd9af509754b70efe67464c7d1ae045a853b56c1ba47460",
+        "revision": "3af6e6e"
+      }
+    ],
+    "binary_sha256": "3bd7a046f2ff306d78ba92420990bb25981f1bd9c01e196a2eb6ec18aa5f395f",
+    "remote_binary": "/opt/nyanpass/review-tests/RF07/2026-11-03T11-53-26-071Z-fb973c/legacy-reader.test",
+    "evidence": "docs/refactor/RF07/2026-11-03T11-53-26-071Z-fb973c"
+  },
+  "scope": "exact previous release journal component, pending ACK/backlog continuation and fenced-source rejection"
+}

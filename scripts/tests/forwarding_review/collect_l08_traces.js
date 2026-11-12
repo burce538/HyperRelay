@@ -1,0 +1,9 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');const {root,hosts,exec,download,save}=require('./infra');
+async function main(){
+ const r=await exec(hosts.ingress,'python3 -',"import pathlib,hashlib,json\np=pathlib.Path('/opt/nyanpass/review-tests/L08/profiles');print(json.dumps([{'name':f.name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size} for f in sorted(p.glob('*.stack'))]))\n");assert.equal(r.code,0);const rows=JSON.parse(r.stdout);assert(rows.length);
+ const dir=path.join(root,'release/bin/review/L08/raw-stacks-'+Date.now());fs.mkdirSync(dir,{recursive:true});
+ for(const x of rows){assert(/^pid-\d+-rule-\d+-\d+\.stack$/.test(x.name));await download(hosts.ingress,'/opt/nyanpass/review-tests/L08/profiles/'+x.name,path.join(dir,x.name));assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(dir,x.name))).digest('hex'),x.sha256)}
+ const summary=JSON.parse(fs.readFileSync(path.join(root,'docs/benchmarks/2026-10-27/forwarding-review/L08-capture-traces-observation.json')));assert(summary.rows.some(x=>x.blocked_datagram_sends>0&&x.interesting.some(g=>g.some(f=>f.includes('UDPForwarder).Close')))));
+ save('L08-root-cause-evidence',{confirmed:true,raw_private_directory:dir,raw_files:rows,sanitized_summary:summary,causal_path:['PortManager.SyncRules holds write lock','UDPForwarder.Close waits for sender goroutines','QuicDatagramConn.Write','quic.Conn.SendDatagram','datagramQueue.Add cannot observe logical-channel cancellation'],baseline_node_sha256:JSON.parse(fs.readFileSync(path.join(root,'docs/benchmarks/2026-10-27/forwarding-review/M03-release-package.json'))).node_sha256});console.log(JSON.stringify({root_cause_confirmed:true,profiles:rows.length,raw_private_directory:dir}));
+}
+main().catch(e=>{console.error(e.stack);process.exitCode=1});

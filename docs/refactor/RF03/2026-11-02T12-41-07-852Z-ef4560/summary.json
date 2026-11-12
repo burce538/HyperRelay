@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "task": "RF03",
+  "node_sha256": "a7030121bf0b272b8a458f63a5b355efbfcedf13f8f19213ddbea1c91a872d93",
+  "tests_run": "docs/refactor/RF03/2026-11-02T12-39-57-107Z-97c312",
+  "linux_top_level_tests": 136,
+  "windows_tests_passed": true,
+  "substep": "RF03c5b",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8
+}

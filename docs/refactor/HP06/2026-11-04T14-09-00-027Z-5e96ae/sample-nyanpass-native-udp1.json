@@ -1,0 +1,181 @@
+{
+  "spec": {
+    "kind": "udp",
+    "parallel": 1,
+    "rate": 350000000,
+    "length": 1400,
+    "route": "nyanpass-native",
+    "key": "nyanpass-native-udp1",
+    "clientCPU": 1
+  },
+  "valid": true,
+  "rep": 1,
+  "stats": {
+    "receiver_mbps": 248.40766861918482,
+    "sender_mbps": 248.59860971972194,
+    "receiver_seconds": 30.000916,
+    "reverse_receiver_mbps": null,
+    "packets": 665916,
+    "lost_packets": 518,
+    "lost_percent": 0.07778758882501696,
+    "jitter_ms_raw": 0.017838116515717217,
+    "weighted_flow_jitter_ms": 0.018,
+    "cpu": {
+      "host_total": 99.845701025634,
+      "host_user": 54.93246488475783,
+      "host_system": 44.91323614087619,
+      "remote_total": 84.20915442728786,
+      "remote_user": 63.03539523688286,
+      "remote_system": 21.173759190404994
+    },
+    "server_final_jitter_ms": 0.018,
+    "server_final_received_packets": 665398,
+    "server_text_jitter_resolution_ms": 0.001,
+    "client_json_lost_percent": 0.1175871654284723,
+    "client_json_lost_packets": 783,
+    "client_json_packets": 665884,
+    "client_json_weighted_flow_jitter_ms": 0.017838116515717217,
+    "receiver_snapshot_byte_difference": 0
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 248.40766861918482,
+      "sender_mbps": 248.59860971972194,
+      "receiver_seconds": 30.000916,
+      "reverse_receiver_mbps": null,
+      "packets": 665916,
+      "lost_packets": 518,
+      "lost_percent": 0.07778758882501696,
+      "jitter_ms_raw": 0.017838116515717217,
+      "weighted_flow_jitter_ms": 0.018,
+      "cpu": {
+        "host_total": 99.845701025634,
+        "host_user": 54.93246488475783,
+        "host_system": 44.91323614087619,
+        "remote_total": 84.20915442728786,
+        "remote_user": 63.03539523688286,
+        "remote_system": 21.173759190404994
+      },
+      "server_final_jitter_ms": 0.018,
+      "server_final_received_packets": 665398,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 0.1175871654284723,
+      "client_json_lost_packets": 783,
+      "client_json_packets": 665884,
+      "client_json_weighted_flow_jitter_ms": 0.017838116515717217,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "source": "Exact throughput from client JSON; loss/counts and weighted jitter from original server final receiver text",
+    "notes": [
+      "Client JSON UDP loss differs from server final omitted-adjusted counters; both preserved"
+    ],
+    "server_flows": [
+      {
+        "id": "5",
+        "start": 0,
+        "end": 30,
+        "jitter_ms": 0.018,
+        "lost": 518,
+        "expected": 665916,
+        "printed_loss_percent": 0.078,
+        "line": "[  5]   0.00-30.00  sec   888 MBytes   248 Mbits/sec  0.018 ms  518/665916 (0.078%)  receiver"
+      }
+    ],
+    "server_sum": {
+      "id": "5",
+      "start": 0,
+      "end": 30,
+      "jitter_ms": 0.018,
+      "lost": 518,
+      "expected": 665916,
+      "printed_loss_percent": 0.078,
+      "line": "[  5]   0.00-30.00  sec   888 MBytes   248 Mbits/sec  0.018 ms  518/665916 (0.078%)  receiver"
+    }
+  },
+  "offered_input": {
+    "fixed_rate": true,
+    "valid": false,
+    "target_mbps": 350,
+    "actual_mbps": 248.59860971972194,
+    "flow_mbps": [
+      248.59836984057506
+    ],
+    "steady_interval_mbps": [
+      248.12033368444608,
+      249.38989459693335,
+      254.13589780577888,
+      251.524186915788,
+      252.4278719269193,
+      250.8197242941172,
+      251.8992,
+      245.30044077988478,
+      249.88670018587968,
+      248.6870382582889,
+      252.10493748613484,
+      249.7672501093628,
+      248.4373930544658,
+      245.5953959383208,
+      247.8422625185757,
+      249.5158171298059,
+      249.86854452943535,
+      246.23668191513602,
+      245.60260414160365,
+      247.98569961034798,
+      246.48555485007836,
+      246.45032982043563,
+      247.05182354086367,
+      248.99516460350253,
+      246.04060276893446,
+      248.3042516014741,
+      247.97196111521598,
+      248.30722645755813,
+      244.44802368819927,
+      248.75001322807236
+    ],
+    "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 264450,
+      "sampled_seconds": 34.00007638602983,
+      "cpu_seconds": 66,
+      "cpu_core_percent": 194.11721094579218,
+      "peak_rss_bytes": 33775616
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 239833,
+      "sampled_seconds": 34.00027444201987,
+      "cpu_seconds": 53.83,
+      "cpu_core_percent": 158.3222514623976,
+      "peak_rss_bytes": 39718912
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.235",
+    "-p",
+    "19181",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "1",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output",
+    "-u",
+    "-b",
+    "350000000",
+    "-l",
+    "1400"
+  ],
+  "folder": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp1",
+  "raw_sha256": "7db319bc72bcdfcf2a9683d6fd437730a654f035905747ac5473183e49df2e63"
+}

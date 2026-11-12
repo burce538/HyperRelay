@@ -1,0 +1,4 @@
+{
+  "passed": false,
+  "error": "The expression evaluated to a falsy value:\n\n  assert(p.passed&&p.pre_refactor&&p.node_sha256===old&&p.samples===10&&p.repetitions===1)\n"
+}

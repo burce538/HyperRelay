@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf09-restore-05cfbf9be59f",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-rf09-restore-0e8966b79c77",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf09-restore-742dc84db330",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-rf09-restore-2afbe5400f19",
+      "states": {
+        ".timer": "inactive",
+        ".service": "inactive"
+      }
+    }
+  ]
+}

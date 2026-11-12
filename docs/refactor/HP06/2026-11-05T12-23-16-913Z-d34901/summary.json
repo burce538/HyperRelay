@@ -1,0 +1,9 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T12-23-16-913Z-d34901",
+  "passed": 0,
+  "failed": [
+    "Proxy Protocol 接受与发送选项、报头和实际 TCP/UDP"
+  ],
+  "cleaned": true,
+  "cleanup_errors": []
+}

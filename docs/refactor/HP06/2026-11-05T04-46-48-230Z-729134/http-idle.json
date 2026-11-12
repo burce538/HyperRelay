@@ -1,0 +1,167 @@
+{
+  "idle_ms": 14754,
+  "before": {
+    "instance": 23,
+    "pool_id": 11,
+    "slots": [
+      {
+        "slot": 0,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 1,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 2,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 3,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    ]
+  },
+  "after_idle": {
+    "instance": 23,
+    "pool_id": 11,
+    "slots": [
+      {
+        "slot": 0,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 1,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 2,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 3,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    ]
+  },
+  "after_traffic": {
+    "instance": 23,
+    "pool_id": 11,
+    "slots": [
+      {
+        "slot": 0,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      },
+      {
+        "slot": 1,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 1,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 3345,
+        "write_bytes": 482
+      },
+      {
+        "slot": 2,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 1,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 10168434725
+      },
+      {
+        "slot": 3,
+        "state": "connected",
+        "connected": true,
+        "dials": 1,
+        "dial_errors": 0,
+        "opens": 0,
+        "open_errors": 0,
+        "timeouts": 0,
+        "read_bytes": 0,
+        "write_bytes": 0
+      }
+    ]
+  },
+  "receiver_mbps": 2482.100405476347,
+  "passed": true
+}

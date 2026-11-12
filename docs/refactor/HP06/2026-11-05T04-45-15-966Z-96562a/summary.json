@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "node_sha256": "22b19026940fe44fcea3661a1cde209ba499e70b6227241e027a1d59a2ebb643",
+  "tests_run": "docs/refactor/HP06/2026-11-05T04-43-52-313Z-d5a057",
+  "linux_top_level_tests": 23,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "TC-followup-http-ready",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "Focused regression; no soak or full protocol performance matrix"
+  ],
+  "full_linux_agent_package_passed": false
+}

@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "binary_sha256": "639a4b6b1b14dd0dc0ccadef084cff54adec79e8c955f39c22b92964b1e7efda",
+  "cases": [
+    {
+      "label": "process-pending-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-0.log",
+      "raw_sha256": "3518739eefb4e1420ae88708405ec38f9f7ac1b4d7f99fc20135724b191a1194"
+    },
+    {
+      "label": "process-pending-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-1.log",
+      "raw_sha256": "3518739eefb4e1420ae88708405ec38f9f7ac1b4d7f99fc20135724b191a1194"
+    },
+    {
+      "label": "process-pending-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-2.log",
+      "raw_sha256": "3518739eefb4e1420ae88708405ec38f9f7ac1b4d7f99fc20135724b191a1194"
+    },
+    {
+      "label": "NYANPASS_PROCESS_PENDING_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-3.log",
+      "raw_sha256": "3518739eefb4e1420ae88708405ec38f9f7ac1b4d7f99fc20135724b191a1194"
+    },
+    {
+      "label": "process-pending-limit overrides invalid environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-4.log",
+      "raw_sha256": "0a9c5815a11d27a98ab0d5ccc47dd6c7fbab81bcc5b52cdb57ce22d643763d6a"
+    },
+    {
+      "label": "peer-pending-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-5.log",
+      "raw_sha256": "9f265eff9c9dc353d4060c173fa9c5f7cfd2c817c199f1904e2287444f4f4f03"
+    },
+    {
+      "label": "peer-pending-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-6.log",
+      "raw_sha256": "9f265eff9c9dc353d4060c173fa9c5f7cfd2c817c199f1904e2287444f4f4f03"
+    },
+    {
+      "label": "peer-pending-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-7.log",
+      "raw_sha256": "9f265eff9c9dc353d4060c173fa9c5f7cfd2c817c199f1904e2287444f4f4f03"
+    },
+    {
+      "label": "NYANPASS_PEER_PENDING_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-8.log",
+      "raw_sha256": "9f265eff9c9dc353d4060c173fa9c5f7cfd2c817c199f1904e2287444f4f4f03"
+    },
+    {
+      "label": "peer-pending-limit overrides invalid environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T11-31-20-539Z-155aa5/cli-9.log",
+      "raw_sha256": "54ec4f97c7985bcb7e3d99f571b5b70b8069287647a4867d3f2395408006ed36"
+    }
+  ]
+}

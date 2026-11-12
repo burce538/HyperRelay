@@ -1,0 +1,298 @@
+{
+  "runs": [
+    {
+      "index": 0,
+      "version": "A",
+      "boot_id": "6f3ad3503fb1fa052cd9a99dc2724562",
+      "load": {
+        "send_span_seconds": 48.00004325702321,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.00121314503485,
+        "received_mbps": 47.99878688562522,
+        "rtt_ms": {
+          "p50": 1.3803030014969409,
+          "p95": 1.8701409571804106,
+          "p99": 2.2044649813324213
+        }
+      },
+      "first": {
+        "pid": 232022,
+        "ticks": 9,
+        "hz": 100,
+        "time": 346181.131694652,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 93785,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232022,
+        "ticks": 9499,
+        "hz": 100,
+        "time": 346229.819794478,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 95000068,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 94.906283,
+      "proc_cpu_seconds": 94.9,
+      "cpu_us_per_sent_packet": 395.4428458333333,
+      "cpu_window_seconds": 48.68809982598759
+    },
+    {
+      "index": 1,
+      "version": "B",
+      "boot_id": "f9540b2d66756d56781f59e85fb150c3",
+      "load": {
+        "send_span_seconds": 47.99988882098114,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.000948799948674,
+        "received_mbps": 47.99905121880557,
+        "rtt_ms": {
+          "p50": 1.3395000132732093,
+          "p95": 1.8180360202677548,
+          "p99": 2.1491600200533867
+        }
+      },
+      "first": {
+        "pid": 232078,
+        "ticks": 10,
+        "hz": 100,
+        "time": 346241.1106311,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 108465,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232078,
+        "ticks": 9313,
+        "hz": 100,
+        "time": 346289.804239919,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 93134815,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 93.02635,
+      "proc_cpu_seconds": 93.03,
+      "cpu_us_per_sent_packet": 387.6097916666667,
+      "cpu_window_seconds": 48.69360881898319
+    },
+    {
+      "index": 2,
+      "version": "B",
+      "boot_id": "d85f39540aa4aa91852289d7c5adc257",
+      "load": {
+        "send_span_seconds": 47.99988703301642,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.000995216018055,
+        "received_mbps": 47.999004804616,
+        "rtt_ms": {
+          "p50": 1.3489010161720216,
+          "p95": 1.8160349573008716,
+          "p99": 2.130459004547447
+        }
+      },
+      "first": {
+        "pid": 232133,
+        "ticks": 10,
+        "hz": 100,
+        "time": 346301.151625443,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 101893,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232133,
+        "ticks": 9155,
+        "hz": 100,
+        "time": 346349.848226627,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 91559689,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 91.457796,
+      "proc_cpu_seconds": 91.45,
+      "cpu_us_per_sent_packet": 381.07415,
+      "cpu_window_seconds": 48.696601183968596
+    },
+    {
+      "index": 3,
+      "version": "A",
+      "boot_id": "f3ba50a429bc041f8ae492f7b9ae9b5c",
+      "load": {
+        "send_span_seconds": 48.00002970302012,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.000940571015235,
+        "received_mbps": 47.99905944741511,
+        "rtt_ms": {
+          "p50": 1.3563009561039507,
+          "p95": 1.8246370018459857,
+          "p99": 2.121158002410084
+        }
+      },
+      "first": {
+        "pid": 232187,
+        "ticks": 9,
+        "hz": 100,
+        "time": 346361.088619456,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 100083,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232187,
+        "ticks": 9446,
+        "hz": 100,
+        "time": 346409.740068917,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 94463494,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 94.363411,
+      "proc_cpu_seconds": 94.37,
+      "cpu_us_per_sent_packet": 393.18087916666667,
+      "cpu_window_seconds": 48.6514494610019
+    },
+    {
+      "index": 4,
+      "version": "A",
+      "boot_id": "1fdb70a2f4745b6afaeba0f31d65a21d",
+      "load": {
+        "send_span_seconds": 48.000052832998335,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.001221720012836,
+        "received_mbps": 47.9987783110822,
+        "rtt_ms": {
+          "p50": 1.3534000026993454,
+          "p95": 1.8328370060771704,
+          "p99": 2.2035639849491417
+        }
+      },
+      "first": {
+        "pid": 232245,
+        "ticks": 10,
+        "hz": 100,
+        "time": 346421.577093478,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 111026,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232245,
+        "ticks": 9359,
+        "hz": 100,
+        "time": 346470.225195925,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 93604412,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 93.493386,
+      "proc_cpu_seconds": 93.49,
+      "cpu_us_per_sent_packet": 389.555775,
+      "cpu_window_seconds": 48.6481024469831
+    },
+    {
+      "index": 5,
+      "version": "B",
+      "boot_id": "d398e6b183214b0c9253d329d73cf04c",
+      "load": {
+        "send_span_seconds": 48.000016056001186,
+        "offered_pps": 5000,
+        "duration_seconds": 48,
+        "payload_bytes": 1200,
+        "sent": 240000,
+        "received": 240000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 48.00106413400499,
+        "received_mbps": 47.998935889585766,
+        "rtt_ms": {
+          "p50": 1.3736030086874962,
+          "p95": 1.9708470208570361,
+          "p99": 2.646696986630559
+        }
+      },
+      "first": {
+        "pid": 232300,
+        "ticks": 10,
+        "hz": 100,
+        "time": 346480.738810365,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 103364,
+        "service_processes": 1
+      },
+      "last": {
+        "pid": 232300,
+        "ticks": 9362,
+        "hz": 100,
+        "time": 346529.397368661,
+        "sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+        "fd": 21,
+        "pidfd": 0,
+        "service_cpu_us": 93629667,
+        "service_processes": 1
+      },
+      "loss": 0,
+      "cpu_seconds": 93.526303,
+      "proc_cpu_seconds": 93.52,
+      "cpu_us_per_sent_packet": 389.69292916666666,
+      "cpu_window_seconds": 48.6585582960397
+    }
+  ]
+}

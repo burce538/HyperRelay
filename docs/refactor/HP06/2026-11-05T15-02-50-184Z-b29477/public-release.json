@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "cf6bd43467bf5e429f4fe4d34c64b3511c991bf658583432240b21caf0b88283"
+    },
+    {
+      "path": "assets/index-DkqF5UhK.js",
+      "sha256": "5b0db97a703934744689fbde9758f60b0ed4bc9b46e1abd8fcbdd9893dc0e0be"
+    }
+  ],
+  "archive_sha256": "ede7fe77da474211cdbbf430b8071541b10c3e81c7b417a392a29240279dd605"
+}

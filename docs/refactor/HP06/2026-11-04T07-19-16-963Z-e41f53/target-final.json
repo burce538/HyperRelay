@@ -1,0 +1,79 @@
+{
+  "monotonic": 377280.93183303,
+  "time_ms": 1793776866907,
+  "udp_sockets": {
+    "53531": {
+      "requested_receive_bytes": 4194304,
+      "actual_receive_bytes": 8388608
+    },
+    "53534": {
+      "requested_receive_bytes": 4194304,
+      "actual_receive_bytes": 8388608
+    }
+  },
+  "stats": {
+    "53533:warmup": {
+      "kind": "tcp",
+      "packets": 16,
+      "bytes": 1048576,
+      "first_monotonic": 377190.296165312,
+      "last_monotonic": 377191.0217105
+    },
+    "53531:tls_simple": {
+      "kind": "udp",
+      "packets": 24000,
+      "bytes": 28800000,
+      "first_monotonic": 377191.353038901,
+      "last_monotonic": 377266.266201902
+    },
+    "53533:tls_simple": {
+      "kind": "tcp",
+      "packets": 300,
+      "bytes": 19660800,
+      "first_monotonic": 377191.364903164,
+      "last_monotonic": 377265.530524221
+    },
+    "53531:http": {
+      "kind": "udp",
+      "packets": 24000,
+      "bytes": 28800000,
+      "first_monotonic": 377191.368118397,
+      "last_monotonic": 377266.291262517
+    },
+    "53531:quic": {
+      "kind": "udp",
+      "packets": 24000,
+      "bytes": 28800000,
+      "first_monotonic": 377191.39360475,
+      "last_monotonic": 377266.315991708
+    },
+    "53531:ws": {
+      "kind": "udp",
+      "packets": 23999,
+      "bytes": 28798800,
+      "first_monotonic": 377191.417033954,
+      "last_monotonic": 377266.34005075
+    },
+    "53533:http": {
+      "kind": "tcp",
+      "packets": 300,
+      "bytes": 19660800,
+      "first_monotonic": 377191.597198059,
+      "last_monotonic": 377265.780936058
+    },
+    "53533:quic": {
+      "kind": "tcp",
+      "packets": 300,
+      "bytes": 19660800,
+      "first_monotonic": 377191.845783841,
+      "last_monotonic": 377266.030549836
+    },
+    "53533:ws": {
+      "kind": "tcp",
+      "packets": 300,
+      "bytes": 19660800,
+      "first_monotonic": 377192.095698622,
+      "last_monotonic": 377266.280996673
+    }
+  }
+}

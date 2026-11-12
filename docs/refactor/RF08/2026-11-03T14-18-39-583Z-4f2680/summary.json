@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "task": "RF08",
+  "whole_task_complete": true,
+  "node_release": "docs/refactor/RF08/2026-11-03T13-55-44-845Z-e99d21",
+  "master_release": "docs/refactor/RF08/2026-11-03T13-59-17-047Z-47be86",
+  "deployed_gate": "docs/refactor/RF08/2026-11-03T14-01-35-187Z-7a76f9",
+  "tests_run": "docs/refactor/RF08/2026-11-03T13-51-43-642Z-8db486",
+  "cost_run": "docs/refactor/RF08/2026-11-03T14-13-55-059Z-7eaa59",
+  "micro_cost": "docs/refactor/RF08/2026-11-03T13-55-33-481Z-3f582d",
+  "fixture_calibration": "docs/refactor/RF08/2026-11-03T13-43-48-050Z-a7d8f1",
+  "linux_top_level_tests": 322,
+  "verified_reused_packages": 6,
+  "cost_runs": 6,
+  "node_sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "performance_claim": false,
+  "cost_scope": "TLS UDP 5000 PPS / 1200B / 24s; ABBAAB; only ingress toggled",
+  "next_stage": "RF09",
+  "remaining_stages": [
+    "RF09",
+    "RF10"
+  ],
+  "deferred": [
+    "QUIC runtime MTU recovery",
+    "historical CPU accounting difference",
+    "historical single UDP gap"
+  ],
+  "existing_L08_normal_four_stream_peak_pending": true
+}

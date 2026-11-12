@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 67,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_forwarder.test.json",
+      "binary_sha256": "7cd072fa96f37bfa340e3dcc937cddc2f3bb62458c7850728e59a51a14a68ba9"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 44,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_internal_node_agent.test.json",
+      "binary_sha256": "cd57078253d1820d0ab50be0be093da830e9c3829700c3e841f9fb783f57cdcb"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 77,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_tunnel.test.json",
+      "binary_sha256": "a0517273fc65a9c880f0e65a000a844aaa40087b474c4fa362bb657cae182260"
+    },
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 18,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_resource.test.json",
+      "binary_sha256": "2dd9009220bd33372a160ab1aa5f631542f35982beb39b71b6355688ed37c05a"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_relay.test.json",
+      "binary_sha256": "fbd6bfdfb149842ed572345eec1d96e55cadb55e5bf717783cc7f69839c29dd3"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 8,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_pool.test.json",
+      "binary_sha256": "ed1568d2d34bc76ab9e0e05ea4c3a5c0e6793da18f91e86311b10a63c855d36e"
+    },
+    {
+      "package": "./pkg/lifecycle",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/_pkg_lifecycle.test.json",
+      "binary_sha256": "a2980d4e310605838af43baa9979dca0183d5943833ddd1c4946105a4966d816"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "samples": 17,
+  "repetitions": 1,
+  "direct_100m_input_valid": true,
+  "skipped_conditions": [],
+  "whole_plan_complete": false,
+  "no_ab_tests": true,
+  "scope": "one current sample each, upstream TCP1/TCP4/UDP1400 unlimited and 100Mbps; no reverse/bidir/other pool sizes or fixed UDP4 1Gbps claim"
+}

@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 76,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/_pkg_forwarder.test.json",
+      "binary_sha256": "fef47788f5bb25f53bc75e1e061b1d9f71c8aa0b14936169e3cbc93c82a5272d"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 43,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/_internal_node_agent.test.json",
+      "binary_sha256": "6b0792c80002fbbe79e973cd006946294e33761a02bbc0e20e982c57e4c227e9"
+    }
+  ],
+  "full_agent_package_passed": false,
+  "known_limitations_carried_not_retested": [
+    {
+      "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+      "owner_stage": "RF05-POOL"
+    },
+    {
+      "issue": "RF05 transport close/EOF: TLS may return closed pipe after full payload",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/known-tls-eof.json",
+      "owner_stage": "RF05"
+    }
+  ]
+}

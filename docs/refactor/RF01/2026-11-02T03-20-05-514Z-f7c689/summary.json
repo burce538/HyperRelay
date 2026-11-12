@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "task": "RF01",
+  "node_sha256": "07ca7f73268a87d965ee32a9728d414b2f83fa022f0e8fbe933be817fd16f782",
+  "tests_run": "docs/refactor/RF01/2026-11-02T03-17-08-390Z-55ec63",
+  "linux_top_level_tests": 25,
+  "windows_contract_tests_passed": true,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": true,
+  "wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8
+}

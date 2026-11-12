@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 12,
+  "raw": "release/bin/refactor/HP04/2026-11-04T03-29-55-027Z-d460c1/deployed-payload.json",
+  "raw_sha256": "9400d80543da4827d574eafa579ed47204367f7168636af0221e355e3fa96b8a"
+}

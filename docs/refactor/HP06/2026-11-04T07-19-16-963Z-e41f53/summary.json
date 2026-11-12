@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "mode": "capacity",
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "duration_seconds": 75,
+  "udp_sources": 128,
+  "tcp_streams": 16,
+  "metrics": {
+    "quality_passed": true,
+    "recovery_passed": true,
+    "input_valid": true,
+    "stable_seconds": 75,
+    "stable_udp_input_fraction": 0.9999895833333333,
+    "stable_tcp_request_fraction": 1,
+    "recovery_evaluated": false,
+    "actual_sent": 95999,
+    "expected_sent": 96000,
+    "input_fraction": 0.9999895833333333,
+    "schedule_skips": 0,
+    "corrupt": 0,
+    "protocols": [
+      {
+        "name": "tls_simple",
+        "udp_sent": 24000,
+        "udp_received": 24000,
+        "udp_missing": 0,
+        "udp_p99_upper_ms": 2.014,
+        "tcp_requests": 300,
+        "tcp_failed": 0
+      },
+      {
+        "name": "http",
+        "udp_sent": 24000,
+        "udp_received": 24000,
+        "udp_missing": 0,
+        "udp_p99_upper_ms": 2.04,
+        "tcp_requests": 300,
+        "tcp_failed": 0
+      },
+      {
+        "name": "quic",
+        "udp_sent": 24000,
+        "udp_received": 24000,
+        "udp_missing": 0,
+        "udp_p99_upper_ms": 2.179,
+        "tcp_requests": 300,
+        "tcp_failed": 0
+      },
+      {
+        "name": "ws",
+        "udp_sent": 23999,
+        "udp_received": 23999,
+        "udp_missing": 0,
+        "udp_p99_upper_ms": 1.959,
+        "tcp_requests": 300,
+        "tcp_failed": 0
+      }
+    ],
+    "recoveries": [],
+    "excluded_fault_windows": [],
+    "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+    "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+  },
+  "whole_plan_complete": false,
+  "no_ab_tests": true,
+  "scope": "One bounded capacity load point; quality/input outcome reported separately"
+}

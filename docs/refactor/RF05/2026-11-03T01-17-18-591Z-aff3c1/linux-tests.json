@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 78,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/_pkg_tunnel.test.json",
+      "binary_sha256": "f52bd8959b13166122d71f24d3780c3dbc3098c5cf6450c9c1b074f15cf2ab92"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 76,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/_pkg_forwarder.test.json",
+      "binary_sha256": "fef47788f5bb25f53bc75e1e061b1d9f71c8aa0b14936169e3cbc93c82a5272d"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/_pkg_relay.test.json",
+      "binary_sha256": "fbd6bfdfb149842ed572345eec1d96e55cadb55e5bf717783cc7f69839c29dd3"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 43,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/_internal_node_agent.test.json",
+      "binary_sha256": "c25bad7b8de961eddff289a571614b1978dd23891c6fd09afdda9e5001f7ef42"
+    }
+  ],
+  "native_smux": {
+    "passed": true,
+    "code": 0,
+    "tests_passed": 24,
+    "tests_failed": 0,
+    "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/smux-result.json",
+    "raw_sha256": "7485ba37e07a879fdec3fe70b55515b923c3caf51f0c03d8cd0d190e601132aa",
+    "binary_sha256": "3f34bd1738abbdc97e5947d9a5a05c872bab6bb77d20e34b3189803635e3900c"
+  },
+  "full_agent_package_passed": false,
+  "remaining_known_limitations": [
+    {
+      "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+      "owner_stage": "RF05-POOL"
+    }
+  ]
+}

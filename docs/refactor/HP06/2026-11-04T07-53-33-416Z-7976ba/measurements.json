@@ -1,0 +1,143 @@
+{
+  "row": {
+    "route": "ws",
+    "condition": "udp100",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-53-33-416Z-7976ba",
+    "spec": {
+      "key": "ws-udp1-100M",
+      "route": "ws",
+      "kind": "udp",
+      "parallel": 1,
+      "rate": 100000000,
+      "length": 1400,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 100.00058996855468,
+      "sender_mbps": 100.000139999748,
+      "receiver_seconds": 30.001599,
+      "reverse_receiver_mbps": null,
+      "packets": 267873,
+      "lost_packets": 0,
+      "lost_percent": 0,
+      "jitter_ms_raw": 0.0375068046113618,
+      "weighted_flow_jitter_ms": 0.038,
+      "cpu": {
+        "host_total": 51.647237887183316,
+        "host_user": 22.425597603026173,
+        "host_system": 29.221622107638794,
+        "remote_total": 39.211022062123256,
+        "remote_user": 26.086766150099038,
+        "remote_system": 13.124255912024218
+      },
+      "server_final_jitter_ms": 0.038,
+      "server_final_received_packets": 267873,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 0,
+      "client_json_lost_packets": 0,
+      "client_json_packets": 267858,
+      "client_json_weighted_flow_jitter_ms": 0.0375068046113618,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "resources": [
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 35.000123189005535,
+        "cpu_seconds": 52.05,
+        "cpu_core_percent": 148.71376228855755,
+        "peak_rss_bytes": 68050944
+      },
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 34.00000426499173,
+        "cpu_seconds": 0.51,
+        "cpu_core_percent": 1.4999998118386237,
+        "peak_rss_bytes": 48963584
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 36.00012662098743,
+        "cpu_seconds": 35.4,
+        "cpu_core_percent": 98.33298747166748,
+        "peak_rss_bytes": 76136448
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": true,
+      "valid": true,
+      "target_mbps": 100,
+      "actual_mbps": 100.000139999748,
+      "flow_mbps": [
+        100.00005396445859
+      ],
+      "steady_interval_mbps": [
+        100.01319821195844,
+        99.9886056998982,
+        100.01790172854969,
+        99.98679824206249,
+        99.98090663471628,
+        100.01020073167462,
+        100.01260323133646,
+        99.99750457353603,
+        99.98920015548333,
+        100.01620268862793,
+        100.00119983626,
+        99.99629999050472,
+        99.99270599554185,
+        100.00660017907941,
+        100.00249920321151,
+        99.9853023195642,
+        100.019592957174,
+        99.99579931900196,
+        100.02090052582217,
+        99.97079480678757,
+        99.9941006494793,
+        99.99259871608113,
+        100.01650076163196,
+        99.99650332356534,
+        99.99979887058888,
+        99.9915974522147,
+        99.99749804623856,
+        100.014402365456,
+        99.98480369134852,
+        100.00900250575343
+      ],
+      "reason": null
+    },
+    "ingress_udp_delta": {
+      "received_packets": 294641,
+      "forwarded_packets": 294641,
+      "queue_drops": 0,
+      "resource_drops": 0,
+      "expired_drops": 0
+    },
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-53-33-416Z-7976ba/ws-udp1-100M/r1/client.stdout.json",
+    "raw_sha256": "6c55314d60bb48ad025f31a363b4650e7e86e86a1b0cd12af42cfcb939914eab"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-53-33-416Z-7976ba/ws-udp1-100m-r1.json",
+      "sha256": "410258dec6291c36766b7bfb6b6542c2ce5b0ad543a8c10923bd2689a5293e63"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-53-33-416Z-7976ba/progress.json",
+      "sha256": "29d42a93f1ac65718800052f0b60e038ab8c86eeebea771c0e6a8388191cba8d"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

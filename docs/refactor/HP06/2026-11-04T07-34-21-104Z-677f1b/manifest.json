@@ -1,0 +1,79 @@
+{
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "cases": [
+    {
+      "route": "direct",
+      "condition": "udp100"
+    },
+    {
+      "route": "tls_simple",
+      "condition": "tcp1"
+    },
+    {
+      "route": "tls_simple",
+      "condition": "tcp4"
+    },
+    {
+      "route": "tls_simple",
+      "condition": "udp1"
+    },
+    {
+      "route": "tls_simple",
+      "condition": "udp100"
+    },
+    {
+      "route": "http",
+      "condition": "tcp1"
+    },
+    {
+      "route": "http",
+      "condition": "tcp4"
+    },
+    {
+      "route": "http",
+      "condition": "udp1"
+    },
+    {
+      "route": "http",
+      "condition": "udp100"
+    },
+    {
+      "route": "quic",
+      "condition": "tcp1"
+    },
+    {
+      "route": "quic",
+      "condition": "tcp4"
+    },
+    {
+      "route": "quic",
+      "condition": "udp1"
+    },
+    {
+      "route": "quic",
+      "condition": "udp100"
+    },
+    {
+      "route": "ws",
+      "condition": "tcp1"
+    },
+    {
+      "route": "ws",
+      "condition": "tcp4"
+    },
+    {
+      "route": "ws",
+      "condition": "udp1"
+    },
+    {
+      "route": "ws",
+      "condition": "udp100"
+    }
+  ],
+  "repetitions": 1,
+  "steady_seconds": 30,
+  "omit_seconds": 3,
+  "scope": "one current sample per condition; no medians or A/B; UDP100 requires valid direct offered input"
+}

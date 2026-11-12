@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./internal/master/api",
+      "code": 0,
+      "tests_passed": 7,
+      "raw": "release/bin/refactor/HP06/2026-11-05T11-37-23-565Z-772041/_internal_master_api.test.json",
+      "binary_sha256": "b22410d3532379e94e152fef0a33c32cd6a923feed55662aefafa1560c2b6977"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP06/2026-11-05T11-37-23-565Z-772041/_internal_master_service.test.json",
+      "binary_sha256": "43e1a748b7d2439fff190cfaffe445074493a863946715b4c9d8dda5c60cc02a"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mode": "fault",
+  "elapsed_seconds": 361,
+  "planned_seconds": 360,
+  "udp_sent": 460800,
+  "udp_received": 459990,
+  "tcp_success": 5632,
+  "rss_mib": [
+    148,
+    76
+  ]
+}

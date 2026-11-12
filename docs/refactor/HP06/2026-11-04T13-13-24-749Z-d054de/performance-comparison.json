@@ -1,0 +1,1835 @@
+{
+  "summary": {
+    "passed": true,
+    "scope": "RF00 frozen forwarding Node versus earlier UB candidate observations; Master fixed; no additional current-version performance run",
+    "old_node_sha256": "f6cb94f32abd340ecc7fff4c39800b3087229cac94437dd48ef5c65ed37e3ec2",
+    "current_node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+    "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+    "old_run": "docs/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f",
+    "current_run": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+    "parent_run": "docs/refactor/HP06/2026-11-04T13-13-24-749Z-d054de",
+    "old_samples": 10,
+    "current_samples": 10,
+    "repetitions_per_condition": 1,
+    "tools_equal": true,
+    "nic_equal": true,
+    "current_restored": true,
+    "old_target_inputs_all_valid": false,
+    "current_target_inputs_all_valid": false,
+    "formal_350m_1g_acceptance": false,
+    "percentage_improvement_claim": false,
+    "old_master_tested": false
+  },
+  "rows": [
+    {
+      "route": "direct",
+      "parallel": 1,
+      "old": {
+        "tx_mbps": 231.58572632573194,
+        "rx_mbps": 231.58530521992452,
+        "loss_percent": 0,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 231.58572632573194,
+          "flow_mbps": [
+            231.58537976488452
+          ],
+          "steady_interval_mbps": [
+            231.119728496052,
+            228.66240289520505,
+            234.37840456811747,
+            231.18808497954151,
+            231.21419192541745,
+            231.0973288325032,
+            233.08529783792338,
+            233.70503663048433,
+            232.6538835764409,
+            231.81574848242423,
+            231.25032832419708,
+            231.46416405464694,
+            232.63962338227384,
+            230.92842291869593,
+            234.00370610387452,
+            229.92710239350808,
+            231.57351888003183,
+            234.94310018500147,
+            230.98764349333922,
+            230.32594072561807,
+            232.05072530484227,
+            228.5586315936528,
+            231.0702024828995,
+            228.77713643453936,
+            229.84226270074038,
+            228.75841272007034,
+            232.8451965116444,
+            233.82192614632314,
+            232.0436884631251,
+            232.82955515103447
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 37.00011732499115,
+            "cpu_seconds": 0.13,
+            "cpu_core_percent": 0.35135023723882497,
+            "peak_rss_bytes": 35340288
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 38.000146315956954,
+            "cpu_seconds": 0.13,
+            "cpu_core_percent": 0.34210394591404675,
+            "peak_rss_bytes": 33828864
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 36.000149528030306,
+            "cpu_seconds": 0.37,
+            "cpu_core_percent": 1.027773508862545,
+            "peak_rss_bytes": 49377280
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/direct-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "e3728ec926cfd59c9a957815200b797b8ba43721b5678f32081c6e35cdab1f69"
+      },
+      "current": {
+        "tx_mbps": 230.77615385076922,
+        "rx_mbps": 230.77147480237946,
+        "loss_percent": 0,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 230.77615385076922,
+          "flow_mbps": [
+            230.77593259894434
+          ],
+          "steady_interval_mbps": [
+            232.91311759445435,
+            233.66537715933117,
+            231.0161761240239,
+            231.3882062029559,
+            231.32132546799076,
+            231.2198379035564,
+            232.6988839436117,
+            233.34849501915306,
+            232.118616465232,
+            232.22358216242876,
+            231.35886886214863,
+            230.4626335229379,
+            230.94897793443045,
+            228.9956640729772,
+            229.603667699274,
+            229.35130337230166,
+            229.6734013894814,
+            230.7914668533269,
+            230.01578471092319,
+            228.89486386869976,
+            229.2276400675241,
+            229.6846016918997,
+            230.33390061745413,
+            229.5785168243782,
+            230.51518489248366,
+            230.15731915450067,
+            230.57277830139162,
+            230.65164517561226,
+            230.8777220127687,
+            229.6683499012346
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 38.0000549130491,
+            "cpu_seconds": 0.16,
+            "cpu_core_percent": 0.42105202312498896,
+            "peak_rss_bytes": 45133824
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 37.00023712601978,
+            "cpu_seconds": 0.16,
+            "cpu_core_percent": 0.4324296610723144,
+            "peak_rss_bytes": 38252544
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 36.00010790606029,
+            "cpu_seconds": 0.43,
+            "cpu_core_percent": 1.194440864238669,
+            "peak_rss_bytes": 49782784
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/direct-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "0a92802cdd5a11c816994e90c8a50cdfa5ae8713531b30a6f947f2ca2e089416"
+      },
+      "aggregate_input_within_2pct": true,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "tls_simple",
+      "parallel": 1,
+      "old": {
+        "tx_mbps": 242.1808288474955,
+        "rx_mbps": 158.10469599507007,
+        "loss_percent": 34.7152447530888,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 242.1808288474955,
+          "flow_mbps": [
+            242.18035281846946
+          ],
+          "steady_interval_mbps": [
+            248.52029865778164,
+            245.40516005651043,
+            243.94525160381107,
+            247.3397975031477,
+            250.54743442876918,
+            247.35316971076654,
+            244.8697066492658,
+            243.11669007569378,
+            233.6411110856853,
+            238.9462975313453,
+            237.16118741629975,
+            236.8030255705823,
+            241.2882265561077,
+            235.82672208348805,
+            217.69983691108618,
+            219.53975671097902,
+            239.13786731461252,
+            237.8670319759744,
+            241.19465961957152,
+            244.78915513646535,
+            240.88744629839988,
+            249.7037618639356,
+            249.36624612039077,
+            248.1197966296904,
+            246.54989310616494,
+            248.42893247963787,
+            249.6337943746052,
+            246.89618672191833,
+            244.83259081963308,
+            246.00038204184455
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 35.00031714403303,
+            "cpu_seconds": 81.14,
+            "cpu_core_percent": 231.8264707890883,
+            "peak_rss_bytes": 47403008
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.00012488500215,
+            "cpu_seconds": 0.49,
+            "cpu_core_percent": 1.4411711770392486,
+            "peak_rss_bytes": 49713152
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 36.00010335096158,
+            "cpu_seconds": 58.06,
+            "cpu_core_percent": 161.2773147731788,
+            "peak_rss_bytes": 37838848
+          },
+          {
+            "role": "client",
+            "available": false
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/tls_simple-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "a20a8b8d39416e04afc6d1c90bbe151562686bc928509879e059006845f1fa51"
+      },
+      "current": {
+        "tx_mbps": 213.70040876653042,
+        "rx_mbps": 213.62842432907493,
+        "loss_percent": 0.03126981659117073,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 213.70040876653042,
+          "flow_mbps": [
+            213.70020741696604
+          ],
+          "steady_interval_mbps": [
+            211.05260277783177,
+            214.49570029888778,
+            213.69493007432663,
+            212.14067941467115,
+            215.93858705949776,
+            213.9503863859314,
+            213.13513613860263,
+            213.91136277226906,
+            207.56814010101962,
+            212.31102172635565,
+            213.82504711428953,
+            208.82253127844984,
+            215.70274138967693,
+            215.0277234013101,
+            214.72940773446663,
+            214.04276622993635,
+            213.997966320726,
+            214.56526773948525,
+            214.17331071670048,
+            213.2788286948767,
+            214.93272725488885,
+            213.98441952656168,
+            214.78712405247543,
+            214.87354317424575,
+            213.2563130376772,
+            214.90045075585817,
+            214.38889212829645,
+            215.05141790707734,
+            215.76886167536568,
+            212.69856610887615
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 36.000218657020014,
+            "cpu_seconds": 50.11,
+            "cpu_core_percent": 139.1935990095121,
+            "peak_rss_bytes": 45158400
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 35.00017867004499,
+            "cpu_seconds": 63.58,
+            "cpu_core_percent": 181.65621552788,
+            "peak_rss_bytes": 44146688
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.00010310509242,
+            "cpu_seconds": 0.61,
+            "cpu_core_percent": 1.7941122064086805,
+            "peak_rss_bytes": 50114560
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/tls_simple-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "4e0d514e6fe068395837d7d3f664d339927187be58882eee6a9e0daafec08346"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "http",
+      "parallel": 1,
+      "old": {
+        "tx_mbps": 248.02307015102045,
+        "rx_mbps": 171.48207183717892,
+        "loss_percent": 30.865542791006387,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 248.02307015102045,
+          "flow_mbps": [
+            248.02283762116903
+          ],
+          "steady_interval_mbps": [
+            223.65461507886556,
+            230.98660418991685,
+            236.02691484774414,
+            246.21108220773357,
+            243.25962118020078,
+            248.806250059038,
+            250.77376965064317,
+            250.70180118045084,
+            251.18656321363983,
+            249.2741506414006,
+            251.75813179811257,
+            253.36919386644755,
+            244.48870547353428,
+            252.0397523593907,
+            251.79198754305995,
+            253.32518992358914,
+            243.29127243339641,
+            247.074474100092,
+            246.45303267141583,
+            247.8729334800847,
+            253.256166143527,
+            255.13143025996646,
+            249.87149362094502,
+            252.2721809712586,
+            251.28296035789458,
+            251.7743744163321,
+            252.69978603674113,
+            251.7212603155295,
+            247.89243956519238,
+            252.44134924852222
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 37.000080314988736,
+            "cpu_seconds": 83.18,
+            "cpu_core_percent": 224.81032282057987,
+            "peak_rss_bytes": 48107520
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 38.000185499025974,
+            "cpu_seconds": 67.8,
+            "cpu_core_percent": 178.42018166394965,
+            "peak_rss_bytes": 38268928
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 36.000014025950804,
+            "cpu_seconds": 0.52,
+            "cpu_core_percent": 1.4444438816750327,
+            "peak_rss_bytes": 49405952
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/http-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "4f9617c3960e71249b3276022b6468fb852b47e8478c553de198160946070d6a"
+      },
+      "current": {
+        "tx_mbps": 251.8681758242344,
+        "rx_mbps": 251.83797176964154,
+        "loss_percent": 0.012005495849210972,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 251.8681758242344,
+          "flow_mbps": [
+            251.86763232734955
+          ],
+          "steady_interval_mbps": [
+            248.11863768669105,
+            252.24665559622915,
+            249.07332605305334,
+            250.09376398750555,
+            253.1034232498988,
+            255.96428127355793,
+            255.6713141203214,
+            256.836103706291,
+            253.9266572985395,
+            250.38469275276765,
+            250.27445412400328,
+            254.3186576957453,
+            248.44610044161257,
+            249.74055332388033,
+            252.38407943142153,
+            251.51639113295008,
+            252.55486653757183,
+            250.3413853373645,
+            254.29675786339598,
+            252.12169723757958,
+            253.4147496035908,
+            250.92255657752236,
+            251.976849050471,
+            249.06384824726027,
+            248.54791114552782,
+            252.595617486855,
+            251.31302518525442,
+            250.37774607016385,
+            254.33672503557005,
+            252.0665921594782
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 36.00039101904258,
+            "cpu_seconds": 58.75,
+            "cpu_core_percent": 163.19267190437986,
+            "peak_rss_bytes": 45010944
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 35.00024438498076,
+            "cpu_seconds": 67.64,
+            "cpu_core_percent": 193.25579346247522,
+            "peak_rss_bytes": 44974080
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.000291005009785,
+            "cpu_seconds": 0.61,
+            "cpu_core_percent": 1.794102291389563,
+            "peak_rss_bytes": 49606656
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/http-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "b0bd5f07019494f39eddd899d7718a73b1e63ff19509ceb7be580d92273e7489"
+      },
+      "aggregate_input_within_2pct": true,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "quic",
+      "parallel": 1,
+      "old": {
+        "tx_mbps": 243.811209142183,
+        "rx_mbps": 241.09105710589563,
+        "loss_percent": 1.1148352245671036,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 243.811209142183,
+          "flow_mbps": [
+            243.8109830815206
+          ],
+          "steady_interval_mbps": [
+            246.60110024858662,
+            247.87145608365776,
+            247.26882592955263,
+            243.76847705669002,
+            241.01617593563466,
+            249.2731877094416,
+            249.0770523845369,
+            248.62829614035672,
+            241.7731894923736,
+            245.85697793940082,
+            236.74678534147552,
+            237.4545260472787,
+            238.9364989990057,
+            245.545210530226,
+            231.34812389132384,
+            247.6098508978525,
+            247.67982137125495,
+            240.62345332096007,
+            243.92748975410487,
+            240.29144544937296,
+            247.01379152460524,
+            244.83983675863382,
+            247.92745451490748,
+            243.9065433194188,
+            243.9562188614351,
+            248.7251158029949,
+            247.29452600976222,
+            241.0301429863494,
+            241.59021451361696,
+            236.74742468019605
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 35.00008700299077,
+            "cpu_seconds": 74.5,
+            "cpu_core_percent": 212.85661373822856,
+            "peak_rss_bytes": 38404096
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 34.00042878795648,
+            "cpu_seconds": 95.69,
+            "cpu_core_percent": 281.43762714514645,
+            "peak_rss_bytes": 48107520
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 33.00031461985782,
+            "cpu_seconds": 0.46,
+            "cpu_core_percent": 1.3939261043384015,
+            "peak_rss_bytes": 49565696
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/quic-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "593b41eb7b7ddfe4eb6d20595f28ff8b3c2b294558e85d0775f986c2a89402d5"
+      },
+      "current": {
+        "tx_mbps": 247.0124313416209,
+        "rx_mbps": 244.97537203760578,
+        "loss_percent": 0.8236672082215589,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 247.0124313416209,
+          "flow_mbps": [
+            247.01217832822778
+          ],
+          "steady_interval_mbps": [
+            247.36747020241052,
+            249.9676043897968,
+            251.193854529448,
+            241.03772235143776,
+            250.3799995813303,
+            250.21696288602155,
+            249.23559065024537,
+            244.66644998714912,
+            251.53337812452838,
+            250.61663396463928,
+            248.07627380245935,
+            243.8400834245223,
+            249.6348061612114,
+            243.2192,
+            247.54389023133,
+            245.433844942577,
+            246.046028976819,
+            250.38645379021827,
+            242.19734376005817,
+            243.05973430200152,
+            247.21084994429845,
+            246.45550054365287,
+            245.02754088239612,
+            240.80543004490863,
+            246.46991778910106,
+            246.42019683175533,
+            247.90377001944626,
+            248.76543896391888,
+            249.17412464716628,
+            246.4796340718068
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 36.000108066014946,
+            "cpu_seconds": 93.9,
+            "cpu_core_percent": 260.832550357381,
+            "peak_rss_bytes": 50286592
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 37.00012212997535,
+            "cpu_seconds": 72.88,
+            "cpu_core_percent": 196.97232280473162,
+            "peak_rss_bytes": 45060096
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.99995841598138,
+            "cpu_seconds": 0.63,
+            "cpu_core_percent": 1.8000021386092129,
+            "peak_rss_bytes": 49577984
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/quic-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "e19c0208c04988877c33cdcbcefaad9c1a6f361a154cb24641466398e64b62de"
+      },
+      "aggregate_input_within_2pct": true,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "ws",
+      "parallel": 1,
+      "old": {
+        "tx_mbps": 211.22844973132308,
+        "rx_mbps": 172.71938937681196,
+        "loss_percent": 18.229554207221266,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 211.22844973132308,
+          "flow_mbps": [
+            211.2282523977904
+          ],
+          "steady_interval_mbps": [
+            208.2519559306977,
+            213.55605018542522,
+            211.78967724867977,
+            215.7927795166141,
+            212.56436922599354,
+            211.53863651825606,
+            211.95428967601458,
+            216.64007629493457,
+            215.2784335618292,
+            213.4771278640347,
+            209.89962537374868,
+            213.25876781875456,
+            214.22994803741344,
+            212.5265130000943,
+            210.55848880375365,
+            208.61322347399448,
+            213.42283117272498,
+            209.940421160671,
+            204.77001497829613,
+            207.68346921381064,
+            209.86139707208775,
+            209.6739502458677,
+            210.8530977414226,
+            208.83895922713796,
+            211.1872,
+            203.05377305756554,
+            210.54076240025313,
+            212.11149001139373,
+            211.701541949126,
+            213.27893003037278
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 35.00010678899707,
+            "cpu_seconds": 81.42,
+            "cpu_core_percent": 232.62786165439894,
+            "peak_rss_bytes": 47869952
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 36.00011230399832,
+            "cpu_seconds": 57.44,
+            "cpu_core_percent": 159.55505781469597,
+            "peak_rss_bytes": 37715968
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.000298341037706,
+            "cpu_seconds": 0.46,
+            "cpu_core_percent": 1.352929304872566,
+            "peak_rss_bytes": 49668096
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/ws-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "9cc80c28a04916f476f6fe2123bbb82f63bcfb2c7afa9d639a77fe4dc27a3a7b"
+      },
+      "current": {
+        "tx_mbps": 248.34813611604537,
+        "rx_mbps": 248.05961520821378,
+        "loss_percent": 0.11514572096854687,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 350,
+          "actual_mbps": 248.34813611604537,
+          "flow_mbps": [
+            248.34789642483895
+          ],
+          "steady_interval_mbps": [
+            253.06297430644912,
+            248.11087890481244,
+            252.21355165495768,
+            250.42549203619194,
+            250.35336124442935,
+            236.52207932569365,
+            248.42021999470583,
+            250.78612486688422,
+            256.8700476313573,
+            248.2388263640198,
+            242.56546500388438,
+            241.01785675587524,
+            241.616879925585,
+            243.5454661605407,
+            250.4874923725879,
+            250.88025421168336,
+            245.7504,
+            249.042962494123,
+            248.858273417216,
+            248.52651866651377,
+            245.42241102719282,
+            248.02970651690455,
+            251.51865485856132,
+            249.5713093613045,
+            247.36666488751462,
+            250.4795620028836,
+            251.8551505868393,
+            252.4368,
+            249.9901934062371,
+            246.4713868892469
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 35.00022176204948,
+            "cpu_seconds": 67.13,
+            "cpu_core_percent": 191.79878475166873,
+            "peak_rss_bytes": 52568064
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 36.00004265701864,
+            "cpu_seconds": 59.27,
+            "cpu_core_percent": 164.63869380567138,
+            "peak_rss_bytes": 44609536
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.00012358697131,
+            "cpu_seconds": 0.6,
+            "cpu_core_percent": 1.7646994678275734,
+            "peak_rss_bytes": 49917952
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/ws-udp1-350M/r1/client.stdout.json",
+        "raw_sha256": "026583a27c4b43aa8d766ce1e2a8a929f93149af6e8b782ae0406422dc9f90f4"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "direct",
+      "parallel": 4,
+      "old": {
+        "tx_mbps": 401.568924445286,
+        "rx_mbps": 401.5666430457107,
+        "loss_percent": 0,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 401.568924445286,
+          "flow_mbps": [
+            100.39209327062558,
+            100.39205617080775,
+            100.39205716811432,
+            100.39205756703696
+          ],
+          "steady_interval_mbps": [
+            403.445378009237,
+            400.75243405405456,
+            398.6952853455091,
+            403.0025910546957,
+            403.784830812592,
+            402.32625831711186,
+            404.4742172215555,
+            403.05108967491606,
+            403.01638001673683,
+            403.84819011074165,
+            402.4465947906702,
+            405.5636604303805,
+            403.12295442333,
+            405.1164438637552,
+            398.0900000944608,
+            402.36223068355713,
+            403.02925589030224,
+            401.0732667712989,
+            401.9883873284974,
+            402.52396929390187,
+            402.631777628073,
+            402.0302023227488,
+            401.2939069636863,
+            398.93681889681176,
+            398.927115265162,
+            398.537996943543,
+            399.24441656081825,
+            398.0519859255335,
+            399.6747837919525,
+            396.008986468894
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 37.00023532303749,
+            "cpu_seconds": 0.13,
+            "cpu_core_percent": 0.35134911674212516,
+            "peak_rss_bytes": 47980544
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 38.00005115696695,
+            "cpu_seconds": 0.13,
+            "cpu_core_percent": 0.3421048026041032,
+            "peak_rss_bytes": 37937152
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 36.00031660287641,
+            "cpu_seconds": 0.33,
+            "cpu_core_percent": 0.9166586050902484,
+            "peak_rss_bytes": 49905664
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/direct-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "4eb8193a39d89576eb6393ea5058cbd098cbdab4d6901754834d68be1a1c332e"
+      },
+      "current": {
+        "tx_mbps": 363.14790999367636,
+        "rx_mbps": 361.21689769020895,
+        "loss_percent": 0.5303673608698066,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 363.14790999367636,
+          "flow_mbps": [
+            90.7938537964369,
+            90.79381825941424,
+            90.79381789863243,
+            90.76581793011954
+          ],
+          "steady_interval_mbps": [
+            364.38825716795134,
+            362.2029481791333,
+            364.47346536282464,
+            365.00239550703355,
+            365.8896474185882,
+            362.3911960367243,
+            367.4198598947443,
+            363.3530175025682,
+            359.1221941484049,
+            364.2604193174209,
+            354.18242450288534,
+            360.7884640530283,
+            367.92104037195907,
+            363.07954275354075,
+            364.6432400099234,
+            359.95538445245876,
+            366.4625146849752,
+            368.87805507816745,
+            361.50348195337733,
+            363.85978768745065,
+            361.7050671280414,
+            362.47571973817423,
+            361.807323151446,
+            363.1724166183073,
+            360.66712910751545,
+            362.6826844741828,
+            361.883249079118,
+            364.07540781717825,
+            363.8837972089921,
+            362.2918127343528
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 37.00015087000793,
+            "cpu_seconds": 0.16,
+            "cpu_core_percent": 0.432430669167068,
+            "peak_rss_bytes": 53428224
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 38.00008412596071,
+            "cpu_seconds": 0.17,
+            "cpu_core_percent": 0.44736743065223966,
+            "peak_rss_bytes": 44609536
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 36.0001063470263,
+            "cpu_seconds": 0.46,
+            "cpu_core_percent": 1.2777740031259577,
+            "peak_rss_bytes": 50151424
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/direct-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "2a5cc925ca4c978597462814111f99f1a9964aae24c6543792bb9392ef5df8af"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "tls_simple",
+      "parallel": 4,
+      "old": {
+        "tx_mbps": 347.889161737028,
+        "rx_mbps": 345.23422760445123,
+        "loss_percent": 0.7607382240641815,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 347.889161737028,
+          "flow_mbps": [
+            86.96039701402734,
+            86.98388293138551,
+            86.96036263191247,
+            86.98388275856438
+          ],
+          "steady_interval_mbps": [
+            337.7020779422017,
+            345.7198690531611,
+            343.7469578622269,
+            344.9399745359899,
+            327.66622347855724,
+            344.99998811719297,
+            348.3119862492864,
+            330.26989146506423,
+            356.4089400195827,
+            344.6071047693299,
+            348.5622899114414,
+            341.21954575058686,
+            346.66310253285684,
+            348.80756078120965,
+            346.25779657703833,
+            345.2053988789817,
+            359.99335970764787,
+            352.74143294104465,
+            353.7439838024589,
+            347.8483639488875,
+            359.1526089912548,
+            351.4115560779365,
+            348.2304,
+            355.24194095085744,
+            350.84520149910236,
+            346.66793768916733,
+            353.10265578964885,
+            352.9887310148686,
+            358.7666542853686,
+            344.8356097025588
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 37.00005253899144,
+            "cpu_seconds": 97.42,
+            "cpu_core_percent": 263.2969234228431,
+            "peak_rss_bytes": 38080512
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 36.00015918799909,
+            "cpu_seconds": 124.17,
+            "cpu_core_percent": 344.9151414902436,
+            "peak_rss_bytes": 84590592
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 35.0002443830017,
+            "cpu_seconds": 0.43,
+            "cpu_core_percent": 1.228562850289225,
+            "peak_rss_bytes": 50016256
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/tls_simple-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "3702b79ea1c3358d2a1aefa6f9167f47ec1548a965f171257bf79c5a6cfd9b09"
+      },
+      "current": {
+        "tx_mbps": 376.8570724000986,
+        "rx_mbps": 376.61908314752003,
+        "loss_percent": 0.06082441852747451,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 376.8570724000986,
+          "flow_mbps": [
+            94.21413550523626,
+            94.21409862958035,
+            94.21409919113835,
+            94.21409881676635
+          ],
+          "steady_interval_mbps": [
+            374.6089812239914,
+            376.0530828188751,
+            354.8199125492467,
+            372.81737799046897,
+            375.52412000143534,
+            373.31390524897216,
+            357.98822222015065,
+            354.4402341943438,
+            378.90352434321375,
+            377.61051216658973,
+            377.3116271928363,
+            378.617418949257,
+            379.9275512646028,
+            374.0699220702186,
+            370.7370593863634,
+            375.5568778244679,
+            370.1838783334641,
+            365.989996873124,
+            370.881480167127,
+            372.6199258250485,
+            379.90513220552265,
+            375.75224736281484,
+            382.9986471032448,
+            386.98858177294227,
+            387.37590245071476,
+            388.293634934173,
+            399.72843273111715,
+            385.5638298324055,
+            394.90173744168726,
+            392.2130124728762
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 36.00014444999397,
+            "cpu_seconds": 99.87,
+            "cpu_core_percent": 277.41555353680457,
+            "peak_rss_bytes": 54845440
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 37.00020496902289,
+            "cpu_seconds": 92.68,
+            "cpu_core_percent": 250.48509887335234,
+            "peak_rss_bytes": 44609536
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 35.000165404053405,
+            "cpu_seconds": 0.6,
+            "cpu_core_percent": 1.714277612900976,
+            "peak_rss_bytes": 49614848
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/tls_simple-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "8d14fe88c90f7c9d9ae6702c1850b6253ad1239c53ef6564c6917fd598d1353c"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "http",
+      "parallel": 4,
+      "old": {
+        "tx_mbps": 352.87347915701525,
+        "rx_mbps": 337.2577202916787,
+        "loss_percent": 4.44488866889202,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 352.87347915701525,
+          "flow_mbps": [
+            88.2182167386613,
+            88.2181757246353,
+            88.2181757246353,
+            88.21817923010612
+          ],
+          "steady_interval_mbps": [
+            354.81210868525517,
+            355.52923987939954,
+            355.02899608385775,
+            350.0367543056823,
+            356.6733642963351,
+            354.7338426122069,
+            351.7978765954758,
+            347.700751697128,
+            349.30864531992347,
+            356.45719769841304,
+            358.168816101144,
+            351.727965657688,
+            359.44966155568517,
+            366.8955110178407,
+            354.14063584180815,
+            343.803195887815,
+            341.30859484311185,
+            349.8078451280739,
+            349.01332970634775,
+            347.469263455518,
+            350.2243746243903,
+            355.3959003769252,
+            360.304795305629,
+            349.1736350473464,
+            355.3955614476899,
+            355.616337833749,
+            355.9200304878135,
+            353.46846051517923,
+            349.1498895819347,
+            347.67129245404703
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 36.000068486027885,
+            "cpu_seconds": 126.5,
+            "cpu_core_percent": 351.3882204115705,
+            "peak_rss_bytes": 97640448
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 37.000341451959684,
+            "cpu_seconds": 107.94,
+            "cpu_core_percent": 291.7270375467929,
+            "peak_rss_bytes": 38129664
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 35.00010913005099,
+            "cpu_seconds": 0.5,
+            "cpu_core_percent": 1.4285669742975218,
+            "peak_rss_bytes": 49618944
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/http-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "17d65ed33a06de4206934b7ae8cb7177ae36349f12f162598b519abf2385ee51"
+      },
+      "current": {
+        "tx_mbps": 382.047204787412,
+        "rx_mbps": 381.2730150727321,
+        "loss_percent": 0.205196353367663,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 382.047204787412,
+          "flow_mbps": [
+            95.51604861007573,
+            95.51600021798244,
+            95.51599775093587,
+            95.49844751885159
+          ],
+          "steady_interval_mbps": [
+            391.5940457827686,
+            388.70660297076796,
+            381.9659383472036,
+            377.5615724786572,
+            378.76267905553686,
+            386.9897581774747,
+            389.95558643076623,
+            365.77407889241874,
+            390.3139242240876,
+            384.5778246345113,
+            381.90283656008444,
+            368.65678718405235,
+            387.0109603738247,
+            380.50313765871476,
+            383.5132325504861,
+            376.188985814241,
+            385.57742052755054,
+            392.48372241330895,
+            370.63070809823813,
+            377.241655789927,
+            389.45341039611935,
+            381.2111981292332,
+            382.254339954341,
+            384.5468676080685,
+            389.3945906626713,
+            383.3730812955096,
+            382.6953774949078,
+            382.5100605904316,
+            368.970600763841,
+            377.078588264869
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 34.0003724139533,
+            "cpu_seconds": 100.64,
+            "cpu_core_percent": 295.99675784344845,
+            "peak_rss_bytes": 66596864
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 35.00014909496531,
+            "cpu_seconds": 99.73,
+            "cpu_core_percent": 284.9416433324449,
+            "peak_rss_bytes": 44609536
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 33.000098001910374,
+            "cpu_seconds": 0.62,
+            "cpu_core_percent": 1.878782299265015,
+            "peak_rss_bytes": 49651712
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/http-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "ec80d3552e893639dadde63932bb929d05529b030279f629d4bbf1e69fd488e4"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "quic",
+      "parallel": 4,
+      "old": {
+        "tx_mbps": 322.8920877093486,
+        "rx_mbps": 322.82648034083996,
+        "loss_percent": 0.01919237114808533,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 322.8920877093486,
+          "flow_mbps": [
+            80.7228769169042,
+            80.72283650086231,
+            80.7228360197192,
+            80.72283634048127
+          ],
+          "steady_interval_mbps": [
+            331.2837574485768,
+            327.31894505931325,
+            326.67153032600527,
+            318.57866203298005,
+            326.96904593131296,
+            321.55403679552757,
+            320.748423069881,
+            298.3990692307564,
+            298.14190306421744,
+            314.1533102720331,
+            301.7776206092312,
+            325.188585406411,
+            332.31218254777514,
+            325.5430498927774,
+            329.4766584835405,
+            321.6454188195576,
+            334.6824964083053,
+            328.56517798508264,
+            330.457888111695,
+            318.2747938792568,
+            327.661301899077,
+            324.81428800490784,
+            321.246668928333,
+            326.67147500864246,
+            323.8244367490715,
+            332.541440901465,
+            330.74468885135167,
+            326.91867700101386,
+            328.505241945494,
+            312.07586994143145
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 36.00008455000352,
+            "cpu_seconds": 95.19,
+            "cpu_core_percent": 264.416045656178,
+            "peak_rss_bytes": 38129664
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 35.00016711099306,
+            "cpu_seconds": 118.01,
+            "cpu_core_percent": 337.169818720479,
+            "peak_rss_bytes": 95768576
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 34.00016771093942,
+            "cpu_seconds": 0.46,
+            "cpu_core_percent": 1.3529345028848103,
+            "peak_rss_bytes": 49594368
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/quic-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "27970762667919eec8dde3b4b7c9c0af3412b4b8e9cb9e6b0a25139dfdd7f031"
+      },
+      "current": {
+        "tx_mbps": 395.8303658279918,
+        "rx_mbps": 393.0968186526166,
+        "loss_percent": 0.6914711019401177,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 395.8303658279918,
+          "flow_mbps": [
+            98.96286658084138,
+            98.96282332410178,
+            98.94117058123511,
+            98.96282352072322
+          ],
+          "steady_interval_mbps": [
+            403.55479193899686,
+            400.3336112992516,
+            396.59459061881665,
+            396.9407051567238,
+            407.86002655196796,
+            404.8026661899686,
+            401.035544694264,
+            404.70795003015917,
+            397.08097599946217,
+            403.2637647144294,
+            402.4384,
+            405.1732286173346,
+            402.2640193375997,
+            390.4934835277497,
+            383.99846960731367,
+            348.2025474755578,
+            392.5049654619002,
+            349.9902000690962,
+            396.4538444570587,
+            402.9263487110591,
+            405.1554064597711,
+            398.9575544422884,
+            397.39218680448175,
+            402.9420798004478,
+            390.90475327363504,
+            400.5007802978313,
+            395.67558106460626,
+            404.02619527071204,
+            398.24213875183165,
+            390.47924698492164
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 37.000319569022395,
+            "cpu_seconds": 102.48,
+            "cpu_core_percent": 276.97058077789916,
+            "peak_rss_bytes": 44871680
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 36.00024224299705,
+            "cpu_seconds": 113.26,
+            "cpu_core_percent": 314.60899411595466,
+            "peak_rss_bytes": 94830592
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 35.000069265952334,
+            "cpu_seconds": 0.61,
+            "cpu_core_percent": 1.7428536937022607,
+            "peak_rss_bytes": 49360896
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/quic-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "b225b417ccee09676ee3b2dcd0cad497f201ce92172a68ea54b8b7c67325f507"
+      },
+      "aggregate_input_within_2pct": false,
+      "target_input_valid_both": false
+    },
+    {
+      "route": "ws",
+      "parallel": 4,
+      "old": {
+        "tx_mbps": 365.8688334929,
+        "rx_mbps": 349.4345813886423,
+        "loss_percent": 4.488768894521278,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 365.8688334929,
+          "flow_mbps": [
+            91.46498433975276,
+            91.45785140828556,
+            91.4578510448656,
+            91.48734703089426
+          ],
+          "steady_interval_mbps": [
+            346.2245717975929,
+            365.05011336619316,
+            346.84263367159866,
+            349.60311308764796,
+            350.6314465600946,
+            367.9471094798488,
+            369.88211620205556,
+            362.5284930738742,
+            377.0767003360347,
+            358.75446544842464,
+            370.2734786912842,
+            363.39044628237787,
+            367.42944649069443,
+            373.83062994054,
+            364.55688982068,
+            365.79603358138877,
+            369.50290880782126,
+            368.10534033145524,
+            376.6373714885718,
+            357.48566429509253,
+            376.7954618375457,
+            371.80226940436,
+            370.6292954386251,
+            357.49326063755984,
+            370.4922900456948,
+            364.1238521121903,
+            376.7363812248098,
+            369.966537086164,
+            367.8799265540121,
+            378.57931571330136
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 237138,
+            "sampled_seconds": 37.00018428399926,
+            "cpu_seconds": 99.25,
+            "cpu_core_percent": 268.24190722455586,
+            "peak_rss_bytes": 37384192
+          },
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 261601,
+            "sampled_seconds": 36.00018175900914,
+            "cpu_seconds": 127.88,
+            "cpu_core_percent": 355.2204287635234,
+            "peak_rss_bytes": 87281664
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 35.0001249499619,
+            "cpu_seconds": 0.47,
+            "cpu_core_percent": 1.3428523488757191,
+            "peak_rss_bytes": 49610752
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f/ws-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "519016c43a4f8c7fd9dfac3400efe689256320d06083137e4998f86421849fbc"
+      },
+      "current": {
+        "tx_mbps": 369.18332723167345,
+        "rx_mbps": 368.9859399382053,
+        "loss_percent": 0.05783865442212915,
+        "offered_input": {
+          "fixed_rate": true,
+          "valid": false,
+          "target_mbps": 1000,
+          "actual_mbps": 369.18332723167345,
+          "flow_mbps": [
+            92.28701368465963,
+            92.29855636343305,
+            92.29855618005283,
+            92.29855599667262
+          ],
+          "steady_interval_mbps": [
+            375.30138231456897,
+            367.1451692105471,
+            376.5684646220119,
+            369.744008768691,
+            369.28824894877147,
+            368.0085427729677,
+            365.9859832968106,
+            368.6013032146775,
+            371.01506828250757,
+            371.6122788305972,
+            373.932203927525,
+            367.4363718476894,
+            367.43876753644105,
+            367.9207797852655,
+            372.461738182113,
+            370.3090241676589,
+            371.1637729844062,
+            359.408120710901,
+            368.23402639667114,
+            363.697672596702,
+            368.4932662017814,
+            373.1362197526546,
+            367.0041593928486,
+            370.5904153823944,
+            373.81076985795426,
+            362.7728016635235,
+            367.0824043138424,
+            370.1479693929681,
+            368.24972247334557,
+            368.92135919317747
+          ],
+          "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+        },
+        "resources": [
+          {
+            "role": "target",
+            "available": false
+          },
+          {
+            "role": "ingress",
+            "available": true,
+            "pid": 259998,
+            "sampled_seconds": 34.00019321299624,
+            "cpu_seconds": 96.11,
+            "cpu_core_percent": 282.6748642218389,
+            "peak_rss_bytes": 67526656
+          },
+          {
+            "role": "client",
+            "available": false
+          },
+          {
+            "role": "egress",
+            "available": true,
+            "pid": 235674,
+            "sampled_seconds": 35.00006701197708,
+            "cpu_seconds": 93.12,
+            "cpu_core_percent": 266.05663345768505,
+            "peak_rss_bytes": 44818432
+          },
+          {
+            "role": "master",
+            "available": true,
+            "pid": 2558570,
+            "sampled_seconds": 33.00016980199143,
+            "cpu_seconds": 0.61,
+            "cpu_core_percent": 1.848475337127474,
+            "peak_rss_bytes": 49364992
+          }
+        ],
+        "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/ws-udp4-1G/r1/client.stdout.json",
+        "raw_sha256": "50b98d32300fb891dc1cd91d328ce757586a6927b65dd7d9102dc367f9c4260b"
+      },
+      "aggregate_input_within_2pct": true,
+      "target_input_valid_both": false
+    }
+  ]
+}

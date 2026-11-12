@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "binary_sha256": "7fe39ba584f495e72318a287f6247c73c17c1589ac8bf6e8c9ab7dbe15f3dc66",
+  "cases": [
+    {
+      "label": "outbound-slot-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-0.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "outbound-slot-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-1.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "outbound-slot-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-2.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "outbound-slot-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-3.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "outbound-slot-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-4.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "NYANPASS_OUTBOUND_SLOT_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-5.log",
+      "raw_sha256": "fa1348ac3e19168bdb30625398c82e42cbf42663b52db30ca83b39231abe0169"
+    },
+    {
+      "label": "outbound-slot-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-6.log",
+      "raw_sha256": "94d4d4db25720708cd5478b110c5ced7c82176186ad37dfc5a0adb26654d3b95"
+    },
+    {
+      "label": "peer-outbound-slot-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-7.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "peer-outbound-slot-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-8.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "peer-outbound-slot-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-9.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "peer-outbound-slot-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-10.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "peer-outbound-slot-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-11.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "NYANPASS_PEER_OUTBOUND_SLOT_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-12.log",
+      "raw_sha256": "c42ff18eed098ff039800322a21f2b288529de4ac1c758d042449fbd425959bc"
+    },
+    {
+      "label": "peer-outbound-slot-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-39-57-107Z-97c312/cli-13.log",
+      "raw_sha256": "4577c980869b6143b05162b4c48683098680865f3148672c94096cee336fa13b"
+    }
+  ]
+}

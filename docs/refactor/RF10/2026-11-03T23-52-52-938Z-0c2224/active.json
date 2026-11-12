@@ -1,0 +1,15 @@
+{
+  "phase": "calibration",
+  "spec": {
+    "key": "direct-udp4-1G",
+    "route": "direct",
+    "kind": "udp",
+    "parallel": 4,
+    "rate": 250000000,
+    "length": 1400,
+    "clientCPU": 1
+  },
+  "rep": 3,
+  "index": 3,
+  "folder": "release/bin/refactor/RF10/2026-11-03T23-52-52-938Z-0c2224/direct-udp4-1G/r3"
+}

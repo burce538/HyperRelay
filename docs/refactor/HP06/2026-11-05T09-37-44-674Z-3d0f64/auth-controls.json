@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "name": "验证码弹窗打开、空确认、点选、刷新、关闭与失败重试",
+      "status": "passed"
+    },
+    {
+      "name": "验证码真实点选通过后注册，已使用验证码不能重放",
+      "status": "passed"
+    }
+  ],
+  "release": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

@@ -1,0 +1,9 @@
+{
+  "guards": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-rf06-restore-8a12d33f9189"
+    }
+  ],
+  "source_master_release": "docs/refactor/RF06/2026-11-03T08-41-26-324Z-e6fba2"
+}

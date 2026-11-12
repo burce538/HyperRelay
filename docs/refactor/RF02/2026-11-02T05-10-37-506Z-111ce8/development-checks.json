@@ -1,0 +1,17 @@
+{
+  "negative_and_setup_runs_preserved": true,
+  "rows": [
+    {
+      "raw": "release/bin/refactor/RF02/2026-11-02T04-57-49-813Z-58e758/windows-agent.log",
+      "reason": "b1-specific pending-location assertion and nil canceled-runtime test assumption; test invariants updated for continuously accepted desired state",
+      "sha256": "f27d46917007df987d6e9645907b33087153ef91df243efd6f6125080ed1f51d",
+      "accepted_as_release_validation": false
+    },
+    {
+      "raw": "release/bin/refactor/RF02/2026-11-02T05-02-42-304Z-25ea26/windows-agent.log",
+      "reason": "Windows TCP ephemeral candidates unavailable to UDP; test setup now selects UDP candidate then verifies TCP",
+      "sha256": "6dfa0ada5b14d4354c4faab0cc2486d077ec020b94f20eeb2f68a1efa244d39d",
+      "accepted_as_release_validation": false
+    }
+  ]
+}

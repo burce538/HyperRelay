@@ -1,0 +1,5 @@
+{
+  "substep": "RF03c6-investigation",
+  "release_validation": false,
+  "reason": "identify retained runtime goroutines versus warm-up initialization"
+}

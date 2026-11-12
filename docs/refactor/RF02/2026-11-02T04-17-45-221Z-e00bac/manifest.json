@@ -1,0 +1,27 @@
+{
+  "task": "RF02",
+  "substep": "RF02b1",
+  "scope": "one Agent-owned rule worker; latest pending snapshot and mandatory retirement barriers; cross-batch execution still serialized",
+  "sources": [
+    {
+      "path": "internal/node/agent/agent.go",
+      "sha256": "8c4d4c6b9d274d3cea49b33699ad1959ac8f6da41b5e01a9743311551f764ee6"
+    },
+    {
+      "path": "internal/node/agent/port_manager.go",
+      "sha256": "7017a2698a95235beffeb885b59c202dc02eb779fad524439d7de6653f1d139b"
+    },
+    {
+      "path": "internal/node/agent/rule_reconcile.go",
+      "sha256": "31947a30c3ecdc7f7e1461512de719637cbef12bdfebb057f238a75097ad45f0"
+    },
+    {
+      "path": "internal/node/agent/rule_control.go",
+      "sha256": "0df28189661117bb9a8b8d76f755581fcae5c2c953886d0573f5d3c69fdabbd3"
+    },
+    {
+      "path": "internal/node/agent/rule_control_test.go",
+      "sha256": "46227d79bf6128cfe7633568742bb7a80a3773aac275bc6adb5484659ae20352"
+    }
+  ]
+}

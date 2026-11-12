@@ -1,0 +1,22 @@
+{
+  "component_queue_ns_reduction_min": 0.35,
+  "process_cpu_increase_max": 0.02,
+  "p99_max": "A median * 1.10 + 0.2 ms",
+  "rate_pps": 5000,
+  "payload_bytes": 1200,
+  "duration_seconds": 48,
+  "order": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "loss_max": 0.001,
+  "candidate_loss_increase_max": 0,
+  "fd_growth_max": 4,
+  "pidfd_growth_max": 2,
+  "diagnostics_enabled_for_both": true,
+  "scope": "ingress binary only; same lab and configurations; no peak claim"
+}

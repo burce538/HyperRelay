@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "step": "TC03",
+  "error": "build-githubcom_xtaci_smux.test failed; inspect release/bin/refactor/HP06/2026-11-05T00-03-44-144Z-08abef/build-githubcom_xtaci_smux.test.log"
+}

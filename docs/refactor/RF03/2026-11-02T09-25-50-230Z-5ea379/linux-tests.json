@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF03/2026-11-02T09-25-50-230Z-5ea379/_pkg_resource.test.json",
+      "binary_sha256": "df342d931718478e2df9a2c896b8d4375d68f3a9079ea198f8a0299823495188"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 37,
+      "raw": "release/bin/refactor/RF03/2026-11-02T09-25-50-230Z-5ea379/_pkg_forwarder.test.json",
+      "binary_sha256": "347af54c6e7a3b386a67537fdbb0f12304b31f7c467443feb4c3360fa16e001c"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 40,
+      "raw": "release/bin/refactor/RF03/2026-11-02T09-25-50-230Z-5ea379/_internal_node_agent.test.json",
+      "binary_sha256": "632a1d55bbec3299227d2b72a0f0a67cd31e17b5916e0fee8485d15178841a3e"
+    }
+  ]
+}

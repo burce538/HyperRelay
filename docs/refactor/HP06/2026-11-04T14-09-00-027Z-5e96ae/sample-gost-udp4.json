@@ -1,0 +1,214 @@
+{
+  "spec": {
+    "kind": "udp",
+    "parallel": 4,
+    "rate": 250000000,
+    "length": 1400,
+    "route": "gost",
+    "key": "gost-udp4",
+    "clientCPU": 1
+  },
+  "valid": true,
+  "rep": 1,
+  "stats": {
+    "receiver_mbps": 421.48366948794614,
+    "sender_mbps": 424.4085887921063,
+    "receiver_seconds": 30.000927,
+    "reverse_receiver_mbps": null,
+    "packets": 1136827,
+    "lost_packets": 7818,
+    "lost_percent": 0.6877035819874088,
+    "jitter_ms_raw": 0.10557678449352056,
+    "weighted_flow_jitter_ms": 0.10549920416932018,
+    "cpu": {
+      "host_total": 99.8523585150147,
+      "host_user": 45.3881786906062,
+      "host_system": 54.46416770725266,
+      "remote_total": 89.1361616044081,
+      "remote_user": 79.40463766640364,
+      "remote_system": 9.731523938004454
+    },
+    "server_final_jitter_ms": 0.106,
+    "server_final_received_packets": 1129009,
+    "server_text_jitter_resolution_ms": 0.001,
+    "client_json_lost_percent": 1.1073989627096221,
+    "client_json_lost_packets": 12589,
+    "client_json_packets": 1136767,
+    "client_json_weighted_flow_jitter_ms": 0.10557563400126131,
+    "receiver_snapshot_byte_difference": 0
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 421.48366948794614,
+      "sender_mbps": 424.4085887921063,
+      "receiver_seconds": 30.000927,
+      "reverse_receiver_mbps": null,
+      "packets": 1136827,
+      "lost_packets": 7818,
+      "lost_percent": 0.6877035819874088,
+      "jitter_ms_raw": 0.10557678449352056,
+      "weighted_flow_jitter_ms": 0.10549920416932018,
+      "cpu": {
+        "host_total": 99.8523585150147,
+        "host_user": 45.3881786906062,
+        "host_system": 54.46416770725266,
+        "remote_total": 89.1361616044081,
+        "remote_user": 79.40463766640364,
+        "remote_system": 9.731523938004454
+      },
+      "server_final_jitter_ms": 0.106,
+      "server_final_received_packets": 1129009,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 1.1073989627096221,
+      "client_json_lost_packets": 12589,
+      "client_json_packets": 1136767,
+      "client_json_weighted_flow_jitter_ms": 0.10557563400126131,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "source": "Exact throughput from client JSON; loss/counts and weighted jitter from original server final receiver text",
+    "notes": [
+      "Client JSON UDP loss differs from server final omitted-adjusted counters; both preserved"
+    ],
+    "server_flows": [
+      {
+        "id": "5",
+        "start": 0,
+        "end": 30,
+        "jitter_ms": 0.074,
+        "lost": 1929,
+        "expected": 284218,
+        "printed_loss_percent": 0.68,
+        "line": "[  5]   0.00-30.00  sec   377 MBytes   105 Mbits/sec  0.074 ms  1929/284218 (0.68%)  receiver"
+      },
+      {
+        "id": "6",
+        "start": 0,
+        "end": 30,
+        "jitter_ms": 0.185,
+        "lost": 1943,
+        "expected": 284180,
+        "printed_loss_percent": 0.68,
+        "line": "[  6]   0.00-30.00  sec   377 MBytes   105 Mbits/sec  0.185 ms  1943/284180 (0.68%)  receiver"
+      },
+      {
+        "id": "9",
+        "start": 0,
+        "end": 30,
+        "jitter_ms": 0.075,
+        "lost": 2050,
+        "expected": 284218,
+        "printed_loss_percent": 0.72,
+        "line": "[  9]   0.00-30.00  sec   377 MBytes   105 Mbits/sec  0.075 ms  2050/284218 (0.72%)  receiver"
+      },
+      {
+        "id": "11",
+        "start": 0,
+        "end": 30,
+        "jitter_ms": 0.088,
+        "lost": 1896,
+        "expected": 284211,
+        "printed_loss_percent": 0.67,
+        "line": "[ 11]   0.00-30.00  sec   377 MBytes   105 Mbits/sec  0.088 ms  1896/284211 (0.67%)  receiver"
+      }
+    ],
+    "server_sum": {
+      "id": "SUM",
+      "start": 0,
+      "end": 30,
+      "jitter_ms": 0.106,
+      "lost": 7818,
+      "expected": 1136827,
+      "printed_loss_percent": 0.69,
+      "line": "[SUM]   0.00-30.00  sec  1.47 GBytes   421 Mbits/sec  0.106 ms  7818/1136827 (0.69%)  receiver"
+    }
+  },
+  "offered_input": {
+    "fixed_rate": true,
+    "valid": false,
+    "target_mbps": 1000,
+    "actual_mbps": 424.4085887921063,
+    "flow_mbps": [
+      106.10199905059888,
+      106.1019423439305,
+      106.10194213312515,
+      106.10194213312515
+    ],
+    "steady_interval_mbps": [
+      422.30090495121215,
+      429.5501321612783,
+      413.0419670447578,
+      434.81486712996673,
+      429.7530800545676,
+      427.3497726751709,
+      424.87175340286865,
+      424.13348175299313,
+      434.7987721350263,
+      430.6731614198182,
+      421.0036926121696,
+      424.4519683658511,
+      419.85523484325074,
+      427.9390121393847,
+      446.73399044452697,
+      427.48672151903065,
+      424.6730175191496,
+      423.261923265468,
+      429.25198038309975,
+      415.9257039014872,
+      422.0962912071856,
+      424.44284022694524,
+      416.1986483758548,
+      422.18931152011777,
+      420.01679845283996,
+      427.093313781072,
+      425.2479873823178,
+      422.4111935012142,
+      419.3794991869081,
+      401.2916587293113
+    ],
+    "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 265714,
+      "sampled_seconds": 34.000189764017705,
+      "cpu_seconds": 86.74,
+      "cpu_core_percent": 255.1162231800149,
+      "peak_rss_bytes": 59011072
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 241076,
+      "sampled_seconds": 34.00009258004138,
+      "cpu_seconds": 85.97,
+      "cpu_core_percent": 252.85225267435246,
+      "peak_rss_bytes": 57884672
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.235",
+    "-p",
+    "19181",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "4",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output",
+    "-u",
+    "-b",
+    "250000000",
+    "-l",
+    "1400"
+  ],
+  "folder": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp4",
+  "raw_sha256": "3a722f7bd8d64551ad9a82078e2dcb487a3187d591ed20084a3fae29bc46ade3"
+}

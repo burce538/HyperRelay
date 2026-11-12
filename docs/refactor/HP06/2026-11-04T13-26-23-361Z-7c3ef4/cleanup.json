@@ -1,0 +1,10 @@
+{
+  "cleaned": true,
+  "stopped_by_user": true,
+  "restored_original_pool4": true,
+  "restored_current": true,
+  "completed_comparison": false,
+  "database_restored": false,
+  "journal_restored": false,
+  "errors": []
+}

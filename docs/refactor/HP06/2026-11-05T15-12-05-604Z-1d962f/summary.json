@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "substep": "page-forward-repair-master",
+  "master_sha256": "18ea15d86a0bb372cccfb0d7a218946e756a4bbd4ecbe9d953d0c1540ed4129c",
+  "node_sha256": "595bb758fdd1ff89a6a43b5369fe59d89e15fc4127a2734b6c4a98e38aae06ff",
+  "tests_run": "docs/refactor/HP06/2026-11-05T15-12-00-189Z-b2eaf6",
+  "node_release": "docs/refactor/HP06/2026-11-05T15-00-08-523Z-3ff79e",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "stage_complete": true,
+  "wire_format_unchanged": false,
+  "node_processes_unchanged": true,
+  "linux_top_level_tests": 145,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "github.com/quic-go/quic-go",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-24-32-433Z-322e45/githubcom_quic-go_quic-go.test.json",
+      "binary_sha256": "1bef639bfca3088c245ede3bbab57df5512055ac5a2e9e6682d152c2f1b2d654"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 7,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-24-32-433Z-322e45/_pkg_tunnel.test.json",
+      "binary_sha256": "fe80d8689edcc547182c83f74b90f11b8f2d25edb11004136c9aac312d793bf6"
+    }
+  ]
+}

@@ -1,0 +1,2295 @@
+{
+  "passed": true,
+  "profile_mode": "cpu-only",
+  "rows": [
+    {
+      "route": "quic",
+      "role": "ingress",
+      "profile_seconds": 10,
+      "mutex_fraction": 0,
+      "block_rate_ns": 0,
+      "cpu": [
+        {
+          "flat_ms": 14700,
+          "flat_percent": 61.56,
+          "cumulative_ms": 14700,
+          "cumulative_percent": 61.56,
+          "name": "internal/runtime/syscall/linux.Syscall6"
+        },
+        {
+          "flat_ms": 4660,
+          "flat_percent": 19.51,
+          "cumulative_ms": 4660,
+          "cumulative_percent": 19.51,
+          "name": "runtime.nanotime (inline)"
+        },
+        {
+          "flat_ms": 1290,
+          "flat_percent": 5.4,
+          "cumulative_ms": 1290,
+          "cumulative_percent": 5.4,
+          "name": "runtime.futex"
+        },
+        {
+          "flat_ms": 400,
+          "flat_percent": 1.68,
+          "cumulative_ms": 400,
+          "cumulative_percent": 1.68,
+          "name": "runtime.usleep"
+        },
+        {
+          "flat_ms": 190,
+          "flat_percent": 0.8,
+          "cumulative_ms": 190,
+          "cumulative_percent": 0.8,
+          "name": "internal/sync.(*Mutex).Lock (inline)"
+        },
+        {
+          "flat_ms": 190,
+          "flat_percent": 0.8,
+          "cumulative_ms": 200,
+          "cumulative_percent": 0.84,
+          "name": "internal/sync.(*Mutex).Unlock (inline)"
+        },
+        {
+          "flat_ms": 180,
+          "flat_percent": 0.75,
+          "cumulative_ms": 180,
+          "cumulative_percent": 0.75,
+          "name": "crypto/internal/fips140/aes/gcm.gcmAesEnc"
+        },
+        {
+          "flat_ms": 70,
+          "flat_percent": 0.29,
+          "cumulative_ms": 300,
+          "cumulative_percent": 1.26,
+          "name": "crypto/internal/fips140/aes/gcm.seal"
+        },
+        {
+          "flat_ms": 70,
+          "flat_percent": 0.29,
+          "cumulative_ms": 5120,
+          "cumulative_percent": 21.44,
+          "name": "runtime.findRunnable"
+        },
+        {
+          "flat_ms": 60,
+          "flat_percent": 0.25,
+          "cumulative_ms": 1270,
+          "cumulative_percent": 5.32,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).appendPacket"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.21,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.21,
+          "name": "crypto/internal/fips140/aes.encryptBlockAsm"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.21,
+          "cumulative_ms": 1550,
+          "cumulative_percent": 6.49,
+          "name": "github.com/quic-go/quic-go.(*Conn).appendOneShortHeaderPacket"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.21,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.21,
+          "name": "runtime.memmove"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.17,
+          "cumulative_ms": 730,
+          "cumulative_percent": 3.06,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).composeNextPacket"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.17,
+          "cumulative_ms": 770,
+          "cumulative_percent": 3.22,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).maybeGetAppDataPacket"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.17,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.17,
+          "name": "github.com/quic-go/quic-go/internal/protocol.EncryptionLevel.PacketNumberSpace (inline)"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.17,
+          "cumulative_ms": 80,
+          "cumulative_percent": 0.34,
+          "name": "runtime.lock2"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.17,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.21,
+          "name": "runtime.unlock2"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 1300,
+          "cumulative_percent": 5.44,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).AppendPacket"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 170,
+          "cumulative_percent": 0.71,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).SentPacket"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 120,
+          "cumulative_percent": 0.5,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).Release"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 5690,
+          "cumulative_percent": 23.83,
+          "name": "runtime.schedule"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 120,
+          "cumulative_percent": 0.5,
+          "name": "runtime.selectgo"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 560,
+          "cumulative_percent": 2.35,
+          "name": "runtime.systemstack"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "runtime.write1"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.13,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "sync/atomic.(*Int64).Add (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 180,
+          "cumulative_percent": 0.75,
+          "name": "github.com/quic-go/quic-go.(*Conn).onHasStreamData"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 190,
+          "cumulative_percent": 0.8,
+          "name": "github.com/quic-go/quic-go.(*Conn).registerPackedShortHeaderPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 1630,
+          "cumulative_percent": 6.83,
+          "name": "github.com/quic-go/quic-go.(*Conn).sendPacketsWithGSO"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 120,
+          "cumulative_percent": 0.5,
+          "name": "github.com/quic-go/quic-go.(*Transport).handlePacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 1650,
+          "cumulative_percent": 6.91,
+          "name": "github.com/quic-go/quic-go.(*oobConn).ReadPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go.(*packetBuffer).Len (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 790,
+          "cumulative_percent": 3.31,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).maybeGetShortHeaderPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).GetLossDetectionTimeout"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go/internal/congestion.(*pacer).SentPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*StreamFrame).Length"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 80,
+          "cumulative_percent": 0.34,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).Acquire"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "internal/runtime/atomic.(*Uint64).Load (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 2270,
+          "cumulative_percent": 9.51,
+          "name": "internal/runtime/syscall/linux.EpollWait"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 2310,
+          "cumulative_percent": 9.67,
+          "name": "io.copyBuffer"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 270,
+          "cumulative_percent": 1.13,
+          "name": "nyanpass/pkg/forwarder.(*tcpWriteMeter).Write"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 250,
+          "cumulative_percent": 1.05,
+          "name": "nyanpass/pkg/relay.(*WorkerIO).Write"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "runtime.(*mcache).prepareForSweep"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "runtime.chanrecv"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 120,
+          "cumulative_percent": 0.5,
+          "name": "runtime.execute"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "runtime.memclrNoHeapPointers"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "runtime.memequal64"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "runtime.traceAcquire (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "sync.(*Pool).Put"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "sync.(*poolDequeue).popHead"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.084,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "sync/atomic.(*Int64).CompareAndSwap (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "crypto/internal/fips140.setIndicator"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "crypto/internal/fips140/aes.(*Block).Encrypt"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.25,
+          "name": "crypto/internal/fips140/aes.encryptBlock"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 310,
+          "cumulative_percent": 1.3,
+          "name": "crypto/internal/fips140/aes/gcm.(*GCM).sealAfterIndicator"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 100,
+          "cumulative_percent": 0.42,
+          "name": "github.com/quic-go/quic-go.(*Conn).handlePacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 1340,
+          "cumulative_percent": 5.61,
+          "name": "github.com/quic-go/quic-go.(*Conn).maybeResetTimer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 4070,
+          "cumulative_percent": 17.04,
+          "name": "github.com/quic-go/quic-go.(*Conn).run"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 330,
+          "cumulative_percent": 1.38,
+          "name": "github.com/quic-go/quic-go.(*SendStream).popNewStreamFrameForPacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 210,
+          "cumulative_percent": 0.88,
+          "name": "github.com/quic-go/quic-go.(*SendStream).write"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 1780,
+          "cumulative_percent": 7.45,
+          "name": "github.com/quic-go/quic-go.(*Transport).listen"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go.(*connectionFlowController).TryAddBytesSent"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "github.com/quic-go/quic-go.(*datagramQueue).Peek"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go.(*framer).AddActiveStream"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 610,
+          "cumulative_percent": 2.55,
+          "name": "github.com/quic-go/quic-go.(*framer).Append"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go.(*framer).appendControlFrames"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 9840,
+          "cumulative_percent": 41.21,
+          "name": "github.com/quic-go/quic-go.(*oobConn).WritePacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 420,
+          "cumulative_percent": 1.76,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).appendShortHeaderPacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go.(*retransmissionQueue).HasData (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 9940,
+          "cumulative_percent": 41.62,
+          "name": "github.com/quic-go/quic-go.(*sendQueue).Run"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 100,
+          "cumulative_percent": 0.42,
+          "name": "github.com/quic-go/quic-go.(*sendStreamAckHandler).OnAcked"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go.decodeStreamPriority (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*ReceivedPacketHandler).GetAckFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*packet).IsAckEliciting (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*packetNumberGenerator).Pop"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*receivedPacketTracker).ReceivedPacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).ReceivedBytes"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).SendMode"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 220,
+          "cumulative_percent": 0.92,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).detectAndRemoveAckedPackets"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.25,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).detectAndRemoveAckedPackets.(*sentPacketHistory).Packets.func2 (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).detectAndRemoveAckedPackets.(*sentPacketHistory).SkippedPackets.func1 (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).setLossDetectionTimer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.17,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHistory).Remove"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.13,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHistory).SentPacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/congestion.(*cubicSender).isCwndLimited (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/congestion.(*cubicSender).pacingRate"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).DecodePacketNumber"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).open"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*xorNonceAEAD).Open"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 320,
+          "cumulative_percent": 1.34,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*xorNonceAEAD).Seal"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/protocol.ConnectionID.Bytes (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/utils/ringbuffer.(*RingBuffer[go.shape.struct { github.com/quic-go/quic-go.buffer *github.com/quic-go/quic-go.packetBuffer; github.com/quic-go/quic-go.remoteAddr net.Addr; github.com/quic-go/quic-go.rcvTime github.com/quic-go/quic-go/internal/monotime.Time; github.com/quic-go/quic-go.data []uint8; github.com/quic-go/quic-go.ecn github.com/quic-go/quic-go/internal/protocol.ECN; github.com/quic-go/quic-go.info github.com/quic-go/quic-go.packetInfo }]).Len (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/utils/ringbuffer.(*RingBuffer[go.shape.struct { github.com/quic-go/quic-go.buffer *github.com/quic-go/quic-go.packetBuffer; github.com/quic-go/quic-go.remoteAddr net.Addr; github.com/quic-go/quic-go.rcvTime github.com/quic-go/quic-go/internal/monotime.Time; github.com/quic-go/quic-go.data []uint8; github.com/quic-go/quic-go.ecn github.com/quic-go/quic-go/internal/protocol.ECN; github.com/quic-go/quic-go.info github.com/quic-go/quic-go.packetInfo }]).PopFront (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*AckFrame).HasMissingRanges (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*FrameParser).ParseType"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "github.com/quic-go/quic-go/internal/wire.AppendShortHeader"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/wire.FrameType.IsAckFrameType (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/internal/wire.LogFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.25,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).AcquireCached"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).registerCredit"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 90,
+          "cumulative_percent": 0.38,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).returnCredit"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).SetKind (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "github.com/quic-go/quic-go/quicvarint.Append"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 750,
+          "cumulative_percent": 3.14,
+          "name": "golang.org/x/net/internal/socket.(*Conn).recvMsgs"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "golang.org/x/net/internal/socket.(*mmsghdrsPacker).pack"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "golang.org/x/net/internal/socket.(*mmsghdrsPacker).prepare"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 670,
+          "cumulative_percent": 2.81,
+          "name": "golang.org/x/net/internal/socket.(*syscaller).recvmmsgF"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "golang.org/x/net/internal/socket.parseInetAddr"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 660,
+          "cumulative_percent": 2.76,
+          "name": "golang.org/x/net/internal/socket.recvmmsg"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 700,
+          "cumulative_percent": 2.93,
+          "name": "internal/poll.(*FD).RawRead"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "internal/poll.runtime_pollWait"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "net.(*TCPConn).Read"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "nyanpass/pkg/tunnel.(*QuicStreamConn).Write"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 240,
+          "cumulative_percent": 1.01,
+          "name": "nyanpass/pkg/tunnel.(*observedConn).Write"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.(*gcControllerState).releaseNextGCMarkWorker"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.(*mspan).writeHeapBitsSmall"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.(*spanSet).push"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.(*timer).unlock (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 1050,
+          "cumulative_percent": 4.4,
+          "name": "runtime.(*timers).check"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.arenaIndex (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 190,
+          "cumulative_percent": 0.8,
+          "name": "runtime.casgstatus"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 490,
+          "cumulative_percent": 2.05,
+          "name": "runtime.chansend"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.checkdead"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.divRoundUp (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.getcallerfp"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 690,
+          "cumulative_percent": 2.89,
+          "name": "runtime.mPark (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.nanotime1"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 2300,
+          "cumulative_percent": 9.63,
+          "name": "runtime.netpoll"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.netpollblock"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.netpollready"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.nextFreeFast (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.osyield"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.pMask.set (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 260,
+          "cumulative_percent": 1.09,
+          "name": "runtime.pidleget"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "runtime.pidleput"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.procyieldAsm"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.read"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.roundupsize (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 410,
+          "cumulative_percent": 1.72,
+          "name": "runtime.runqgrab"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.scanblock"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 480,
+          "cumulative_percent": 2.01,
+          "name": "runtime.stealWork"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "runtime.typePointers.next"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 200,
+          "cumulative_percent": 0.84,
+          "name": "sync.(*Mutex).Lock (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.084,
+          "name": "sync.(*poolDequeue).popTail"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "sync/atomic.(*Uint64).CompareAndSwap (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "sync/atomic.StorePointer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 12460,
+          "cumulative_percent": 52.18,
+          "name": "syscall.RawSyscall6"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 11840,
+          "cumulative_percent": 49.58,
+          "name": "syscall.Syscall"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.042,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.042,
+          "name": "time.subMono (inline)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/cpu-flat.txt",
+          "sha256": "01d4e3036b149dde967dfde7f994617513c463cefbd1cf2caa5706ad1ef82226"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/cpu-cum.txt",
+          "sha256": "eac32e0ed24061dc250a4d0494df75f79e1315f1b46704638ad9b8248c454558"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/cpu-syscalls.txt",
+          "sha256": "6ca5d129bc0239840a3a63fe6ed0fced13ab7c0a0ad55752689baf9ed57eab06"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/cpu-clocks.txt",
+          "sha256": "37b3a2e280b0abb8f07d0c2a2dd4863b0715aeeef1099ae846ab4481bd1d901f"
+        }
+      ]
+    },
+    {
+      "route": "quic",
+      "role": "egress",
+      "profile_seconds": 10,
+      "mutex_fraction": 0,
+      "block_rate_ns": 0,
+      "cpu": [
+        {
+          "flat_ms": 10910,
+          "flat_percent": 43.16,
+          "cumulative_ms": 10910,
+          "cumulative_percent": 43.16,
+          "name": "runtime.nanotime (inline)"
+        },
+        {
+          "flat_ms": 10060,
+          "flat_percent": 39.79,
+          "cumulative_ms": 10060,
+          "cumulative_percent": 39.79,
+          "name": "internal/runtime/syscall/linux.Syscall6"
+        },
+        {
+          "flat_ms": 730,
+          "flat_percent": 2.89,
+          "cumulative_ms": 730,
+          "cumulative_percent": 2.89,
+          "name": "runtime.usleep"
+        },
+        {
+          "flat_ms": 660,
+          "flat_percent": 2.61,
+          "cumulative_ms": 660,
+          "cumulative_percent": 2.61,
+          "name": "runtime.futex"
+        },
+        {
+          "flat_ms": 130,
+          "flat_percent": 0.51,
+          "cumulative_ms": 130,
+          "cumulative_percent": 0.51,
+          "name": "crypto/internal/fips140/aes/gcm.gcmAesDec"
+        },
+        {
+          "flat_ms": 130,
+          "flat_percent": 0.51,
+          "cumulative_ms": 130,
+          "cumulative_percent": 0.51,
+          "name": "runtime.memmove"
+        },
+        {
+          "flat_ms": 110,
+          "flat_percent": 0.44,
+          "cumulative_ms": 250,
+          "cumulative_percent": 0.99,
+          "name": "internal/sync.(*Mutex).Lock (inline)"
+        },
+        {
+          "flat_ms": 70,
+          "flat_percent": 0.28,
+          "cumulative_ms": 80,
+          "cumulative_percent": 0.32,
+          "name": "internal/sync.(*Mutex).Unlock (inline)"
+        },
+        {
+          "flat_ms": 60,
+          "flat_percent": 0.24,
+          "cumulative_ms": 8960,
+          "cumulative_percent": 35.44,
+          "name": "github.com/quic-go/quic-go.(*oobConn).ReadPacket"
+        },
+        {
+          "flat_ms": 60,
+          "flat_percent": 0.24,
+          "cumulative_ms": 130,
+          "cumulative_percent": 0.51,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).MoveTo"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.2,
+          "cumulative_ms": 570,
+          "cumulative_percent": 2.25,
+          "name": "github.com/quic-go/quic-go.(*Transport).handlePacket"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.2,
+          "cumulative_ms": 9580,
+          "cumulative_percent": 37.9,
+          "name": "github.com/quic-go/quic-go.(*Transport).listen"
+        },
+        {
+          "flat_ms": 50,
+          "flat_percent": 0.2,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "internal/runtime/maps.ctrlGroup.matchH2 (inline)"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.16,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "aeshashbody"
+        },
+        {
+          "flat_ms": 40,
+          "flat_percent": 0.16,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "sync/atomic.(*Int64).CompareAndSwap (inline)"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 360,
+          "cumulative_percent": 1.42,
+          "name": "github.com/quic-go/quic-go.(*Conn).handlePacket"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 70,
+          "cumulative_percent": 0.28,
+          "name": "github.com/quic-go/quic-go/internal/wire.GetStreamFrame"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 80,
+          "cumulative_percent": 0.32,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).Acquire"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 100,
+          "cumulative_percent": 0.4,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Claim).Release"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "golang.org/x/net/internal/socket.errnoErr (inline)"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 100,
+          "cumulative_percent": 0.4,
+          "name": "golang.org/x/net/internal/socket.parseInetAddr"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "internal/runtime/atomic.(*Uint32).CompareAndSwap (inline)"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "runtime.memclrNoHeapPointers"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "runtime.procyieldAsm"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "runtime.reentersyscall"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 150,
+          "cumulative_percent": 0.59,
+          "name": "runtime.selectgo"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "sync.(*poolDequeue).pushHead"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "sync/atomic.(*Int32).Add (inline)"
+        },
+        {
+          "flat_ms": 30,
+          "flat_percent": 0.12,
+          "cumulative_ms": 7030,
+          "cumulative_percent": 27.81,
+          "name": "syscall.Syscall"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 570,
+          "cumulative_percent": 2.25,
+          "name": "github.com/quic-go/quic-go.(*Conn).handleFrames"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 910,
+          "cumulative_percent": 3.6,
+          "name": "github.com/quic-go/quic-go.(*Conn).handleShortHeaderPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 3680,
+          "cumulative_percent": 14.56,
+          "name": "github.com/quic-go/quic-go.(*Conn).run"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 370,
+          "cumulative_percent": 1.46,
+          "name": "github.com/quic-go/quic-go.(*ReceiveStream).readImpl"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "github.com/quic-go/quic-go.(*framer).HasData"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "github.com/quic-go/quic-go.(*incomingStreamsMap[go.shape.*uint8]).GetOrOpenStream"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go.(*packetBuffer).Decrement (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 140,
+          "cumulative_percent": 0.55,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).appendPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 240,
+          "cumulative_percent": 0.95,
+          "name": "github.com/quic-go/quic-go.(*packetUnpacker).unpackShortHeaderPacket"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "github.com/quic-go/quic-go.(*streamFlowController).UpdateHighestReceived"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go.addrsEqual"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).DecodePacketNumber"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go/internal/monotime.Time.IsZero (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 90,
+          "cumulative_percent": 0.36,
+          "name": "github.com/quic-go/quic-go/internal/wire.putStreamFrame"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).releaseLocal"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.24,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).returnCredit"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 3520,
+          "cumulative_percent": 13.92,
+          "name": "net.(*UDPConn).WriteMsgUDP"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "net.wrapSyscallError (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.(*mspan).writeHeapBitsSmall"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.acquireSudog"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.acquirem (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 4130,
+          "cumulative_percent": 16.34,
+          "name": "runtime.findRunnable"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 110,
+          "cumulative_percent": 0.44,
+          "name": "runtime.mapaccess2"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.pollInfo.closing (inline)"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 750,
+          "cumulative_percent": 2.97,
+          "name": "runtime.runqgrab"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.sellock"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.typedmemclr"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.write1"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 70,
+          "cumulative_percent": 0.28,
+          "name": "sync.(*Pool).Put"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "sync.(*poolChain).pushHead"
+        },
+        {
+          "flat_ms": 20,
+          "flat_percent": 0.079,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "sync.(*poolDequeue).popTail"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "crypto/internal/fips140/aes/gcm.(*GCM).Seal"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "crypto/internal/fips140/aes/gcm.gcmAesData"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "encoding/binary.bigEndian.Uint16 (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "errors.Is"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*Conn).handleFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 990,
+          "cumulative_percent": 3.92,
+          "name": "github.com/quic-go/quic-go.(*Conn).handlePackets"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*Conn).nextKeepAliveTime"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 170,
+          "cumulative_percent": 0.67,
+          "name": "github.com/quic-go/quic-go.(*ReceiveStream).dequeueNextFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 330,
+          "cumulative_percent": 1.31,
+          "name": "github.com/quic-go/quic-go.(*Stream).handleStreamFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*connIDGenerator).RemoveRetiredConnIDs"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*datagramQueue).Peek"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "github.com/quic-go/quic-go.(*frameSorter).Push"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3530,
+          "cumulative_percent": 13.96,
+          "name": "github.com/quic-go/quic-go.(*oobConn).WritePacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*oobConn).capabilities"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 150,
+          "cumulative_percent": 0.59,
+          "name": "github.com/quic-go/quic-go.(*packetHandlerMap).Get"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 70,
+          "cumulative_percent": 0.28,
+          "name": "github.com/quic-go/quic-go.(*packetPacker).composeNextPacket"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 250,
+          "cumulative_percent": 0.99,
+          "name": "github.com/quic-go/quic-go.(*packetUnpacker).UnpackShortHeader"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*receiveFlowController).hasWindowUpdate (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go.(*sconn).RemoteAddr"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3540,
+          "cumulative_percent": 14,
+          "name": "github.com/quic-go/quic-go.(*sconn).Write"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go.(*sconn).capabilities"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 110,
+          "cumulative_percent": 0.44,
+          "name": "github.com/quic-go/quic-go.(*sendQueue).Send"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.24,
+          "name": "github.com/quic-go/quic-go.(*streamsMap).getReceiveStream"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 130,
+          "cumulative_percent": 0.51,
+          "name": "github.com/quic-go/quic-go.getPacketBuffer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*appDataReceivedPacketTracker).GetAckFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*ecnTracker).HandleNewlyAcked"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*packet).IsAckEliciting (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*packetNumberGenerator).Pop"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*receivedPacketHistory).addToRanges"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).SendMode"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).detectAndRemoveAckedPackets.(*sentPacketHistory).Packets.func2 (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/ackhandler.(*sentPacketHandler).isAmplificationLimited (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*aesHeaderProtector).apply"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).DecryptHeader"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).Seal"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 160,
+          "cumulative_percent": 0.63,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*updatableAEAD).open"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 150,
+          "cumulative_percent": 0.59,
+          "name": "github.com/quic-go/quic-go/internal/handshake.(*xorNonceAEAD).Open"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 750,
+          "cumulative_percent": 2.97,
+          "name": "github.com/quic-go/quic-go/internal/monotime.Until (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/utils.(*RTTStats).SmoothedRTT (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/utils/ringbuffer.(*RingBuffer[go.shape.int64]).Empty (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/utils/ringbuffer.(*RingBuffer[go.shape.struct { github.com/quic-go/quic-go.buffer *github.com/quic-go/quic-go.packetBuffer; github.com/quic-go/quic-go.remoteAddr net.Addr; github.com/quic-go/quic-go.rcvTime github.com/quic-go/quic-go/internal/monotime.Time; github.com/quic-go/quic-go.data []uint8; github.com/quic-go/quic-go.ecn github.com/quic-go/quic-go/internal/protocol.ECN; github.com/quic-go/quic-go.info github.com/quic-go/quic-go.packetInfo }]).Empty (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*AckFrame).LargestAcked (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*AckFrame).numEncodableAckRanges"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/wire.(*FrameParser).ParseType"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/wire.AppendShortHeader"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "github.com/quic-go/quic-go/internal/wire.ParseShortHeader"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 90,
+          "cumulative_percent": 0.36,
+          "name": "github.com/quic-go/quic-go/internal/wire.ParseStreamFrame"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/internal/wire.ShortHeaderLen (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 70,
+          "cumulative_percent": 0.28,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).ReleaseCached"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).TryAcquire"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "github.com/quic-go/quic-go/nativebudget.(*Budget).acquireLocal"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "github.com/quic-go/quic-go/nativebudget.BumpClass (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "golang.org/x/net/internal/socket.(*mmsgTmpsPool).Get"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 1590,
+          "cumulative_percent": 6.29,
+          "name": "golang.org/x/net/internal/socket.(*syscaller).recvmmsgF"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 110,
+          "cumulative_percent": 0.44,
+          "name": "golang.org/x/net/internal/socket.mmsghdrs.unpack"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 1580,
+          "cumulative_percent": 6.25,
+          "name": "golang.org/x/net/internal/socket.recvmmsg"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "golang.org/x/sys/unix.ParseOneSocketControlMessage"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 1620,
+          "cumulative_percent": 6.41,
+          "name": "internal/poll.(*FD).RawRead"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3470,
+          "cumulative_percent": 13.73,
+          "name": "internal/poll.(*FD).WriteMsg"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "internal/poll.(*FD).writeUnlock"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 30,
+          "cumulative_percent": 0.12,
+          "name": "internal/poll.runtime_pollReset"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "internal/runtime/maps.(*groupsReference).group (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "internal/runtime/maps.(*table).Delete"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 1570,
+          "cumulative_percent": 6.21,
+          "name": "internal/runtime/syscall/linux.EpollWait"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 4010,
+          "cumulative_percent": 15.86,
+          "name": "io.copyBuffer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "memeqbody"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3620,
+          "cumulative_percent": 14.32,
+          "name": "net.(*netFD).Write"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3490,
+          "cumulative_percent": 13.81,
+          "name": "net.(*netFD).writeMsg"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*gList).empty (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*gcControllerState).releaseNextGCMarkWorker"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*guintptr).cas (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*limiterEvent).stop"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*mLockProfile).store (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*pageCache).alloc"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.(*spanSet).push"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.(*timer).modify"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 1100,
+          "cumulative_percent": 4.35,
+          "name": "runtime.(*timers).check"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "runtime.(*waitq).dequeue (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.asyncPreempt"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 170,
+          "cumulative_percent": 0.67,
+          "name": "runtime.casgstatus"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 250,
+          "cumulative_percent": 0.99,
+          "name": "runtime.chansend"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.getpid"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "runtime.mapaccess2_fast64"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "runtime.mapdelete_fast64"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.memequal64"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.memequal_varlen"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.memhash"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 60,
+          "cumulative_percent": 0.24,
+          "name": "runtime.memhash_varlen"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.nextFreeFast (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.pollWork"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.read"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.runqempty (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.runqget (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.scanObjectsSmall"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 300,
+          "cumulative_percent": 1.19,
+          "name": "runtime.startm"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "runtime.typePointers.nextFast (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "runtime.unlock2"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 80,
+          "cumulative_percent": 0.32,
+          "name": "sync.(*Pool).Get"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 50,
+          "cumulative_percent": 0.2,
+          "name": "sync.(*Pool).getSlow"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 40,
+          "cumulative_percent": 0.16,
+          "name": "sync.(*poolChain).popTail"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 20,
+          "cumulative_percent": 0.079,
+          "name": "sync.(*poolDequeue).popHead"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "sync/atomic.(*Int64).Add (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "sync/atomic.(*Uint64).CompareAndSwap (inline)"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "sync/atomic.StorePointer"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 8500,
+          "cumulative_percent": 33.62,
+          "name": "syscall.RawSyscall6"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 3460,
+          "cumulative_percent": 13.69,
+          "name": "syscall.SendmsgN"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 760,
+          "cumulative_percent": 3.01,
+          "name": "time.(*Timer).Reset"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "time.runtimeIsBubbled"
+        },
+        {
+          "flat_ms": 10,
+          "flat_percent": 0.04,
+          "cumulative_ms": 10,
+          "cumulative_percent": 0.04,
+          "name": "time.subMono (inline)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/cpu-flat.txt",
+          "sha256": "fed8f9f2c4da9fedfe36bed2e5ac68e9683c6c6265e6dfcc7be8b9cd80c689c3"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/cpu-cum.txt",
+          "sha256": "4f8a0a95837732cb84bb765a9b44f2f404bf1b700336ed6b69d65adb37184fc7"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/cpu-syscalls.txt",
+          "sha256": "74dae3b74103733a972759e6c8b16998d5c82dd2e7cffe25a5cb56dfe44fda18"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/cpu-clocks.txt",
+          "sha256": "9bdbd49ed8c8f7bacfc2ab22e58bbd1f954472cd120c842f5160cfab51f156c7"
+        }
+      ]
+    }
+  ],
+  "scope": "CPU sample time; mutex/block delay uses before-subtracted cumulative profiles; summed waiter duration is not CPU percent; profiling throughput is not release capacity"
+}

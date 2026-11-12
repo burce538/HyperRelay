@@ -1,0 +1,15 @@
+{
+  "task": "RF01",
+  "scope": "additive capability adapter; existing engine/Client/wire unchanged",
+  "sources": [
+    {
+      "path": "pkg/tunnel/transport_contract.go",
+      "sha256": "3c8886b5df9ca6cb8d4b6ec82e88850f826fea491049b5ec222511351ec4e75d"
+    },
+    {
+      "path": "pkg/tunnel/transport_contract_test.go",
+      "sha256": "252e41560d9bb3f87d1039b8b40c9622a83e660581bfde0808b8de4f2b4848d0"
+    }
+  ],
+  "peak_performance_test": false
+}

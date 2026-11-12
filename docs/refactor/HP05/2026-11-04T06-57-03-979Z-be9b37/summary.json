@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "scope": "managed dispatch/gate/blocked log boundaries",
+  "rows": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-57-03-979Z-be9b37/_pkg_forwarder.test.json",
+      "binary_sha256": "dd36b727b0e4a03c7037f488d0d5b9ffcdf73baa4b04a581387259c51090b38e"
+    }
+  ]
+}

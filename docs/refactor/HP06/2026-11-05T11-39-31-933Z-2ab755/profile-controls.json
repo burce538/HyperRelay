@@ -1,0 +1,101 @@
+{
+  "rows": [
+    {
+      "name": "用户信息、权限可见性和充值跳转",
+      "status": "passed"
+    },
+    {
+      "name": "自动续费开关两态与刷新读回",
+      "status": "passed"
+    },
+    {
+      "name": "续费弹窗取消、无套餐、余额不足、隐藏套餐及已删除套餐",
+      "status": "passed",
+      "evidence": {
+        "charged_cents": 250,
+        "reset_traffic": true,
+        "order_created": true
+      }
+    },
+    {
+      "name": "日付套餐续费应使用套餐配置天数",
+      "status": "passed"
+    },
+    {
+      "name": "Telegram 关联与取消关联的确认、取消和说明",
+      "status": "passed"
+    },
+    {
+      "name": "Telegram 绑定应验证账号归属及 webhook 来源",
+      "status": "passed",
+      "evidence": {
+        "direct_id_rejected": true,
+        "anonymous_rejected": true,
+        "wrong_secret_rejected": true,
+        "group_rejected": true,
+        "uid_command_rejected": true,
+        "replaced_token_rejected": true,
+        "private_command_bound": true,
+        "duplicate_owner_rejected": true,
+        "consumed_token_rejected": true
+      }
+    },
+    {
+      "name": "改密弹窗取消、必填和确认校验、旧密码拒绝与会话撤销",
+      "status": "passed"
+    },
+    {
+      "name": "留空随机改密应提供可用的新密码",
+      "status": "passed"
+    },
+    {
+      "name": "管理员推送弹窗通道、提示、模式、名单、取消与保存",
+      "status": "failed",
+      "error": "Waiting failed: 8000ms exceeded",
+      "frames": [
+        "    at text (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:80:51)",
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:395:13",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:60:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:367:5)"
+      ]
+    },
+    {
+      "name": "邀请码复制、重置取消、重置确认及新旧链接业务结果",
+      "status": "passed"
+    },
+    {
+      "name": "佣金划转弹窗取消、超额、有效金额、流水及订单对账",
+      "status": "passed"
+    },
+    {
+      "name": "佣金划转填 0 元应避免隐式划转全部",
+      "status": "passed"
+    },
+    {
+      "name": "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离",
+      "status": "passed",
+      "evidence": {
+        "ledger_rows": 13,
+        "pagination_sizes": [
+          10,
+          20,
+          50,
+          100,
+          200,
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "name": "开启自动续费后的过期与耗尽触发观察",
+      "status": "passed",
+      "evidence": {
+        "observed_seconds": 112,
+        "renewal_orders": 1,
+        "balance_cents": 1750
+      }
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

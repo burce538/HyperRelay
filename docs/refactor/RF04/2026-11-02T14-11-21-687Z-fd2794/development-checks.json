@@ -1,0 +1,11 @@
+{
+  "initial_checks": "docs/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/summary.json",
+  "initial_release": "docs/refactor/RF04/2026-11-02T13-54-33-322Z-0800ff/summary.json",
+  "final_source_full_agent_failure": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/linux-tests.json",
+  "quic_baseline_control": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+  "native_tls_failure_and_directed_rechecks": "docs/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/known-tls-eof.json",
+  "final_component_checks": "docs/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/summary.json",
+  "native_gates_unresolved": 2,
+  "original_timeouts_relaxed": false,
+  "initial_evidence_supersedes_final_source_checks": false
+}

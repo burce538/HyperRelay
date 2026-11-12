@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "task": "RF07",
+  "whole_task_complete": true,
+  "scope": "RF07 a/b/c bounded ledger storage, durable-receive/application distinction, historical index reclamation, owner binding, explicit migration and compatible rollback acceptance",
+  "node_release": "docs/refactor/RF07/2026-11-03T12-07-05-122Z-48d668",
+  "master_release": "docs/refactor/RF07/2026-11-03T12-08-45-707Z-aac44d",
+  "compatibility": "docs/refactor/RF07/2026-11-03T12-11-55-359Z-2635f9",
+  "legacy_master": "docs/refactor/RF07/2026-11-03T12-14-57-418Z-655bb3",
+  "tests_run": "docs/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40",
+  "linux_top_level_tests": 211,
+  "actual_enospc": true,
+  "previous_journal_pending_takeover": true,
+  "actual_three_node_previous_image_rollback": true,
+  "process_exit_recovery_points": 3,
+  "node_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+  "master_sha256": "6a4375c2825ca428ba73c6a5566d2eb77aa23187e984cb1f07ca53f6929c27eb",
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "billing_semantics_and_journal_format_unchanged": true,
+  "performance_claim": false,
+  "next_stage": "RF08",
+  "remaining_stages": [
+    "RF08",
+    "RF09",
+    "RF10"
+  ],
+  "deferred": [
+    "QUIC runtime MTU recovery",
+    "historical CPU accounting difference",
+    "historical single UDP gap"
+  ],
+  "existing_L08_normal_four_stream_peak_pending": true
+}

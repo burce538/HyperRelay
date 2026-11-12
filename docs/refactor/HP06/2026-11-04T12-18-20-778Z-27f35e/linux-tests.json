@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-18-20-778Z-27f35e/_pkg_forwarder.test.json",
+      "binary_sha256": "053d46f9645e6db4c47ee61617526768ea4e2f110e5563da78403ed18026f8b4"
+    }
+  ]
+}

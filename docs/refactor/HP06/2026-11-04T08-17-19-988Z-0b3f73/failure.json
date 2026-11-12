@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "error": "UNKNOWN: unknown error, open 'D:\\nyanpass\\docs\\refactor\\HP06\\2026-11-04T08-17-19-988Z-0b3f73\\ownership.json'",
+  "harness_only": true,
+  "business_send_window_started": false,
+  "cause": "Local ownership evidence open failed once; underlying cause not established"
+}

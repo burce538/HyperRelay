@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "harness_only": true,
+  "error": "wire package has no test files; removed empty execution target, wire sources remain compiled and exercised through tunnel/root QUIC contracts",
+  "native_tests_passed": 34,
+  "product_test_failures": 0,
+  "go_sources_unchanged": true
+}

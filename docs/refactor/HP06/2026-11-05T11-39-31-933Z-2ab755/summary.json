@@ -1,0 +1,9 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T11-39-31-933Z-2ab755",
+  "passed": 13,
+  "failed": [
+    "管理员推送弹窗通道、提示、模式、名单、取消与保存"
+  ],
+  "cleaned": true,
+  "cleanup_errors": []
+}

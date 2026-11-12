@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/protocol",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_pkg_protocol.test.json",
+      "binary_sha256": "f273005b78f22f29b4395154f1fa71c833581723f66be3d0ceb13d97f789c713",
+      "raw_sha256": "4180f11a8b046672799294437f1a30150cea7872e217c0076910abcfc42abfdd",
+      "reused_from": "release/bin/refactor/RF06/2026-11-03T09-03-58-517Z-09bbbc/_pkg_protocol.test.json",
+      "executable_rebuilt_and_identical": true
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 36,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_internal_master_service.test.json",
+      "binary_sha256": "b8f4e7f4fc87d890152a35de9736df4c054e54f55b31820cb5304dc28779107c"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 50,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_internal_node_agent.test.json",
+      "binary_sha256": "d0044d38173adc1d0197074f8ffa57f1ea2ed75edd75732972b2744d3fd021db",
+      "raw_sha256": "abfe71df4d7e2c19b959ce2f8969df53dfd72a318361b60d1cb4f46efcb9545f",
+      "reused_from": "release/bin/refactor/RF06/2026-11-03T09-03-58-517Z-09bbbc/_internal_node_agent.test.json",
+      "executable_rebuilt_and_identical": true
+    },
+    {
+      "package": "./internal/master/model",
+      "code": 0,
+      "tests_passed": 15,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_internal_master_model.test.json",
+      "binary_sha256": "0cd7a48d53168c8b86b1c770673d8576a8938b35e2c4cbd2525afae8001908e2",
+      "raw_sha256": "1d9d4c23720ab6517108b9fd1f3263c74731d39a5724e1de6a298139ab0a0e42",
+      "reused_from": "release/bin/refactor/RF06/2026-11-03T09-03-58-517Z-09bbbc/_internal_master_model.test.json",
+      "executable_rebuilt_and_identical": true
+    },
+    {
+      "package": "./internal/master/middleware",
+      "code": 0,
+      "tests_passed": 4,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_internal_master_middleware.test.json",
+      "binary_sha256": "0dfc7706bb5a7b99acff92f94fa119bb1c50e13d8f5cc513fe5e9e15869cb082",
+      "raw_sha256": "d542a0848164165c17d345403d740fc3a21d0bdc1904018ee57fb609dd3ac82e",
+      "reused_from": "release/bin/refactor/RF06/2026-11-03T09-03-58-517Z-09bbbc/_internal_master_middleware.test.json",
+      "executable_rebuilt_and_identical": true
+    },
+    {
+      "package": "./internal/master/api",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF06/2026-11-03T09-09-50-901Z-53e860/_internal_master_api.test.json",
+      "binary_sha256": "ed94647add192c6f4b84cce8fcd634cb013ce86d453c296207ee432fe46957a4"
+    }
+  ]
+}

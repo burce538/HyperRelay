@@ -1,0 +1,31 @@
+{
+  "task": "RF02",
+  "substep": "RF02a",
+  "scope": "short registry locks, independent batch jobs and retirement dependencies; control receiver remains synchronous",
+  "sources": [
+    {
+      "path": "internal/node/agent/port_manager.go",
+      "sha256": "22ec8bbb387c606c72d0afb74fd1e637d1cfd65ac9d68c35098d00477b69bb1d"
+    },
+    {
+      "path": "internal/node/agent/rule_reconcile.go",
+      "sha256": "04eaf53a5b9e115d735e792ec8148705b173b8a01a164bc7d5167abb659c7ada"
+    },
+    {
+      "path": "internal/node/agent/user_policy.go",
+      "sha256": "bd04a8a019ad932fe46f30432ec7ff6039f409e1fa856fa31049120cccdd0b94"
+    },
+    {
+      "path": "internal/node/agent/diagnostics.go",
+      "sha256": "f7da4f6e4c74b9e0a79664fdedc28ed92360a292813f1cf2d8acb280b8c11dbc"
+    },
+    {
+      "path": "internal/node/agent/rule_isolation_test.go",
+      "sha256": "f3c68ab503283b3616fa3f4835574d66f4475d083b2a62f693d3dbaf0cc989d9"
+    },
+    {
+      "path": "internal/node/agent/port_manager_test.go",
+      "sha256": "38e1055c5248c2d86027cb6dcfa139322b3710aed5270fccedcd8e9cf48e5864"
+    }
+  ]
+}

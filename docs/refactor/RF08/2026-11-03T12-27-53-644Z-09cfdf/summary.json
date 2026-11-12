@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "substep": "RF08a-development",
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 4,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-27-53-644Z-09cfdf/_internal_node_agent.test.json",
+      "binary_sha256": "f7b823f93f06c6e9fb52127f29b5dcaf309a6dd0ca3dbadca5cc2dc2e24ce37e"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-27-53-644Z-09cfdf/_pkg_forwarder.test.json",
+      "binary_sha256": "98e979e0db39f438670f6c48b7b62bb79fef493f565772bfb668b08e228fd9f7"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF08/2026-11-03T12-27-53-644Z-09cfdf/_pkg_tunnel.test.json",
+      "binary_sha256": "4960457d01de1e07e151611b923a322cb0d8f1471b9282733a3a47e1c2176cc5"
+    }
+  ],
+  "whole_task_complete": false
+}

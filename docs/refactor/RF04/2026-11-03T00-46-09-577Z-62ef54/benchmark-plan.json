@@ -1,0 +1,23 @@
+{
+  "phase": "RF04c",
+  "prior_commit": "f581eb6",
+  "baseline_binary": "release/bin/refactor/RF04/2026-11-03T00-46-09-577Z-62ef54/baseline-forwarder.test",
+  "baseline_binary_sha256": "d7aa012239698523fc29c149e45cea8264b9906d16c257b1226553369313798c",
+  "scope": "1400B borrowed input queue helper and parallel session lookup (1 or 256 sources); original VM1, CPU settings 1 and 4",
+  "order": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B"
+  ],
+  "benchtime": "300ms",
+  "observations_per_case": 3,
+  "max_queue_median_ratio": 1.15,
+  "max_parallel_many_source_median_ratio": 1.15,
+  "max_single_cpu_lookup_added_ns": 50,
+  "max_additional_bytes_op": 0,
+  "max_additional_allocs_op": 0,
+  "whole_chain_claim": false
+}

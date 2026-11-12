@@ -1,0 +1,6 @@
+{
+  "accepted_as_release_validation": false,
+  "raw": "release/bin/refactor/RF03/2026-11-02T10-51-39-742Z-46763c/windows-resource-agent.log",
+  "raw_sha256": "ad8efbb6f36e15a554c582dadf15c0adcca7c1532a2f06410d659c6f24519876",
+  "failure": "RF02 prepared-listener target selected a TCP ephemeral port unavailable to UDP on Windows; fixture now binds UDP first and keeps both sockets; assertions unchanged"
+}

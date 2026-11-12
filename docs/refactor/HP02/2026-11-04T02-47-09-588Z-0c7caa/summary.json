@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "task": "HP02",
+  "awaits_deployment": true,
+  "whole_plan_complete": false,
+  "tests": [
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa/_pkg_relay.test.json",
+      "binary_sha256": "60439b94e5c5d0b649b1f1c29cdb127311d8af48b338c90c3e2a5f2e2077718b"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 92,
+      "raw": "release/bin/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa/_pkg_tunnel.test.json",
+      "binary_sha256": "5050c428dd6a0ffd8dc427827c25fe7a2870d4cf9ecd9a6ee894dbd7ce318e06"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 85,
+      "raw": "release/bin/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa/_pkg_forwarder.test.json",
+      "binary_sha256": "8dc2b858a6fcd7f36067205eb8960d63471dfcb2197d7f76c26c309d41cdcea8"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa/_internal_node_agent.test.json",
+      "binary_sha256": "565bba37a7da7f4a698c6d5b3e4509a122e260fb4bc630e99f57623c7198a1af"
+    }
+  ],
+  "linux_top_level_tests": 249,
+  "tests_reused": 0,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "full relay, tunnel, forwarder and Agent packages; not the entire repository"
+}

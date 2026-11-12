@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "cases": 12,
+  "raw": "release/bin/refactor/RF10/2026-11-03T23-18-08-163Z-3bf02e/all-previous-node-halfclose.json",
+  "raw_sha256": "7c280b8e9c02bcac2b04dbe26f2667a9e1776345d92122b87101061a8e4c5c1e"
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "task": "RF05",
+  "whole_task_complete": true,
+  "scope": "RF05a1/a2/b/c/d stage acceptance; not full refactor or production peak/capacity/long-soak acceptance",
+  "tests_run": "docs/refactor/RF05/2026-11-03T06-33-20-666Z-5b1069",
+  "node_release": "docs/refactor/RF05/2026-11-03T06-37-55-111Z-3c5ee8",
+  "master_release": "docs/refactor/RF05/2026-11-03T06-40-31-470Z-031ef8",
+  "node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "master_sha256": "f1ee052fa11a12974fddc7480c4e05d7fba22cbfe6a6822984465353790457a8",
+  "project_tests": 268,
+  "native_tests": 41,
+  "total_top_level_tests": 309,
+  "source_and_executable_verified_reused_results": 9,
+  "tcp_halfclose_cases": 12,
+  "udp_payload_messages": 420,
+  "billing_cases": 8,
+  "expected_billed_bytes": 1084172,
+  "actual_billed_bytes": 1084172,
+  "master_restart_billing_cases": 8,
+  "native_fields_visible": true,
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "performance_claim": false,
+  "deferred": [
+    "QUIC hot-MTU recovery",
+    "historical CPU accounting difference",
+    "historical single UDP gap"
+  ],
+  "remaining_stages": [
+    "RF06",
+    "RF07",
+    "RF08",
+    "RF09",
+    "RF10"
+  ],
+  "existing_L08_normal_four_stream_peak_pending": true
+}

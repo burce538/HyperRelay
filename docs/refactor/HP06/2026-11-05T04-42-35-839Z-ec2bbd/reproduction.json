@@ -1,0 +1,21 @@
+{
+  "reproduced": true,
+  "expected_test_failure": true,
+  "sessions": 4,
+  "short_probe_ms": 500,
+  "short_probe_timeout_slots": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "production_probe_ms": 10000,
+  "production_first_keepalive_ms": 10000,
+  "production_idle_closed_slots": [
+    0,
+    1,
+    2
+  ],
+  "raw": "release/bin/refactor/HP06/2026-11-05T04-42-35-839Z-ec2bbd/_pkg_tunnel.test.json",
+  "raw_sha256": "e6cbad1d77c8884e56bde97b9a896197c657e10a94384b5c8e61c2b7c0e28dd6"
+}

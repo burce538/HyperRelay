@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "name": "Proxy Protocol 接受与发送选项、报头和实际 TCP/UDP",
+      "status": "failed",
+      "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+      "frames": [
+        "    at choose (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:410:16)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:457:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:395:5)"
+      ]
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

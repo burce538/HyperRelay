@@ -1,0 +1,16 @@
+services:
+  hyperrelay:
+    build:
+      context: ../..
+      dockerfile: release/docker/Dockerfile
+    image: hyperrelay:latest
+    container_name: hyperrelay-master
+    restart: always
+    ports:
+      - "18888:18888"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - ADMIN=admin
+      - ADMIN_PASS=${ADMIN_PASS:-}
+      - TZ=Asia/Shanghai

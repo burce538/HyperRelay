@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": [
+    "affected forwarder",
+    "43 Agent tests excluding separately failed RF05 remote-physical-exit test",
+    "resource/pool/relay/lifecycle"
+  ],
+  "full_agent_package_passed": false,
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Complete forwarder runs on original Linux VM; previous Windows clock/ICMP limits and RF05 native gate limitations retained"
+}

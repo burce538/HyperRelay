@@ -1,0 +1,358 @@
+{
+  "runs": [
+    {
+      "index": 0,
+      "enabled": false,
+      "boot_id": "df3f1a811975736b0ec53841d70abe8b",
+      "load": {
+        "send_span_seconds": 7.99986598896794,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.001321891963016,
+        "received_mbps": 47.992069958554154,
+        "rtt_ms": {
+          "p50": 1.4043999835848808,
+          "p95": 1.9983419915661216,
+          "p99": 3.180825966410339
+        }
+      },
+      "cpu_seconds": 15.49,
+      "cpu_window_seconds": 8.467646520002745,
+      "cpu_us_per_sent_packet": 387.25,
+      "loss": 0,
+      "first": {
+        "pid": 229972,
+        "ticks": 10,
+        "hz": 100,
+        "time": 315015.66162594,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 229972,
+        "ticks": 1559,
+        "hz": 100,
+        "time": 315024.12927246,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 7,
+        "available": true,
+        "age_ms": 2,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "duration_ns": 1071577,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    },
+    {
+      "index": 1,
+      "enabled": true,
+      "boot_id": "959d0199e9ffd8e1fe6817c7917aaaaa",
+      "load": {
+        "send_span_seconds": 7.999988927971572,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.00144373101648,
+        "received_mbps": 47.991339176888495,
+        "rtt_ms": {
+          "p50": 1.4292009873315692,
+          "p95": 1.9271369674243033,
+          "p99": 2.200556977186352
+        }
+      },
+      "cpu_seconds": 15.9,
+      "cpu_window_seconds": 8.451975797011983,
+      "cpu_us_per_sent_packet": 397.5,
+      "loss": 0,
+      "first": {
+        "pid": 230036,
+        "ticks": 8,
+        "hz": 100,
+        "time": 315037.066780389,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 230036,
+        "ticks": 1598,
+        "hz": 100,
+        "time": 315045.518756186,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 6,
+        "available": true,
+        "age_ms": 2995,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "duration_ns": 1335396,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    },
+    {
+      "index": 2,
+      "enabled": true,
+      "boot_id": "535c9b2df5c1ccd737bcde58f1d4fec2",
+      "load": {
+        "send_span_seconds": 7.999897535017226,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.001251331006642,
+        "received_mbps": 47.992493188148444,
+        "rtt_ms": {
+          "p50": 1.435502024833113,
+          "p95": 2.19195504905656,
+          "p99": 3.452744975220412
+        }
+      },
+      "cpu_seconds": 16.22,
+      "cpu_window_seconds": 8.415491683001164,
+      "cpu_us_per_sent_packet": 405.49999999999994,
+      "loss": 0,
+      "first": {
+        "pid": 230097,
+        "ticks": 9,
+        "hz": 100,
+        "time": 315056.729799233,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 230097,
+        "ticks": 1631,
+        "hz": 100,
+        "time": 315065.145290916,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 6,
+        "available": true,
+        "age_ms": 2996,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "duration_ns": 872963,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    },
+    {
+      "index": 3,
+      "enabled": false,
+      "boot_id": "4671eba3afcb684024a35398aeb9cf3e",
+      "load": {
+        "send_span_seconds": 7.9999839660013095,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.001032939995639,
+        "received_mbps": 47.99380316014663,
+        "rtt_ms": {
+          "p50": 1.3328950153663754,
+          "p95": 1.7839270294643939,
+          "p99": 2.0293440320529044
+        }
+      },
+      "cpu_seconds": 15.42,
+      "cpu_window_seconds": 8.42137462302344,
+      "cpu_us_per_sent_packet": 385.5,
+      "loss": 0,
+      "first": {
+        "pid": 230156,
+        "ticks": 10,
+        "hz": 100,
+        "time": 315075.970034272,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 230156,
+        "ticks": 1552,
+        "hz": 100,
+        "time": 315084.391408895,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 6,
+        "available": true,
+        "age_ms": 3003,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "duration_ns": 1795729,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    },
+    {
+      "index": 4,
+      "enabled": false,
+      "boot_id": "911669c47efc06fae754b1423c92a9a9",
+      "load": {
+        "send_span_seconds": 7.999853858025745,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.000913532974664,
+        "received_mbps": 47.99451942798742,
+        "rtt_ms": {
+          "p50": 1.3593960320577025,
+          "p95": 1.8166289664804935,
+          "p99": 2.1051490330137312
+        }
+      },
+      "cpu_seconds": 15.59,
+      "cpu_window_seconds": 8.440414712007623,
+      "cpu_us_per_sent_packet": 389.75,
+      "loss": 0,
+      "first": {
+        "pid": 230220,
+        "ticks": 11,
+        "hz": 100,
+        "time": 315096.243491091,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 230220,
+        "ticks": 1570,
+        "hz": 100,
+        "time": 315104.683905803,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 6,
+        "available": true,
+        "age_ms": 2999,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "duration_ns": 990971,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    },
+    {
+      "index": 5,
+      "enabled": true,
+      "boot_id": "b4e94dfbb089ace111f71573b4b5f14d",
+      "load": {
+        "send_span_seconds": 8.000043660984375,
+        "offered_pps": 5000,
+        "duration_seconds": 8,
+        "payload_bytes": 1200,
+        "sent": 40000,
+        "received": 40000,
+        "duplicates": 0,
+        "corrupt": 0,
+        "elapsed_seconds": 8.00106873398181,
+        "received_mbps": 47.99358845263895,
+        "rtt_ms": {
+          "p50": 1.3840989558957517,
+          "p95": 1.8485310138203204,
+          "p99": 2.147752034943551
+        }
+      },
+      "cpu_seconds": 15.72,
+      "cpu_window_seconds": 8.420747714990284,
+      "cpu_us_per_sent_packet": 393,
+      "loss": 0,
+      "first": {
+        "pid": 230277,
+        "ticks": 11,
+        "hz": 100,
+        "time": 315116.38111656,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "last": {
+        "pid": 230277,
+        "ticks": 1583,
+        "hz": 100,
+        "time": 315124.801864275,
+        "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+        "fd": 21,
+        "pidfd": 0
+      },
+      "sampling": {
+        "sequence": 6,
+        "available": true,
+        "age_ms": 3002,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "duration_ns": 1066177,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      }
+    }
+  ]
+}

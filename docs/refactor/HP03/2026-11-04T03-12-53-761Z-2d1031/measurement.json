@@ -1,0 +1,44 @@
+{
+  "load": {
+    "send_span_seconds": 24.000186626974028,
+    "offered_pps": 5000,
+    "duration_seconds": 24,
+    "payload_bytes": 1200,
+    "sent": 120000,
+    "received": 120000,
+    "duplicates": 0,
+    "corrupt": 0,
+    "elapsed_seconds": 24.00128590699751,
+    "received_mbps": 47.997428323794,
+    "rtt_ms": {
+      "p50": 1.5135119901970029,
+      "p95": 2.237663953565061,
+      "p99": 5.051971995271742
+    }
+  },
+  "first": {
+    "pid": 247611,
+    "ticks": 291,
+    "hz": 100,
+    "time": 362475.302810878,
+    "sha256": "ee2d6c2a7e38809de1c4eb6b7709d1be96a3fd47c482c577eb2d37b3a01148f9",
+    "fd": 21,
+    "pidfd": 0,
+    "service_cpu_us": 2925900,
+    "service_processes": 1
+  },
+  "last": {
+    "pid": 247611,
+    "ticks": 5155,
+    "hz": 100,
+    "time": 362499.900242438,
+    "sha256": "ee2d6c2a7e38809de1c4eb6b7709d1be96a3fd47c482c577eb2d37b3a01148f9",
+    "fd": 21,
+    "pidfd": 0,
+    "service_cpu_us": 51563556,
+    "service_processes": 1
+  },
+  "loss": 0,
+  "cpu_seconds": 48.637656,
+  "proc_cpu_seconds": 48.64
+}

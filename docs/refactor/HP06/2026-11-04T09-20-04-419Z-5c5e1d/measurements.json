@@ -1,0 +1,125 @@
+{
+  "spec": {
+    "key": "quic-udp1-350M",
+    "route": "quic",
+    "kind": "udp",
+    "parallel": 1,
+    "rate": 350000000,
+    "length": 1400,
+    "clientCPU": 1
+  },
+  "stats": {
+    "receiver_mbps": 234.83670520467234,
+    "sender_mbps": 238.01835680489515,
+    "receiver_seconds": 30.001293,
+    "reverse_receiver_mbps": null,
+    "packets": 637635,
+    "lost_packets": 8581,
+    "lost_percent": 1.3457542324370526,
+    "jitter_ms_raw": 0.012479849697737622,
+    "weighted_flow_jitter_ms": 0.012,
+    "cpu": {
+      "host_total": 99.8042563726499,
+      "host_user": 51.94076177147438,
+      "host_system": 47.8634976306999,
+      "remote_total": 85.7814774897423,
+      "remote_user": 70.01824281377857,
+      "remote_system": 15.7632377061301
+    },
+    "server_final_jitter_ms": 0.012,
+    "server_final_received_packets": 629054,
+    "server_text_jitter_resolution_ms": 0.001,
+    "client_json_lost_percent": 1.4525942319727583,
+    "client_json_lost_packets": 9261,
+    "client_json_packets": 637528,
+    "client_json_weighted_flow_jitter_ms": 0.012479849697737622,
+    "receiver_snapshot_byte_difference": 0
+  },
+  "input": {
+    "fixed_rate": true,
+    "valid": false,
+    "target_mbps": 350,
+    "actual_mbps": 238.01835680489515,
+    "flow_mbps": [
+      238.01812592690035
+    ],
+    "steady_interval_mbps": [
+      237.679741596213,
+      240.58936537679267,
+      243.1787773645618,
+      241.02844778494483,
+      234.41669861620252,
+      240.72111216472308,
+      242.8364604597508,
+      240.79675134307408,
+      241.30061697617992,
+      244.2055255444811,
+      240.94897499434492,
+      239.1168929599127,
+      244.26905896676115,
+      243.93989670683845,
+      239.10737480898612,
+      238.22899824329502,
+      238.81520860472645,
+      237.61350652680255,
+      241.75780718495224,
+      241.4476715520389,
+      236.647314006908,
+      234.07513028339213,
+      241.30738001455686,
+      235.62984147916595,
+      239.5603320753278,
+      214.42687334640087,
+      222.48280723693838,
+      232.0584396321337,
+      228.15473763120892,
+      244.19530295539175
+    ],
+    "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 257709,
+      "sampled_seconds": 34.00027094298275,
+      "cpu_seconds": 96.15,
+      "cpu_core_percent": 282.79186410378946,
+      "peak_rss_bytes": 49156096
+    },
+    {
+      "role": "target",
+      "available": false
+    },
+    {
+      "role": "client",
+      "available": false
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 234676,
+      "sampled_seconds": 35.000095659983344,
+      "cpu_seconds": 75.35,
+      "cpu_core_percent": 215.28512588081264,
+      "peak_rss_bytes": 30203904
+    },
+    {
+      "role": "master",
+      "available": true,
+      "pid": 2558570,
+      "sampled_seconds": 33.00017880718224,
+      "cpu_seconds": 0.58,
+      "cpu_core_percent": 1.757566234379819,
+      "peak_rss_bytes": 49152000
+    }
+  ],
+  "raw_file": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/quic-udp1-350M/r1/client.stdout.json",
+  "raw_sha256": "c0d633f903d39be25ba2916c27a64ef2341dabcd14f210921e0920ecc2e8a760",
+  "full_snapshot_source": {
+    "path": "docs/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/quic-udp1-350m-r1.json",
+    "sha256": "63af6bf3dd1a9c7b789d46e427fcd2cc91ea4783c82706e7e79cb28fe2e6c635"
+  },
+  "full_raw_files_preserved_locally": true,
+  "restore_from_git_alone_possible": false
+}

@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "node_sha256": "a4a89ad0dd44c40b1d314ad8fff766db6581f9301b7366e1b80c75bf9978d2db",
+  "tests_run": "docs/refactor/HP06/2026-11-05T00-11-30-031Z-0ac663",
+  "linux_top_level_tests": 436,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "substep": "TC-final",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "One final TCP/UDP round; no soak, MTU recovery or external-tool retest",
+    "Protocol throughput observations do not establish a statistical speedup"
+  ]
+}

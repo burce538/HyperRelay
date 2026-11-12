@@ -1,0 +1,137 @@
+{
+  "row": {
+    "route": "direct",
+    "condition": "udp100",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-34-21-325Z-daabf4",
+    "spec": {
+      "key": "direct-udp1-100M",
+      "route": "direct",
+      "kind": "udp",
+      "parallel": 1,
+      "rate": 100000000,
+      "length": 1400,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 99.9984102796318,
+      "sender_mbps": 99.99998333332721,
+      "receiver_seconds": 30.005277,
+      "reverse_receiver_mbps": null,
+      "packets": 267900,
+      "lost_packets": 0,
+      "lost_percent": 0,
+      "jitter_ms_raw": 0.02858737665126425,
+      "weighted_flow_jitter_ms": 0.029,
+      "cpu": {
+        "host_total": 53.996521735336735,
+        "host_user": 20.27168493028792,
+        "host_system": 33.7248337753599,
+        "remote_total": 39.60976629546422,
+        "remote_user": 18.044226163334127,
+        "remote_system": 21.565540132130092
+      },
+      "server_final_jitter_ms": 0.029,
+      "server_final_received_packets": 267900,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 0,
+      "client_json_lost_packets": 0,
+      "client_json_packets": 267857,
+      "client_json_weighted_flow_jitter_ms": 0.02858737665126425,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "resources": [
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 38.00009432097431,
+        "cpu_seconds": 0.14,
+        "cpu_core_percent": 0.36842013816456876,
+        "peak_rss_bytes": 72306688
+      },
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 37.00017958803801,
+        "cpu_seconds": 0.15,
+        "cpu_core_percent": 0.4054034376862709,
+        "peak_rss_bytes": 66011136
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 36.000136563088745,
+        "cpu_seconds": 0.45,
+        "cpu_core_percent": 1.2499952582440728,
+        "peak_rss_bytes": 49020928
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": true,
+      "valid": true,
+      "target_mbps": 100,
+      "actual_mbps": 99.99998333332721,
+      "flow_mbps": [
+        99.99989699618052
+      ],
+      "steady_interval_mbps": [
+        100.0147004277293,
+        100.01570192998072,
+        99.98290059340297,
+        100.05039910477876,
+        99.8930087548398,
+        100.09300811746985,
+        99.9694958271619,
+        99.97800214486223,
+        99.8954088798082,
+        100.13205428430786,
+        99.96039919297374,
+        100.02580489139888,
+        99.98810510544138,
+        99.9981000651806,
+        100.01819981168094,
+        99.99380264323293,
+        100.01620268862793,
+        99.9935046387628,
+        99.99380264323293,
+        99.9925033567537,
+        100.00580141612518,
+        100.00359594287988,
+        99.99309935553397,
+        100.01590461740052,
+        99.98409846225152,
+        99.9928967151515,
+        100.01660210685806,
+        99.9936,
+        99.99339735758839,
+        99.99309935553397
+      ],
+      "reason": null
+    },
+    "ingress_udp_delta": null,
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-34-21-325Z-daabf4/direct-udp1-100M/r1/client.stdout.json",
+    "raw_sha256": "8eca707444aa86d352fc1c3dba90e9a710cb1e2990b95cb82eed981803f7bcd3"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-34-21-325Z-daabf4/direct-udp1-100m-r1.json",
+      "sha256": "88ec2b32be095c7d1a5fd501bfb29827bc4d6e53da71d725e962b1a29521cc16"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-34-21-325Z-daabf4/progress.json",
+      "sha256": "5149b537881e76abc74520fe0331d2fac554d01ed95fdb8a0a4a62a46a177c09"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

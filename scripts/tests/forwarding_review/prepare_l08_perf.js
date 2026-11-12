@@ -1,0 +1,11 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+let s=fs.readFileSync(path.join(__dirname,'run_p05.js'),'utf8').replaceAll('P05','L08');
+s=s.replace("const phase=process.argv[2]||'core';", "const label=process.argv[2]||'before';if(!['before','after'].includes(label))throw Error('Expected before|after');const phase='core';");
+const start=s.indexOf("const cases=phase==='core'"),end=s.indexOf('\nconst median=',start);assert(start>0&&end>start);
+s=s.slice(0,start)+"const cases=core.filter(x=>x.route==='quic'&&x.kind==='udp').map(x=>({...x,clientCPU:1}));"+s.slice(end);
+s=s.replaceAll("'L08-'+phase+'-", "'L08-perf-'+label+'-");
+s=s.replace('P03-lowat-release-package.json',"'+(label==='before'?'M03-release-package':'L08-release-package')+'.json");
+s=s.replaceAll('cases.length*5','cases.length*3').replaceAll('rep<=5','rep<=3').replace('repetitions:5','repetitions:3');
+s=s.replace("require('./configure_p05')","require('./configure_l08_perf')");
+fs.writeFileSync(path.join(__dirname,'configure_l08_perf.js'),fs.readFileSync(path.join(__dirname,'configure_p05.js'),'utf8').replaceAll('P05','L08-perf').replaceAll('70-review-benchmark.conf','80-review-l08-perf.conf'));
+fs.writeFileSync(path.join(__dirname,'run_l08_perf.js'),s);console.log('L08 QUIC UDP1/UDP4, 3 repetitions each; historical P05 remains frozen.');

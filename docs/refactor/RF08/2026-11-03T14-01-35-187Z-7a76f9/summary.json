@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "RF08",
+  "substep": "RF08c",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "node_release": "docs/refactor/RF08/2026-11-03T13-55-44-845Z-e99d21",
+  "master_release": "docs/refactor/RF08/2026-11-03T13-59-17-047Z-47be86",
+  "tests_run": "docs/refactor/RF08/2026-11-03T13-51-43-642Z-8db486",
+  "linux_top_level_tests": 322,
+  "node_sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "original_rules": 8,
+  "nonblocking_cached_heartbeat": true,
+  "bounded_worker_and_busy_skip_verified": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "performance_claim": false,
+  "remaining_rf08": [
+    "Final fixed-load diagnostics cost and field/handle acceptance"
+  ]
+}

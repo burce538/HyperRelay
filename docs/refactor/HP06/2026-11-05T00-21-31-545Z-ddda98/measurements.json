@@ -1,0 +1,111 @@
+{
+  "rows": [
+    {
+      "route": "quic",
+      "profiles": {
+        "passed": true,
+        "diagnostic_only": true,
+        "profile_build": "docs/refactor/HP06/2026-11-05T00-17-55-969Z-17545e/build.json",
+        "sha256": "b382dd97a2eb19e88bce04fafc908b9600ca107a2e2e34e9d92d887a6d8efdfd",
+        "route": "quic",
+        "rows": [
+          {
+            "role": "ingress",
+            "block_rate_ns": 0,
+            "completed_unix_ns": 1793837942115434500,
+            "elapsed_seconds": 10.008077116,
+            "label": "tc-tcp-quic-bd8feceabe",
+            "mutex_fraction": 0,
+            "passed": true,
+            "pid": 269116,
+            "seconds": 10,
+            "started_unix_ns": 1793837932107362600,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-done.json",
+                "sha256": "0ccc531f1139ff0f5863492084d11ef5995463e3ffc3f505e99743e7ca9af3ba"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-cpu.pprof",
+                "sha256": "31bf44929b1242e9d205d3b99987fd37a78520a0a99504d7ba236d017b03b6dd"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-mutex-before.pprof",
+                "sha256": "c2d624ae8b5258cddf49e403b4cc8b555bb9112d25e08abc3e1e3125342f74a3"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-mutex-after.pprof",
+                "sha256": "30229741c61f99f21d921c716d10ca5394d2c0c20876c8415a54fb1dbcc6dc1f"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-block-before.pprof",
+                "sha256": "a9d147e7acbe5f99d9374d7d6cfe0e2036d025a56039bcb27f263d2fcdae124f"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/ingress/tc-tcp-quic-bd8feceabe-block-after.pprof",
+                "sha256": "c45fd3aef5c726cc36e357349033e843ac0801b33803863bd9f62d997e554745"
+              }
+            ]
+          },
+          {
+            "role": "egress",
+            "block_rate_ns": 0,
+            "completed_unix_ns": 1793837942216818400,
+            "elapsed_seconds": 10.012541015,
+            "label": "tc-tcp-quic-bd8feceabe",
+            "mutex_fraction": 0,
+            "passed": true,
+            "pid": 243649,
+            "seconds": 10,
+            "started_unix_ns": 1793837932204317000,
+            "files": [
+              {
+                "suffix": "done.json",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-done.json",
+                "sha256": "bc9683357b1a571b1241655d47ec91b07e15c70893e6db4f1b90e9ae65c2de70"
+              },
+              {
+                "suffix": "cpu.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-cpu.pprof",
+                "sha256": "173a31c5a478ef75e30796ecef45d860d2bcd8bff5b18f50877e610ef329cc72"
+              },
+              {
+                "suffix": "mutex-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-mutex-before.pprof",
+                "sha256": "9c58c5481dda9706788044b9ad94ec36912da49b271ee9a360908002557307d6"
+              },
+              {
+                "suffix": "mutex-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-mutex-after.pprof",
+                "sha256": "814f2024b5fc432f807d121fac15f538a73faa6c788c66f52c8677f476e142b9"
+              },
+              {
+                "suffix": "block-before.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-block-before.pprof",
+                "sha256": "ad98fe5392588ea34067415450822d2eeef42bdf51f8a457525ebedcaa9605b8"
+              },
+              {
+                "suffix": "block-after.pprof",
+                "path": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/profiles/egress/tc-tcp-quic-bd8feceabe-block-after.pprof",
+                "sha256": "d14d2e5aba7e47c12c011773f8ca2838298241c3f44d12ada0a83cb22c9b9b39"
+              }
+            ]
+          }
+        ],
+        "sampling_overhead_included": true,
+        "mutex_profile_is_cumulative_subtract_before": true,
+        "block_profile_is_cumulative_subtract_before": true
+      },
+      "raw_file": "release/bin/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a/quic-tcp1/r1/client.stdout.json",
+      "raw_sha256": "11fa978038061c615aa57747ea09f3e52b3e62da7abb9d48561500584aa2d0a0",
+      "throughput_accepted": false,
+      "reason": "pre/post cached rule instance changed 5 to7; not a stable-generation throughput result"
+    }
+  ]
+}

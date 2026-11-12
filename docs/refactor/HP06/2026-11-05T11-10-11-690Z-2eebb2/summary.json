@@ -1,0 +1,9 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T11-10-11-690Z-2eebb2",
+  "passed": 1,
+  "failed": [
+    "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离"
+  ],
+  "cleaned": true,
+  "cleanup_errors": []
+}

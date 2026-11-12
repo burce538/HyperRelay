@@ -1,0 +1,554 @@
+{
+  "investigation_completed": true,
+  "fixed_350_acceptance_passed": false,
+  "reason": "Direct actual input 233.87Mbps, outside 332.5..367.5Mbps; no valid 350Mbps forwarding-capacity verdict",
+  "plain": [
+    {
+      "route": "direct",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-04-41-030Z-e9950a",
+      "spec": {
+        "key": "direct-udp1-350M",
+        "route": "direct",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 231.54505981404225,
+        "sender_mbps": 233.86580021298676,
+        "receiver_seconds": 30.000146,
+        "reverse_receiver_mbps": null,
+        "packets": 626366,
+        "lost_packets": 6153,
+        "lost_percent": 0.9823330129668596,
+        "jitter_ms_raw": 0.005438023810908024,
+        "weighted_flow_jitter_ms": 0.005,
+        "cpu": {
+          "host_total": 99.89819155623228,
+          "host_user": 48.59050545810587,
+          "host_system": 51.307689128319964,
+          "remote_total": 91.4162398235915,
+          "remote_user": 64.38874367606546,
+          "remote_system": 27.02749614752603
+        },
+        "server_final_jitter_ms": 0.005,
+        "server_final_received_packets": 620213,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 0.9822389236717506,
+        "client_json_lost_packets": 6153,
+        "client_json_packets": 626361,
+        "client_json_weighted_flow_jitter_ms": 0.005438023810908024,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 233.86580021298676,
+        "flow_mbps": [
+          233.865574706308
+        ],
+        "steady_interval_mbps": [
+          235.26414302182323,
+          234.62692602948619,
+          234.18220979309015,
+          234.2785558283585,
+          233.17046512881865,
+          233.09042450141553,
+          231.65685096224695,
+          236.3867209486179,
+          234.73147480554724,
+          231.09641973443775,
+          234.2601355204749,
+          235.66179860949177,
+          235.9168,
+          232.90050174817802,
+          233.7720153608674,
+          233.75333300689323,
+          234.07348782734334,
+          235.037792393168,
+          232.12348658076635,
+          232.5211210991761,
+          234.14813507319988,
+          234.36650630432854,
+          235.58504067272443,
+          234.00440349761863,
+          233.1368654652716,
+          234.53011084167582,
+          235.10429019784172,
+          233.26309517819638,
+          233.01577777883742,
+          230.30835921703593
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 251197,
+          "sampled_seconds": 33.9998151200125,
+          "cpu_seconds": 0.14,
+          "cpu_core_percent": 0.4117669449255186,
+          "peak_rss_bytes": 160927744
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 232302,
+          "sampled_seconds": 35.00009319599485,
+          "cpu_seconds": 0.14,
+          "cpu_core_percent": 0.3999989349057521,
+          "peak_rss_bytes": 82911232
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 33.00030040484853,
+          "cpu_seconds": 0.42,
+          "cpu_core_percent": 1.272715686970813,
+          "peak_rss_bytes": 49934336
+        }
+      ],
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-04-41-030Z-e9950a/direct-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "30bc9760abed20e980c39c60b677a7bb973a4d9a104a0b7b8289b24b726e7829"
+    },
+    {
+      "route": "tls_simple",
+      "evidence": "docs/refactor/HP06/2026-11-04T09-07-45-901Z-7dc085",
+      "spec": {
+        "key": "tls_simple-udp1-350M",
+        "route": "tls_simple",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 350000000,
+        "length": 1400,
+        "clientCPU": 1
+      },
+      "stats": {
+        "receiver_mbps": 207.51712166901257,
+        "sender_mbps": 241.91850666666664,
+        "receiver_seconds": 30.001164,
+        "reverse_receiver_mbps": null,
+        "packets": 648070,
+        "lost_packets": 92199,
+        "lost_percent": 14.226703905442314,
+        "jitter_ms_raw": 0.02858944725106017,
+        "weighted_flow_jitter_ms": 0.029,
+        "cpu": {
+          "host_total": 99.8469920324066,
+          "host_user": 51.2764766571584,
+          "host_system": 48.57052143436979,
+          "remote_total": 79.509754773452,
+          "remote_user": 66.56229459257045,
+          "remote_system": 12.947460180881562
+        },
+        "server_final_jitter_ms": 0.029,
+        "server_final_received_packets": 555871,
+        "server_text_jitter_resolution_ms": 0.001,
+        "client_json_lost_percent": 17.16924178544312,
+        "client_json_lost_packets": 111256,
+        "client_json_packets": 647848,
+        "client_json_weighted_flow_jitter_ms": 0.02858944725106017,
+        "receiver_snapshot_byte_difference": 0
+      },
+      "input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 241.91850666666664,
+        "flow_mbps": [
+          241.91829085550827
+        ],
+        "steady_interval_mbps": [
+          240.14942664655376,
+          238.41724406421721,
+          240.55081637427875,
+          237.5045952266263,
+          244.28805153369495,
+          244.04021829367275,
+          246.20209804672646,
+          229.2649155720081,
+          233.34640877101862,
+          242.65992318292612,
+          240.64104850136786,
+          243.9011788379775,
+          245.82006153893101,
+          240.1080043407875,
+          237.95281724035164,
+          242.41644118475787,
+          244.08282207147204,
+          241.98986838822674,
+          238.63864180751506,
+          245.58475865264975,
+          247.86943089957632,
+          240.688,
+          243.45586562113925,
+          247.07925314494116,
+          245.07406554973176,
+          243.19607521921628,
+          243.6810870370568,
+          245.97096932313315,
+          243.5298678667242,
+          239.44504262462402
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 251197,
+          "sampled_seconds": 37.00017315603327,
+          "cpu_seconds": 78.3,
+          "cpu_core_percent": 211.62063125975493,
+          "peak_rss_bytes": 160505856
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 232302,
+          "sampled_seconds": 38.000047926965635,
+          "cpu_seconds": 60.53,
+          "cpu_core_percent": 159.2892727828552,
+          "peak_rss_bytes": 82911232
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.00013634702191,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.6944380269005896,
+          "peak_rss_bytes": 49901568
+        }
+      ],
+      "raw_file": "release/bin/refactor/HP06/2026-11-04T09-07-45-901Z-7dc085/tls_simple-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "3173372a09241b9414de0e061d29997ed095d117464a58d9cb533352d3c23fdd"
+    }
+  ],
+  "combined_profile_run": "docs/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3",
+  "cpu_only_run": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee",
+  "cpu_breakdown": [
+    {
+      "route": "tls_simple",
+      "role": "ingress",
+      "time_now_cpu_percent": 20.99,
+      "monotonic_cpu_percent": 25.71,
+      "syscall_cpu_percent": 37.69,
+      "arena_borrow_cumulative_percent": 0.32,
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/ingress/cpu-flat.txt",
+          "sha256": "a10955ece0849c0f4bfcc81923b01deb7e1d4b96b8d2f060a661e618d592d29f"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/ingress/cpu-cum.txt",
+          "sha256": "2be805639bbdd044c4ed0e671364852407f8826918be134e631d9ac6fd547041"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/ingress/cpu-syscalls.txt",
+          "sha256": "920dc393bfe5a8da8cdea6ea81adcd2673676d546ee56f821824c32ddebb0d69"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/ingress/cpu-clocks.txt",
+          "sha256": "513c1dcf05203214f1e1703aed6b645136b1fad401a8105bdb82d4eb50c1d7dd"
+        },
+        {
+          "name": "cpu-callers",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/ingress/cpu-callers.txt",
+          "sha256": "943c633c870e5183bf9d9f745bb04c4c5fc2fa6b28983d941dcd32498a859897"
+        }
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "role": "egress",
+      "time_now_cpu_percent": 0.072,
+      "monotonic_cpu_percent": 10.89,
+      "syscall_cpu_percent": 69.57,
+      "arena_borrow_cumulative_percent": 0,
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/egress/cpu-flat.txt",
+          "sha256": "aed78d6ef276790ee6e044ec90307e592ccdf26ce6761acb290079588772f4da"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/egress/cpu-cum.txt",
+          "sha256": "7bee03ede255eebe87b9c0f5791bcfb4272e545a6363b5391f54d59089b38a4c"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/egress/cpu-syscalls.txt",
+          "sha256": "d0fd6db597710463873361ed89ec304254d7ece5baa82e83d7573f5dc6735cf2"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/egress/cpu-clocks.txt",
+          "sha256": "4304ca01f99ec47512f420aa59ae82a3c8e4af4521cef9a6a47139a926a17be6"
+        },
+        {
+          "name": "cpu-callers",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-18-42-990Z-184dfc/profiles/egress/cpu-callers.txt",
+          "sha256": "c3d4fc68b20e8fa28faa1383b49caefe52f0fe4c332930b520811a3ee64bd48a"
+        }
+      ]
+    },
+    {
+      "route": "quic",
+      "role": "ingress",
+      "time_now_cpu_percent": 20.85,
+      "monotonic_cpu_percent": 22.09,
+      "syscall_cpu_percent": 40.91,
+      "arena_borrow_cumulative_percent": 0.25,
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/cpu-flat.txt",
+          "sha256": "6d45640f8f7e9191541bca9dbae975a3a2255ee756b1001b5c3d04d72123cb03"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/cpu-cum.txt",
+          "sha256": "92e5e9d45a6e6c33bffc2f4cd96998d2678e284b286c290b076d478964d62a6b"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/cpu-syscalls.txt",
+          "sha256": "6a664347f943320c1bef971fbd36a5a334da12c404a10d6162526dde182ee452"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/cpu-clocks.txt",
+          "sha256": "ca3e549302cf1be5ed84a6bdcf175ec86bada7b2e6a7449c8c8d892cefab3dc6"
+        },
+        {
+          "name": "cpu-callers",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/cpu-callers.txt",
+          "sha256": "e6b57f35fc3c00fe09a6f80d39f38447751e859630122d4002080aebde3607ec"
+        }
+      ]
+    },
+    {
+      "route": "quic",
+      "role": "egress",
+      "time_now_cpu_percent": 0,
+      "monotonic_cpu_percent": 26.37,
+      "syscall_cpu_percent": 55.15,
+      "arena_borrow_cumulative_percent": 0,
+      "outputs": [
+        {
+          "name": "cpu-flat",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/cpu-flat.txt",
+          "sha256": "195fe67de191b7fd1a672f88803b928bafb74d67849f030c0e3562a1ff4bb25d"
+        },
+        {
+          "name": "cpu-cum",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/cpu-cum.txt",
+          "sha256": "e5cea39bc9777265ec5e2cbe7b29868b33c5d474d667f861ce06e0a892795642"
+        },
+        {
+          "name": "cpu-syscalls",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/cpu-syscalls.txt",
+          "sha256": "92c842bb5505fbcc1f4cc269901ae707ed49f472d966b5e47551b4a67f8bf7c0"
+        },
+        {
+          "name": "cpu-clocks",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/cpu-clocks.txt",
+          "sha256": "dda35c08c00332f78aef961aaafc5443a9fb214627f82a0d2b352e36d1571701"
+        },
+        {
+          "name": "cpu-callers",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/cpu-callers.txt",
+          "sha256": "af69fd48cfaf99ab409b33999210616c26cdd85458c325d0746d6f7e2b34e8c2"
+        }
+      ]
+    }
+  ],
+  "clock": {
+    "passed": true,
+    "source": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-bench.go",
+    "source_sha256": "d341bd3259abf47ab1c5631c9a184f278ed8a2e6fb390a2a7f3fcc36a6cbe380",
+    "binary_sha256": "b04dfeadeffc36272df3f94edefae1aa49de38e732ab3ba3a8ac9b544812ce1b",
+    "original_node_processes_unchanged": true,
+    "scope": "standalone pure clock/atomic loop on original idle VMs after restoring accepted Node; no network, kernel/config changes or historical-speed comparison",
+    "rows": [
+      {
+        "role": "ingress",
+        "gomaxprocs": 1,
+        "iterations": 20000,
+        "repetitions": 3,
+        "rows": [
+          {
+            "atomic_add_ns_per_call": 4.8154,
+            "time_now_ns_per_call": 7422.11305,
+            "time_since_ns_per_call": 3591.6739
+          },
+          {
+            "atomic_add_ns_per_call": 4.8304,
+            "time_now_ns_per_call": 7327.395,
+            "time_since_ns_per_call": 3602.2948
+          },
+          {
+            "atomic_add_ns_per_call": 4.84045,
+            "time_now_ns_per_call": 7284.19135,
+            "time_since_ns_per_call": 3675.441
+          }
+        ]
+      },
+      {
+        "role": "egress",
+        "gomaxprocs": 1,
+        "iterations": 20000,
+        "repetitions": 3,
+        "rows": [
+          {
+            "atomic_add_ns_per_call": 4.81535,
+            "time_now_ns_per_call": 7433.3932,
+            "time_since_ns_per_call": 3616.19425
+          },
+          {
+            "atomic_add_ns_per_call": 4.82535,
+            "time_now_ns_per_call": 7216.5273,
+            "time_since_ns_per_call": 3662.25265
+          },
+          {
+            "atomic_add_ns_per_call": 4.8103,
+            "time_now_ns_per_call": 7326.3304,
+            "time_since_ns_per_call": 3609.9738
+          }
+        ]
+      },
+      {
+        "role": "client",
+        "gomaxprocs": 1,
+        "iterations": 20000,
+        "repetitions": 3,
+        "rows": [
+          {
+            "atomic_add_ns_per_call": 4.81535,
+            "time_now_ns_per_call": 7299.8097,
+            "time_since_ns_per_call": 3583.5222
+          },
+          {
+            "atomic_add_ns_per_call": 4.82035,
+            "time_now_ns_per_call": 7089.33335,
+            "time_since_ns_per_call": 3573.60645
+          },
+          {
+            "atomic_add_ns_per_call": 4.8204,
+            "time_now_ns_per_call": 7112.7952,
+            "time_since_ns_per_call": 3590.6128
+          }
+        ]
+      }
+    ]
+  },
+  "rdtsc": {
+    "passed": true,
+    "binary": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/probe",
+    "binary_sha256": "d3bbee665f1b5af9183f36ffc91be926c5e5b9030ff8a9044d9f69561df405ef",
+    "source_files": [
+      {
+        "path": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/main.go",
+        "sha256": "9ae54c17ed1111066faac2304b6031a8a22162b3097716e89fb1780e3fb9514c"
+      },
+      {
+        "path": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/clock_amd64.s",
+        "sha256": "d767320809dab24500790935c77d8b8a0bffd76b0927c11556ad50830f869843"
+      }
+    ],
+    "rows": [
+      {
+        "role": "ingress",
+        "iterations": 20000,
+        "rdtsc_ns_per_call": [
+          3849.76005,
+          3584.9881,
+          3539.06925
+        ]
+      },
+      {
+        "role": "egress",
+        "iterations": 20000,
+        "rdtsc_ns_per_call": [
+          3700.3759,
+          3511.56205,
+          3539.21915
+        ]
+      },
+      {
+        "role": "client",
+        "iterations": 20000,
+        "rdtsc_ns_per_call": [
+          3792.6873,
+          3566.6849,
+          3540.88785
+        ]
+      }
+    ],
+    "scope": "Bare RDTSC instruction plus function/return measured on same idle VMs; no hypervisor setting change; no pre-refactor timing baseline"
+  },
+  "hypervisor_readonly": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/hypervisor-readonly.json",
+  "production_restored": true,
+  "product_code_changed": false,
+  "historical_regression_fully_attributed": false,
+  "whole_hp06_complete": false,
+  "soak_remains_paused": true,
+  "no_old_new_ab": true,
+  "artifacts": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/profile-analysis-index.json",
+      "sha256": "0b676ec38f03f3665f309ba309058fe282108e918ba732d633d7a3bc833bd110"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-cost.json",
+      "sha256": "1d4c523ff79e23a1fa1307bcb57ee42d61fb16e671ae35bea44fb08c57ef599b"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/rdtsc-cost.json",
+      "sha256": "4e445edee90f45f989bbe0f181bf5459dd35908496b89a98297a910ab52c24d4"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/hypervisor-readonly.json",
+      "sha256": "b7a271e0bbd43debcb60f5eeb90f5bb19b86b33a4fcc9d235506742c134b6e54"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/host-virtualization.json",
+      "sha256": "2b7aa3745a37136efe040eaf38a3f1eac5fb0e04e71667bfb65f264207ab85d3"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/final-audit.json",
+      "sha256": "5cdd58b748d1761bbe2adecefbf2838ac39de09ad46ed2c8bcf1f916d413605d"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T09-11-11-928Z-7eb8b3/profile-analysis-index.json",
+      "sha256": "364d54fc944f44a69e75e86f6e50af75c0919045205afc5f8123efe087f04e4c"
+    }
+  ]
+}

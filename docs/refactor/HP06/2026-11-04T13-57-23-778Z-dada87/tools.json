@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "name": "realm",
+      "repository": "zhboner/realm",
+      "tag": "v2.9.6",
+      "published_at": "2026-08-30T10:55:22Z",
+      "asset_name": "realm-x86_64-unknown-linux-gnu.tar.gz",
+      "asset_url": "https://github.com/zhboner/realm/releases/download/v2.9.6/realm-x86_64-unknown-linux-gnu.tar.gz",
+      "official_digest": "sha256:b9efc8ccbab5c9f0602ab5ba0a2e00311e7b773944533a8373c00811fb6a1a6b",
+      "archive": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/realm/realm-x86_64-unknown-linux-gnu.tar.gz",
+      "archive_sha256": "b9efc8ccbab5c9f0602ab5ba0a2e00311e7b773944533a8373c00811fb6a1a6b",
+      "binary": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/realm/realm",
+      "binary_sha256": "8c3e91241684a92a541f8dbdc10faf9a4b2a995a0af788a45e25313443d0d10d"
+    },
+    {
+      "name": "gost",
+      "repository": "go-gost/gost",
+      "tag": "v3.3.3",
+      "published_at": "2026-11-02T13:20:15Z",
+      "asset_name": "gost_3.3.3_linux_amd64.tar.gz",
+      "asset_url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_linux_amd64.tar.gz",
+      "official_digest": "sha256:f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+      "archive": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost_3.3.3_linux_amd64.tar.gz",
+      "archive_sha256": "f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+      "binary": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost",
+      "binary_sha256": "a60f87707d679d154fad93d05313284baf3dea71fdb9ec18afecaac35db946dd"
+    }
+  ]
+}

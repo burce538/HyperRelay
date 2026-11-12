@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "task": "HP02",
+  "whole_task_complete": true,
+  "whole_plan_complete": false,
+  "next": "HP03",
+  "baseline_run": "docs/refactor/HP00/2026-11-04T02-26-48-837Z-92ed73",
+  "tests_run": "docs/refactor/HP02/2026-11-04T02-47-09-588Z-0c7caa",
+  "release_run": "docs/refactor/HP02/2026-11-04T02-48-11-951Z-cafd62",
+  "quality_run": "docs/refactor/HP02/2026-11-04T02-50-17-590Z-7ca450",
+  "node_sha256": "396157531e30f0e53d051e55cf585249e45f82bce014e616b4330d56bb0fdad3",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "linux_top_level_tests": 249,
+  "udp_payload_packets": 420,
+  "tcp_halfclose_cases": 12,
+  "exact_billing_cases": 8,
+  "quality": {
+    "sent": 120000,
+    "received": 120000,
+    "loss": 0,
+    "p99_ms": 4.219814029056579,
+    "fd_growth": 0,
+    "pidfd_growth": 0,
+    "cpu_seconds": 47.755123,
+    "rule_bytes": 288000008,
+    "user_bytes": 576000016
+  },
+  "no_ab_tests": true,
+  "no_throughput_improvement_claim": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "HP02 known-worker I/O lifetime pins only; not full repository, peak, capacity or soak acceptance",
+  "limitations": [
+    "Borrowed I/O views require actual worker quiescence before release",
+    "Unknown provider/internal I/O and shared QUIC Datagram dispatch retain per-operation protection",
+    "HP03-HP06 and remaining RF10 acceptance not completed"
+  ]
+}

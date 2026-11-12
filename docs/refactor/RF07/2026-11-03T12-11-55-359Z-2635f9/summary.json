@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "substep": "RF07c-compatibility",
+  "whole_task_complete": false,
+  "master_release": "docs/refactor/RF07/2026-11-03T12-08-45-707Z-aac44d",
+  "node_release": "docs/refactor/RF07/2026-11-03T12-07-05-122Z-48d668",
+  "master_sha256": "6a4375c2825ca428ba73c6a5566d2eb77aa23187e984cb1f07ca53f6929c27eb",
+  "node_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+  "previous_node_sha256": "1fbcdb2cb5aa677635d99e6d375074b1db26b65e2472b4e353889b43d22bbe67",
+  "deployed_cli_and_empty_namespace": true,
+  "previous_image_takeover": true,
+  "sequence_owner_continuity": true,
+  "performance_claim": false,
+  "windows_test_executables_run": false
+}

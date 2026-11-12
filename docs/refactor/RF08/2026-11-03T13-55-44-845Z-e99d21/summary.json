@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "task": "RF08",
+  "node_sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+  "tests_run": "docs/refactor/RF08/2026-11-03T13-51-43-642Z-8db486",
+  "linux_top_level_tests": 322,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "RF08c",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": true,
+  "wire_format_unchanged": false,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [],
+  "full_linux_agent_package_passed": true
+}

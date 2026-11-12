@@ -1,0 +1,347 @@
+package service
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+	"time"
+
+	"hyperrelay/internal/master/middleware"
+	"hyperrelay/internal/master/model"
+
+	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
+)
+
+var (
+	ErrInvalidAccounting  = errors.New("记账金额不能为 0")
+	ErrNegativeAffBalance = errors.New("操作后佣金为负数，无法记账")
+	ErrCommissionOverflow = errors.New("邀请佣金超出范围或余额无效")
+)
+
+// AffConfigData 邀请返利配置模型 (Station 2, Station 16)
+type AffConfigData struct {
+	Enable            bool   `json:"enable"`
+	CommissionRate    string `json:"commission_rate"`
+	Cycle             bool   `json:"cycle"`
+	ForceBindTelegram bool   `json:"force_bind_telegram"`
+}
+
+// AffLogFilter 邀请记录查询条件
+type AffLogFilter struct {
+	UID       *int64
+	Message   string
+	Amount    string
+	Types     []string
+	Statuses  []string
+	OrderKey  string
+	OrderDesc bool
+	Page      int
+	Size      int
+}
+
+// AffLogItem 统一出参项
+type AffLogItem struct {
+	model.AffiliateLog
+	Username string `json:"username"`
+}
+
+// AffiliateService 返利与分佣领域服务接口 (Station 2, Station 16)
+type AffiliateService interface {
+	GetUserAffConfig(ctx context.Context, user *model.User) AffConfigData
+	AwardCommission(ctx context.Context, tx *gorm.DB, buyer *model.User, price int64, isRenew bool) error
+	TransferCommissionToBalance(ctx context.Context, uid uint, amountCents int64) (balance, affBalance string, err error)
+	ListAffLogs(ctx context.Context, filter AffLogFilter) ([]AffLogItem, int64, error)
+	ManualAccounting(ctx context.Context, uid int64, amount float64, message string) error
+	DeleteAffLogs(ctx context.Context, ids []uint) error
+}
+
+type affiliateService struct{}
+
+var DefaultAffiliateService AffiliateService = &affiliateService{}
+
+// GetUserAffConfig 获取指定用户生效的邀请返利配置
+func (s *affiliateService) GetUserAffConfig(ctx context.Context, user *model.User) AffConfigData {
+	return s.getUserAffConfigWithDB(ctx, model.DB, user)
+}
+
+func (s *affiliateService) getUserAffConfigWithDB(ctx context.Context, db *gorm.DB, user *model.User) AffConfigData {
+	cfg := AffConfigData{
+		Enable:            true,
+		CommissionRate:    "0.10",
+		Cycle:             false,
+		ForceBindTelegram: false,
+	}
+
+	// 1. 优先读取用户独立配置
+	if user != nil && user.InviteConfig != "" {
+		if err := json.Unmarshal([]byte(user.InviteConfig), &cfg); err == nil {
+			return cfg
+		}
+	}
+
+	// 2. 其次读取系统全局 invite_config
+	if db == nil {
+		db = model.DB
+	}
+	var kv model.KV
+	if err := db.WithContext(ctx).Where("`key` = ?", "invite_config").First(&kv).Error; err == nil && kv.Value != "" {
+		_ = json.Unmarshal([]byte(kv.Value), &cfg)
+	}
+
+	return cfg
+}
+
+// AwardCommission 订单支付完成后的邀请佣金发放结算
+func (s *affiliateService) AwardCommission(ctx context.Context, tx *gorm.DB, buyer *model.User, price int64, isRenew bool) error {
+	if buyer.Inviter <= 0 || buyer.Inviter == int64(buyer.ID) || price <= 0 {
+		return nil
+	}
+
+	if tx == nil {
+		tx = model.DB
+	}
+
+	var inviter model.User
+	if err := tx.WithContext(ctx).Clauses(clause.Locking{Strength: "UPDATE"}).First(&inviter, buyer.Inviter).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil
+		}
+		return err
+	}
+
+	cfg := s.getUserAffConfigWithDB(ctx, tx, &inviter)
+	if !cfg.Enable {
+		return nil
+	}
+
+	// 若非循环返利且为续费或非首次购买，则不返佣
+	if !cfg.Cycle {
+		if isRenew {
+			return nil
+		}
+		var prevCount int64
+		msgPrefix := fmt.Sprintf("邀请用户 %s ", buyer.Username)
+		if err := tx.WithContext(ctx).Model(&model.AffiliateLog{}).
+			Where("uid = ? AND type = ? AND message LIKE ?", inviter.ID, "AffiliateLogType_Commission", msgPrefix+"%").
+			Count(&prevCount).Error; err == nil && prevCount > 0 {
+			return nil
+		}
+	}
+
+	rate, err := strconv.ParseFloat(cfg.CommissionRate, 64)
+	if err != nil || rate <= 0 || math.IsNaN(rate) || math.IsInf(rate, 0) {
+		rate = 0.10
+	}
+
+	commission := math.Round(float64(price) * rate)
+	if commission < 1 {
+		return nil
+	}
+	currAff, err := MoneyCents(inviter.AffBalance)
+	if err != nil || commission >= float64(math.MaxInt64) || int64(commission) > math.MaxInt64-currAff {
+		return ErrCommissionOverflow
+	}
+	commStr := FormatMoney(int64(commission))
+	if err := tx.WithContext(ctx).Model(&inviter).Update("aff_balance", FormatMoney(currAff+int64(commission))).Error; err != nil {
+		return err
+	}
+
+	now := time.Now()
+	affLog := model.AffiliateLog{
+		CreatedAt:  now,
+		UpdatedAt:  now,
+		Type:       "AffiliateLogType_Commission",
+		UID:        int64(inviter.ID),
+		Amount:     commStr,
+		Message:    fmt.Sprintf("邀请用户 %s 消费返利 ￥%s", buyer.Username, commStr),
+		Status:     "OrderStatus_Finished",
+		TelegramID: inviter.TelegramID,
+	}
+	return tx.WithContext(ctx).Create(&affLog).Error
+}
+
+// ListAffLogs 查询返利记录列表 (支持多维度检索与排序)
+func (s *affiliateService) ListAffLogs(ctx context.Context, filter AffLogFilter) ([]AffLogItem, int64, error) {
+	query := model.DB.WithContext(ctx).Model(&model.AffiliateLog{})
+
+	if filter.UID != nil && *filter.UID > 0 {
+		query = query.Where("uid = ?", *filter.UID)
+	}
+	if filter.Message != "" {
+		query = query.Where("message LIKE ?", "%"+filter.Message+"%")
+	}
+	if filter.Amount != "" {
+		query = query.Where("amount LIKE ?", "%"+filter.Amount+"%")
+	}
+	if len(filter.Types) > 0 {
+		query = query.Where("type IN ?", filter.Types)
+	}
+	if len(filter.Statuses) > 0 {
+		query = query.Where("status IN ?", filter.Statuses)
+	}
+
+	var total int64
+	if err := query.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+
+	allowedCols := map[string]string{
+		"id":        "id",
+		"amount":    "CAST(amount AS DECIMAL)",
+		"open_time": "created_at",
+		"type":      "type",
+		"status":    "status",
+		"uid":       "uid",
+	}
+	if query.Dialector.Name() == "sqlite" {
+		// Compare the instant when SQLite rows contain different UTC offsets.
+		allowedCols["open_time"] = "julianday(created_at)"
+	}
+	query = ApplySafeOrder(query, OrderSpec{Key: filter.OrderKey, Descend: filter.OrderDesc}, allowedCols, "id DESC")
+	if strings.EqualFold(strings.TrimSpace(filter.OrderKey), "open_time") {
+		query = query.Order("id DESC")
+	}
+	query = PaginationSpec{Page: filter.Page, Size: filter.Size}.Apply(query)
+
+	var logs []model.AffiliateLog
+	if err := query.Find(&logs).Error; err != nil {
+		return nil, 0, err
+	}
+
+	// 查询用户信息生成 UID -> Username 映射
+	userMap := make(map[int64]string)
+	if filter.UID != nil && *filter.UID > 0 {
+		var u model.User
+		if err := model.DB.WithContext(ctx).Select("id, username").First(&u, *filter.UID).Error; err == nil {
+			userMap[int64(u.ID)] = u.Username
+		}
+	} else if len(logs) > 0 {
+		var uids []int64
+		for _, l := range logs {
+			uids = append(uids, l.UID)
+		}
+		var users []model.User
+		model.DB.WithContext(ctx).Select("id, username").Where("id IN ?", uids).Find(&users)
+		for _, u := range users {
+			userMap[int64(u.ID)] = u.Username
+		}
+	}
+
+	res := make([]AffLogItem, 0, len(logs))
+	for _, l := range logs {
+		l.OpenTime = l.CreatedAt.Unix()
+		l.PaidTime = l.UpdatedAt.Unix()
+		uname := userMap[l.UID]
+		if uname == "" {
+			uname = fmt.Sprintf("用户%d", l.UID)
+		}
+		res = append(res, AffLogItem{
+			AffiliateLog: l,
+			Username:     uname,
+		})
+	}
+
+	return res, total, nil
+}
+
+// ManualAccounting 管理员手动返利记账
+func (s *affiliateService) ManualAccounting(ctx context.Context, uid int64, amount float64, message string) error {
+	if uid <= 0 {
+		return errors.New("参数错误")
+	}
+	if amount == 0 {
+		return ErrInvalidAccounting
+	}
+
+	var user model.User
+	if err := model.DB.WithContext(ctx).First(&user, uid).Error; err != nil {
+		return ErrUserNotFound
+	}
+
+	currBal, _ := strconv.ParseFloat(user.AffBalance, 64)
+	newBal := currBal + amount
+	if newBal < 0 {
+		return ErrNegativeAffBalance
+	}
+	user.AffBalance = fmt.Sprintf("%.2f", newBal)
+	if err := model.DB.WithContext(ctx).Model(&user).Update("aff_balance", user.AffBalance).Error; err != nil {
+		return err
+	}
+
+	msg := strings.TrimSpace(message)
+	if msg == "" {
+		msg = fmt.Sprintf("管理员手动记账: %.2f 元", amount)
+	}
+
+	affLog := model.AffiliateLog{
+		Type:    "AffiliateLogType_Accounting",
+		UID:     uid,
+		Amount:  fmt.Sprintf("%.2f", amount),
+		Message: msg,
+		Status:  "OrderStatus_Finished",
+	}
+	return model.DB.WithContext(ctx).Create(&affLog).Error
+}
+
+// DeleteAffLogs 删除返利记录
+func (s *affiliateService) DeleteAffLogs(ctx context.Context, ids []uint) error {
+	if len(ids) == 0 {
+		return nil
+	}
+	return model.DB.WithContext(ctx).Where("id IN ?", ids).Delete(&model.AffiliateLog{}).Error
+}
+
+const affiliateTransferOrderPrefix = "AFF_"
+
+// TransferCommissionToBalance 佣金划转至余额 (Station 2)
+func (s *affiliateService) TransferCommissionToBalance(ctx context.Context, uid uint, amountCents int64) (balance, affBalance string, err error) {
+	if amountCents <= 0 {
+		return "", "", errors.New("请输入大于 0 的划转金额，最多两位小数")
+	}
+
+	var finalBalance, finalAffBalance string
+	err = model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var user model.User
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&user, uid).Error; err != nil {
+			return err
+		}
+		commission, commissionErr := MoneyCents(user.AffBalance)
+		curBalance, balanceErr := MoneyCents(user.Balance)
+		if commissionErr != nil || balanceErr != nil || amountCents > math.MaxInt64-curBalance {
+			return errors.New("余额或金额无效")
+		}
+		if amountCents > commission {
+			return errors.New("可划转佣金余额不足")
+		}
+		user.Balance = FormatMoney(curBalance + amountCents)
+		user.AffBalance = FormatMoney(commission - amountCents)
+		if err := tx.Model(&user).Updates(map[string]interface{}{"balance": user.Balance, "aff_balance": user.AffBalance}).Error; err != nil {
+			return err
+		}
+		text := "佣金划转至余额: ￥" + FormatMoney(amountCents)
+		if err := tx.Create(&model.AffiliateLog{
+			Type: "AffiliateLogType_Deposit", UID: int64(uid), Amount: FormatMoney(amountCents), Message: text, Status: OrderStatusPaid,
+		}).Error; err != nil {
+			return err
+		}
+		now := time.Now().Unix()
+		if err := tx.Create(&model.Order{
+			Type: DepositOrderType, UID: int64(uid), Amount: FormatMoney(amountCents), Message: text, Status: OrderStatusPaid,
+			OrderNo: fmt.Sprintf("%s%d_%s", affiliateTransferOrderPrefix, uid, middleware.GenerateToken()[:16]), OpenTime: now, PaidTime: now,
+		}).Error; err != nil {
+			return err
+		}
+		finalBalance = user.Balance
+		finalAffBalance = user.AffBalance
+		return nil
+	})
+	if err != nil {
+		return "", "", err
+	}
+	return finalBalance, finalAffBalance, nil
+}

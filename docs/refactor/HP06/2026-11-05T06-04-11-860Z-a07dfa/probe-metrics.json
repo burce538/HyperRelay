@@ -1,0 +1,10 @@
+{
+  "group_count": 8,
+  "group10_online": true,
+  "reported": {},
+  "linux": {
+    "load1": 0.0048828125,
+    "process_count": 133
+  },
+  "server_metric_keys": []
+}

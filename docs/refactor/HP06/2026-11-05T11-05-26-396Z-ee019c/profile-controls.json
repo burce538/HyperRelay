@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "name": "Telegram 关联与取消关联的确认、取消和说明",
+      "status": "failed",
+      "error": "点击「确定」失败：Waiting failed: 8000ms exceeded",
+      "frames": [
+        "    at click (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:95:25)",
+        "    at async confirm (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:120:5)",
+        "    at async dismiss (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:135:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:231:7"
+      ]
+    },
+    {
+      "name": "改密弹窗取消、必填和确认校验、旧密码拒绝与会话撤销",
+      "status": "failed",
+      "error": "点击「确定」失败：Waiting failed: 8000ms exceeded",
+      "frames": [
+        "    at click (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:95:25)",
+        "    at async confirm (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:120:5)",
+        "    at async dismiss (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:135:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:288:87"
+      ]
+    },
+    {
+      "name": "管理员推送弹窗通道、提示、模式、名单、取消与保存",
+      "status": "failed",
+      "error": "Waiting failed: 8000ms exceeded",
+      "frames": [
+        "    at text (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:77:51)",
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:332:13",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:312:5)"
+      ]
+    },
+    {
+      "name": "邀请码复制、重置取消、重置确认及新旧链接业务结果",
+      "status": "failed",
+      "error": "Waiting for selector `.ant-modal-content` failed",
+      "frames": [
+        "    at async cancel (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:124:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:370:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:359:5)"
+      ]
+    },
+    {
+      "name": "佣金划转弹窗取消、超额、有效金额、流水及订单对账",
+      "status": "failed",
+      "error": "Waiting for selector `.ant-modal-content` failed",
+      "frames": [
+        "    at async dismiss (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:136:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:405:79",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:396:5)"
+      ]
+    },
+    {
+      "name": "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离",
+      "status": "failed",
+      "error": "GET /user/aff/log：Timed out after waiting 8000ms",
+      "frames": [
+        "    at waitAction (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:114:23)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:468:9",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:426:5)"
+      ]
+    }
+  ],
+  "master_sha256": "569d00970a481190da2ba0b73f5ea3f4d26bbfa5e434b07565fd757ca89ac3af"
+}

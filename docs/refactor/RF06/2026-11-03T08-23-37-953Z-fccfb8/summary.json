@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "whole_task_complete": false,
+  "substep": "RF06a-checks",
+  "awaits_deployment": true,
+  "linux_top_level_tests": 31,
+  "rows": [
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 31,
+      "raw": "release/bin/refactor/RF06/2026-11-03T08-23-37-953Z-fccfb8/master-service.json",
+      "binary_sha256": "d4a9a6d0ef4aa224feac667ad95c211d5bd3ba46e6e2dc13890907ae8f0fcf56",
+      "raw_sha256": "c0126460c2f841a3054a8c4b7dff2c88ebb66572cbbe7d59b557af49e23cb82a",
+      "reused_from": "release/bin/refactor/RF06/2026-11-03T08-22-25-744Z-407ed5/_internal_master_service.test.json",
+      "executable_rebuilt_and_identical": true
+    }
+  ]
+}

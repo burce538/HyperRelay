@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "anonymous_admin_status": 200,
+  "anonymous_code": 401,
+  "public_detailed_fields_absent": true,
+  "scope": "anonymous and public endpoint; ordinary-user denial will be rechecked in RF08c"
+}

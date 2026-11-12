@@ -1,0 +1,18 @@
+{
+  "remote_terminal": {
+    "anonymous": {
+      "http": 200,
+      "code": 401
+    },
+    "authorized": {
+      "http": 501,
+      "code": 501
+    },
+    "disabled": true
+  },
+  "registration": {
+    "enabled": true,
+    "policy": 0,
+    "captcha_policy": 0
+  }
+}

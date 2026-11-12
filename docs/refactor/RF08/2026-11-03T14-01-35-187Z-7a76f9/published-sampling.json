@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "boot_id": "f62071fe59dd5443d749967f3fbc7ad8",
+      "sampled_at_ms": 1793714496527,
+      "received_at_ms": 1793714499094,
+      "sequence_before": 113,
+      "collection": {
+        "sequence": 114,
+        "available": true,
+        "age_ms": 2553,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 0,
+        "duration_ns": 851561,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 8499,
+      "rules": 4,
+      "rules_total": 4,
+      "pools": 1,
+      "pools_total": 1
+    },
+    {
+      "group": 20,
+      "boot_id": "6fc0da54d51ff7b0eb8be0c0f5777cc1",
+      "sampled_at_ms": 1793714498942,
+      "received_at_ms": 1793714499106,
+      "sequence_before": 115,
+      "collection": {
+        "sequence": 116,
+        "available": true,
+        "age_ms": 151,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 2,
+        "duration_ns": 2552795,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 4188,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    },
+    {
+      "group": 30,
+      "boot_id": "44fb979c1468d9b53bb8466c9ead2b7f",
+      "sampled_at_ms": 1793714497038,
+      "received_at_ms": 1793714499103,
+      "sequence_before": 112,
+      "collection": {
+        "sequence": 113,
+        "available": true,
+        "age_ms": 2058,
+        "in_flight": false,
+        "in_flight_ms": 0,
+        "duration_ms": 1,
+        "duration_ns": 1121759,
+        "budget_ms": 200,
+        "interval_ms": 3000,
+        "stale": false,
+        "over_budget": false,
+        "rules_truncated": false,
+        "pools_truncated": false
+      },
+      "encoded_bytes": 4108,
+      "rules": 0,
+      "rules_total": 0,
+      "pools": 0,
+      "pools_total": 0
+    }
+  ]
+}

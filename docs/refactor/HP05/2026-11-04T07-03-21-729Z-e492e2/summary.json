@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "HP05",
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "tests_run": "docs/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695",
+  "linux_top_level_tests": 376,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "HP05",
+  "whole_task_complete": true,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "Managed listeners alone bypass the duplicate Engine gate; generic callers retain it; rejection warnings are bounded best-effort while quota counts remain exact"
+  ],
+  "full_linux_agent_package_passed": true
+}

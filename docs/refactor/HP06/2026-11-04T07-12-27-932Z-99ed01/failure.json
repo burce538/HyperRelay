@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "error": "Original target fixture not ready",
+  "harness_only": true,
+  "cause": "target fixture startup command omitted config path; no workload started",
+  "resolution": "pass existing config path and fail early when fixture service exits",
+  "environment_changed": false
+}

@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "task": "HP04",
+  "awaits_deployment": true,
+  "whole_plan_complete": false,
+  "tests": [
+    {
+      "package": "github.com/quic-go/quic-go/nativebudget",
+      "code": 0,
+      "tests_passed": 8,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/native-nativebudget.test.json",
+      "raw_sha256": "ad8030fcec75e49fd76babf5d8e589d5e0c811ad12f491362072b77bbdaf3b3e",
+      "binary_sha256": "95585a8d7d13e7be8e0422aa89677ffca295e9fa9a75c9a63a770a1f0ef1e2d5"
+    },
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 27,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/native-smux.test.json",
+      "raw_sha256": "ad682762c06600e73ffa31ebb1f4f483f92374dfa96e24130286b176ff4cbd54",
+      "binary_sha256": "7f2b4bf5d43ef1e04d666a48df7b46ca7782a3348f737269b87ef35e7d722d4e"
+    },
+    {
+      "package": "github.com/quic-go/quic-go/internal/ackhandler",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/native-ackhandler.test.json",
+      "raw_sha256": "02cff592044afae6e392cd8973d1105990d9392e10d8f0d776436763d2776aa6",
+      "binary_sha256": "22886427e94cf64f2d2057b2852ce08c9f8cefb7905b76ea1faaa7167a5e1ca3"
+    },
+    {
+      "package": "github.com/quic-go/quic-go",
+      "code": 0,
+      "tests_passed": 10,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/native-quic-go.test.json",
+      "raw_sha256": "6f4d6d08d0cef1b8cf4bd10f1c7970634c45658e7fefbf3142cf27877999fd0a",
+      "binary_sha256": "559f62475821c97126fdc87fbd6be029fe72fd3e682489e6aca26b60a606bd06"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 12,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_pool.test.json",
+      "binary_sha256": "5640062a973393f8ad068444822d3581140716ca6ea86c1f77d6189baf779a24"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_relay.test.json",
+      "binary_sha256": "60439b94e5c5d0b649b1f1c29cdb127311d8af48b338c90c3e2a5f2e2077718b"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 92,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_tunnel.test.json",
+      "binary_sha256": "1a17efc97a9b87d0e78466dcf30857fa82a1984dbe558313c5ab6a69b364c306"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 85,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_forwarder.test.json",
+      "binary_sha256": "9ca0df36e36568dcfbe671bae739299d6550d03b07e0347f4b270a348d38f358"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_internal_node_agent.test.json",
+      "binary_sha256": "f2e60a26f0b74533653490439c6d60fcecc4ade0b8a83ed87670078d9974fb25"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_internal_master_service.test.json",
+      "binary_sha256": "20318b1b45d6ed3dcf88ecd39265bc45f0ee45a309985d7ba7034d8a82f77563"
+    }
+  ],
+  "linux_top_level_tests": 353,
+  "tests_reused": 0,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "full pool, relay, tunnel, forwarder, Agent and Master service packages; not the entire repository"
+}

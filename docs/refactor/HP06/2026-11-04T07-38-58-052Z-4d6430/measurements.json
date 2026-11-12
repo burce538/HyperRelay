@@ -1,0 +1,143 @@
+{
+  "row": {
+    "route": "tls_simple",
+    "condition": "udp100",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-38-58-052Z-4d6430",
+    "spec": {
+      "key": "tls_simple-udp1-100M",
+      "route": "tls_simple",
+      "kind": "udp",
+      "parallel": 1,
+      "rate": 100000000,
+      "length": 1400,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 99.99979001052047,
+      "sender_mbps": 100.000030000025,
+      "receiver_seconds": 30.001503,
+      "reverse_receiver_mbps": null,
+      "packets": 267870,
+      "lost_packets": 0,
+      "lost_percent": 0,
+      "jitter_ms_raw": 0.034220935327059346,
+      "weighted_flow_jitter_ms": 0.034,
+      "cpu": {
+        "host_total": 50.95951378196219,
+        "host_user": 24.93655794255417,
+        "host_system": 26.022949780284048,
+        "remote_total": 40.23147313872792,
+        "remote_user": 26.316934554321225,
+        "remote_system": 13.914535554249019
+      },
+      "server_final_jitter_ms": 0.034,
+      "server_final_received_packets": 267870,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 0,
+      "client_json_lost_packets": 0,
+      "client_json_packets": 267857,
+      "client_json_weighted_flow_jitter_ms": 0.034220935327059346,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "resources": [
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 35.00015038799029,
+        "cpu_seconds": 53.63,
+        "cpu_core_percent": 153.2279130389172,
+        "peak_rss_bytes": 67944448
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 36.000182037008926,
+        "cpu_seconds": 37.28,
+        "cpu_core_percent": 103.55503192088138,
+        "peak_rss_bytes": 72327168
+      },
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 34.000243542017415,
+        "cpu_seconds": 0.6,
+        "cpu_core_percent": 1.7646932418543457,
+        "peak_rss_bytes": 48656384
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": true,
+      "valid": true,
+      "target_mbps": 100,
+      "actual_mbps": 100.000030000025,
+      "flow_mbps": [
+        99.99994408380017
+      ],
+      "steady_interval_mbps": [
+        100.00439467060342,
+        100.01330551158838,
+        99.99270599554185,
+        99.9930039952517,
+        99.98440240368889,
+        100.02549487255015,
+        99.96240566184777,
+        100.02180079628079,
+        99.9885981762709,
+        100.026102988258,
+        100.00409663637859,
+        99.98350250401279,
+        99.9923007187869,
+        100.0147004277293,
+        100.004597334891,
+        99.9795991532086,
+        100.02090052582217,
+        100.014402365456,
+        99.97090206349473,
+        99.9935046387628,
+        99.99680066702118,
+        100.02359902986204,
+        100.00500266593043,
+        99.99669933922628,
+        99.98119621257574,
+        100.01419968412492,
+        99.99399932715625,
+        100.016,
+        100.003702978972,
+        99.97639639571359
+      ],
+      "reason": null
+    },
+    "ingress_udp_delta": {
+      "received_packets": 294640,
+      "forwarded_packets": 294640,
+      "queue_drops": 0,
+      "resource_drops": 0,
+      "expired_drops": 0
+    },
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-38-58-052Z-4d6430/tls_simple-udp1-100M/r1/client.stdout.json",
+    "raw_sha256": "146b4c535371fd67e0d898dbfc871c508356b991107e7f45af79f5dbc9f548da"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-38-58-052Z-4d6430/tls-simple-udp1-100m-r1.json",
+      "sha256": "ef6278b743e6a8bf32059760617ffe00263c0170819b9072765642ded8e0d835"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-38-58-052Z-4d6430/progress.json",
+      "sha256": "0c88804f75bd09be8521cec7146bdaeebe9748874c0027822d5ccaeca4d9cc5e"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

@@ -1,0 +1,137 @@
+{
+  "quality_passed": true,
+  "recovery_passed": true,
+  "input_valid": true,
+  "stable_seconds": 250.69405003399999,
+  "stable_udp_input_fraction": 1.0000019195349867,
+  "stable_tcp_request_fraction": 1.0002231802709016,
+  "recovery_evaluated": true,
+  "actual_sent": 460800,
+  "expected_sent": 460800,
+  "nominal_send_opportunity_gap": 0,
+  "input_fraction": 1,
+  "schedule_skips": 4,
+  "corrupt": 0,
+  "protocols": [
+    {
+      "name": "tls_simple",
+      "udp_sent": 80228,
+      "udp_received": 80228,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 1.953,
+      "tcp_requests": 1004,
+      "tcp_failed": 0
+    },
+    {
+      "name": "http",
+      "udp_sent": 80239,
+      "udp_received": 80239,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 1.988,
+      "tcp_requests": 999,
+      "tcp_failed": 0
+    },
+    {
+      "name": "quic",
+      "udp_sent": 80194,
+      "udp_received": 80194,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 2.114,
+      "tcp_requests": 1003,
+      "tcp_failed": 0
+    },
+    {
+      "name": "ws",
+      "udp_sent": 80228,
+      "udp_received": 80228,
+      "udp_missing": 0,
+      "udp_p99_upper_ms": 2.125,
+      "tcp_requests": 1006,
+      "tcp_failed": 0
+    }
+  ],
+  "recoveries": [
+    {
+      "name": "restart-1",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 1.722414494,
+      "after_request_seconds": 2.254649269,
+      "passed": true
+    },
+    {
+      "name": "rules-1",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 1.787207484,
+      "after_request_seconds": 6.843847883,
+      "passed": true
+    },
+    {
+      "name": "rollback-upgrade-1",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 1.655111313,
+      "after_request_seconds": 4.69124429,
+      "passed": true
+    },
+    {
+      "name": "restart-2",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 1.977475863,
+      "after_request_seconds": 2.505417682,
+      "passed": true
+    },
+    {
+      "name": "rules-2",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 1.75202109,
+      "after_request_seconds": 2.857245191,
+      "passed": true
+    },
+    {
+      "name": "rollback-upgrade-2",
+      "flows_recovered": 144,
+      "expected_flows": 144,
+      "after_command_seconds": 4.932523536,
+      "after_request_seconds": 7.980299431,
+      "passed": true
+    }
+  ],
+  "excluded_fault_windows": [
+    {
+      "name": "restart-1",
+      "send_start_ns": 380512031922396,
+      "send_end_ns": 380528564157171
+    },
+    {
+      "name": "rules-1",
+      "send_start_ns": 380555627671214,
+      "send_end_ns": 380576684311613
+    },
+    {
+      "name": "rollback-upgrade-1",
+      "send_start_ns": 380601967839072,
+      "send_end_ns": 380621003972049
+    },
+    {
+      "name": "restart-2",
+      "send_start_ns": 380662715645392,
+      "send_end_ns": 380679243587211
+    },
+    {
+      "name": "rules-2",
+      "send_start_ns": 380706176385455,
+      "send_end_ns": 380723281609556
+    },
+    {
+      "name": "rollback-upgrade-2",
+      "send_start_ns": 380750991890690,
+      "send_end_ns": 380770039666585
+    }
+  ],
+  "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+  "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+}

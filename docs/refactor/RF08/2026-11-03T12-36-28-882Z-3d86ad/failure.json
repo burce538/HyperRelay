@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "error": "Acceptance script treated empty JSON pools=null as an array",
+  "production_code_failure": false,
+  "read_only_gate": true
+}

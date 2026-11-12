@@ -1,0 +1,13 @@
+{
+  "rows": [
+    {
+      "name": "验证码点数上限、失败次数上限与点击重试",
+      "status": "passed",
+      "evidence": {
+        "max_points": 5,
+        "rejected_attempts": 7
+      }
+    }
+  ],
+  "release": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

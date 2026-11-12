@@ -1,0 +1,9 @@
+{
+  "clientScript": "/download/hyperrelay-install.sh",
+  "clientScriptOverseas": "/download/hyperrelay-install.sh",
+  "enableFunctions": [],
+  "offlinePkgs": {
+    "Linux x86_64": "/download/hyperrelay-offline-linux-amd64.tar.gz",
+    "Linux aarch64": "/download/hyperrelay-offline-linux-arm64.tar.gz"
+  }
+}

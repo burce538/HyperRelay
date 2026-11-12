@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "node_sha256": "595bb758fdd1ff89a6a43b5369fe59d89e15fc4127a2734b6c4a98e38aae06ff",
+  "tests_run": "docs/refactor/HP06/2026-11-05T14-59-06-738Z-1bcd17",
+  "linux_top_level_tests": 130,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "page-forward-repair",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "TLS inbound is rejected until an implementation exists."
+  ]
+}

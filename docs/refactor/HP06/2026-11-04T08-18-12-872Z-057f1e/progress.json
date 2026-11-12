@@ -1,0 +1,12 @@
+{
+  "mode": "soak",
+  "elapsed_seconds": 1561,
+  "planned_seconds": 3660,
+  "udp_sent": 1997776,
+  "udp_received": 1997774,
+  "tcp_success": 24973,
+  "rss_mib": [
+    153,
+    81
+  ]
+}

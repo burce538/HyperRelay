@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "binary_sha256": "00df4a1abd4ba576e8e332b75ad2f8d9d9eef38691425006e54a8fee187e05f4",
+  "cases": [
+    {
+      "label": "authorized-udp-limit=0",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-0.log",
+      "raw_sha256": "fdd658f8b6fa5dcb234a9e2a4585373b0cecaf51bdf9e54be1e84f58b808f915"
+    },
+    {
+      "label": "authorized-udp-limit=-1",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-1.log",
+      "raw_sha256": "fdd658f8b6fa5dcb234a9e2a4585373b0cecaf51bdf9e54be1e84f58b808f915"
+    },
+    {
+      "label": "authorized-udp-limit=invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-2.log",
+      "raw_sha256": "fdd658f8b6fa5dcb234a9e2a4585373b0cecaf51bdf9e54be1e84f58b808f915"
+    },
+    {
+      "label": "authorized-udp-limit=9223372036854775808",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-3.log",
+      "raw_sha256": "fdd658f8b6fa5dcb234a9e2a4585373b0cecaf51bdf9e54be1e84f58b808f915"
+    },
+    {
+      "label": "authorized-udp-limit=",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-4.log",
+      "raw_sha256": "fdd658f8b6fa5dcb234a9e2a4585373b0cecaf51bdf9e54be1e84f58b808f915"
+    },
+    {
+      "label": "NYANPASS_AUTHORIZED_UDP_LIMIT invalid",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-5.log",
+      "raw_sha256": "5edd9fcf1e3e24d2830395b1c638b10d1623b74810ca882474a466c8518e4fbf"
+    },
+    {
+      "label": "authorized-udp-limit overrides environment",
+      "exit_code": 1,
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-32-33-012Z-10dc0c/cli-6.log",
+      "raw_sha256": "540095a4eef3753c76c70f97181784dc2d2f62786a1e07f3c0f423b83fc33453"
+    }
+  ]
+}

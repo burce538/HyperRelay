@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "substep": "realm-gost-native-double-hop",
+  "samples": 16,
+  "reused_samples": 8,
+  "resume_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca",
+  "repetitions": 1,
+  "tools": [
+    {
+      "name": "realm",
+      "repository": "zhboner/realm",
+      "tag": "v2.9.6",
+      "published_at": "2026-08-30T10:55:22Z",
+      "asset_name": "realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+      "asset_url": "https://github.com/zhboner/realm/releases/download/v2.9.6/realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+      "official_digest": "sha256:a85652b940fa23bf08fd29582e33e87ea9c940a71bcc7d21df9c0bd03f351149",
+      "archive": "release/bin/refactor/HP06/2026-11-04T13-57-58-352Z-b31bfb/realm/realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+      "archive_sha256": "a85652b940fa23bf08fd29582e33e87ea9c940a71bcc7d21df9c0bd03f351149",
+      "binary": "release/bin/refactor/HP06/2026-11-04T13-57-58-352Z-b31bfb/realm/realm",
+      "binary_sha256": "74fd5f9ecd6ece01d20ced0d5b8e0ed42e7e5afc142616b674c74d24940199c3",
+      "reason": "Official glibc2.28 build for original VM; default GNU build required GLIBC_2.38 and did not run"
+    },
+    {
+      "name": "gost",
+      "repository": "go-gost/gost",
+      "tag": "v3.3.3",
+      "published_at": "2026-11-02T13:20:15Z",
+      "asset_name": "gost_3.3.3_linux_amd64.tar.gz",
+      "asset_url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_linux_amd64.tar.gz",
+      "official_digest": "sha256:f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+      "archive": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost_3.3.3_linux_amd64.tar.gz",
+      "archive_sha256": "f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+      "binary": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost",
+      "binary_sha256": "a60f87707d679d154fad93d05313284baf3dea71fdb9ec18afecaac35db946dd"
+    }
+  ],
+  "measured_routes": [
+    "direct",
+    "realm",
+    "gost",
+    "nyanpass-native"
+  ],
+  "business_protocols": [
+    "tcp",
+    "udp"
+  ],
+  "flow_counts": [
+    1,
+    4
+  ],
+  "same_original_linux_environment": true,
+  "original_rules": 8,
+  "encrypted_tunnel_comparison": false,
+  "fixed_udp_input_all_valid": false,
+  "long_soak_paused": true,
+  "current_node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d"
+}

@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "known_baseline_failure": true,
+  "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+  "owner_stage": "RF05-POOL",
+  "timeout_unchanged": true,
+  "scope": "Previously attempted in complete Agent package and twice standalone, with unmodified RF04a baseline control; not counted as passed in this run"
+}

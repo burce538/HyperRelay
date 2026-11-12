@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "plan_version": 1,
+      "phase": "applied",
+      "prepared": 7,
+      "desired": 7,
+      "applied": 7
+    },
+    {
+      "group": 20,
+      "plan_version": 1,
+      "phase": "applied",
+      "prepared": 18,
+      "desired": 18,
+      "applied": 18
+    },
+    {
+      "group": 30,
+      "plan_version": 1,
+      "phase": "applied",
+      "prepared": 19,
+      "desired": 19,
+      "applied": 19
+    }
+  ]
+}

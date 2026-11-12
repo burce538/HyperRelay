@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "fixture_only": true,
+  "error": "test fixture dialed IPv6 unspecified listener address with udp4; changed destination to IPv4 loopback",
+  "published": false,
+  "resolved": true
+}

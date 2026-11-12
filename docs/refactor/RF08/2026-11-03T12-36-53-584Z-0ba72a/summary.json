@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "task": "RF08",
+  "substep": "RF08a",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "node_release": "docs/refactor/RF08/2026-11-03T12-30-47-550Z-be1d90",
+  "master_release": "docs/refactor/RF08/2026-11-03T12-32-30-604Z-4a007c",
+  "tests_run": "docs/refactor/RF08/2026-11-03T12-29-30-932Z-a649b2",
+  "linux_top_level_tests": 285,
+  "node_sha256": "46c0f4d866256790ff798729f11bead5f97660e68bd4cd1463207c056d967654",
+  "master_sha256": "0463fe789c0a780593b81c8753cd1604cb96e7db5467b7bb151a288b72eae953",
+  "original_rules": 8,
+  "nonblocking_cached_heartbeat": true,
+  "bounded_worker_and_busy_skip_verified": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "performance_claim": false,
+  "remaining_rf08": [
+    "Resource/rejection/reclamation and stage timing",
+    "Master observation query caching and complete input bounds",
+    "Final fixed-load diagnostics cost and field/handle acceptance"
+  ]
+}

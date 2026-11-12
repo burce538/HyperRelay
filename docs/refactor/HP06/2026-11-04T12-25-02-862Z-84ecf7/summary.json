@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "UB06",
+  "tests": [
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 20,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_resource.test.json",
+      "binary_sha256": "ed4bcafd559c3d63197c1e76323b3c985927181f6b76f67edb7bd428f52eb848"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 13,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_pool.test.json",
+      "binary_sha256": "1a3f0c16c9ffce7ad2d56f5dd8a0ff2a8edc3e7634b217cf913a21a3cb0eb0d0"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 5,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_relay.test.json",
+      "binary_sha256": "9fa50d3ca5be6057d6d3b108e6e16b89887c83fc206e79233d8fadce00ab93e1"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 96,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_tunnel.test.json",
+      "binary_sha256": "e2fd9d69765304556a75641f6645163381bde59c090329dd9f030cab99642e15"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 93,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_pkg_forwarder.test.json",
+      "binary_sha256": "8d7a7f67d64d15d135dc33bdbdfd28fdea6c4f3fa9cfedd55cd3947d18ca5918"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_internal_node_agent.test.json",
+      "binary_sha256": "5771c9240954ff15f27ad4eec8fc31ed5c1f886e564e397fe71f6192bbd7a613"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-25-02-862Z-84ecf7/_internal_master_service.test.json",
+      "binary_sha256": "8eb8589cc60bb871a50de4dc6d6858c631f8848a02d18fa5b26a17f9da7b3a1e"
+    }
+  ],
+  "linux_top_level_tests": 341,
+  "tests_reused": 0,
+  "whole_plan_complete": false
+}

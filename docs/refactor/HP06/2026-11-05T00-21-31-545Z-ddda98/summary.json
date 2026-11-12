@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "parent": "docs/refactor/HP06/2026-11-05T00-18-22-187Z-ec315e",
+  "child": "docs/refactor/HP06/2026-11-05T00-18-34-316Z-c7d52a",
+  "build_run": "docs/refactor/HP06/2026-11-05T00-17-55-969Z-17545e",
+  "profile_seconds": 10,
+  "samples": 1,
+  "throughput_accepted": false,
+  "production_restored": true,
+  "scope": "Verify completed CPU attribution files and original-lab restoration only; original performance failure retained"
+}

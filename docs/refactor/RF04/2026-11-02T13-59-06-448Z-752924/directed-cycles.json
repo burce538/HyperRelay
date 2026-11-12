@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "raw": "release/bin/refactor/RF04/2026-11-02T13-59-06-448Z-752924/directed-cycles.json",
+  "raw_sha256": "3499cc25a13eeca69433c4354ea9bde5d9c04746bf89b1cb7cd55d683cc77434",
+  "separate_test_invocations": 2,
+  "rounds_each": 20,
+  "exit": 1
+}

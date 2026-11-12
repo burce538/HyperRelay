@@ -1,0 +1,30 @@
+# Nyanpass 主控配置文件示例
+
+# 数据库连接字符串
+# 支持 sqlite3://data.db 或 mysql://user:password@tcp(127.0.0.1:3306)/nyanpass?charset=utf8mb4&parseTime=True&loc=Local
+database-path: "sqlite3://data.db"
+
+# 监听地址与网络
+listen: "0.0.0.0:18888"
+listen-network: "tcp"
+
+# 静态前端资源目录
+html-path: "./public"
+
+# 调试模式 (打印详细 SQL 与请求日志)
+debug: false
+
+# 接口全局限频 (每分钟最大请求数)
+default-rate-limit: 120
+user-rate-limit: 60
+
+# 跨域配置 (默认 * 允许所有)
+allow-origins: "*"
+
+# Redis 缓存与分布式队列配置 (可选，未启用或连接失败自动平滑降级至高性能内存模式)
+redis:
+  enabled: true
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+

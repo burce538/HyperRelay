@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "cases": 8,
+  "user_bytes": {
+    "actual": 1084172,
+    "expected": 1084172
+  },
+  "raw": "release/bin/refactor/HP04/2026-11-04T03-29-55-027Z-d460c1/deployed-billing.json",
+  "raw_sha256": "ad3dbb525229128943d810465c0a3b67c242f669ca06303e2a68236b850fe8f5"
+}

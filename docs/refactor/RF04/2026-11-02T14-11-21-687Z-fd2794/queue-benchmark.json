@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "plan": "docs/refactor/RF04/2026-11-02T13-46-55-845Z-542f58/benchmark-plan.json",
+  "baseline_binary_sha256": "67f82fbd5292e2f0ea18e2f4426ee7f8f0a6d307ce6ebe3b445e20e316af0c7c",
+  "candidate_binary_sha256": "d9a02ec1f468b81568e86c0cd71a120155a164995421c3237d033f511f029ddc",
+  "comparisons": [
+    {
+      "mode": "off",
+      "a_median_ns": 14555,
+      "b_median_ns": 14742,
+      "median_ratio": 1.0128478186190313,
+      "passed": true
+    },
+    {
+      "mode": "on",
+      "a_median_ns": 14596,
+      "b_median_ns": 14764,
+      "median_ratio": 1.0115100027404769,
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "version": "A",
+      "mode": "off",
+      "ns_op": 14768,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-0-A.json",
+      "raw_sha256": "c808193fef3ed270d50c7b7bd4f6bc84062c99b796a41c8e482a5bb0372e84bb"
+    },
+    {
+      "version": "A",
+      "mode": "on",
+      "ns_op": 14595,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-0-A.json",
+      "raw_sha256": "c808193fef3ed270d50c7b7bd4f6bc84062c99b796a41c8e482a5bb0372e84bb"
+    },
+    {
+      "version": "B",
+      "mode": "off",
+      "ns_op": 14742,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-1-B.json",
+      "raw_sha256": "24466d43f67153676b37347293a03824f3553851f5a03ca509fc5cb7b296fa7c"
+    },
+    {
+      "version": "B",
+      "mode": "on",
+      "ns_op": 14881,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-1-B.json",
+      "raw_sha256": "24466d43f67153676b37347293a03824f3553851f5a03ca509fc5cb7b296fa7c"
+    },
+    {
+      "version": "B",
+      "mode": "off",
+      "ns_op": 14591,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-2-B.json",
+      "raw_sha256": "e32ba6b76f5b010609fd105146fc93e7bd21826b77ec9f969b038b99495012eb"
+    },
+    {
+      "version": "B",
+      "mode": "on",
+      "ns_op": 14764,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-2-B.json",
+      "raw_sha256": "e32ba6b76f5b010609fd105146fc93e7bd21826b77ec9f969b038b99495012eb"
+    },
+    {
+      "version": "A",
+      "mode": "off",
+      "ns_op": 14555,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-3-A.json",
+      "raw_sha256": "6779f69caf2b5ae87e26c7e2ebb4296a3ee6723b5f713eaea1386f3c4bb6d1b4"
+    },
+    {
+      "version": "A",
+      "mode": "on",
+      "ns_op": 14641,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-3-A.json",
+      "raw_sha256": "6779f69caf2b5ae87e26c7e2ebb4296a3ee6723b5f713eaea1386f3c4bb6d1b4"
+    },
+    {
+      "version": "A",
+      "mode": "off",
+      "ns_op": 14551,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-4-A.json",
+      "raw_sha256": "a16e2af42531c9ada8bbb02f4ea12841a9697d04b767b452dc37c7d2807ac8d8"
+    },
+    {
+      "version": "A",
+      "mode": "on",
+      "ns_op": 14596,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-4-A.json",
+      "raw_sha256": "a16e2af42531c9ada8bbb02f4ea12841a9697d04b767b452dc37c7d2807ac8d8"
+    },
+    {
+      "version": "B",
+      "mode": "off",
+      "ns_op": 15809,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-5-B.json",
+      "raw_sha256": "1c35c68992f0130beb9bf2c4ccb844baa8941f112ddf5f4fa573379f840e507c"
+    },
+    {
+      "version": "B",
+      "mode": "on",
+      "ns_op": 14649,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-02T14-11-21-687Z-fd2794/queue-bench-5-B.json",
+      "raw_sha256": "1c35c68992f0130beb9bf2c4ccb844baa8941f112ddf5f4fa573379f840e507c"
+    }
+  ],
+  "whole_chain_performance_claim": false,
+  "scope": "One CPU Go setting, original VM1; production-equivalent borrowed input/copy/enqueue/dequeue helper. Excludes network I/O, concurrent contention, session creation and payload delivery"
+}

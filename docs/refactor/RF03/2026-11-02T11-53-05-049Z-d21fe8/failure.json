@@ -1,0 +1,9 @@
+{
+  "passed": false,
+  "accepted_as_release_validation": false,
+  "stage": "windows-pool-agent",
+  "test": "TestRuleAllProtocolsRollbackPartialStart",
+  "reason": "UDP ephemeral port was unavailable to TCP on Windows; fixture must establish availability of both protocols before testing rollback",
+  "raw": "release/bin/refactor/RF03/2026-11-02T11-53-05-049Z-d21fe8/windows-pool-agent.log",
+  "raw_sha256": "2be6033336457e52d239fe37128608896132cfe688d91bb72ddf80119d5c368b"
+}

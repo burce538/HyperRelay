@@ -1,0 +1,384 @@
+{
+  "mode": "capacity",
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "config": {
+    "host": "192.168.0.235",
+    "nonce": "01ce7be86735e0496eed3fa855dbe507",
+    "duration_seconds": 75,
+    "drain_seconds": 12,
+    "udp_sources_per_protocol": 128,
+    "udp_total_sources": 512,
+    "udp_pps": 10,
+    "udp_size": 1200,
+    "target_udp_receive_buffer_bytes": 4194304,
+    "tcp_streams_per_protocol": 8,
+    "tcp_total_streams": 32,
+    "tcp_size": 65536,
+    "tcp_interval_seconds": 1,
+    "protocols": [
+      {
+        "name": "tls_simple",
+        "udp_port": 19181,
+        "tcp_port": 19182
+      },
+      {
+        "name": "http",
+        "udp_port": 19183,
+        "tcp_port": 19184
+      },
+      {
+        "name": "quic",
+        "udp_port": 19185,
+        "tcp_port": 19186
+      },
+      {
+        "name": "ws",
+        "udp_port": 19187,
+        "tcp_port": 19188
+      }
+    ]
+  },
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "original": [
+    {
+      "host": "192.168.0.194",
+      "role": "master",
+      "kernel": "6.12.43+deb13-amd64",
+      "boot_id": "c4417dce-f682-49db-9f6b-a7503ad5c6a9",
+      "active": true,
+      "pid": 2558570,
+      "sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+      "running_review_units": [],
+      "review_firewall_tables": [],
+      "journal_watermarks": [],
+      "database": {
+        "rules_hash": "15e695878f6d72b38cf4329f8ccd3a368a8074f6a57cf2b9613b7f59ba1eb94f",
+        "groups_hash": "499e46f6274b29517de8d6698d4f37379a4ffa0b72b19ce60bde8421a4491b80",
+        "rules": [
+          {
+            "id": 6,
+            "paused": false,
+            "listen_port": 19021,
+            "ingress_group": 1,
+            "egress_group": 0,
+            "definition_hash": "a94d4550672d81725ccdd285c62091e12f5fc0795ddac07e838c134b535191cf"
+          },
+          {
+            "id": 7,
+            "paused": false,
+            "listen_port": 19022,
+            "ingress_group": 1,
+            "egress_group": 0,
+            "definition_hash": "3e6c07ab34a840c8584f690a707cadef3fe2b353ef8a71563f89c16470114695"
+          },
+          {
+            "id": 14,
+            "paused": false,
+            "listen_port": 19028,
+            "ingress_group": 1,
+            "egress_group": 2,
+            "definition_hash": "1d65192714ee00133a582ba91293b0c15e8c30352e458e74f008b4313168abcd"
+          },
+          {
+            "id": 15,
+            "paused": false,
+            "listen_port": 19020,
+            "ingress_group": 1,
+            "egress_group": 0,
+            "definition_hash": "6e00422d20166ad8870b271f98fbf7b2abddff14a39cb17ea1d6e985340673f8"
+          },
+          {
+            "id": 101,
+            "paused": false,
+            "listen_port": 19001,
+            "ingress_group": 10,
+            "egress_group": 0,
+            "definition_hash": "5827d3e1c86f4b06920c0809fe5eca49f223e1a82acd7b7c03e225fff10f5597"
+          },
+          {
+            "id": 102,
+            "paused": false,
+            "listen_port": 19002,
+            "ingress_group": 10,
+            "egress_group": 20,
+            "definition_hash": "cf47bf820c422d91e16bf141e217ee789ea76ac5271879698ccadf7533087596"
+          },
+          {
+            "id": 103,
+            "paused": false,
+            "listen_port": 19003,
+            "ingress_group": 10,
+            "egress_group": 20,
+            "definition_hash": "2705650c66ae35b2be5599ca3941697717692745203cca536c5a7de47c5b3eb1"
+          },
+          {
+            "id": 104,
+            "paused": false,
+            "listen_port": 19004,
+            "ingress_group": 10,
+            "egress_group": 20,
+            "definition_hash": "2c91a854df63f9fd7b8e5af88a24d33661b980badab6a584fde4468e97bf60a1"
+          }
+        ],
+        "groups": [
+          {
+            "id": 1,
+            "definition_hash": "f3f5e219d92a33debeed43411d3e9b7251ef06ae21cd90a0b47cea992f5148ce"
+          },
+          {
+            "id": 2,
+            "definition_hash": "08f3766df2e9eaf8cafb5e7130112d01600b5a34eb625e7240c33189053a0acf"
+          },
+          {
+            "id": 3,
+            "definition_hash": "561260e4a677326bda4592755c02d9336eefbd5a75df5cc7c2cd7b6e6fafb5ce"
+          },
+          {
+            "id": 10,
+            "definition_hash": "7afc18b7c2a7f623bc7bd1740624e9512a0abc18917654b8c7bc46c1d9498c73"
+          },
+          {
+            "id": 20,
+            "definition_hash": "8f62541db8e5c8f82cdad8691ec8d4687088133464ce69c2d604549c52975e02"
+          },
+          {
+            "id": 30,
+            "definition_hash": "281c1a5039dc237e31840acd22a669002df8cdfbffb8885c4fc75d896ba41f7d"
+          },
+          {
+            "id": 39,
+            "definition_hash": "ef18510c8bfce3e5bda5ac7dfc5893785a965f4d5cac622bf1f90daa669b8df3"
+          },
+          {
+            "id": 44,
+            "definition_hash": "a23f06973854b6224dd5f669bf1bd1c98db65c6d6bc9257ec2cb70e2818cb6f1"
+          }
+        ],
+        "review_users": 0,
+        "review_rules": 0,
+        "pending_inbox": 0,
+        "schema_hash": "32d79412650de2021a889ef5e758823b9a01e50b17eb07f96a7992af6ce5da31"
+      }
+    },
+    {
+      "host": "192.168.0.235",
+      "role": "ingress",
+      "kernel": "6.1.0-34-amd64",
+      "boot_id": "f05be5d4-d1d0-4b70-9c0d-71191e20e5ae",
+      "active": true,
+      "pid": 251197,
+      "sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+      "running_review_units": [],
+      "review_firewall_tables": [],
+      "journal_watermarks": [
+        {
+          "namespace_hash": "fb2ae03552db872279d86ee90f3d19822111ada02bc537f7f9fd6a9f69daf948",
+          "sequence": 14966,
+          "pending_bytes": 0,
+          "backlog_bytes": 0
+        }
+      ]
+    },
+    {
+      "host": "192.168.0.206",
+      "role": "egress",
+      "kernel": "6.1.0-34-amd64",
+      "boot_id": "b865503e-d724-4211-9188-1d60d26efd34",
+      "active": true,
+      "pid": 228043,
+      "sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+      "running_review_units": [],
+      "review_firewall_tables": [],
+      "journal_watermarks": [
+        {
+          "namespace_hash": "abedb68926f3110093caaf8bf72b4676283c32e72c0534ebb18d8ac7b1130c72",
+          "sequence": 0,
+          "pending_bytes": 0,
+          "backlog_bytes": 0
+        }
+      ]
+    },
+    {
+      "host": "192.168.0.107",
+      "role": "target",
+      "kernel": "6.1.0-34-amd64",
+      "boot_id": "2aa4d0dd-96e5-4fe0-8375-734d5bcb3292",
+      "active": true,
+      "pid": 171650,
+      "sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+      "running_review_units": [],
+      "review_firewall_tables": [],
+      "journal_watermarks": [
+        {
+          "namespace_hash": "2392a2ff8dac6e8bc3f4c8e4e5c5f62de523e58bddf311a6075449de8b4ee5cf",
+          "sequence": 0,
+          "pending_bytes": 0,
+          "backlog_bytes": 0
+        }
+      ]
+    },
+    {
+      "host": "192.168.0.247",
+      "role": "client",
+      "kernel": "6.1.0-34-amd64",
+      "boot_id": "8161498f-0dd1-4b1a-8f90-51676db1f469",
+      "running_review_units": [],
+      "review_firewall_tables": [],
+      "journal_watermarks": []
+    }
+  ],
+  "network": [
+    {
+      "role": "master",
+      "host": "192.168.0.194",
+      "time_ms": 1793778931499,
+      "boot_id": "c4417dce-f682-49db-9f6b-a7503ad5c6a9",
+      "kernel": "6.12.43+deb13-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens2",
+          "driver": "virtio_net",
+          "device": "/sys/devices/pci0000:00/0000:00:02.0/virtio0",
+          "mac": "88:dd:29:a5:0f:4d",
+          "mtu": 1500,
+          "tx_timeout_counters": {},
+          "ethtool_counters_available": false
+        }
+      ]
+    },
+    {
+      "role": "ingress",
+      "host": "192.168.0.235",
+      "time_ms": 1793778931532,
+      "boot_id": "f05be5d4-d1d0-4b70-9c0d-71191e20e5ae",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:2c:09:60",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "egress",
+      "host": "192.168.0.206",
+      "time_ms": 1793778931574,
+      "boot_id": "b865503e-d724-4211-9188-1d60d26efd34",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:28:53:0b",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "target",
+      "host": "192.168.0.107",
+      "time_ms": 1793778931533,
+      "boot_id": "2aa4d0dd-96e5-4fe0-8375-734d5bcb3292",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:31:7a:cb",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    },
+    {
+      "role": "client",
+      "host": "192.168.0.247",
+      "time_ms": 1793778931508,
+      "boot_id": "8161498f-0dd1-4b1a-8f90-51676db1f469",
+      "kernel": "6.1.0-34-amd64",
+      "event_count": 0,
+      "last_event_monotonic_us": 0,
+      "last_event_cursor": null,
+      "recent_events": [],
+      "interfaces": [
+        {
+          "name": "ens32",
+          "driver": "vmxnet3",
+          "device": "/sys/devices/pci0000:00/0000:00:15.0/0000:03:00.0",
+          "mac": "00:50:56:37:f6:f0",
+          "mtu": 1500,
+          "tx_timeout_counters": {
+            "tx timeout count": 0
+          },
+          "ethtool_counters_available": true
+        }
+      ]
+    }
+  ],
+  "quality": {
+    "udp_missing": 0,
+    "tcp_failed": 0,
+    "corrupt": 0,
+    "udp_p99_ms_max": 100,
+    "input_fraction": [
+      0.95,
+      1.05
+    ]
+  },
+  "recovery": {
+    "after_command_seconds": 5,
+    "after_request_seconds": 15
+  },
+  "helpers": [
+    {
+      "path": "scripts/tests/refactor/hp06_load.js",
+      "sha256": "8e6bf8a3b471991f93e2258024373b14b361840f5573f51fa61c69632918cd33"
+    },
+    {
+      "path": "scripts/tests/refactor/hp06_load_metrics.js",
+      "sha256": "61c5d2a66da30294c566eced7b823fc4a0345ec2513dac0decfc06ddd7c44d5c"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/p02_soak_client.py",
+      "sha256": "ae83b90914d7754ecc916b9536709dd21c60c24f450c7c6ba74400516052733b"
+    },
+    {
+      "path": "scripts/tests/forwarding_review/p04_soak_target.py",
+      "sha256": "770b4edd87ad13ec4bf84961d16ba50e7f29d5ae96e6c893cbd28492a0480bd1"
+    }
+  ],
+  "scope": "current original services; one declared W load point; faults separately marked; no A/B"
+}

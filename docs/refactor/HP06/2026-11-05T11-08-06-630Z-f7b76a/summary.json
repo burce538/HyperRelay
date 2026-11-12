@@ -1,0 +1,9 @@
+{
+  "evidence": "docs/refactor/HP06/2026-11-05T11-08-06-630Z-f7b76a",
+  "passed": 5,
+  "failed": [
+    "佣金划转弹窗取消、超额、有效金额、流水及订单对账"
+  ],
+  "cleaned": true,
+  "cleanup_errors": []
+}

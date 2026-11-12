@@ -1,0 +1,1410 @@
+{
+  "summary": {
+    "passed": true,
+    "substep": "realm-gost-native-double-hop",
+    "samples": 16,
+    "reused_samples": 8,
+    "resume_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca",
+    "repetitions": 1,
+    "tools": [
+      {
+        "name": "realm",
+        "repository": "zhboner/realm",
+        "tag": "v2.9.6",
+        "published_at": "2026-08-30T10:55:22Z",
+        "asset_name": "realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+        "asset_url": "https://github.com/zhboner/realm/releases/download/v2.9.6/realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+        "official_digest": "sha256:a85652b940fa23bf08fd29582e33e87ea9c940a71bcc7d21df9c0bd03f351149",
+        "archive": "release/bin/refactor/HP06/2026-11-04T13-57-58-352Z-b31bfb/realm/realm-x86_64-unknown-linux-gnu-glibc2.28.tar.gz",
+        "archive_sha256": "a85652b940fa23bf08fd29582e33e87ea9c940a71bcc7d21df9c0bd03f351149",
+        "binary": "release/bin/refactor/HP06/2026-11-04T13-57-58-352Z-b31bfb/realm/realm",
+        "binary_sha256": "74fd5f9ecd6ece01d20ced0d5b8e0ed42e7e5afc142616b674c74d24940199c3",
+        "reason": "Official glibc2.28 build for original VM; default GNU build required GLIBC_2.38 and did not run"
+      },
+      {
+        "name": "gost",
+        "repository": "go-gost/gost",
+        "tag": "v3.3.3",
+        "published_at": "2026-11-02T13:20:15Z",
+        "asset_name": "gost_3.3.3_linux_amd64.tar.gz",
+        "asset_url": "https://github.com/go-gost/gost/releases/download/v3.3.3/gost_3.3.3_linux_amd64.tar.gz",
+        "official_digest": "sha256:f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+        "archive": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost_3.3.3_linux_amd64.tar.gz",
+        "archive_sha256": "f4c1255dc892a7014c0ad6e5f1c3573108f7bea4403f04f21873406ab58aa666",
+        "binary": "release/bin/refactor/HP06/2026-11-04T13-47-52-991Z-4dffb6/gost/gost",
+        "binary_sha256": "a60f87707d679d154fad93d05313284baf3dea71fdb9ec18afecaac35db946dd"
+      }
+    ],
+    "measured_routes": [
+      "direct",
+      "realm",
+      "gost",
+      "nyanpass-native"
+    ],
+    "business_protocols": [
+      "tcp",
+      "udp"
+    ],
+    "flow_counts": [
+      1,
+      4
+    ],
+    "same_original_linux_environment": true,
+    "original_rules": 8,
+    "encrypted_tunnel_comparison": false,
+    "fixed_udp_input_all_valid": false,
+    "long_soak_paused": true,
+    "current_node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+    "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d"
+  },
+  "measurements": [
+    {
+      "route": "direct",
+      "kind": "tcp",
+      "flows": 1,
+      "tx_mbps": 7710.275449433936,
+      "rx_mbps": 7708.585164703391,
+      "loss_percent": null,
+      "retransmits": 0,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.000332209980115,
+          "cpu_seconds": 0.13,
+          "cpu_core_percent": 0.38234920528759164,
+          "peak_rss_bytes": 27623424
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.000379937991966,
+          "cpu_seconds": 0.13,
+          "cpu_core_percent": 0.38234866856513633,
+          "peak_rss_bytes": 29102080
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp1/ingress.ndjson.gz",
+          "raw_sha256": "fd598935c543dbe66b6b54ad179ea8ab9caf14d5ec7bfc24485a84cb40ea6092"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp1/egress.ndjson.gz",
+          "raw_sha256": "f95ef6ff10d7211af3c65cae1a67edc2870f3da6da7828a7c43db7f49938a88f"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp1/client.stdout.json",
+      "raw_sha256": "656b982153c5f4ef93c5c2d6a019cbfed737d88689f49ab9c519104180e92ae6",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "direct",
+      "kind": "tcp",
+      "flows": 4,
+      "tx_mbps": 7659.227549876136,
+      "rx_mbps": 7658.52489013929,
+      "loss_percent": null,
+      "retransmits": 4528,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.000253652979154,
+          "cpu_seconds": 0.14,
+          "cpu_core_percent": 0.4117616339833777,
+          "peak_rss_bytes": 27623424
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.00021791795734,
+          "cpu_seconds": 0.14,
+          "cpu_core_percent": 0.4117620667544559,
+          "peak_rss_bytes": 29102080
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp4/ingress.ndjson.gz",
+          "raw_sha256": "afaf9b65e5d966e7dcdaa74e7ceb52046c92495e419cc850bd20d583620560e4"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp4/egress.ndjson.gz",
+          "raw_sha256": "bebe0e8ed2e96bdca4a885218fe44e4b733ceff33958242ad77bc96bbde41f6c"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp4/client.stdout.json",
+      "raw_sha256": "5083fcdab13425763571d6fd4a5a0b419cc63512ef5df63b80f32fb80ddb0152",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "direct",
+      "kind": "udp",
+      "flows": 1,
+      "tx_mbps": 232.35637421648732,
+      "rx_mbps": 232.3551521244355,
+      "loss_percent": 0,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 232.35637421648732,
+        "flow_mbps": [
+          232.356157037477
+        ],
+        "steady_interval_mbps": [
+          230.77322145851048,
+          230.412765747789,
+          231.12366838550122,
+          230.1712,
+          230.6765886890088,
+          230.15294289169034,
+          232.32676237919347,
+          234.52265705001975,
+          234.5533794831314,
+          231.58448433014954,
+          232.4660360913377,
+          234.57491124489295,
+          234.1525872405693,
+          230.9512629903546,
+          232.18512410322336,
+          229.3001284602502,
+          232.51571421643555,
+          232.47188748999116,
+          231.75201617910224,
+          231.7221313221151,
+          233.15390103128126,
+          232.93783603100852,
+          233.6364423356715,
+          233.08646486344594,
+          232.41705268955602,
+          234.1346044490072,
+          233.66770307974608,
+          232.4550578327219,
+          234.36932808692674,
+          232.43685576431182
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.00030841300031,
+          "cpu_seconds": 0.11,
+          "cpu_core_percent": 0.32352647706554494,
+          "peak_rss_bytes": 27623424
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.00025573302992,
+          "cpu_seconds": 0.12,
+          "cpu_core_percent": 0.3529385218224247,
+          "peak_rss_bytes": 29102080
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp1/ingress.ndjson.gz",
+          "raw_sha256": "43ec94d910ace987a03b63893ce0172731b981dace29a5e38594c82b09623703"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp1/egress.ndjson.gz",
+          "raw_sha256": "b9a66f4d8d607b923f8c7f51d754a985c4cb1864b1741d5156d12163bc20bce9"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp1/client.stdout.json",
+      "raw_sha256": "913c46aca9d08ba3118dba450b71e75607fa553b2611809567c7cf46318d9b12",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "direct",
+      "kind": "udp",
+      "flows": 4,
+      "tx_mbps": 406.8734643755119,
+      "rx_mbps": 406.86942428602157,
+      "loss_percent": 0,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 406.8734643755119,
+        "flow_mbps": [
+          101.7182306435798,
+          101.71819709571622,
+          101.71819729781173,
+          101.71819628733425
+        ],
+        "steady_interval_mbps": [
+          405.8229296753485,
+          406.41179230260775,
+          408.09993536035586,
+          407.38351877469637,
+          405.02342573231124,
+          409.12301285389435,
+          407.9231242967572,
+          408.5471257543232,
+          408.3812701736944,
+          409.2713211149565,
+          407.21651446674883,
+          400.495958406207,
+          404.054836615296,
+          406.0297087794811,
+          402.62525546897024,
+          408.8040935926273,
+          402.1458699358918,
+          405.43372017819667,
+          406.58449163632446,
+          408.5369224140624,
+          408.2204468246626,
+          409.9965013950379,
+          406.869525779323,
+          409.3930391528291,
+          406.70496929627734,
+          409.853067193289,
+          405.0445014682274,
+          407.6510908255935,
+          407.5268477394071,
+          407.0132886543826
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.000272698991466,
+          "cpu_seconds": 0.12,
+          "cpu_core_percent": 0.352938345707914,
+          "peak_rss_bytes": 27623424
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.00034224597039,
+          "cpu_seconds": 0.11,
+          "cpu_core_percent": 0.32352615513167915,
+          "peak_rss_bytes": 29102080
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp4/ingress.ndjson.gz",
+          "raw_sha256": "5ef4d77ac62192e2ebbeb9dc02571806ea9d0e9a1e537e5ba72468aaa0f57b81"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp4/egress.ndjson.gz",
+          "raw_sha256": "2010ff9b1fe2b0d02cf046d0f8b1ee0ce7908773c83ff461924817f2c323ea88"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-udp4/client.stdout.json",
+      "raw_sha256": "17d1121d757c0f48e7a1fbc818e502d62aa183975876e9796d46502bd037b4a0",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "realm",
+      "kind": "tcp",
+      "flows": 1,
+      "tx_mbps": 2100.3765946734707,
+      "rx_mbps": 2094.6958406693766,
+      "loss_percent": null,
+      "retransmits": 50,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265186,
+          "sampled_seconds": 34.00007035199087,
+          "cpu_seconds": 38.82,
+          "cpu_core_percent": 114.17623433748835,
+          "peak_rss_bytes": 5046272
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 240517,
+          "sampled_seconds": 34.000285221030936,
+          "cpu_seconds": 43.33,
+          "cpu_core_percent": 127.44010739415255,
+          "peak_rss_bytes": 5992448
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp1/ingress.ndjson.gz",
+          "raw_sha256": "512f8f40b493ce0abb8f7d7a73bef5a050eb8ee366445ce515c4de5b0806d609"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp1/egress.ndjson.gz",
+          "raw_sha256": "4298bc76e70dcb1e261c41edb159df82db23eb01c07e3666fe4b64a9c27c24cf"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp1/client.stdout.json",
+      "raw_sha256": "a35d3f364a96aff2457b58a8a7374af127433a2fea8ac16f4730d957daf8f4bd",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "realm",
+      "kind": "tcp",
+      "flows": 4,
+      "tx_mbps": 2556.53823834192,
+      "rx_mbps": 2555.964723436637,
+      "loss_percent": null,
+      "retransmits": 1687,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265186,
+          "sampled_seconds": 34.00028068496613,
+          "cpu_seconds": 48.02,
+          "cpu_core_percent": 141.23412816775055,
+          "peak_rss_bytes": 5046272
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 240517,
+          "sampled_seconds": 34.000292843033094,
+          "cpu_seconds": 65,
+          "cpu_core_percent": 191.17482399366736,
+          "peak_rss_bytes": 5992448
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 18,
+            "OutDatagrams": 20,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp4/ingress.ndjson.gz",
+          "raw_sha256": "884820ea7630f813498a0034fefd97dd567c519519988635d900f310ba607407"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 20,
+            "OutDatagrams": 18,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp4/egress.ndjson.gz",
+          "raw_sha256": "f4941708d4334b8568ae21a08bb0ea051039a17b2a0cce8a69e8ff47b68dbdd1"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp4/client.stdout.json",
+      "raw_sha256": "7d0bc11dcdfe172ad5a5830875a6264a8349e9b1bd6829ad9bb2c4ef4cf00b91",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "realm",
+      "kind": "udp",
+      "flows": 1,
+      "tx_mbps": 246.927717542174,
+      "rx_mbps": 243.74314022682984,
+      "loss_percent": 1.2875309371791945,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 246.927717542174,
+        "flow_mbps": [
+          246.92749448875566
+        ],
+        "steady_interval_mbps": [
+          246.65991994554716,
+          248.3712,
+          252.97592293254232,
+          250.40365367773143,
+          244.89038365098685,
+          250.09080734921466,
+          246.37083482352,
+          250.42447706315278,
+          250.34516052085738,
+          251.0218295591206,
+          249.08403027722508,
+          251.41709048870345,
+          249.33639145534366,
+          249.9327048425608,
+          249.32269473311777,
+          243.24110705780745,
+          238.3024,
+          241.40939012958117,
+          236.05190348949282,
+          243.96984720951335,
+          245.49107337582956,
+          246.5699693598684,
+          247.54740291049347,
+          243.70129387478778,
+          247.9393655215034,
+          249.22762824005173,
+          251.90322391338398,
+          246.3449837814518,
+          248.12579089312493,
+          237.35229573810273
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265186,
+          "sampled_seconds": 34.000130155996885,
+          "cpu_seconds": 29.6,
+          "cpu_core_percent": 87.05849025927685,
+          "peak_rss_bytes": 5181440
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 240517,
+          "sampled_seconds": 34.000286622031126,
+          "cpu_seconds": 26.43,
+          "cpu_core_percent": 77.7346388099981,
+          "peak_rss_bytes": 6238208
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 727085,
+            "OutDatagrams": 727085,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp1/ingress.ndjson.gz",
+          "raw_sha256": "23e62fa177f36ad191d952361ba541a899691b2ba3ef60061758496925a2d648"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 727036,
+            "OutDatagrams": 727036,
+            "InErrors": 49,
+            "RcvbufErrors": 49,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp1/egress.ndjson.gz",
+          "raw_sha256": "8d12c0712ca47a6c1a57a66de9cf4ea4c640ab99c01cf6f7b8919d31f6ea08a7"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp1/client.stdout.json",
+      "raw_sha256": "d24026f36e070fa9f0a6be11ad49ab3733c6ad1f8a93a76a77cad224a6f96fd9",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "realm",
+      "kind": "udp",
+      "flows": 4,
+      "tx_mbps": 354.81626019859084,
+      "rx_mbps": 354.80840625625405,
+      "loss_percent": 0.0010521619824415207,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 354.81626019859084,
+        "flow_mbps": [
+          88.70394395602906,
+          88.70389919139873,
+          88.70389654781962,
+          88.7038933755249
+        ],
+        "steady_interval_mbps": [
+          347.3590340976709,
+          358.777047526827,
+          351.1100874890874,
+          357.91507202486855,
+          359.7472378335543,
+          355.6391250197912,
+          351.30087022805657,
+          354.46292416444356,
+          353.964082671284,
+          358.790283117306,
+          347.3218951171626,
+          361.813412654827,
+          349.8785738165757,
+          353.7729991067908,
+          353.2088421738686,
+          356.86931258385005,
+          352.31530585666064,
+          361.1039155024407,
+          356.821463096872,
+          357.1134587125149,
+          350.54570546228734,
+          359.7997586273245,
+          356.7663017798424,
+          350.91174872149867,
+          356.536931096215,
+          354.716124633898,
+          357.48435427483076,
+          352.6451403358763,
+          349.74275992765655,
+          356.03805703336474
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265186,
+          "sampled_seconds": 34.00027520500589,
+          "cpu_seconds": 31.34,
+          "cpu_core_percent": 92.17572449350581,
+          "peak_rss_bytes": 5992448
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 240517,
+          "sampled_seconds": 34.000279502011836,
+          "cpu_seconds": 27.8,
+          "cpu_core_percent": 81.7640337290611,
+          "peak_rss_bytes": 7049216
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1044106,
+            "OutDatagrams": 1044106,
+            "InErrors": 10,
+            "RcvbufErrors": 10,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp4/ingress.ndjson.gz",
+          "raw_sha256": "ebabf1cfd079e9b5ce53823c05e5f258752429c17676d271c2bb208b6789ef98"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1044107,
+            "OutDatagrams": 1044107,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp4/egress.ndjson.gz",
+          "raw_sha256": "6633394e56b1b595f4fa5a84e7514d7e862cb31c0f2e9d8f2c32367f0bceb64e"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-udp4/client.stdout.json",
+      "raw_sha256": "eda9b88c5f7044216eb63375796f05739570e5133d7e2a25a2991af0ff47c36b",
+      "reused_from": "docs/refactor/HP06/2026-11-04T13-58-16-825Z-148eca"
+    },
+    {
+      "route": "gost",
+      "kind": "tcp",
+      "flows": 1,
+      "tx_mbps": 2657.4382747325067,
+      "rx_mbps": 2655.7384989971893,
+      "loss_percent": null,
+      "retransmits": 36,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265714,
+          "sampled_seconds": 34.00011569703929,
+          "cpu_seconds": 50.8,
+          "cpu_core_percent": 149.4112562811768,
+          "peak_rss_bytes": 45072384
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 241076,
+          "sampled_seconds": 34.00022877700394,
+          "cpu_seconds": 59.11,
+          "cpu_core_percent": 173.85177137390045,
+          "peak_rss_bytes": 42074112
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp1/ingress.ndjson.gz",
+          "raw_sha256": "09ac0efd9ca211586b5b01888a5b58cb056cfe75bd380cfc43c8173a6dd117f2"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 12,
+            "OutDatagrams": 12,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp1/egress.ndjson.gz",
+          "raw_sha256": "6676e4c0c69b5c65188409f720460480cf851dfba06a85d69645ca9eb6a32b16"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp1/client.stdout.json",
+      "raw_sha256": "bb7d9e9aa864fbb9a6a8fe684824180b4c96e8925148abc0baeaf8221218c4cd",
+      "reused_from": null
+    },
+    {
+      "route": "gost",
+      "kind": "tcp",
+      "flows": 4,
+      "tx_mbps": 2925.8030696566075,
+      "rx_mbps": 2924.631972786985,
+      "loss_percent": null,
+      "retransmits": 1834,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265714,
+          "sampled_seconds": 34.00014196999837,
+          "cpu_seconds": 56.03,
+          "cpu_core_percent": 164.7934295375611,
+          "peak_rss_bytes": 45072384
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 241076,
+          "sampled_seconds": 34.00031749502523,
+          "cpu_seconds": 73.01,
+          "cpu_core_percent": 214.73328891908875,
+          "peak_rss_bytes": 46338048
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 17,
+            "OutDatagrams": 19,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp4/ingress.ndjson.gz",
+          "raw_sha256": "3414f967245b919d77540eaaefc75162b49ac380392e629145a71aaa55050261"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 19,
+            "OutDatagrams": 17,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp4/egress.ndjson.gz",
+          "raw_sha256": "9128494027efa8359543de75c16c4f66d36bfbd77c6bd43ca6638ebcdea63724"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-tcp4/client.stdout.json",
+      "raw_sha256": "94d38d70ac06d0b7bce00c56bf4c79492d9cdea4c63287c250f61e8b193c59f1",
+      "reused_from": null
+    },
+    {
+      "route": "gost",
+      "kind": "udp",
+      "flows": 1,
+      "tx_mbps": 249.80224495385715,
+      "rx_mbps": 249.62136994257185,
+      "loss_percent": 0.06785112208419518,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 249.80224495385715,
+        "flow_mbps": [
+          249.80201246115215
+        ],
+        "steady_interval_mbps": [
+          250.42976098345832,
+          251.30359283257488,
+          250.768254098196,
+          250.27919797112085,
+          250.40810745137065,
+          249.555157327062,
+          250.6338539620112,
+          251.91191652715023,
+          251.6876601473005,
+          246.94953596696845,
+          250.1559535180205,
+          251.6204598108425,
+          250.66945610064693,
+          249.56710093978893,
+          248.37716618640263,
+          249.34236009210943,
+          249.45834344379736,
+          251.03905942718825,
+          249.35281682693306,
+          248.62954097377352,
+          249.8373873801266,
+          249.41504481056728,
+          250.98356756048193,
+          249.814987470916,
+          249.4080726502953,
+          250.4820553226634,
+          249.87149362094502,
+          245.43802885670806,
+          250.85132020039057,
+          245.81907984785227
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265714,
+          "sampled_seconds": 34.000144788995385,
+          "cpu_seconds": 64.76,
+          "cpu_core_percent": 190.46977711977414,
+          "peak_rss_bytes": 56700928
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 241076,
+          "sampled_seconds": 34.00028136197943,
+          "cpu_seconds": 63.35,
+          "cpu_core_percent": 186.3219875316699,
+          "peak_rss_bytes": 57290752
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 734960,
+            "OutDatagrams": 734960,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp1/ingress.ndjson.gz",
+          "raw_sha256": "da01d052da692f8bbe3c70a58e1ab88182ae3e1c24adc125740f68f04a71daf8"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 734713,
+            "OutDatagrams": 734688,
+            "InErrors": 247,
+            "RcvbufErrors": 247,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp1/egress.ndjson.gz",
+          "raw_sha256": "246be7e8f8f0a8b38c8f43c1a12d12b88d0d0e9304c579485aa2591b61d589eb"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp1/client.stdout.json",
+      "raw_sha256": "18567b20e28cada82b36d19ef48c3c734322c53f3acae78f4c2f3571e0b82272",
+      "reused_from": null
+    },
+    {
+      "route": "gost",
+      "kind": "udp",
+      "flows": 4,
+      "tx_mbps": 424.4085887921063,
+      "rx_mbps": 421.48366948794614,
+      "loss_percent": 0.6877035819874088,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 424.4085887921063,
+        "flow_mbps": [
+          106.10199905059888,
+          106.1019423439305,
+          106.10194213312515,
+          106.10194213312515
+        ],
+        "steady_interval_mbps": [
+          422.30090495121215,
+          429.5501321612783,
+          413.0419670447578,
+          434.81486712996673,
+          429.7530800545676,
+          427.3497726751709,
+          424.87175340286865,
+          424.13348175299313,
+          434.7987721350263,
+          430.6731614198182,
+          421.0036926121696,
+          424.4519683658511,
+          419.85523484325074,
+          427.9390121393847,
+          446.73399044452697,
+          427.48672151903065,
+          424.6730175191496,
+          423.261923265468,
+          429.25198038309975,
+          415.9257039014872,
+          422.0962912071856,
+          424.44284022694524,
+          416.1986483758548,
+          422.18931152011777,
+          420.01679845283996,
+          427.093313781072,
+          425.2479873823178,
+          422.4111935012142,
+          419.3794991869081,
+          401.2916587293113
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 265714,
+          "sampled_seconds": 34.000189764017705,
+          "cpu_seconds": 86.74,
+          "cpu_core_percent": 255.1162231800149,
+          "peak_rss_bytes": 59011072
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 241076,
+          "sampled_seconds": 34.00009258004138,
+          "cpu_seconds": 85.97,
+          "cpu_core_percent": 252.85225267435246,
+          "peak_rss_bytes": 57884672
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1246150,
+            "OutDatagrams": 1246150,
+            "InErrors": 1238,
+            "RcvbufErrors": 1238,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp4/ingress.ndjson.gz",
+          "raw_sha256": "8097deeb645e95721ef92a6dae07403a60da5ea3d1476646449b2c7ec356df3e"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1240067,
+            "OutDatagrams": 1239977,
+            "InErrors": 6083,
+            "RcvbufErrors": 6083,
+            "SndbufErrors": 5
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp4/egress.ndjson.gz",
+          "raw_sha256": "57949688a7d0b66abf7a59e7b186d2203ca0f9abfa7f6d79b5f240f9b8e2ea80"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/gost-udp4/client.stdout.json",
+      "raw_sha256": "3a722f7bd8d64551ad9a82078e2dcb487a3187d591ed20084a3fae29bc46ade3",
+      "reused_from": null
+    },
+    {
+      "route": "nyanpass-native",
+      "kind": "tcp",
+      "flows": 1,
+      "tx_mbps": 2433.8373982417347,
+      "rx_mbps": 2427.879274731115,
+      "loss_percent": null,
+      "retransmits": 279,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.000260829983745,
+          "cpu_seconds": 51.07,
+          "cpu_core_percent": 150.20473006184412,
+          "peak_rss_bytes": 29581312
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.000500894966535,
+          "cpu_seconds": 54.2,
+          "cpu_core_percent": 159.40941625369942,
+          "peak_rss_bytes": 29233152
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp1/ingress.ndjson.gz",
+          "raw_sha256": "b6de202e03eccadd5e331421b96a112403433b50e879ae7ced45799defc816e4"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 16,
+            "OutDatagrams": 16,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp1/egress.ndjson.gz",
+          "raw_sha256": "5a484101776ace937f4c1ba6be57346a97eea3a510b3eba1b9a79cb6350fac33"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp1/client.stdout.json",
+      "raw_sha256": "1fdad970fe13986263663fbe3047e3bfb524056097669476a06ded2f9240d396",
+      "reused_from": null
+    },
+    {
+      "route": "nyanpass-native",
+      "kind": "tcp",
+      "flows": 4,
+      "tx_mbps": 2832.855770995199,
+      "rx_mbps": 2830.966920151445,
+      "loss_percent": null,
+      "retransmits": 2298,
+      "offered_input": {
+        "fixed_rate": false,
+        "valid": null,
+        "reason": "saturation observation; no fixed offered-rate claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.000165078032296,
+          "cpu_seconds": 56.83,
+          "cpu_core_percent": 167.14624728901154,
+          "peak_rss_bytes": 31678464
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.00012632802827,
+          "cpu_seconds": 73.98,
+          "cpu_core_percent": 217.58742684145264,
+          "peak_rss_bytes": 29233152
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 14,
+            "OutDatagrams": 15,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp4/ingress.ndjson.gz",
+          "raw_sha256": "7c46e293a350952d5a5c80e6a4153f3dd9ba7f737a7d9a8cce156f7f89574d41"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 15,
+            "OutDatagrams": 14,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp4/egress.ndjson.gz",
+          "raw_sha256": "614d5537ed04d15dc18dcae76b5e022a69bc67644be4e6aa46db9d385e96fbe1"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp4/client.stdout.json",
+      "raw_sha256": "a8f1a6cb496ea4071540a86448068a96db4be76e92f659a718b71ddae42b16c4",
+      "reused_from": null
+    },
+    {
+      "route": "nyanpass-native",
+      "kind": "udp",
+      "flows": 1,
+      "tx_mbps": 248.59860971972194,
+      "rx_mbps": 248.40766861918482,
+      "loss_percent": 0.07778758882501696,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 350,
+        "actual_mbps": 248.59860971972194,
+        "flow_mbps": [
+          248.59836984057506
+        ],
+        "steady_interval_mbps": [
+          248.12033368444608,
+          249.38989459693335,
+          254.13589780577888,
+          251.524186915788,
+          252.4278719269193,
+          250.8197242941172,
+          251.8992,
+          245.30044077988478,
+          249.88670018587968,
+          248.6870382582889,
+          252.10493748613484,
+          249.7672501093628,
+          248.4373930544658,
+          245.5953959383208,
+          247.8422625185757,
+          249.5158171298059,
+          249.86854452943535,
+          246.23668191513602,
+          245.60260414160365,
+          247.98569961034798,
+          246.48555485007836,
+          246.45032982043563,
+          247.05182354086367,
+          248.99516460350253,
+          246.04060276893446,
+          248.3042516014741,
+          247.97196111521598,
+          248.30722645755813,
+          244.44802368819927,
+          248.75001322807236
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.00007638602983,
+          "cpu_seconds": 66,
+          "cpu_core_percent": 194.11721094579218,
+          "peak_rss_bytes": 33775616
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.00027444201987,
+          "cpu_seconds": 53.83,
+          "cpu_core_percent": 158.3222514623976,
+          "peak_rss_bytes": 39718912
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 730541,
+            "OutDatagrams": 730541,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp1/ingress.ndjson.gz",
+          "raw_sha256": "d6aab0ac50494d1df7ef905230cb6ca4abffaf0d53d278da1da52f94f5c31e82"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 730541,
+            "OutDatagrams": 730177,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp1/egress.ndjson.gz",
+          "raw_sha256": "7446d1a43c1e49ff4cc3f0656d281830cac4dde9c174533290d8df8ca824027b"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp1/client.stdout.json",
+      "raw_sha256": "7db319bc72bcdfcf2a9683d6fd437730a654f035905747ac5473183e49df2e63",
+      "reused_from": null
+    },
+    {
+      "route": "nyanpass-native",
+      "kind": "udp",
+      "flows": 4,
+      "tx_mbps": 422.5028125832396,
+      "rx_mbps": 412.9715432604878,
+      "loss_percent": 2.2869766611960363,
+      "retransmits": null,
+      "offered_input": {
+        "fixed_rate": true,
+        "valid": false,
+        "target_mbps": 1000,
+        "actual_mbps": 422.5028125832396,
+        "flow_mbps": [
+          105.62555913569754,
+          105.62549575836651,
+          105.62549198091209,
+          105.6254884133165
+        ],
+        "steady_interval_mbps": [
+          438.29383623238056,
+          434.25985963043024,
+          427.52257765029384,
+          407.77489855059883,
+          420.7845296187742,
+          421.63177406515,
+          419.72574616232737,
+          426.45033577369355,
+          414.88533181396673,
+          425.07557496889734,
+          421.40482508296986,
+          414.7351630664538,
+          430.89803463650287,
+          427.6308761646857,
+          433.4203363508266,
+          430.56032758984514,
+          425.9707648501922,
+          431.433051825657,
+          414.1055300824591,
+          421.944130630165,
+          426.05737075434973,
+          414.92434395988215,
+          410.58872061869124,
+          398.39405200930565,
+          395.9768590076298,
+          431.03369102033105,
+          421.3274270925076,
+          435.91782858902945,
+          430.0088796096205,
+          422.32874412633777
+        ],
+        "reason": "actual aggregate or per-flow input outside 95%..105%; no fixed-input capacity claim"
+      },
+      "resources": [
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 264450,
+          "sampled_seconds": 34.00006326899165,
+          "cpu_seconds": 87.37,
+          "cpu_core_percent": 256.97011005177217,
+          "peak_rss_bytes": 40067072
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 239833,
+          "sampled_seconds": 34.000332319003064,
+          "cpu_seconds": 79.47,
+          "cpu_core_percent": 233.73300959056675,
+          "peak_rss_bytes": 58593280
+        }
+      ],
+      "host_udp": [
+        {
+          "role": "ingress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1244028,
+            "OutDatagrams": 1244026,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp4/ingress.ndjson.gz",
+          "raw_sha256": "bd2cb617ecab0e63952b4ce06d1093a364ba8df69ee4480a7ef6a1eae5e77afe"
+        },
+        {
+          "role": "egress",
+          "host_udp_counter_deltas": {
+            "InDatagrams": 1244026,
+            "OutDatagrams": 1244024,
+            "InErrors": 0,
+            "RcvbufErrors": 0,
+            "SndbufErrors": 0
+          },
+          "scope": "whole host sampling window including omit; not per-process or exactly receiver steady interval",
+          "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp4/egress.ndjson.gz",
+          "raw_sha256": "f4aaf255a4d6d443c371eff4617dff96f56ecd6ce4e49ece195597d3cb35ec08"
+        }
+      ],
+      "raw": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp4/client.stdout.json",
+      "raw_sha256": "ab17e474d19df0c6c5818202e7f7adc97f6bffdd235a6872206fc02e37052823",
+      "reused_from": null
+    }
+  ]
+}

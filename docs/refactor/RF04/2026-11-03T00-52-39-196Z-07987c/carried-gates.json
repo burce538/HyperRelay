@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "known_limitations": [
+    {
+      "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+      "owner_stage": "RF05-POOL"
+    },
+    {
+      "issue": "RF05 transport close/EOF: TLS may return closed pipe after full payload",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/known-tls-eof.json",
+      "owner_stage": "RF05"
+    }
+  ],
+  "retested": false,
+  "non_forwarder_source_hashes_unchanged": true,
+  "source_count": 113,
+  "trigger_frequency_comparison_performed": false
+}

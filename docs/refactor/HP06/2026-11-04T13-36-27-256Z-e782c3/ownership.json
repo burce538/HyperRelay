@@ -1,0 +1,42 @@
+{
+  "stages": [
+    {
+      "role": "egress",
+      "destination": "/usr/local/bin/nyanpass-node",
+      "service": "nyanpass-node",
+      "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T13-36-27-256Z-e782c3",
+      "backup": "/opt/nyanpass/review-backups/HP06/2026-11-04T13-36-27-256Z-e782c3"
+    },
+    {
+      "role": "ingress",
+      "destination": "/opt/nyanpass/node",
+      "service": "nyanpass-node",
+      "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T13-36-27-256Z-e782c3",
+      "backup": "/opt/nyanpass/review-backups/HP06/2026-11-04T13-36-27-256Z-e782c3"
+    },
+    {
+      "role": "target",
+      "destination": "/usr/local/bin/nyanpass-node",
+      "service": "nyanpass-backup",
+      "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T13-36-27-256Z-e782c3",
+      "backup": "/opt/nyanpass/review-backups/HP06/2026-11-04T13-36-27-256Z-e782c3"
+    }
+  ],
+  "guards": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp06-restore-8a19992e0f4b"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-restore-0d504319df88"
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-restore-5a82b0ad8188"
+    }
+  ],
+  "touched": [
+    "egress"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "node_sha256": "a6c5884050584a8a2685557601f5508f9fac2de844db647b1a28b7b586147fdb",
+  "master_sha256": "d389692ab28b4ba604bb9e3be413a02e4cc7dfab65ed0058fa2c5eb20b41912c",
+  "package_sha256": "2916f0fa2bb0ffb9817b00fbbc01ed1265153b64c3e138d0d6492a4788c08803",
+  "embedded_node_matches": true
+}

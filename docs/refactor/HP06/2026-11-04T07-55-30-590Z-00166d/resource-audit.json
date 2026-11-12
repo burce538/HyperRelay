@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "before": [
+    {
+      "work": {
+        "authorized_udp": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 4096,
+          "denied": 0
+        },
+        "listeners": {
+          "available": true,
+          "used": 5,
+          "peak": 13,
+          "limit": 1024,
+          "denied": 0
+        },
+        "provider_physical": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 1024,
+          "denied": 0
+        },
+        "tcp_work": {
+          "available": true,
+          "used": 0,
+          "peak": 16,
+          "limit": 16384,
+          "denied": 0
+        }
+      },
+      "udp_bytes": 0,
+      "udp_sessions": 0
+    },
+    {
+      "work": {
+        "authorized_udp": {
+          "available": true,
+          "used": 0,
+          "peak": 128,
+          "limit": 4096,
+          "denied": 0
+        },
+        "listeners": {
+          "available": true,
+          "used": 0,
+          "peak": 1,
+          "limit": 1024,
+          "denied": 0
+        },
+        "provider_physical": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 1024,
+          "denied": 0
+        },
+        "tcp_work": {
+          "available": true,
+          "used": 0,
+          "peak": 16,
+          "limit": 16384,
+          "denied": 0
+        }
+      },
+      "udp_bytes": 0,
+      "udp_sessions": 0
+    }
+  ],
+  "after": [
+    {
+      "work": {
+        "authorized_udp": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 4096,
+          "denied": 0
+        },
+        "listeners": {
+          "available": true,
+          "used": 5,
+          "peak": 13,
+          "limit": 1024,
+          "denied": 0
+        },
+        "provider_physical": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 1024,
+          "denied": 0
+        },
+        "tcp_work": {
+          "available": true,
+          "used": 0,
+          "peak": 32,
+          "limit": 16384,
+          "denied": 0
+        }
+      },
+      "udp_bytes": 0,
+      "udp_sessions": 0
+    },
+    {
+      "work": {
+        "authorized_udp": {
+          "available": true,
+          "used": 0,
+          "peak": 512,
+          "limit": 4096,
+          "denied": 0
+        },
+        "listeners": {
+          "available": true,
+          "used": 0,
+          "peak": 1,
+          "limit": 1024,
+          "denied": 0
+        },
+        "provider_physical": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 1024,
+          "denied": 0
+        },
+        "tcp_work": {
+          "available": true,
+          "used": 0,
+          "peak": 32,
+          "limit": 16384,
+          "denied": 0
+        }
+      },
+      "udp_bytes": 0,
+      "udp_sessions": 0
+    }
+  ]
+}

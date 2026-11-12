@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "raw": "release/bin/refactor/RF06/2026-11-03T09-18-07-892Z-9fa7df/legacy-billing.json",
+  "raw_sha256": "a7aca2962da2e9e2b31d064d1d00f0db39ce2ea1d2cf2042ff46d915fece54d6",
+  "user": {
+    "actual": 1084172,
+    "expected": 1084172
+  },
+  "cases": 8
+}

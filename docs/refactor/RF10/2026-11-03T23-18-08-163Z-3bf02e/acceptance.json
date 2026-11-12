@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "task": "RF10",
+  "substep": "RF10a",
+  "whole_task_complete": false,
+  "sources_verified": 496,
+  "artifacts_verified": 5,
+  "fixture_reports_verified": 13,
+  "original_rules": 8,
+  "all_current_processes_stable": true,
+  "active_admission_limits_verified": true
+}

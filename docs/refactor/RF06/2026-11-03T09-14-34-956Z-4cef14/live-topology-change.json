@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "before_packets": 8,
+  "after_packets": 8,
+  "derived_hops": [
+    [
+      1,
+      30,
+      20
+    ],
+    [
+      2,
+      20,
+      0
+    ]
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "HP06-current-perf",
+  "phase": "current",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "previous_run": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "calibration_run": null,
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "samples": 1,
+  "repetitions": 1,
+  "fixed_1g_input_valid": null,
+  "fixed_input_valid": null,
+  "skipped_conditions": [],
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "scope": "One accepted current candidate condition; declared input and repetitions; no A/B or capacity claim"
+}

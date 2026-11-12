@@ -1,0 +1,350 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "route": "tls_simple",
+      "role": "ingress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/cpu-flat.txt",
+          "sha256": "95aaed605ecea2de9baac6241a413a9df7b3c78506791cfb77b30a7bb4ea3e49"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/cpu-cum.txt",
+          "sha256": "4abf7d261c4a8b547ea1a73c135a78b5675c8533da0e710934ae7987bdf15297"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/mutex-flat.txt",
+          "sha256": "4c8ab4e8bda05b22f1e26a9de380a230f06a43655d9af705ec7e99f756b8982a"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/mutex-cum.txt",
+          "sha256": "8a8972c82758d3957734a44bd5ccbe7b2d0dc731a11fb1210c72c0a8c0fbad51"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/block-flat.txt",
+          "sha256": "118ff6e8a25d08f43d95e8a48fe5ac18d83b5d1714e457f0175ae62641bc2463"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/ingress/block-cum.txt",
+          "sha256": "5059e0710a795b3bad8bc84545ad7b9da65535d956bb6dfcbb368e3dcfd732fb"
+        }
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "role": "egress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/cpu-flat.txt",
+          "sha256": "120fcac3362f35b33d497a3ac244943918bdcebe871bf4bf35943153f8e03169"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/cpu-cum.txt",
+          "sha256": "1d2667e786941ae6e21a00253a394977058c733f3aa2f12296cd8cee27263f24"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/mutex-flat.txt",
+          "sha256": "ff5dce09c1a53d30bb7fa54a87c9348f9e39d1d4222fd19a28e46ce9550e3eb9"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/mutex-cum.txt",
+          "sha256": "a27e014027c87e7141f45709680d82d191da263bc27db984255e3d9cb8fb44f9"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/block-flat.txt",
+          "sha256": "199d0c0f69400dbb5e512c3ef55c4e89a342b18e62da482d1824950e2de3825d"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-11-23-860Z-daa37d/profiles/egress/block-cum.txt",
+          "sha256": "44a43aa7cb5dd23a8570cca6e11446f1c6d357217bf2f6fcbea29c84aa4ec012"
+        }
+      ]
+    },
+    {
+      "route": "http",
+      "role": "ingress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/cpu-flat.txt",
+          "sha256": "dd90c9771d8d420ab5f2d81b890a0f1c94b09846bad1b4f6d2570be58a70a5ff"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/cpu-cum.txt",
+          "sha256": "00c8b42fb8f2818c52ea64183dce44bf2208bc627eb4eb98c015b9c998e85196"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/mutex-flat.txt",
+          "sha256": "b38c129359918a6c521cb0bc35e1bc5d79a47917e6243d1cc5ca624df4762716"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/mutex-cum.txt",
+          "sha256": "cc2eb4e89716f5415444794cff26f39bb365d41484f7b49a5d5631aba2ddca04"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/block-flat.txt",
+          "sha256": "fd83304f224cc1c1bca8357549d02362fee4d0658fb22d735242f01165eea30b"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/ingress/block-cum.txt",
+          "sha256": "8a66af06cd27be8d4c91cd1371671072d3044ee24c7fcddd3e43f1c0ede029a6"
+        }
+      ]
+    },
+    {
+      "route": "http",
+      "role": "egress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/cpu-flat.txt",
+          "sha256": "24d1ec98aece082cab7f6243e809153f79e8d43624ada03fe4df8b0999f62739"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/cpu-cum.txt",
+          "sha256": "23e925be68b3965e460f0fac1cd235ea087c0aea9bd57a5ac117aaa4e0af10c5"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/mutex-flat.txt",
+          "sha256": "ba6a3a75c8e6cf0890761838b6c981964892506028412b1bcc48707697954606"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/mutex-cum.txt",
+          "sha256": "ec591da6a0491616423f589c9096cba41e6b1dbfedb38ac439a601d821dcdc0d"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/block-flat.txt",
+          "sha256": "62ac9edc437a28f3c7995ce76d91cf38ad6a2adbfb03cb2a65d5c871786af498"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-12-39-293Z-584a10/profiles/egress/block-cum.txt",
+          "sha256": "c2d2e1a4f68321050dc53407b3ac3bdb3f93903ac269f8c100d61bdd98eb2bbd"
+        }
+      ]
+    },
+    {
+      "route": "quic",
+      "role": "ingress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/cpu-flat.txt",
+          "sha256": "012e9921944228e7eddc67f0ee2582ca1064b8f32c5a582a55ece20804a1c731"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/cpu-cum.txt",
+          "sha256": "604a3ed99ef234dcf074bbe60787bc1f9241010b4f63681f4cada6d5d450d0b6"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/mutex-flat.txt",
+          "sha256": "6b35afc24aaeb7c7e55383eb21618c81bc424677d317864ad6791d46fa301278"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/mutex-cum.txt",
+          "sha256": "cc5c4b91f84fc0e0adbfda9eb5dbbcc7aee46022276f22caabf7cbda83a30db1"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/block-flat.txt",
+          "sha256": "62fa2ca913aa9c9280eb9db2512361d70ba2d1ae8bedfadc4ea2aaa0672b0858"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/ingress/block-cum.txt",
+          "sha256": "e296b381fbfa8b569cf3bae14be5c16058c5603f482f9cc236651461e2ece798"
+        }
+      ]
+    },
+    {
+      "route": "quic",
+      "role": "egress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/cpu-flat.txt",
+          "sha256": "40a797f92df1d5f1a6966225d75f071e8e816079565ef2e45eda72fdd57fc336"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/cpu-cum.txt",
+          "sha256": "dfcff4f3460d84c09bc89a938f8eb0b2d1fc4f335146da7c028fe22676fee6b9"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/mutex-flat.txt",
+          "sha256": "19cd060e84f25f8a4b00a2f4d9bc5ec35cd6650ccc993e4354d59a7a49cbd05d"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/mutex-cum.txt",
+          "sha256": "c3991e0d4c10046b68744e22a1bd3ead07622b692b48fe6ddcf9cc329f8faf99"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/block-flat.txt",
+          "sha256": "7869b0989aff871bef50585157a6718e7c1b7492f37e7fc3b3fc00c3f013abeb"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-13-56-678Z-14a277/profiles/egress/block-cum.txt",
+          "sha256": "bb0cbca64975b2bbfccacfbafb4c20b081ab48c9d06ec9e70af5105adf90ce1f"
+        }
+      ]
+    },
+    {
+      "route": "ws",
+      "role": "ingress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/cpu-flat.txt",
+          "sha256": "d50118783cb720c383d731ced73afd98a1b4ace49c22c389afee96f253033d11"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/cpu-cum.txt",
+          "sha256": "98012ece1a9c8f100c48f90de82b6f94ca782412a54ca7ab786e276df28010a6"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/mutex-flat.txt",
+          "sha256": "00beb8287ca1f6fae9c37092ee4981143a628d9cb19e962802a6b1e32e26b6e9"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/mutex-cum.txt",
+          "sha256": "17ca46b82676b7e0a1b406e2bf48e2c95c4772991b7c93e95d9103051e6ca5e5"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/block-flat.txt",
+          "sha256": "509fa32d23ad8ce03d72e204562ef571325f825e64674acdd97033b39ab22519"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/ingress/block-cum.txt",
+          "sha256": "7b501d1df779beada021d83f142c106db440a8aa31bb88f4541a15298c45043f"
+        }
+      ]
+    },
+    {
+      "route": "ws",
+      "role": "egress",
+      "profile_seconds": 20,
+      "outputs": [
+        {
+          "kind": "cpu",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/cpu-flat.txt",
+          "sha256": "0e8ed5d1f49d9c8eae02a0ca662539f68c5d478e623bcc4f417e69db97465aee"
+        },
+        {
+          "kind": "cpu",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/cpu-cum.txt",
+          "sha256": "59a62597468368e3cf7aa8f2972c1927fc6c141b69364aa434139b91293eead9"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/mutex-flat.txt",
+          "sha256": "8f4c444f416eaabd8ab1ab621ad74031663972bb0f8d0abde049c0766c7f9787"
+        },
+        {
+          "kind": "mutex",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/mutex-cum.txt",
+          "sha256": "753916357c8199382503ae4531e7d93cbba668e4f795eb56cdb73791d6e96852"
+        },
+        {
+          "kind": "block",
+          "cumulative": false,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/block-flat.txt",
+          "sha256": "37819f3be0bafaf345e94b369789e1d14c2fc6b802396e721a36a4f2adc46354"
+        },
+        {
+          "kind": "block",
+          "cumulative": true,
+          "path": "release/bin/refactor/HP06/2026-11-04T09-15-15-511Z-fc8813/profiles/egress/block-cum.txt",
+          "sha256": "d51ab698166d42e39fc253bec312a19223b27928b00476ffed0db1ec1539b1f5"
+        }
+      ]
+    }
+  ],
+  "scope": "CPU sample time; mutex/block cumulative profiles subtracted using pre-window snapshots; delay includes summed concurrent waiters, not percent CPU"
+}

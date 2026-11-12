@@ -1,0 +1,23 @@
+{
+  "diagnostic_only": true,
+  "profile_mode": "cpu-only",
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "baseline_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "sha256": "05bd9a528c93d5e2f3b65a65207a1cd8d18796b502a69381681741f47d42d941",
+  "binary": "release/bin/refactor/HP06/2026-11-04T09-18-18-018Z-81ab8b/node-profile",
+  "overlay": "release/bin/refactor/HP06/2026-11-04T09-18-18-018Z-81ab8b/overlay.json",
+  "probe": "release/bin/refactor/HP06/2026-11-04T09-18-18-018Z-81ab8b/hp06_profile_probe.go",
+  "probe_sha256": "3a884eca2ca13150acb841c83dbaaee95307a6255105fc54eb6e52b42802fa1a",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T09-18-18-018Z-81ab8b",
+  "profile_dir": "/opt/nyanpass/review-tests/HP06/2026-11-04T09-18-18-018Z-81ab8b/profiles",
+  "seconds": 20,
+  "roles": [
+    "ingress",
+    "egress"
+  ],
+  "source_count": 507,
+  "baseline_reproduced": false,
+  "executable_text_identical": true,
+  "metadata_only_differences": true,
+  "no_network_listener": true
+}

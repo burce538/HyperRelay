@@ -1,0 +1,18 @@
+{
+  "descending_not_applied": false,
+  "filter_contains_unpaused": {
+    "已暂停": false,
+    "未暂停": false,
+    "同步失败": false
+  },
+  "actual_node_sync_failure_found": true,
+  "page_sizes_checked": [
+    10,
+    20,
+    50,
+    100,
+    200,
+    500,
+    1000
+  ]
+}

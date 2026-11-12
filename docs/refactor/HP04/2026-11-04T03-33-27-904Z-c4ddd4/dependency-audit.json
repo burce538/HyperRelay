@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "baseline": "docs/refactor/HP00/2026-11-04T02-26-48-837Z-92ed73",
+  "files": [
+    {
+      "path": "go.mod",
+      "sha256": "a164ec130c791da9738e9bd3d0bbdeb7593c4d5cb610708a58402edda6699b63"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "7569200613a245473f2878a901b461146c11afd05b6c51131be1972ef59829bd"
+    },
+    {
+      "path": "third_party/quic-go/go.mod",
+      "sha256": "93c5c1f3f837ecdc220b8bba0a91cf3e00662cb54ac8e3d152eb5a648baff145"
+    },
+    {
+      "path": "third_party/quic-go/go.sum",
+      "sha256": "bae6891ae38ad29ae2752d14ac66dc960b47f247f4a7592d92ba79cfdbe2c0d6"
+    },
+    {
+      "path": "third_party/smux/go.mod",
+      "sha256": "1122daa77c83f0c41ded181b5a48ba202803d62073d6c8556ee2c7dcfa206dc9"
+    }
+  ]
+}

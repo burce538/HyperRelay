@@ -1,0 +1,38 @@
+{
+  "enabled": false,
+  "first": {
+    "pid": 230220,
+    "ticks": 11,
+    "hz": 100,
+    "time": 315096.243491091,
+    "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+    "fd": 21,
+    "pidfd": 0
+  },
+  "last": {
+    "pid": 230220,
+    "ticks": 1570,
+    "hz": 100,
+    "time": 315104.683905803,
+    "sha256": "924831a38ee55e8e72599fd9f4d196ad491ed8a53cee8cbd6124b84ec7f1b170",
+    "fd": 21,
+    "pidfd": 0
+  },
+  "load": {
+    "send_span_seconds": 7.999853858025745,
+    "offered_pps": 5000,
+    "duration_seconds": 8,
+    "payload_bytes": 1200,
+    "sent": 40000,
+    "received": 40000,
+    "duplicates": 0,
+    "corrupt": 0,
+    "elapsed_seconds": 8.000913532974664,
+    "received_mbps": 47.99451942798742,
+    "rtt_ms": {
+      "p50": 1.3593960320577025,
+      "p95": 1.8166289664804935,
+      "p99": 2.1051490330137312
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "passed": true,
+  "source": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-bench.go",
+  "source_sha256": "d341bd3259abf47ab1c5631c9a184f278ed8a2e6fb390a2a7f3fcc36a6cbe380",
+  "binary_sha256": "b04dfeadeffc36272df3f94edefae1aa49de38e732ab3ba3a8ac9b544812ce1b",
+  "original_node_processes_unchanged": true,
+  "scope": "standalone pure clock/atomic loop on original idle VMs after restoring accepted Node; no network, kernel/config changes or historical-speed comparison",
+  "rows": [
+    {
+      "role": "ingress",
+      "gomaxprocs": 1,
+      "iterations": 20000,
+      "repetitions": 3,
+      "rows": [
+        {
+          "atomic_add_ns_per_call": 4.8154,
+          "time_now_ns_per_call": 7422.11305,
+          "time_since_ns_per_call": 3591.6739
+        },
+        {
+          "atomic_add_ns_per_call": 4.8304,
+          "time_now_ns_per_call": 7327.395,
+          "time_since_ns_per_call": 3602.2948
+        },
+        {
+          "atomic_add_ns_per_call": 4.84045,
+          "time_now_ns_per_call": 7284.19135,
+          "time_since_ns_per_call": 3675.441
+        }
+      ]
+    },
+    {
+      "role": "egress",
+      "gomaxprocs": 1,
+      "iterations": 20000,
+      "repetitions": 3,
+      "rows": [
+        {
+          "atomic_add_ns_per_call": 4.81535,
+          "time_now_ns_per_call": 7433.3932,
+          "time_since_ns_per_call": 3616.19425
+        },
+        {
+          "atomic_add_ns_per_call": 4.82535,
+          "time_now_ns_per_call": 7216.5273,
+          "time_since_ns_per_call": 3662.25265
+        },
+        {
+          "atomic_add_ns_per_call": 4.8103,
+          "time_now_ns_per_call": 7326.3304,
+          "time_since_ns_per_call": 3609.9738
+        }
+      ]
+    },
+    {
+      "role": "client",
+      "gomaxprocs": 1,
+      "iterations": 20000,
+      "repetitions": 3,
+      "rows": [
+        {
+          "atomic_add_ns_per_call": 4.81535,
+          "time_now_ns_per_call": 7299.8097,
+          "time_since_ns_per_call": 3583.5222
+        },
+        {
+          "atomic_add_ns_per_call": 4.82035,
+          "time_now_ns_per_call": 7089.33335,
+          "time_since_ns_per_call": 3573.60645
+        },
+        {
+          "atomic_add_ns_per_call": 4.8204,
+          "time_now_ns_per_call": 7112.7952,
+          "time_since_ns_per_call": 3590.6128
+        }
+      ]
+    }
+  ]
+}

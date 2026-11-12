@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 1,
+      "tests_passed": 68,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-22-01-163Z-c9d01e/_internal_node_agent.test.json",
+      "binary_sha256": "e24b46e31b922a0467227c3abd247a756d9676e6aa1d2c12cbb9851cad96da20"
+    }
+  ]
+}

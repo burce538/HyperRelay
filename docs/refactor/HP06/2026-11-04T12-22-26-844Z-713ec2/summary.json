@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "UB04",
+  "tests": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-22-26-844Z-713ec2/_pkg_tunnel.test.json",
+      "binary_sha256": "243243629704575af34149b76d7a9383afa9139235701f7e0d55ec63c0d6a4af"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-22-26-844Z-713ec2/_pkg_forwarder.test.json",
+      "binary_sha256": "b482a1b0f5eccf01db92911e0877b2bf6e31fe6b5fb3788e42698afe9f9a8705"
+    }
+  ],
+  "linux_top_level_tests": 5,
+  "tests_reused": 0,
+  "whole_plan_complete": false
+}

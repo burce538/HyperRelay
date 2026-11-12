@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "runs": [
+    "docs/refactor/RF09/2026-11-03T22-35-38-496Z-bf9cd0",
+    "docs/refactor/RF09/2026-11-03T22-38-26-036Z-d550a9"
+  ],
+  "rows": [
+    {
+      "mode": "off",
+      "baseline_ns": 14819,
+      "candidate_ns": 7545,
+      "reduction": 0.49085633308590326,
+      "allocs_per_op": 0
+    },
+    {
+      "mode": "on",
+      "baseline_ns": 14676,
+      "candidate_ns": 7515,
+      "reduction": 0.4879394930498774,
+      "allocs_per_op": 0
+    }
+  ]
+}

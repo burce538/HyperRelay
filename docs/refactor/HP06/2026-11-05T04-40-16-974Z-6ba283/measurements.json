@@ -1,0 +1,81 @@
+{
+  "spec": {
+    "key": "ws-tcp1",
+    "route": "ws",
+    "kind": "tcp",
+    "parallel": 1,
+    "clientCPU": 1
+  },
+  "stats": {
+    "receiver_mbps": 2211.41075305145,
+    "sender_mbps": 2212.081757349481,
+    "receiver_seconds": 30.001642,
+    "reverse_receiver_mbps": null,
+    "retransmits": 22,
+    "cpu": {
+      "host_total": 12.1414819394314,
+      "host_user": 1.3346936647433005,
+      "host_system": 10.806785245176693,
+      "remote_total": 51.81131537711444,
+      "remote_user": 5.64834064202936,
+      "remote_system": 46.1629717049667
+    }
+  },
+  "resources": [
+    {
+      "role": "client",
+      "available": false
+    },
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 273052,
+      "sampled_seconds": 35.0000563020003,
+      "cpu_seconds": 56.63,
+      "cpu_core_percent": 161.79973972431443,
+      "peak_rss_bytes": 37908480
+    },
+    {
+      "role": "target",
+      "available": false
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 247094,
+      "sampled_seconds": 36.00013664300786,
+      "cpu_seconds": 60.47,
+      "cpu_core_percent": 167.97158466270656,
+      "peak_rss_bytes": 42008576
+    },
+    {
+      "role": "master",
+      "available": true,
+      "pid": 1401,
+      "sampled_seconds": 33.99998555300044,
+      "cpu_seconds": 0.59,
+      "cpu_core_percent": 1.7352948549942353,
+      "peak_rss_bytes": 50028544
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.235",
+    "-p",
+    "19181",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "1",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output"
+  ],
+  "raw": "release/bin/refactor/HP06/2026-11-05T04-40-16-974Z-6ba283/ws-tcp1/r1/client.stdout.json",
+  "raw_sha256": "d5e11e76bcdcb57f1da776bb5cdb3cde72b0e07782472a98bf40d9556608216e",
+  "sample_count": 1
+}

@@ -1,0 +1,14 @@
+{
+  "spec": {
+    "kind": "udp",
+    "parallel": 4,
+    "rate": 250000000,
+    "length": 1400,
+    "route": "nyanpass-native",
+    "key": "nyanpass-native-udp4",
+    "clientCPU": 1
+  },
+  "folder": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-udp4",
+  "client_unit": "nyanpass-review-hp06-ext-c-6174817d71",
+  "completed": 15
+}

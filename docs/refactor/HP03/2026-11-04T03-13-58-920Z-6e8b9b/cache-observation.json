@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "rule_id": 102,
+      "cache_available": true,
+      "cached_bytes": 0,
+      "charged_bytes": 0
+    }
+  ],
+  "scope": "cached byte availability survives Master decoding; counters are a nontransactional diagnostic snapshot"
+}

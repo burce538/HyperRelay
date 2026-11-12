@@ -1,0 +1,20 @@
+{
+  "mode": "soak",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T08-17-19-988Z-0b3f73",
+  "user_id": 453,
+  "rules": [
+    {
+      "id": 2273,
+      "proto": "tls_simple",
+      "kind": "udp",
+      "paused": false
+    }
+  ],
+  "units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-90d3df2d91-target"
+    }
+  ],
+  "guards": []
+}

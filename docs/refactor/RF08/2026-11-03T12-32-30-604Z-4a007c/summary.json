@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "substep": "RF08a-master",
+  "master_sha256": "0463fe789c0a780593b81c8753cd1604cb96e7db5467b7bb151a288b72eae953",
+  "node_sha256": "46c0f4d866256790ff798729f11bead5f97660e68bd4cd1463207c056d967654",
+  "tests_run": "docs/refactor/RF08/2026-11-03T12-29-30-932Z-a649b2",
+  "node_release": "docs/refactor/RF08/2026-11-03T12-30-47-550Z-be1d90",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "stage_complete": true,
+  "wire_format_unchanged": false,
+  "node_processes_unchanged": true,
+  "linux_top_level_tests": 285,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

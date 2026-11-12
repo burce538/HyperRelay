@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "profile": 1,
+      "phase": "applied",
+      "desired": 495,
+      "prepared": 495,
+      "applied": 495,
+      "rules": [
+        {
+          "id": 101,
+          "state": "running"
+        },
+        {
+          "id": 102,
+          "state": "running"
+        },
+        {
+          "id": 103,
+          "state": "running"
+        },
+        {
+          "id": 104,
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "group": 20,
+      "profile": 1,
+      "phase": "applied",
+      "desired": 503,
+      "prepared": 503,
+      "applied": 503,
+      "rules": []
+    },
+    {
+      "group": 30,
+      "profile": 1,
+      "phase": "applied",
+      "desired": 504,
+      "prepared": 504,
+      "applied": 504,
+      "rules": []
+    }
+  ]
+}

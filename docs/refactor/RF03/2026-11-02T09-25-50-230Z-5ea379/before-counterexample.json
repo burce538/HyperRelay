@@ -1,0 +1,8 @@
+{
+  "reproduced": true,
+  "exit_code": 1,
+  "legacy_udp_overlay": true,
+  "original_udp_sha256": "c5641929f17ad1f146a8446b9b96216476d7de9032d0c8894c18fc40790d143e",
+  "raw": "release/bin/refactor/RF03/2026-11-02T09-25-50-230Z-5ea379/before-ownership.log",
+  "raw_sha256": "29b41f74e470be03660dc3b8395367f793fb5d08a79808796cf9e4500166a845"
+}

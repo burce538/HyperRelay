@@ -1,0 +1,6 @@
+{
+  "role": "egress",
+  "action": "restore",
+  "pid": 243855,
+  "sha256": "a4a89ad0dd44c40b1d314ad8fff766db6581f9301b7366e1b80c75bf9978d2db"
+}

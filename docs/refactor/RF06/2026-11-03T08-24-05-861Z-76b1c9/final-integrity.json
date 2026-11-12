@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source_files_verified": 446,
+  "linux_top_level_tests": 31,
+  "master_sha256": "2e5d6e97daa58913dd0dde5019b786bab8077993757df360610849fba9b0332b",
+  "node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "raw_evidence_verified": true,
+  "local_artifacts_match": true,
+  "stage_complete": true,
+  "whole_task_complete": false
+}

@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "github.com/quic-go/quic-go/nativebudget",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-22-01-163Z-c9d01e/native-nativebudget.test.json",
+      "raw_sha256": "a4e14c0a62e2747cd2f79c444d6129227fae88f8e6ef254792f5edeff7b17bc7",
+      "binary_sha256": "7f2daefa90b3e1c546d2fdef136abc5a881a0d418b18bd7b69d80599ea5f83c3"
+    },
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 27,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-22-01-163Z-c9d01e/native-smux.test.json",
+      "raw_sha256": "8a6d6f8a3c407e8cc9510e9bd987090d1f4d0de5fb142ccb4987ead4cfff637b",
+      "binary_sha256": "0c9c983f634dc7534b2ff052b794b0e4c2fb016fdc02c2e81934974446de34d5"
+    },
+    {
+      "package": "github.com/quic-go/quic-go/internal/ackhandler",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-22-01-163Z-c9d01e/native-ackhandler.test.json",
+      "raw_sha256": "02cff592044afae6e392cd8973d1105990d9392e10d8f0d776436763d2776aa6",
+      "binary_sha256": "6ce68c87e094f1103b8422a9f0c8fa970121f4f8856da2e85bdc93d995d2810d"
+    },
+    {
+      "package": "github.com/quic-go/quic-go",
+      "code": 0,
+      "tests_passed": 10,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-22-01-163Z-c9d01e/native-quic-go.test.json",
+      "raw_sha256": "d51d5ebb5c7d50706467b8b9c633459e03766fbc76409afa815d0ebee12f0e87",
+      "binary_sha256": "deba2874567237baef743c36fbc2d28f358758d0ac2084091fa25995da9176c5"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "path": "scripts/tests/refactor/rf10_peak.js",
+  "sha256": "c98867aa510c35e9e2f95c37b7f278bc65bd217efeb538a5a1d4d359a9942d11",
+  "git_revision": "120a3e9",
+  "note": "Subsequent console-only fixed_input_valid label change does not change the stored result summary or measured data"
+}

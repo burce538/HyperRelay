@@ -1,0 +1,21 @@
+{
+  "accepted_as_release_validation": false,
+  "logs": [
+    {
+      "raw": "release/bin/review/rf02c-dev.log",
+      "sha256": "016c0e33dca2fdf9728d164c036aa079bb5d16ac97d654f09a6cca16d2813c95"
+    },
+    {
+      "raw": "release/bin/review/rf02c-close-dev.log",
+      "sha256": "c7a1bcaad1b4bf2668c57f521c45c3c2e9ebcd3b11b965b3ff8a38504aa8c6ba"
+    },
+    {
+      "raw": "release/bin/review/rf02c-boundaries-dev.log",
+      "sha256": "8510477056d6dc9be28818f8aa2e16731443763589b595c60303c6e386d3dd9f"
+    }
+  ],
+  "windows_full_forwarder_failures": [
+    "TestDiagnosticsUDPStagesAndRetirement: clock resolution produced zero queue wait",
+    "TestUDPExplicitIOFailureMovesFailoverSession: Windows ICMP retirement expectation"
+  ]
+}

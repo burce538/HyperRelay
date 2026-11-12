@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "task": "RF10",
+  "substep": "RF10b-packets",
+  "phase": "packets",
+  "substep_complete": false,
+  "whole_task_complete": false,
+  "previous_run": "docs/refactor/RF10/2026-11-03T23-18-08-163Z-3bf02e",
+  "calibration_run": "docs/refactor/RF10/2026-11-04T01-21-28-269Z-b1697d",
+  "node_sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "samples": 12,
+  "repetitions": 3,
+  "fixed_1g_input_valid": null,
+  "fixed_input_valid": true,
+  "skipped_conditions": [
+    {
+      "spec": {
+        "key": "quic-packet64",
+        "route": "quic",
+        "kind": "udp",
+        "parallel": 1,
+        "rate": 100000000,
+        "length": 64,
+        "clientCPU": 1
+      },
+      "reason": "Direct packet-length calibration failed 100Mbps input gate; corresponding formal QUIC condition stopped"
+    }
+  ],
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "scope": "100Mbps application packet sizes at fixed MTU1500; not runtime MTU change; input failures remain unresolved"
+}

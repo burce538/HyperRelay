@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "substep": "RF07c-development",
+  "whole_task_complete": false,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 61,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-01-43-619Z-b1627c/_internal_node_agent.test.json",
+      "binary_sha256": "f5258ecbb9a803120dacd8521567b924b624ec7270a718d1016197f8bdd9f99d"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 41,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-01-43-619Z-b1627c/_internal_master_service.test.json",
+      "binary_sha256": "3cbab0b04233cafac11b468d194a2eb412d7c5cebd9539af8bba513ea9a787d9"
+    },
+    {
+      "package": "./cmd/node",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF07/2026-11-03T12-01-43-619Z-b1627c/_cmd_node.test.json",
+      "binary_sha256": "9f79e278ece4e089f691fe65a1872a7700f2646d5c38bf1ac1f3389730168f6b"
+    }
+  ]
+}

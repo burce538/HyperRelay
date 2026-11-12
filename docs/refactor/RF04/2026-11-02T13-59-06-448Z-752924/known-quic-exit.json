@@ -1,0 +1,26 @@
+{
+  "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+  "evidence_basis": "Unmodified RF04a binary reproduced failure; native tunnel code and dependencies unchanged; candidate stacks retain QUIC server AcceptStream/ReceiveDatagram after application counters return",
+  "gate_passed": false,
+  "gate_seconds": 5,
+  "failed_test": "TestRF03FinalNativeAndBudgetCycles",
+  "candidate_invocations": 2,
+  "candidate_passes": 0,
+  "candidate_failures": 2,
+  "baseline_invocations": 2,
+  "baseline_passes": 1,
+  "baseline_failures": 1,
+  "candidate_failure_summaries": [
+    "    rf03_final_cycles_test.go:228: live budgets did not return: round=10 before=map[authorized_udp:0 authorizing:0 inbound_owners:0 listeners:0 outbound_endpoints:0 outbound_reserved:0 pending:0 pending_peers:0 pending_rules:0 quic_application_bytes:0 shared_pools:0 tcp:0 udp_bytes:0 udp_ingress_sessions:0] after=map[authorized_udp:0 authorizing:0 inbound_owners:1 listeners:0 outbound_endpoints:0 outbound_reserved:0 pending:0 pending_peers:0 pending_rules:0 quic_application_bytes:0 shared_pools:0 tcp:0 udp_bytes:0 udp_ingress_sessions:0]",
+    "    rf03_final_cycles_test.go:228: live budgets did not return: round=0 before=map[authorized_udp:0 authorizing:0 inbound_owners:0 listeners:0 outbound_endpoints:0 outbound_reserved:0 pending:0 pending_peers:0 pending_rules:0 quic_application_bytes:0 shared_pools:0 tcp:0 udp_bytes:0 udp_ingress_sessions:0] after=map[authorized_udp:0 authorizing:0 inbound_owners:1 listeners:0 outbound_endpoints:0 outbound_reserved:0 pending:0 pending_peers:0 pending_rules:0 quic_application_bytes:0 shared_pools:0 tcp:0 udp_bytes:0 udp_ingress_sessions:0]"
+  ],
+  "baseline_directed": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/baseline-directed-cycles.json",
+  "candidate_directed": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/directed-cycles.json",
+  "original_full_run": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/linux-tests.json",
+  "owner_stage": "RF05-POOL",
+  "already_assigned_gate": "docs/refactor/RF03/MEMORY_ACCOUNTING_AND_HANDOFF.md",
+  "acceptance_scope": "RF04b packet ownership, five-second application expiry, admission and local actual reclamation. The independent remote physical exit gate remains failed; no total reclamation or universal five-second recovery claim.",
+  "failure_class_exists_in_rf04a": true,
+  "rf04b_trigger_frequency_regression_assessed": false,
+  "frequency_limit": "Two directed invocations per version do not establish equal failure probability; paired frequency/recovery comparison remains RF05-POOL work."
+}

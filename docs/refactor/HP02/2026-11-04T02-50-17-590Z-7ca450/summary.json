@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "task": "HP02-quality",
+  "release": "docs/refactor/HP02/2026-11-04T02-48-11-951Z-cafd62",
+  "no_ab_tests": true,
+  "no_performance_improvement_claim": true,
+  "node_sha256": "396157531e30f0e53d051e55cf585249e45f82bce014e616b4330d56bb0fdad3",
+  "sent": 120000,
+  "received": 120000,
+  "loss": 0,
+  "p99_ms": 4.219814029056579,
+  "cpu_seconds": 47.755123,
+  "scope": "one 24-second TLS UDP workpoint only"
+}

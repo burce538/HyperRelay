@@ -1,0 +1,9 @@
+{
+  "master_release": "docs/refactor/RF07/2026-11-03T12-08-45-707Z-aac44d",
+  "guards": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-rf07-restore-acecb4bdeb9b"
+    }
+  ]
+}

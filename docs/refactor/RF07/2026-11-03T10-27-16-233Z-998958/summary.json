@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "substep": "RF07a-development",
+  "whole_task_complete": false,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 50,
+      "raw": "release/bin/refactor/RF07/2026-11-03T10-27-16-233Z-998958/_internal_node_agent.test.json",
+      "binary_sha256": "cd3776d091295639f58136b075eafbadddeec18c557b65394fc18b7d8480ac48"
+    }
+  ]
+}

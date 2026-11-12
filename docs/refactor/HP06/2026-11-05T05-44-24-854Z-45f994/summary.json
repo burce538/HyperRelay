@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "node_sha256": "b27db2804570318cc3787d82405e28b42fc18eed5096f686e16e8c2c1f8a8567",
+  "tests_run": "docs/refactor/HP06/2026-11-05T05-44-15-194Z-2aa5d8",
+  "linux_top_level_tests": 58,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "internal-boundaries-release",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [],
+  "full_linux_agent_package_passed": false
+}

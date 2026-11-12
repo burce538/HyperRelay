@@ -1,0 +1,13 @@
+{
+  "phase": "current",
+  "spec": {
+    "key": "http-tcp1",
+    "route": "http",
+    "kind": "tcp",
+    "parallel": 1,
+    "clientCPU": 1
+  },
+  "rep": 1,
+  "index": 0,
+  "folder": "release/bin/refactor/HP06/2026-11-05T04-46-48-230Z-729134/http-tcp1/r1"
+}

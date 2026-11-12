@@ -1,0 +1,15 @@
+{
+  "phase": "core",
+  "spec": {
+    "key": "ws-udp1-unlimited",
+    "route": "ws",
+    "kind": "udp",
+    "parallel": 1,
+    "rate": 0,
+    "length": 1400,
+    "clientCPU": 1
+  },
+  "rep": 3,
+  "index": 11,
+  "folder": "release/bin/refactor/RF10/2026-11-04T00-03-04-153Z-e75dab/ws-udp1-unlimited/r3"
+}

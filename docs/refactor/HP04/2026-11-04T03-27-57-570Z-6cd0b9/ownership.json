@@ -1,0 +1,33 @@
+{
+  "staged": [
+    {
+      "role": "egress",
+      "remote": "/opt/nyanpass/review-tests/HP04/2026-11-04T03-27-57-570Z-6cd0b9",
+      "backup": "/opt/nyanpass/review-backups/HP04/2026-11-04T03-27-57-570Z-6cd0b9"
+    },
+    {
+      "role": "ingress",
+      "remote": "/opt/nyanpass/review-tests/HP04/2026-11-04T03-27-57-570Z-6cd0b9",
+      "backup": "/opt/nyanpass/review-backups/HP04/2026-11-04T03-27-57-570Z-6cd0b9"
+    },
+    {
+      "role": "target",
+      "remote": "/opt/nyanpass/review-tests/HP04/2026-11-04T03-27-57-570Z-6cd0b9",
+      "backup": "/opt/nyanpass/review-backups/HP04/2026-11-04T03-27-57-570Z-6cd0b9"
+    }
+  ],
+  "guards": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-hp04-restore-57ec987eb266"
+    },
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp04-restore-cc4852383229"
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp04-restore-b600f1a494ab"
+    }
+  ]
+}

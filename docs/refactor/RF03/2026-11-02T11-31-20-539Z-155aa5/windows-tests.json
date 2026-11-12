@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scope": [
+    "complete resource/Agent and CLI compile",
+    "affected forwarding/admission/close checks",
+    "authorization and related QUIC checks"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Prior Windows clock/ICMP assumptions; complete forwarder package runs on original Linux VM"
+}

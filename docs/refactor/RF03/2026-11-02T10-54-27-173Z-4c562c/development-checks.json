@@ -1,0 +1,14 @@
+{
+  "accepted_as_release_validation": false,
+  "logs": [
+    {
+      "raw": "release/bin/refactor/RF03/2026-11-02T10-51-39-742Z-46763c/windows-resource-agent.log",
+      "raw_sha256": "ad8efbb6f36e15a554c582dadf15c0adcca7c1532a2f06410d659c6f24519876"
+    },
+    {
+      "raw": "release/bin/refactor/RF03/2026-11-02T10-53-05-802Z-608534/windows-resource-agent.log",
+      "raw_sha256": "9f53b155efdbe7a1686de862cb0032fcd6acb152f9964f5b2366792647a4268a"
+    }
+  ],
+  "failure": "Windows TCP/UDP ephemeral allocation crossed different exclusion/TIME_WAIT ranges; fixture now samples independent bounded candidates and verifies both actual bindings; assertions unchanged"
+}

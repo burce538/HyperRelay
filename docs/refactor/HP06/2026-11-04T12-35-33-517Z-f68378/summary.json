@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+  "tests_run": "docs/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7",
+  "linux_top_level_tests": 343,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "UB06",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": false,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "350Mbps input previously insufficient; no long soak or old/new performance A/B"
+  ],
+  "full_linux_agent_package_passed": true
+}

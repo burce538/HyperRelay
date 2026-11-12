@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "focused forwarder TCP/new engine/shared admission",
+    "complete Agent/resource/relay/pool/lifecycle"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Full affected forwarder executes on original Linux VM; existing Windows clock/ICMP limitations unchanged"
+}

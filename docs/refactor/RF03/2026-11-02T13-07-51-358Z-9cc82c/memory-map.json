@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "layouts": {
+    "RF03_FORWARDER_LAYOUT": {
+      "buffer_capacity": 67584,
+      "listener_readers": 2,
+      "packet_metadata": 88,
+      "pooled_packet_charge": 67696,
+      "process_packet_bytes": 134217728,
+      "queue_slots": 128,
+      "queued_packet_slot": 48,
+      "rule_bytes": 33554432,
+      "rule_pending": 128,
+      "rule_policy_struct": 40,
+      "rule_sessions": 1024,
+      "udp_forwarder_struct": 536,
+      "udp_session_struct": 152,
+      "user_bytes": 67108864
+    },
+    "RF03_TUNNEL_LAYOUT": {
+      "authorized_conn_struct": 136,
+      "byte_budget": 24,
+      "endpoint_default": 64,
+      "inbound_budget": 120,
+      "outbound_default": 1024,
+      "pool_struct": 232,
+      "quic_application_receive_budget": 67108864,
+      "quic_datagram_channel": 192,
+      "security_struct": 216,
+      "session_interface": 16,
+      "slot_counters": 56,
+      "slot_interface": 8,
+      "slot_mutex": 8,
+      "smux_frame_setting": 32768,
+      "smux_receive_tokens": 4194304,
+      "smux_stream_setting": 2097152,
+      "smux_version": 1,
+      "work_budget": 80
+    }
+  },
+  "native_source_hashes": [
+    {
+      "path": "third_party/smux/mux.go",
+      "sha256": "7ee97437b6414da39cb74c57d0784c91b64780afddda5a1e89c6aeeb251470ad"
+    },
+    {
+      "path": "third_party/smux/session.go",
+      "sha256": "cde88a7b0d19558c6d6df8d8162213831b28fe005068e96ac783ed3662fd66ec"
+    },
+    {
+      "path": "third_party/smux/stream.go",
+      "sha256": "b5e5081e5b988865168d16d9cf210271c943d616f51d69993e6d2d8cfe25c865"
+    },
+    {
+      "path": "third_party/smux/alloc.go",
+      "sha256": "88f28ea5871c11d5ef17e2d4376ac9559d662e6b7b0d67ba621274d4830e9ff8"
+    },
+    {
+      "path": "third_party/quic-go/interface.go",
+      "sha256": "75f259bed194e9bf23ac5ef23fdb6b03c613cd26d47d7c980f575ece7f1ee30b"
+    },
+    {
+      "path": "third_party/quic-go/internal/protocol/params.go",
+      "sha256": "559b10f63a51332b7720a75f249629bc7173b2b5ff220cd654ccbe5049c4f3b5"
+    },
+    {
+      "path": "third_party/quic-go/datagram_queue.go",
+      "sha256": "e0036d304f0ffbf4116c8571742b39419312c0afc54b09cba7710ffdbe5a0ef8"
+    },
+    {
+      "path": "third_party/quic-go/frame_sorter.go",
+      "sha256": "6f22ebac07d86a2666004dc1d000c32ab0edbf435348476549bf960b77ed34df"
+    }
+  ],
+  "flow_window_is_rss_budget": false,
+  "full_process_rss_guarantee": false,
+  "handoff_gates": [
+    "RF05 native allocation/metadata accounting and provider boundaries",
+    "RF06 plan/configuration scale",
+    "RF07 disk admission and index lifecycle",
+    "RF08 full budget observability",
+    "RF10 peak/capacity/long-soak evidence"
+  ]
+}

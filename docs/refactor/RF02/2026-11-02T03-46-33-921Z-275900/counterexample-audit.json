@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "before_run": "docs/refactor/RF02/2026-11-02T03-37-02-695Z-ce3d28",
+  "expected_causes_verified": 3
+}

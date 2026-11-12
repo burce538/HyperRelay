@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "package": "github.com/quic-go/quic-go/nativebudget",
+      "code": 0,
+      "tests_passed": 2,
+      "binary_sha256": "5e4f740a7c161ac2e5559576dab6b94b18ee8a2aa9201451d644c6c52290cb73"
+    },
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 6,
+      "binary_sha256": "8e4fc605b4e2187567071c12dbc672964d1e11f8b2be13367ea499788fdec2b6"
+    },
+    {
+      "package": "github.com/quic-go/quic-go",
+      "code": 0,
+      "tests_passed": 5,
+      "binary_sha256": "d83f5fce0ae796d998188bb25210ec1216c0eacf9a142c54422c13aebfd0b103"
+    }
+  ],
+  "passed": true
+}

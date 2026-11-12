@@ -1,0 +1,564 @@
+{
+  "passed": true,
+  "plan": "docs/refactor/RF04/2026-11-03T00-46-09-577Z-62ef54/benchmark-plan.json",
+  "baseline_binary_sha256": "d7aa012239698523fc29c149e45cea8264b9906d16c257b1226553369313798c",
+  "candidate_binary_sha256": "fef47788f5bb25f53bc75e1e061b1d9f71c8aa0b14936169e3cbc93c82a5272d",
+  "comparisons": [
+    {
+      "case": "BenchmarkDiagnosticsUDPQueue/off@1",
+      "a_median_ns": 14773,
+      "b_median_ns": 14655,
+      "median_ratio": 0.9920124551546741,
+      "added_ns": -118,
+      "gate": "queue ratio <= 1.15",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkDiagnosticsUDPQueue/off@4",
+      "a_median_ns": 14611,
+      "b_median_ns": 14807,
+      "median_ratio": 1.0134145506809937,
+      "added_ns": 196,
+      "gate": "queue ratio <= 1.15",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkDiagnosticsUDPQueue/on@1",
+      "a_median_ns": 14839,
+      "b_median_ns": 14876,
+      "median_ratio": 1.0024934294763799,
+      "added_ns": 37,
+      "gate": "queue ratio <= 1.15",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkDiagnosticsUDPQueue/on@4",
+      "a_median_ns": 14797,
+      "b_median_ns": 14816,
+      "median_ratio": 1.0012840440629858,
+      "added_ns": 19,
+      "gate": "queue ratio <= 1.15",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkRF04SessionLookup/one-source@1",
+      "a_median_ns": 19.5,
+      "b_median_ns": 30.96,
+      "median_ratio": 1.5876923076923077,
+      "added_ns": 11.46,
+      "gate": "single CPU added ns <= 50",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkRF04SessionLookup/one-source@4",
+      "a_median_ns": 48.95,
+      "b_median_ns": 55.77,
+      "median_ratio": 1.1393258426966293,
+      "added_ns": 6.82,
+      "gate": "record only (single-source parallel contention)",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkRF04SessionLookup/many-sources@1",
+      "a_median_ns": 21.4,
+      "b_median_ns": 33.07,
+      "median_ratio": 1.5453271028037385,
+      "added_ns": 11.670000000000002,
+      "gate": "single CPU added ns <= 50",
+      "passed": true
+    },
+    {
+      "case": "BenchmarkRF04SessionLookup/many-sources@4",
+      "a_median_ns": 46.59,
+      "b_median_ns": 17.89,
+      "median_ratio": 0.38398798025327324,
+      "added_ns": -28.700000000000003,
+      "gate": "parallel many-source ratio <= 1.15",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14707,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14524,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14954,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14429,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 19.51,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 47.49,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 21.4,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 46.59,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-0-A.json",
+      "raw_sha256": "8574f0bb97d540bb755290e2cf8cd683497812c77d095ce42058d3b5057858c4"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14561,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14597,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14876,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14730,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 31.18,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 55.77,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 32.99,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 17.89,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-1-B.json",
+      "raw_sha256": "fd33f2bbf1ca1ca6aa345f3f340736d94e4671df8c48fb4b3a24a6aa4a276bcb"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14798,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14889,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14926,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14917,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 30.96,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 52.1,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 33.28,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 17.86,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-2-B.json",
+      "raw_sha256": "5be8a00a0974982ff3b378ce544f4476945a3eb79e4a073b0d4cf1ce02708fd2"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14882,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14831,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14838,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14797,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 19.5,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 48.95,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 21.39,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 44.84,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-3-A.json",
+      "raw_sha256": "41748fea31a2eddf16bfccad551c6fab4af7a150d35ff5a52fb6db9ec25e25af"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14773,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14611,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14839,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14826,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 19.39,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 49.15,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 21.45,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "A",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 46.95,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-4-A.json",
+      "raw_sha256": "1b5cf34bad7bf47d47975a704750472a9ed7a775ac14cfb661c73cfa6ceb85c8"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 1,
+      "ns_op": 14655,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/off",
+      "cpu": 4,
+      "ns_op": 14807,
+      "bytes_op": 3,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 1,
+      "ns_op": 14701,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkDiagnosticsUDPQueue/on",
+      "cpu": 4,
+      "ns_op": 14816,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 1,
+      "ns_op": 30.93,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/one-source",
+      "cpu": 4,
+      "ns_op": 56.07,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 1,
+      "ns_op": 33.07,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    },
+    {
+      "version": "B",
+      "name": "BenchmarkRF04SessionLookup/many-sources",
+      "cpu": 4,
+      "ns_op": 17.98,
+      "bytes_op": 0,
+      "allocs_op": 0,
+      "raw": "release/bin/refactor/RF04/2026-11-03T00-52-39-196Z-07987c/benchmark-5-B.json",
+      "raw_sha256": "1535fa8c327883524b4087f624f9ddff1049e0a6c8b1d4af4d5fd7055699c8c2"
+    }
+  ],
+  "whole_chain_performance_claim": false,
+  "scope": "Original VM1 bounded helper measurements; no claim for network throughput, end-to-end latency, peak, capacity or long-soak"
+}

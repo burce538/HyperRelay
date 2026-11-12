@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "rule": 1728000048,
+  "user": 3456000096,
+  "ratios": [
+    [
+      10,
+      "1.0"
+    ],
+    [
+      20,
+      "1.0"
+    ]
+  ],
+  "raw_bounds": {
+    "min": 1728000048,
+    "max": 1728000048
+  },
+  "exact": true,
+  "diagnostics_off_runs": 3,
+  "diagnostics_on_runs": 3
+}

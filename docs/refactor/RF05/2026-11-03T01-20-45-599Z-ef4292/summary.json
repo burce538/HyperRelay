@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "task": "RF05",
+  "node_sha256": "a5c3131ca2ed1f03f22dc255c483858506d59584a5f9d311c99c0d62ccd4cb6d",
+  "tests_run": "docs/refactor/RF05/2026-11-03T01-18-50-002Z-cd123b",
+  "linux_top_level_tests": 200,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "resolved_gates": [
+    {
+      "issue": "RF05 transport close/EOF: TLS may return closed pipe after full payload",
+      "gate_passed": true,
+      "evidence": "docs/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/known-tls-eof.json",
+      "owner_stage": "RF05",
+      "baseline_failure": "docs/refactor/RF05/2026-11-03T01-12-09-929Z-093594",
+      "validation": "docs/refactor/RF05/2026-11-03T01-18-50-002Z-cd123b"
+    }
+  ],
+  "substep": "RF05a1",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": true,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    {
+      "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+      "owner_stage": "RF05-POOL"
+    }
+  ],
+  "full_linux_agent_package_passed": false,
+  "linux_separately_failed_existing_gates": 1
+}

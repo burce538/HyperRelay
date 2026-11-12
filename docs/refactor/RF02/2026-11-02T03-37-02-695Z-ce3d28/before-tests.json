@@ -1,0 +1,11 @@
+{
+  "expected_failure": true,
+  "code": 1,
+  "failed": [
+    "TestRF02SlowCloseDoesNotHoldRegistryLock",
+    "TestRF02SlowRuleDoesNotBlockIndependentSameUserRule",
+    "TestRF02CloseAllDoesNotRetireForeignPool"
+  ],
+  "production_source_sha256": "e096c95c98007443fe31ff820bc1d00f1ed484ff62d7de91cb32bfa7493cadd7",
+  "raw": "release/bin/refactor/RF02/2026-11-02T03-37-02-695Z-ce3d28/before.log"
+}

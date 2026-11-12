@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "substep": "TC-followup-ws-buffer",
+  "tests": [
+    {
+      "package": "./pkg/wsutil",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP06/2026-11-05T04-38-03-520Z-69871b/_pkg_wsutil.test.json",
+      "binary_sha256": "55602c14178aa9f2d8ccb8d12c127ea072eff689ccfa15e41ac6325db8f45872"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP06/2026-11-05T04-38-03-520Z-69871b/_pkg_tunnel.test.json",
+      "binary_sha256": "d8521b647098b54aa9049ce48268ec7161984d8ab254ac1fb302207fc2ea5553"
+    }
+  ],
+  "linux_top_level_tests": 4,
+  "windows_network_executables_run": false
+}

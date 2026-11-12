@@ -1,0 +1,66 @@
+{
+  "mode": "capacity",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T07-55-30-590Z-00166d",
+  "user_id": 450,
+  "rules": [
+    {
+      "id": 2249,
+      "proto": "tls_simple",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2250,
+      "proto": "tls_simple",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2251,
+      "proto": "http",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2252,
+      "proto": "http",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2253,
+      "proto": "quic",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2254,
+      "proto": "quic",
+      "kind": "tcp",
+      "paused": false
+    },
+    {
+      "id": 2255,
+      "proto": "ws",
+      "kind": "udp",
+      "paused": false
+    },
+    {
+      "id": 2256,
+      "proto": "ws",
+      "kind": "tcp",
+      "paused": false
+    }
+  ],
+  "units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-60da8bae37-target"
+    },
+    {
+      "role": "client",
+      "unit": "nyanpass-review-hp06-60da8bae37-client"
+    }
+  ],
+  "guards": []
+}

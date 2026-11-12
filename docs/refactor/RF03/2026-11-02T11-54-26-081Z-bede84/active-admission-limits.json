@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "rule_pending_limit": 128,
+  "settings_only": true,
+  "rows": [
+    {
+      "role": "ingress",
+      "pid": 210472,
+      "binary_sha256": "ed55ee4cd5af5bf3ac072905d656fd37c784aa21ce822d1df9deec160bbe0544",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        }
+      }
+    },
+    {
+      "role": "egress",
+      "pid": 205001,
+      "binary_sha256": "ed55ee4cd5af5bf3ac072905d656fd37c784aa21ce822d1df9deec160bbe0544",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        }
+      }
+    },
+    {
+      "role": "target",
+      "pid": 102795,
+      "binary_sha256": "ed55ee4cd5af5bf3ac072905d656fd37c784aa21ce822d1df9deec160bbe0544",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        }
+      }
+    }
+  ]
+}

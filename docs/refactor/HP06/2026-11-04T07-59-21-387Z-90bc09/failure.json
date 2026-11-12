@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "error": "Current candidate load quality/recovery gate failed",
+  "classification": "Serial eight-request rule submission exceeded aggregate request-to-recovery gate; stable quality and all command-to-recovery gates passed; not a passed fault run",
+  "rule_two": {
+    "submission_seconds": 15.440514126,
+    "all_flow_after_command_seconds": 1.113573472,
+    "all_flow_after_request_seconds": 16.554087598
+  },
+  "next": "Retest using existing transactional batch_update API, retain original gate and this failure unchanged; no product code change"
+}

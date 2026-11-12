@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "task": "RF10",
+  "substep": "RF10b-calibration",
+  "phase": "calibration",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "previous_run": "docs/refactor/RF10/2026-11-03T23-18-08-163Z-3bf02e",
+  "calibration_run": null,
+  "node_sha256": "838468997c7ef88a6d9be0c88d004fa31fcc8393325478f984d62f6652127f36",
+  "master_sha256": "e6800f4fed768664ca365908d3ddce142b779345d5be4a20d4e65abe49ad113d",
+  "samples": 12,
+  "repetitions": 3,
+  "fixed_1g_input_valid": false,
+  "skipped_conditions": [],
+  "original_rules": 8,
+  "windows_test_executables_run": false,
+  "scope": "Direct original endpoints; no forwarding-capacity claim"
+}

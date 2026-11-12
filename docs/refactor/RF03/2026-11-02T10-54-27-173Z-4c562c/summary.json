@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "substep": "RF03c1",
+  "whole_task_complete": false,
+  "linux_top_level_tests": 148,
+  "windows_tests_passed": true,
+  "invalid_cli_cases": 3,
+  "default_process_tcp_work_limit": 16384,
+  "performance_claim": false,
+  "race_detector_executed": false
+}

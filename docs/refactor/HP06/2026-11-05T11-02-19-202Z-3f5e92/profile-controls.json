@@ -1,0 +1,84 @@
+{
+  "rows": [
+    {
+      "name": "用户信息、权限可见性和充值跳转",
+      "status": "passed"
+    },
+    {
+      "name": "自动续费开关两态与刷新读回",
+      "status": "passed"
+    },
+    {
+      "name": "续费弹窗取消、无套餐、余额不足、隐藏套餐及已删除套餐",
+      "status": "passed",
+      "evidence": {
+        "charged_cents": 250,
+        "reset_traffic": true,
+        "order_created": true
+      }
+    },
+    {
+      "name": "日付套餐续费应使用套餐配置天数",
+      "status": "failed",
+      "error": "日付 2 天套餐的实际续费天数与配置不一致\n\n30 !== 2\n"
+    },
+    {
+      "name": "Telegram 关联与取消关联的确认、取消和说明",
+      "status": "failed",
+      "error": "Waiting failed: 8000ms exceeded"
+    },
+    {
+      "name": "Telegram 绑定应验证账号归属及 webhook 来源",
+      "status": "failed",
+      "error": "未验证的 Telegram ID 可直接绑定，匿名伪造的 webhook 可变更另一个测试账号的绑定"
+    },
+    {
+      "name": "改密弹窗取消、必填和确认校验、旧密码拒绝与会话撤销",
+      "status": "failed",
+      "error": "Node is either not clickable or not an Element"
+    },
+    {
+      "name": "留空随机改密应提供可用的新密码",
+      "status": "failed",
+      "error": "页面提示留空随机生成，旧密码已失效，成功弹窗及响应均未提供新密码"
+    },
+    {
+      "name": "管理员推送弹窗通道、提示、模式、名单、取消与保存",
+      "status": "failed",
+      "error": "Waiting failed: 8000ms exceeded"
+    },
+    {
+      "name": "邀请码复制、重置取消、重置确认及新旧链接业务结果",
+      "status": "failed",
+      "error": "No element found for selector: main button.ant-typography-copy"
+    },
+    {
+      "name": "佣金划转弹窗取消、超额、有效金额、流水及订单对账",
+      "status": "failed",
+      "error": "Timed out after waiting 8000ms"
+    },
+    {
+      "name": "佣金划转填 0 元应避免隐式划转全部",
+      "status": "failed",
+      "error": "输入 0 元并确认后，实际将全部 3.00 元佣金划入钱包\n+ actual - expected\n\n  [\n+   300,\n    0,\n-   300\n  ]\n"
+    },
+    {
+      "name": "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离",
+      "status": "failed",
+      "error": "Timed out after waiting 8000ms"
+    },
+    {
+      "name": "开启自动续费后的过期与耗尽触发观察",
+      "status": "passed",
+      "evidence": {
+        "observed_seconds": 102,
+        "switch_persisted": true,
+        "expired": true,
+        "quota_exhausted": true,
+        "renewal_orders": 0,
+        "balance_cents": 2000
+      }
+    }
+  ],
+  "master_sha256": "569d00970a481190da2ba0b73f5ea3f4d26bbfa5e434b07565fd757ca89ac3af"
+}

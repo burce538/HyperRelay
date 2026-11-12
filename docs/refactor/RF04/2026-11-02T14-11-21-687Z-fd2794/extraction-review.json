@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "prior_commit": "d0af932",
+  "unchanged_after_receiver_and_return_path_rename": [
+    "establishSession",
+    "UDPSession.isClosed",
+    "waitUDPPacket"
+  ],
+  "tested_go_source_hashes_unchanged": true,
+  "additional_lifecycle_changes": [
+    "packet admission/stop gate",
+    "lazy idle scan",
+    "source-address ownership",
+    "immutable configuration",
+    "rejection logs outside stop gate"
+  ],
+  "native_transport_gates_all_passed": false
+}

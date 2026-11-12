@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "step": "http-reproduce",
+  "error": "Linux contract regression failed; inspect release/bin/refactor/HP06/2026-11-05T04-42-35-839Z-ec2bbd/_pkg_tunnel.test.json"
+}

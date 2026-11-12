@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./internal/master/api",
+      "code": 1,
+      "tests_passed": 5,
+      "raw": "release/bin/refactor/HP06/2026-11-05T11-34-37-272Z-0ab3e7/_internal_master_api.test.json",
+      "binary_sha256": "3700d3d9ab2e15ac1e315f4cae914b1e8c89aabf85238925524328999ec581ae"
+    }
+  ]
+}

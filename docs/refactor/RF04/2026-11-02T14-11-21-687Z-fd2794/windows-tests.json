@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "new engines and related TCP/UDP admission/ownership/close",
+    "complete Agent/resource/relay/pool/lifecycle"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Complete affected forwarder executes on original Linux VM; existing Windows clock/ICMP limitations unchanged"
+}

@@ -1,0 +1,833 @@
+{
+  "loads": [
+    {
+      "evidence": "docs/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53",
+      "mode": "capacity",
+      "duration_seconds": 75,
+      "udp_sources": 128,
+      "tcp_streams": 16,
+      "metrics": {
+        "quality_passed": true,
+        "recovery_passed": true,
+        "input_valid": true,
+        "stable_seconds": 75,
+        "stable_udp_input_fraction": 0.9999895833333333,
+        "stable_tcp_request_fraction": 1,
+        "recovery_evaluated": false,
+        "actual_sent": 95999,
+        "expected_sent": 96000,
+        "input_fraction": 0.9999895833333333,
+        "schedule_skips": 0,
+        "corrupt": 0,
+        "protocols": [
+          {
+            "name": "tls_simple",
+            "udp_sent": 24000,
+            "udp_received": 24000,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 2.014,
+            "tcp_requests": 300,
+            "tcp_failed": 0
+          },
+          {
+            "name": "http",
+            "udp_sent": 24000,
+            "udp_received": 24000,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 2.04,
+            "tcp_requests": 300,
+            "tcp_failed": 0
+          },
+          {
+            "name": "quic",
+            "udp_sent": 24000,
+            "udp_received": 24000,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 2.179,
+            "tcp_requests": 300,
+            "tcp_failed": 0
+          },
+          {
+            "name": "ws",
+            "udp_sent": 23999,
+            "udp_received": 23999,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 1.959,
+            "tcp_requests": 300,
+            "tcp_failed": 0
+          }
+        ],
+        "recoveries": [],
+        "excluded_fault_windows": [],
+        "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+        "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+      },
+      "all_window_udp_received": 95999,
+      "all_window_tcp_success": 1200,
+      "controller_samples": 18,
+      "resources": {
+        "ingress": {
+          "first": {
+            "elapsed_seconds": 0.012785218,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 38187008,
+            "heap_bytes": 5220872,
+            "goroutines": 115,
+            "cpu_seconds": 56.42,
+            "native_charged_bytes": 37023128,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 86.206050459,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 67788800,
+            "heap_bytes": 35056096,
+            "goroutines": 408,
+            "cpu_seconds": 131.01,
+            "native_charged_bytes": 37181824,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 128
+          },
+          "peak": {
+            "rss_bytes": 67788800,
+            "heap_bytes": 37121088,
+            "goroutines": 456,
+            "native_charged_bytes": 37253528,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 128
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "7b444582f1e127514688bd783d39606b",
+              "first": {
+                "elapsed_seconds": 0.012785218,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 38187008,
+                "heap_bytes": 5220872,
+                "goroutines": 115,
+                "cpu_seconds": 56.42,
+                "native_charged_bytes": 37023128,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 86.206050459,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 67788800,
+                "heap_bytes": 35056096,
+                "goroutines": 408,
+                "cpu_seconds": 131.01,
+                "native_charged_bytes": 37181824,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 128
+              }
+            }
+          ],
+          "cpu_seconds_observed": 74.58999999999999,
+          "cpu_sampled_seconds": 86.19326524099999,
+          "cpu_core_percent": 86.53808367909397
+        },
+        "egress": {
+          "first": {
+            "elapsed_seconds": 0.012785218,
+            "boot_id": "01896bd2478ccbb4030084247162684f",
+            "rss_bytes": 38567936,
+            "heap_bytes": 3051360,
+            "goroutines": 88,
+            "cpu_seconds": 48.620000000000005,
+            "native_charged_bytes": 35667808,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 86.206050459,
+            "boot_id": "01896bd2478ccbb4030084247162684f",
+            "rss_bytes": 80678912,
+            "heap_bytes": 34193912,
+            "goroutines": 488,
+            "cpu_seconds": 114.44,
+            "native_charged_bytes": 36872544,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "peak": {
+            "rss_bytes": 80678912,
+            "heap_bytes": 49817264,
+            "goroutines": 536,
+            "native_charged_bytes": 36942432,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "01896bd2478ccbb4030084247162684f",
+              "first": {
+                "elapsed_seconds": 0.012785218,
+                "boot_id": "01896bd2478ccbb4030084247162684f",
+                "rss_bytes": 38567936,
+                "heap_bytes": 3051360,
+                "goroutines": 88,
+                "cpu_seconds": 48.620000000000005,
+                "native_charged_bytes": 35667808,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 86.206050459,
+                "boot_id": "01896bd2478ccbb4030084247162684f",
+                "rss_bytes": 80678912,
+                "heap_bytes": 34193912,
+                "goroutines": 488,
+                "cpu_seconds": 114.44,
+                "native_charged_bytes": 36872544,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            }
+          ],
+          "cpu_seconds_observed": 65.82,
+          "cpu_sampled_seconds": 86.19326524099999,
+          "cpu_core_percent": 76.36327480571076
+        }
+      },
+      "resource_audit": null,
+      "raw_files": [
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/udp-events.bin.gz",
+          "sha256": "91c09edd3fbf43441e5741ad3a878a1376d3e78665ed76c2cade25efcbd2ec1f"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/tcp-events.jsonl.gz",
+          "sha256": "c2240e8e2b4c9797505e56021638ea7505cb019540a2e3c4afce89bec6a32cb5"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/intervals.jsonl.gz",
+          "sha256": "81a3bc3965a66ec3c5db496480d0a1b13880e1d40a2d3950fd7073f648aca140"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-19-16-963Z-e41f53/control.ndjson.gz",
+          "sha256": "2cc33de7438fe46da22ab1ae45aaf63809e2d0749bd15057fa601fc3ffc7667a"
+        }
+      ],
+      "per_flow_input": {
+        "udp_min_fraction": 0.9986666666666667,
+        "udp_max_fraction": 1,
+        "tcp_min_success_fraction": 1,
+        "tcp_max_success_fraction": 1
+      }
+    },
+    {
+      "evidence": "docs/refactor/HP06/2026-11-04T07-55-30-590Z-00166d",
+      "mode": "capacity",
+      "duration_seconds": 75,
+      "udp_sources": 512,
+      "tcp_streams": 32,
+      "metrics": {
+        "quality_passed": false,
+        "recovery_passed": true,
+        "input_valid": true,
+        "stable_seconds": 75,
+        "stable_udp_input_fraction": 0.9999973958333334,
+        "stable_tcp_request_fraction": 1,
+        "recovery_evaluated": false,
+        "actual_sent": 383999,
+        "expected_sent": 384000,
+        "nominal_send_opportunity_gap": 1,
+        "input_fraction": 0.9999973958333334,
+        "schedule_skips": 0,
+        "corrupt": 0,
+        "protocols": [
+          {
+            "name": "tls_simple",
+            "udp_sent": 96000,
+            "udp_received": 95987,
+            "udp_missing": 13,
+            "udp_p99_upper_ms": 3.842,
+            "tcp_requests": 600,
+            "tcp_failed": 0
+          },
+          {
+            "name": "http",
+            "udp_sent": 96000,
+            "udp_received": 95950,
+            "udp_missing": 50,
+            "udp_p99_upper_ms": 4.981,
+            "tcp_requests": 600,
+            "tcp_failed": 0
+          },
+          {
+            "name": "quic",
+            "udp_sent": 96000,
+            "udp_received": 95917,
+            "udp_missing": 83,
+            "udp_p99_upper_ms": 4.653,
+            "tcp_requests": 600,
+            "tcp_failed": 0
+          },
+          {
+            "name": "ws",
+            "udp_sent": 95999,
+            "udp_received": 95948,
+            "udp_missing": 51,
+            "udp_p99_upper_ms": 3.916,
+            "tcp_requests": 600,
+            "tcp_failed": 0
+          }
+        ],
+        "recoveries": [],
+        "excluded_fault_windows": [],
+        "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+        "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+      },
+      "all_window_udp_received": 383802,
+      "all_window_tcp_success": 2400,
+      "controller_samples": 19,
+      "resources": {
+        "ingress": {
+          "first": {
+            "elapsed_seconds": 0.05235029,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 66347008,
+            "heap_bytes": 4941816,
+            "goroutines": 116,
+            "cpu_seconds": 1330.76,
+            "native_charged_bytes": 37026176,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 86.3985607,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 168189952,
+            "heap_bytes": 80712584,
+            "goroutines": 1272,
+            "cpu_seconds": 1496.6399999999999,
+            "native_charged_bytes": 37648768,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 512
+          },
+          "peak": {
+            "rss_bytes": 168189952,
+            "heap_bytes": 120858200,
+            "goroutines": 1368,
+            "native_charged_bytes": 37793816,
+            "udp_buffer_bytes": 541632,
+            "udp_sessions": 512
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "7b444582f1e127514688bd783d39606b",
+              "first": {
+                "elapsed_seconds": 0.05235029,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 66347008,
+                "heap_bytes": 4941816,
+                "goroutines": 116,
+                "cpu_seconds": 1330.76,
+                "native_charged_bytes": 37026176,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 86.3985607,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 168189952,
+                "heap_bytes": 80712584,
+                "goroutines": 1272,
+                "cpu_seconds": 1496.6399999999999,
+                "native_charged_bytes": 37648768,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 512
+              }
+            }
+          ],
+          "cpu_seconds_observed": 165.87999999999988,
+          "cpu_sampled_seconds": 86.34621041,
+          "cpu_core_percent": 192.1103418579084
+        },
+        "egress": {
+          "first": {
+            "elapsed_seconds": 0.05235029,
+            "boot_id": "01896bd2478ccbb4030084247162684f",
+            "rss_bytes": 59944960,
+            "heap_bytes": 3211208,
+            "goroutines": 88,
+            "cpu_seconds": 1143.3,
+            "native_charged_bytes": 35667552,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 86.3985607,
+            "boot_id": "01896bd2478ccbb4030084247162684f",
+            "rss_bytes": 187367424,
+            "heap_bytes": 171653184,
+            "goroutines": 1640,
+            "cpu_seconds": 1293.22,
+            "native_charged_bytes": 37382752,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "peak": {
+            "rss_bytes": 187367424,
+            "heap_bytes": 180583120,
+            "goroutines": 1736,
+            "native_charged_bytes": 37676244,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "01896bd2478ccbb4030084247162684f",
+              "first": {
+                "elapsed_seconds": 0.05235029,
+                "boot_id": "01896bd2478ccbb4030084247162684f",
+                "rss_bytes": 59944960,
+                "heap_bytes": 3211208,
+                "goroutines": 88,
+                "cpu_seconds": 1143.3,
+                "native_charged_bytes": 35667552,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 86.3985607,
+                "boot_id": "01896bd2478ccbb4030084247162684f",
+                "rss_bytes": 187367424,
+                "heap_bytes": 171653184,
+                "goroutines": 1640,
+                "cpu_seconds": 1293.22,
+                "native_charged_bytes": 37382752,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            }
+          ],
+          "cpu_seconds_observed": 149.92000000000007,
+          "cpu_sampled_seconds": 86.34621041,
+          "cpu_core_percent": 173.62661231816773
+        }
+      },
+      "resource_audit": "docs/refactor/HP06/2026-11-04T07-55-30-590Z-00166d/resource-audit.json",
+      "raw_files": [
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-55-30-590Z-00166d/udp-events.bin.gz",
+          "sha256": "1ca884d908657e40fde47c12fe4829150e2b60edb7f290b051a0f7770ab8631d"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-55-30-590Z-00166d/tcp-events.jsonl.gz",
+          "sha256": "eca9c14eb4ad25fb4dff1679383e4500a5c786b6b3728532d1390230347a7cb3"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-55-30-590Z-00166d/intervals.jsonl.gz",
+          "sha256": "a199205514c4d31bb1aae810c3504391432f6b3ec688c7020d4f894acb9b205e"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T07-55-30-590Z-00166d/control.ndjson.gz",
+          "sha256": "1bb9b93d44a80ec36b4614f25e690d3fc8b80cd1050f56654122a99db77211b8"
+        }
+      ],
+      "per_flow_input": {
+        "udp_min_fraction": 0.9986666666666667,
+        "udp_max_fraction": 1,
+        "tcp_min_success_fraction": 1,
+        "tcp_max_success_fraction": 1
+      }
+    },
+    {
+      "evidence": "docs/refactor/HP06/2026-11-04T08-08-46-595Z-967135",
+      "mode": "fault",
+      "duration_seconds": 360,
+      "udp_sources": 128,
+      "tcp_streams": 16,
+      "metrics": {
+        "quality_passed": true,
+        "recovery_passed": true,
+        "input_valid": true,
+        "stable_seconds": 250.69405003399999,
+        "stable_udp_input_fraction": 1.0000019195349867,
+        "stable_tcp_request_fraction": 1.0002231802709016,
+        "recovery_evaluated": true,
+        "actual_sent": 460800,
+        "expected_sent": 460800,
+        "nominal_send_opportunity_gap": 0,
+        "input_fraction": 1,
+        "schedule_skips": 4,
+        "corrupt": 0,
+        "protocols": [
+          {
+            "name": "tls_simple",
+            "udp_sent": 80228,
+            "udp_received": 80228,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 1.953,
+            "tcp_requests": 1004,
+            "tcp_failed": 0
+          },
+          {
+            "name": "http",
+            "udp_sent": 80239,
+            "udp_received": 80239,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 1.988,
+            "tcp_requests": 999,
+            "tcp_failed": 0
+          },
+          {
+            "name": "quic",
+            "udp_sent": 80194,
+            "udp_received": 80194,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 2.114,
+            "tcp_requests": 1003,
+            "tcp_failed": 0
+          },
+          {
+            "name": "ws",
+            "udp_sent": 80228,
+            "udp_received": 80228,
+            "udp_missing": 0,
+            "udp_p99_upper_ms": 2.125,
+            "tcp_requests": 1006,
+            "tcp_failed": 0
+          }
+        ],
+        "recoveries": [
+          {
+            "name": "restart-1",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 1.722414494,
+            "after_request_seconds": 2.254649269,
+            "passed": true
+          },
+          {
+            "name": "rules-1",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 1.787207484,
+            "after_request_seconds": 6.843847883,
+            "passed": true
+          },
+          {
+            "name": "rollback-upgrade-1",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 1.655111313,
+            "after_request_seconds": 4.69124429,
+            "passed": true
+          },
+          {
+            "name": "restart-2",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 1.977475863,
+            "after_request_seconds": 2.505417682,
+            "passed": true
+          },
+          {
+            "name": "rules-2",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 1.75202109,
+            "after_request_seconds": 2.857245191,
+            "passed": true
+          },
+          {
+            "name": "rollback-upgrade-2",
+            "flows_recovered": 144,
+            "expected_flows": 144,
+            "after_command_seconds": 4.932523536,
+            "after_request_seconds": 7.980299431,
+            "passed": true
+          }
+        ],
+        "excluded_fault_windows": [
+          {
+            "name": "restart-1",
+            "send_start_ns": 380512031922396,
+            "send_end_ns": 380528564157171
+          },
+          {
+            "name": "rules-1",
+            "send_start_ns": 380555627671214,
+            "send_end_ns": 380576684311613
+          },
+          {
+            "name": "rollback-upgrade-1",
+            "send_start_ns": 380601967839072,
+            "send_end_ns": 380621003972049
+          },
+          {
+            "name": "restart-2",
+            "send_start_ns": 380662715645392,
+            "send_end_ns": 380679243587211
+          },
+          {
+            "name": "rules-2",
+            "send_start_ns": 380706176385455,
+            "send_end_ns": 380723281609556
+          },
+          {
+            "name": "rollback-upgrade-2",
+            "send_start_ns": 380750991890690,
+            "send_end_ns": 380770039666585
+          }
+        ],
+        "rtt_quantization": "ceil to 1 microsecond; >100ms p99 is null, not zero",
+        "scope": "stable quality uses send timestamps outside declared fault windows; all raw events retained"
+      },
+      "all_window_udp_received": 454692,
+      "all_window_tcp_success": 5576,
+      "controller_samples": 71,
+      "resources": {
+        "ingress": {
+          "first": {
+            "elapsed_seconds": 0.0115685,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 143257600,
+            "heap_bytes": 23050288,
+            "goroutines": 116,
+            "cpu_seconds": 1860.87,
+            "native_charged_bytes": 37026176,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 371.765828318,
+            "boot_id": "7b444582f1e127514688bd783d39606b",
+            "rss_bytes": 123301888,
+            "heap_bytes": 31412480,
+            "goroutines": 408,
+            "cpu_seconds": 2222.4300000000003,
+            "native_charged_bytes": 37179176,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 128
+          },
+          "peak": {
+            "rss_bytes": 164642816,
+            "heap_bytes": 87266376,
+            "goroutines": 456,
+            "native_charged_bytes": 37354392,
+            "udp_buffer_bytes": 135408,
+            "udp_sessions": 128
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "7b444582f1e127514688bd783d39606b",
+              "first": {
+                "elapsed_seconds": 0.0115685,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 143257600,
+                "heap_bytes": 23050288,
+                "goroutines": 116,
+                "cpu_seconds": 1860.87,
+                "native_charged_bytes": 37026176,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 371.765828318,
+                "boot_id": "7b444582f1e127514688bd783d39606b",
+                "rss_bytes": 123301888,
+                "heap_bytes": 31412480,
+                "goroutines": 408,
+                "cpu_seconds": 2222.4300000000003,
+                "native_charged_bytes": 37179176,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 128
+              }
+            }
+          ],
+          "cpu_seconds_observed": 361.5600000000004,
+          "cpu_sampled_seconds": 371.754259818,
+          "cpu_core_percent": 97.25779609815625
+        },
+        "egress": {
+          "first": {
+            "elapsed_seconds": 0.0115685,
+            "boot_id": "8df2dd2917b8aaef775d7ac2489ab890",
+            "rss_bytes": 80576512,
+            "heap_bytes": 27844384,
+            "goroutines": 88,
+            "cpu_seconds": 80.64,
+            "native_charged_bytes": 35667296,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "last": {
+            "elapsed_seconds": 371.765828318,
+            "boot_id": "6bfc6b397510318b576e19ea2431baf9",
+            "rss_bytes": 81899520,
+            "heap_bytes": 28711560,
+            "goroutines": 480,
+            "cpu_seconds": 74.30000000000001,
+            "native_charged_bytes": 36914784,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "peak": {
+            "rss_bytes": 84205568,
+            "heap_bytes": 54030904,
+            "goroutines": 536,
+            "native_charged_bytes": 37144940,
+            "udp_buffer_bytes": 0,
+            "udp_sessions": 0
+          },
+          "cpu_segments": [
+            {
+              "boot_id": "8df2dd2917b8aaef775d7ac2489ab890",
+              "first": {
+                "elapsed_seconds": 0.0115685,
+                "boot_id": "8df2dd2917b8aaef775d7ac2489ab890",
+                "rss_bytes": 80576512,
+                "heap_bytes": 27844384,
+                "goroutines": 88,
+                "cpu_seconds": 80.64,
+                "native_charged_bytes": 35667296,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 28.059420689,
+                "boot_id": "8df2dd2917b8aaef775d7ac2489ab890",
+                "rss_bytes": 80773120,
+                "heap_bytes": 47739768,
+                "goroutines": 536,
+                "cpu_seconds": 104.18,
+                "native_charged_bytes": 36940896,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            },
+            {
+              "boot_id": "e55a273e6bd870f1632ef0ca50782505",
+              "first": {
+                "elapsed_seconds": 35.071436666,
+                "boot_id": "e55a273e6bd870f1632ef0ca50782505",
+                "rss_bytes": 59944960,
+                "heap_bytes": 28734816,
+                "goroutines": 528,
+                "cpu_seconds": 5.460000000000001,
+                "native_charged_bytes": 36930144,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 118.217183055,
+                "boot_id": "e55a273e6bd870f1632ef0ca50782505",
+                "rss_bytes": 84205568,
+                "heap_bytes": 29473624,
+                "goroutines": 536,
+                "cpu_seconds": 74.03,
+                "native_charged_bytes": 36941152,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            },
+            {
+              "boot_id": "0578654df7a0037f88e0dbd42ce3e3e7",
+              "first": {
+                "elapsed_seconds": 126.230131365,
+                "boot_id": "0578654df7a0037f88e0dbd42ce3e3e7",
+                "rss_bytes": 56467456,
+                "heap_bytes": 31304376,
+                "goroutines": 528,
+                "cpu_seconds": 2.7800000000000002,
+                "native_charged_bytes": 36919904,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 179.32202193,
+                "boot_id": "0578654df7a0037f88e0dbd42ce3e3e7",
+                "rss_bytes": 79273984,
+                "heap_bytes": 33366352,
+                "goroutines": 528,
+                "cpu_seconds": 47.739999999999995,
+                "native_charged_bytes": 36941408,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            },
+            {
+              "boot_id": "5f7a4e46c5ad08c72ad137b63179c084",
+              "first": {
+                "elapsed_seconds": 184.332073729,
+                "boot_id": "5f7a4e46c5ad08c72ad137b63179c084",
+                "rss_bytes": 55128064,
+                "heap_bytes": 30047136,
+                "goroutines": 522,
+                "cpu_seconds": 1.77,
+                "native_charged_bytes": 36929184,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 267.491386922,
+                "boot_id": "5f7a4e46c5ad08c72ad137b63179c084",
+                "rss_bytes": 81883136,
+                "heap_bytes": 37674176,
+                "goroutines": 536,
+                "cpu_seconds": 76.28,
+                "native_charged_bytes": 36941408,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            },
+            {
+              "boot_id": "6bfc6b397510318b576e19ea2431baf9",
+              "first": {
+                "elapsed_seconds": 279.521646674,
+                "boot_id": "6bfc6b397510318b576e19ea2431baf9",
+                "rss_bytes": 54542336,
+                "heap_bytes": 30321008,
+                "goroutines": 528,
+                "cpu_seconds": 1.75,
+                "native_charged_bytes": 36937952,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              },
+              "last": {
+                "elapsed_seconds": 371.765828318,
+                "boot_id": "6bfc6b397510318b576e19ea2431baf9",
+                "rss_bytes": 81899520,
+                "heap_bytes": 28711560,
+                "goroutines": 480,
+                "cpu_seconds": 74.30000000000001,
+                "native_charged_bytes": 36914784,
+                "udp_buffer_bytes": 0,
+                "udp_sessions": 0
+              }
+            }
+          ],
+          "cpu_seconds_observed": 284.13,
+          "cpu_sampled_seconds": 339.68898397999993,
+          "cpu_core_percent": 83.64416080585319
+        }
+      },
+      "resource_audit": "docs/refactor/HP06/2026-11-04T08-08-46-595Z-967135/resource-audit.json",
+      "raw_files": [
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T08-08-46-595Z-967135/udp-events.bin.gz",
+          "sha256": "b725dc5185e442a72a1e18695b6f26c4d08ae010c3471ff83e6e70ef7088b488"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T08-08-46-595Z-967135/tcp-events.jsonl.gz",
+          "sha256": "1f81ad6744d24afbb3184aba041c02511c1cc8d1812cf274e1b3651371167d47"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T08-08-46-595Z-967135/intervals.jsonl.gz",
+          "sha256": "2e93ba54437fbc2fca7c9f08266fa29b72c01d90fb53d8632ed202b217f51926"
+        },
+        {
+          "path": "release/bin/refactor/HP06/2026-11-04T08-08-46-595Z-967135/control.ndjson.gz",
+          "sha256": "2a5f63482d4889eb36027c8997594b18099f44db46bb021d3e2ba587704e7585"
+        }
+      ],
+      "per_flow_input": null
+    }
+  ],
+  "scope": "current candidate only; CPU one core=100%; RSS is sampled process RSS, not a hard budget; stable fault windows separated; raw hashes recorded at report time"
+}

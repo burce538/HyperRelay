@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "substep": "RF06a-master",
+  "master_sha256": "2e5d6e97daa58913dd0dde5019b786bab8077993757df360610849fba9b0332b",
+  "node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "tests_run": "docs/refactor/RF06/2026-11-03T08-23-37-953Z-fccfb8",
+  "node_release": "docs/refactor/RF05/2026-11-03T06-52-11-830Z-74c8ac",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "native_budget_fields_visible": true,
+  "stage_complete": true,
+  "wire_format_unchanged": true,
+  "node_processes_unchanged": true,
+  "linux_top_level_tests": 31,
+  "whole_task_complete": false,
+  "performance_claim": false
+}

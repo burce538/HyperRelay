@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "substep": "RF03c2",
+  "whole_task_complete": false,
+  "linux_top_level_tests": 161,
+  "windows_tests_passed": true,
+  "cli_cases": 10,
+  "default_pending_limits": {
+    "process": 1024,
+    "peer": 128,
+    "rule": 128
+  },
+  "performance_claim": false,
+  "race_detector_executed": false
+}

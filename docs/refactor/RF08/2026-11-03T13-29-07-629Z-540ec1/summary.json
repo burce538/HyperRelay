@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "substep": "RF08c-micro-cost",
+  "whole_task_complete": false,
+  "tests_run": "docs/refactor/RF08/2026-11-03T13-27-42-919Z-d13e75",
+  "criteria": {
+    "cached_read_max_ns_per_op": 50000,
+    "cached_read_max_bytes_per_op": 4096
+  },
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "enabled": false,
+      "binary_sha256": "2ceec93482cf89083d26eeaf4a27797963897b8f34589609d09e9b5b4c1f865a",
+      "lines": [
+        "BenchmarkRF08CachedObservationRead-4   \t    9069\t     25297 ns/op\t    2032 B/op\t       4 allocs/op",
+        "BenchmarkRF08CachedObservationRead-4   \t   10000\t     23062 ns/op\t    2032 B/op\t       4 allocs/op",
+        "BenchmarkRF08CachedObservationRead-4   \t   10000\t     22689 ns/op\t    2032 B/op\t       4 allocs/op"
+      ],
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-29-07-629Z-540ec1/_internal_node_agent.test-false.json",
+      "raw_sha256": "40e017cc99f7fbf8dbce63a84be4355b6d61b378d98ee01a4573ad96a48281b0"
+    },
+    {
+      "package": "./internal/node/agent",
+      "enabled": true,
+      "binary_sha256": "2ceec93482cf89083d26eeaf4a27797963897b8f34589609d09e9b5b4c1f865a",
+      "lines": [
+        "BenchmarkRF08CachedObservationRead-4   \t   15525\t     15002 ns/op\t    1392 B/op\t       3 allocs/op",
+        "BenchmarkRF08CachedObservationRead-4   \t   15630\t     15196 ns/op\t    1392 B/op\t       3 allocs/op",
+        "BenchmarkRF08CachedObservationRead-4   \t   15696\t     15286 ns/op\t    1392 B/op\t       3 allocs/op"
+      ],
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-29-07-629Z-540ec1/_internal_node_agent.test-true.json",
+      "raw_sha256": "49c16d3a65c63c40514fa7adf9421efee887464d1dd50f15fddbfb6218716d2d"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "enabled": true,
+      "binary_sha256": "0562c3554be6685616b7dee696a4fe41f5b607a42779b9c6b6e0692e26a4e002",
+      "lines": [
+        "BenchmarkDiagnosticsUDPQueue/off-4         \t   16276\t     14841 ns/op\t  94.34 MB/s\t       4 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsUDPQueue/off-4         \t   16112\t     14815 ns/op\t  94.50 MB/s\t       4 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsUDPQueue/off-4         \t   16293\t     14780 ns/op\t  94.72 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsUDPQueue/on-4          \t   16203\t     14774 ns/op\t  94.76 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsUDPQueue/on-4          \t   16290\t     14885 ns/op\t  94.05 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsUDPQueue/on-4          \t   16116\t     14753 ns/op\t  94.90 MB/s\t       0 B/op\t       0 allocs/op"
+      ],
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-29-07-629Z-540ec1/_pkg_forwarder.test-true.json",
+      "raw_sha256": "11bd2f6ef2e824a99d24a6c80cbac297296da174e22958dc1e6ab67c32881ed4"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "enabled": true,
+      "binary_sha256": "6f10f641ee64c5ac92bf3df29f5e991d527fe998d61b98e7a5aebb272dc89b25",
+      "lines": [
+        "BenchmarkDiagnosticsPayload/off-4         \t155940031\t         1.535 ns/op\t1824159.63 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsPayload/off-4         \t156132998\t         1.568 ns/op\t1786098.61 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsPayload/off-4         \t153407077\t         1.557 ns/op\t1797971.61 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsPayload/on-4          \t25420039\t         9.463 ns/op\t295884.54 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsPayload/on-4          \t25152810\t         9.531 ns/op\t293792.33 MB/s\t       0 B/op\t       0 allocs/op",
+        "BenchmarkDiagnosticsPayload/on-4          \t24632839\t         9.828 ns/op\t284886.36 MB/s\t       0 B/op\t       0 allocs/op"
+      ],
+      "raw": "release/bin/refactor/RF08/2026-11-03T13-29-07-629Z-540ec1/_pkg_tunnel.test-true.json",
+      "raw_sha256": "20e558cc8a2c7d5074c825a8296672779fd1805417196e11f09a7170ea015486"
+    }
+  ],
+  "scope": "Linux microbenchmarks, not production PPS or complete sampling CPU",
+  "performance_claim": false
+}

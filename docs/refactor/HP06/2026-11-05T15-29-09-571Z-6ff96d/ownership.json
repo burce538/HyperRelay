@@ -1,0 +1,26 @@
+{
+  "users": [
+    634,
+    635
+  ],
+  "units": [
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-single-4a81d3c8d5-node"
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-single-4a81d3c8d5-udp"
+    },
+    {
+      "role": "target",
+      "unit": "nyanpass-review-single-4a81d3c8d5-tcp"
+    },
+    {
+      "role": "egress",
+      "unit": "nyanpass-review-single-4a81d3c8d5-rotated"
+    }
+  ],
+  "forwarding_port": 19351,
+  "tunnel_port": 29381
+}

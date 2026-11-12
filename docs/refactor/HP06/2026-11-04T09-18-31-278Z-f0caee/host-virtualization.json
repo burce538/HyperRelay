@@ -1,0 +1,10 @@
+{
+  "HypervisorPresent": true,
+  "DeviceGuard": {
+    "VirtualizationBasedSecurityStatus": 2,
+    "SecurityServicesRunning": [
+      0
+    ]
+  },
+  "Changed": false
+}

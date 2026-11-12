@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "prior_commit": "e154559",
+  "baseline_smux_production_matches_prior_commit": true,
+  "tested_go_source_hashes_unchanged": true,
+  "production_change": "waitRead distinguishes graceful FIN plus die from bare abort; extract unchanged buffered-data/EOF decision for both wake sources",
+  "wire_format_changed": false,
+  "allocation_buffers_flow_control_timeouts_authorization_billing_changed": false,
+  "windows_test_executables_run": false,
+  "remaining_known_quic_exit_gate_passed": false
+}

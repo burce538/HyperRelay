@@ -1,0 +1,5 @@
+{
+  "role": "ingress",
+  "raw": "release/bin/refactor/RF07/2026-11-03T12-11-32-335Z-e1481e/remote-failure-ingress.json",
+  "raw_sha256": "c4baea2c6c59208ce9a6d0089d2f3559d5f7e7e03ca1213809bb6a159a87ca6a"
+}

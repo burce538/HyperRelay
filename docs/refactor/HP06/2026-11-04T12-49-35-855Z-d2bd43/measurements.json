@@ -1,0 +1,695 @@
+{
+  "rows": [
+    {
+      "route": "direct",
+      "parallel": 1,
+      "target_mbps": 350,
+      "input_valid": false,
+      "tx_mbps": 230.77615385076922,
+      "rx_mbps": 230.77147480237946,
+      "loss_percent": 0,
+      "pps": 20604.595964498167,
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 38.0000549130491,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.42105202312498896,
+          "peak_rss_bytes": 45133824
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 37.00023712601978,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.4324296610723144,
+          "peak_rss_bytes": 38252544
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.00010790606029,
+          "cpu_seconds": 0.43,
+          "cpu_core_percent": 1.194440864238669,
+          "peak_rss_bytes": 49782784
+        }
+      ],
+      "drops": {
+        "queue_drops": null,
+        "resource_drops": null,
+        "expired_drops": null,
+        "return_expired_drops": null
+      },
+      "ingress_buffer_peak_bytes": null,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/direct-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "0a92802cdd5a11c816994e90c8a50cdfa5ae8713531b30a6f947f2ca2e089416",
+      "flow_mbps": [
+        230.77593259894434
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "parallel": 1,
+      "target_mbps": 350,
+      "input_valid": false,
+      "tx_mbps": 213.70040876653042,
+      "rx_mbps": 213.62842432907493,
+      "loss_percent": 0.03126981659117073,
+      "pps": 19073.966457953116,
+      "resources": [
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 36.000218657020014,
+          "cpu_seconds": 50.11,
+          "cpu_core_percent": 139.1935990095121,
+          "peak_rss_bytes": 45158400
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 35.00017867004499,
+          "cpu_seconds": 63.58,
+          "cpu_core_percent": 181.65621552788,
+          "peak_rss_bytes": 44146688
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00010310509242,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.7941122064086805,
+          "peak_rss_bytes": 50114560
+        }
+      ],
+      "drops": {
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 4806984,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/tls_simple-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "4e0d514e6fe068395837d7d3f664d339927187be58882eee6a9e0daafec08346",
+      "flow_mbps": [
+        213.70020741696604
+      ]
+    },
+    {
+      "route": "http",
+      "parallel": 1,
+      "target_mbps": 350,
+      "input_valid": false,
+      "tx_mbps": 251.8681758242344,
+      "rx_mbps": 251.83797176964154,
+      "loss_percent": 0.012005495849210972,
+      "pps": 22485.533193717994,
+      "resources": [
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 36.00039101904258,
+          "cpu_seconds": 58.75,
+          "cpu_core_percent": 163.19267190437986,
+          "peak_rss_bytes": 45010944
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 35.00024438498076,
+          "cpu_seconds": 67.64,
+          "cpu_core_percent": 193.25579346247522,
+          "peak_rss_bytes": 44974080
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.000291005009785,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.794102291389563,
+          "peak_rss_bytes": 49606656
+        }
+      ],
+      "drops": {
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 4671576,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/http-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "b0bd5f07019494f39eddd899d7718a73b1e63ff19509ceb7be580d92273e7489",
+      "flow_mbps": [
+        251.86763232734955
+      ]
+    },
+    {
+      "route": "quic",
+      "parallel": 1,
+      "target_mbps": 350,
+      "input_valid": false,
+      "tx_mbps": 247.0124313416209,
+      "rx_mbps": 244.97537203760578,
+      "loss_percent": 0.8236672082215589,
+      "pps": 21872.80107478623,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 36.000108066014946,
+          "cpu_seconds": 93.9,
+          "cpu_core_percent": 260.832550357381,
+          "peak_rss_bytes": 50286592
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 37.00012212997535,
+          "cpu_seconds": 72.88,
+          "cpu_core_percent": 196.97232280473162,
+          "peak_rss_bytes": 45060096
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.99995841598138,
+          "cpu_seconds": 0.63,
+          "cpu_core_percent": 1.8000021386092129,
+          "peak_rss_bytes": 49577984
+        }
+      ],
+      "drops": {
+        "queue_drops": 260,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 8733816,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/quic-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "e19c0208c04988877c33cdcbcefaad9c1a6f361a154cb24641466398e64b62de",
+      "flow_mbps": [
+        247.01217832822778
+      ]
+    },
+    {
+      "route": "ws",
+      "parallel": 1,
+      "target_mbps": 350,
+      "input_valid": false,
+      "tx_mbps": 248.34813611604537,
+      "rx_mbps": 248.05961520821378,
+      "loss_percent": 0.11514572096854687,
+      "pps": 22148.179929304802,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 35.00022176204948,
+          "cpu_seconds": 67.13,
+          "cpu_core_percent": 191.79878475166873,
+          "peak_rss_bytes": 52568064
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 36.00004265701864,
+          "cpu_seconds": 59.27,
+          "cpu_core_percent": 164.63869380567138,
+          "peak_rss_bytes": 44609536
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 34.00012358697131,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.7646994678275734,
+          "peak_rss_bytes": 49917952
+        }
+      ],
+      "drops": {
+        "queue_drops": 17,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 8733816,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/ws-udp1-350M/r1/client.stdout.json",
+      "raw_sha256": "026583a27c4b43aa8d766ce1e2a8a929f93149af6e8b782ae0406422dc9f90f4",
+      "flow_mbps": [
+        248.34789642483895
+      ]
+    },
+    {
+      "route": "direct",
+      "parallel": 4,
+      "target_mbps": 1000,
+      "input_valid": false,
+      "tx_mbps": 363.14790999367636,
+      "rx_mbps": 361.21689769020895,
+      "loss_percent": 0.5303673608698066,
+      "pps": 32251.508722340088,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 37.00015087000793,
+          "cpu_seconds": 0.16,
+          "cpu_core_percent": 0.432430669167068,
+          "peak_rss_bytes": 53428224
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 38.00008412596071,
+          "cpu_seconds": 0.17,
+          "cpu_core_percent": 0.44736743065223966,
+          "peak_rss_bytes": 44609536
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 36.0001063470263,
+          "cpu_seconds": 0.46,
+          "cpu_core_percent": 1.2777740031259577,
+          "peak_rss_bytes": 50151424
+        }
+      ],
+      "drops": {
+        "queue_drops": null,
+        "resource_drops": null,
+        "expired_drops": null,
+        "return_expired_drops": null
+      },
+      "ingress_buffer_peak_bytes": null,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/direct-udp4-1G/r1/client.stdout.json",
+      "raw_sha256": "2a5cc925ca4c978597462814111f99f1a9964aae24c6543792bb9392ef5df8af",
+      "flow_mbps": [
+        90.7938537964369,
+        90.79381825941424,
+        90.79381789863243,
+        90.76581793011954
+      ]
+    },
+    {
+      "route": "tls_simple",
+      "parallel": 4,
+      "target_mbps": 1000,
+      "input_valid": false,
+      "tx_mbps": 376.8570724000986,
+      "rx_mbps": 376.61908314752003,
+      "loss_percent": 0.06082441852747451,
+      "pps": 33626.70385245714,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 36.00014444999397,
+          "cpu_seconds": 99.87,
+          "cpu_core_percent": 277.41555353680457,
+          "peak_rss_bytes": 54845440
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 37.00020496902289,
+          "cpu_seconds": 92.68,
+          "cpu_core_percent": 250.48509887335234,
+          "peak_rss_bytes": 44609536
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 35.000165404053405,
+          "cpu_seconds": 0.6,
+          "cpu_core_percent": 1.714277612900976,
+          "peak_rss_bytes": 49614848
+        }
+      ],
+      "drops": {
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 9140040,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/tls_simple-udp4-1G/r1/client.stdout.json",
+      "raw_sha256": "8d14fe88c90f7c9d9ae6702c1850b6253ad1239c53ef6564c6917fd598d1353c",
+      "flow_mbps": [
+        94.21413550523626,
+        94.21409862958035,
+        94.21409919113835,
+        94.21409881676635
+      ]
+    },
+    {
+      "route": "http",
+      "parallel": 4,
+      "target_mbps": 1000,
+      "input_valid": false,
+      "tx_mbps": 382.047204787412,
+      "rx_mbps": 381.2730150727321,
+      "loss_percent": 0.205196353367663,
+      "pps": 34042.2334886368,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 34.0003724139533,
+          "cpu_seconds": 100.64,
+          "cpu_core_percent": 295.99675784344845,
+          "peak_rss_bytes": 66596864
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 35.00014909496531,
+          "cpu_seconds": 99.73,
+          "cpu_core_percent": 284.9416433324449,
+          "peak_rss_bytes": 44609536
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 33.000098001910374,
+          "cpu_seconds": 0.62,
+          "cpu_core_percent": 1.878782299265015,
+          "peak_rss_bytes": 49651712
+        }
+      ],
+      "drops": {
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 13608504,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/http-udp4-1G/r1/client.stdout.json",
+      "raw_sha256": "ec80d3552e893639dadde63932bb929d05529b030279f629d4bbf1e69fd488e4",
+      "flow_mbps": [
+        95.51604861007573,
+        95.51600021798244,
+        95.51599775093587,
+        95.49844751885159
+      ]
+    },
+    {
+      "route": "quic",
+      "parallel": 4,
+      "target_mbps": 1000,
+      "input_valid": false,
+      "tx_mbps": 395.8303658279918,
+      "rx_mbps": 393.0968186526166,
+      "loss_percent": 0.6914711019401177,
+      "pps": 35097.930236840766,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 37.000319569022395,
+          "cpu_seconds": 102.48,
+          "cpu_core_percent": 276.97058077789916,
+          "peak_rss_bytes": 44871680
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 36.00024224299705,
+          "cpu_seconds": 113.26,
+          "cpu_core_percent": 314.60899411595466,
+          "peak_rss_bytes": 94830592
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 35.000069265952334,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.7428536937022607,
+          "peak_rss_bytes": 49360896
+        }
+      ],
+      "drops": {
+        "queue_drops": 401,
+        "resource_drops": 27,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 33513480,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/quic-udp4-1G/r1/client.stdout.json",
+      "raw_sha256": "b225b417ccee09676ee3b2dcd0cad497f201ce92172a68ea54b8b7c67325f507",
+      "flow_mbps": [
+        98.96286658084138,
+        98.96282332410178,
+        98.94117058123511,
+        98.96282352072322
+      ]
+    },
+    {
+      "route": "ws",
+      "parallel": 4,
+      "target_mbps": 1000,
+      "input_valid": false,
+      "tx_mbps": 369.18332723167345,
+      "rx_mbps": 368.9859399382053,
+      "loss_percent": 0.05783865442212915,
+      "pps": 32945.173208768334,
+      "resources": [
+        {
+          "role": "target",
+          "available": false
+        },
+        {
+          "role": "ingress",
+          "available": true,
+          "pid": 259998,
+          "sampled_seconds": 34.00019321299624,
+          "cpu_seconds": 96.11,
+          "cpu_core_percent": 282.6748642218389,
+          "peak_rss_bytes": 67526656
+        },
+        {
+          "role": "client",
+          "available": false
+        },
+        {
+          "role": "egress",
+          "available": true,
+          "pid": 235674,
+          "sampled_seconds": 35.00006701197708,
+          "cpu_seconds": 93.12,
+          "cpu_core_percent": 266.05663345768505,
+          "peak_rss_bytes": 44818432
+        },
+        {
+          "role": "master",
+          "available": true,
+          "pid": 2558570,
+          "sampled_seconds": 33.00016980199143,
+          "cpu_seconds": 0.61,
+          "cpu_core_percent": 1.848475337127474,
+          "peak_rss_bytes": 49364992
+        }
+      ],
+      "drops": {
+        "queue_drops": 0,
+        "resource_drops": 0,
+        "expired_drops": 0,
+        "return_expired_drops": 0
+      },
+      "ingress_buffer_peak_bytes": 13540800,
+      "evidence": "docs/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7",
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/ws-udp4-1G/r1/client.stdout.json",
+      "raw_sha256": "50b98d32300fb891dc1cd91d328ce757586a6927b65dd7d9102dc367f9c4260b",
+      "flow_mbps": [
+        92.28701368465963,
+        92.29855636343305,
+        92.29855618005283,
+        92.29855599667262
+      ]
+    }
+  ],
+  "quality_run": "docs/refactor/HP06/2026-11-04T12-37-26-086Z-f875e5",
+  "quality": {
+    "passed": true,
+    "task": "HP06-quality",
+    "release": "docs/refactor/HP06/2026-11-04T12-35-33-517Z-f68378",
+    "no_ab_tests": true,
+    "no_performance_improvement_claim": true,
+    "node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+    "sent": 120000,
+    "received": 120000,
+    "loss": 0,
+    "p99_ms": 2.054354001302272,
+    "cpu_seconds": 41.487305,
+    "scope": "one 24-second TLS UDP workpoint only"
+  },
+  "quality_billing": {
+    "rule": 288000008,
+    "user": 576000016,
+    "ratios": [
+      [
+        10,
+        "1.0"
+      ],
+      [
+        20,
+        "1.0"
+      ]
+    ],
+    "min": 288000008,
+    "max": 288000008,
+    "exact": true
+  },
+  "quality_measurement": {
+    "load": {
+      "send_span_seconds": 24.000048185000196,
+      "offered_pps": 5000,
+      "duration_seconds": 24,
+      "payload_bytes": 1200,
+      "sent": 120000,
+      "received": 120000,
+      "duplicates": 0,
+      "corrupt": 0,
+      "elapsed_seconds": 24.00118597096298,
+      "received_mbps": 47.99762817527884,
+      "rtt_ms": {
+        "p50": 1.3061980134807527,
+        "p95": 1.7633319948799908,
+        "p99": 2.054354001302272
+      }
+    },
+    "first": {
+      "pid": 259998,
+      "ticks": 184,
+      "hz": 100,
+      "time": 396350.823795725,
+      "sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+      "fd": 21,
+      "pidfd": 0,
+      "service_cpu_us": 1845098,
+      "service_processes": 1
+    },
+    "last": {
+      "pid": 259998,
+      "ticks": 4332,
+      "hz": 100,
+      "time": 396375.421908149,
+      "sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+      "fd": 21,
+      "pidfd": 0,
+      "service_cpu_us": 43332403,
+      "service_processes": 1
+    },
+    "loss": 0,
+    "cpu_seconds": 41.487305,
+    "proc_cpu_seconds": 41.48
+  }
+}

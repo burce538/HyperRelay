@@ -1,0 +1,15 @@
+{
+  "phase": "current",
+  "spec": {
+    "key": "ws-udp4-1G",
+    "route": "ws",
+    "kind": "udp",
+    "parallel": 4,
+    "rate": 250000000,
+    "length": 1400,
+    "clientCPU": 1
+  },
+  "rep": 1,
+  "index": 9,
+  "folder": "release/bin/refactor/HP06/2026-11-04T12-38-54-950Z-5a42f7/ws-udp4-1G/r1"
+}

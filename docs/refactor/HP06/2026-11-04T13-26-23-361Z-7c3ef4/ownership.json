@@ -1,0 +1,9 @@
+{
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T13-26-23-361Z-7c3ef4",
+  "guards": [
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-hp06-restore-a2a87e939220"
+    }
+  ]
+}

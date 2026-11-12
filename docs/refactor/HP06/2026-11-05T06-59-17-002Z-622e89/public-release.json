@@ -1,0 +1,10 @@
+{
+  "files": [
+    "index.html",
+    "terminal.html",
+    "tz.html",
+    "tz2.html"
+  ],
+  "vendor_manifest_sha256": "19a433aed2eb0cfcf5d3d6880bf746649d0adb9793834abe8b10e80c43662c6a",
+  "archive_sha256": "826a2c4872cfa938c6e5be83bba1bd28396f0e8ed34010aa5f6a5ec42e7152ff"
+}

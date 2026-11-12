@@ -1,0 +1,89 @@
+{
+  "spec": {
+    "kind": "tcp",
+    "parallel": 4,
+    "route": "realm",
+    "key": "realm-tcp4",
+    "clientCPU": 1
+  },
+  "valid": true,
+  "rep": 1,
+  "stats": {
+    "receiver_mbps": 2555.964723436637,
+    "sender_mbps": 2556.53823834192,
+    "receiver_seconds": 30.005077,
+    "reverse_receiver_mbps": null,
+    "retransmits": 1687,
+    "cpu": {
+      "host_total": 16.95694238320345,
+      "host_user": 3.4668334820173707,
+      "host_system": 13.490099812302434,
+      "remote_total": 87.8262613146976,
+      "remote_user": 18.270191272842162,
+      "remote_system": 69.55606701205937
+    }
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 2555.964723436637,
+      "sender_mbps": 2556.53823834192,
+      "receiver_seconds": 30.005077,
+      "reverse_receiver_mbps": null,
+      "retransmits": 1687,
+      "cpu": {
+        "host_total": 16.95694238320345,
+        "host_user": 3.4668334820173707,
+        "host_system": 13.490099812302434,
+        "remote_total": 87.8262613146976,
+        "remote_user": 18.270191272842162,
+        "remote_system": 69.55606701205937
+      }
+    },
+    "source": "client JSON; TCP",
+    "notes": []
+  },
+  "offered_input": {
+    "fixed_rate": false,
+    "valid": null,
+    "reason": "saturation observation; no fixed offered-rate claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 265186,
+      "sampled_seconds": 34.00028068496613,
+      "cpu_seconds": 48.02,
+      "cpu_core_percent": 141.23412816775055,
+      "peak_rss_bytes": 5046272
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 240517,
+      "sampled_seconds": 34.000292843033094,
+      "cpu_seconds": 65,
+      "cpu_core_percent": 191.17482399366736,
+      "peak_rss_bytes": 5992448
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.235",
+    "-p",
+    "19181",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "4",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output"
+  ],
+  "folder": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/realm-tcp4",
+  "raw_sha256": "7d0bc11dcdfe172ad5a5830875a6264a8349e9b1bd6829ad9bb2c4ef4cf00b91"
+}

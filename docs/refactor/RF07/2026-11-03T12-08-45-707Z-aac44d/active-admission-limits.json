@@ -1,0 +1,148 @@
+{
+  "passed": true,
+  "rule_pending_limit": 128,
+  "settings_only": true,
+  "rows": [
+    {
+      "role": "ingress",
+      "pid": 224396,
+      "binary_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        },
+        "inbound-transport-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "inbound-auth-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "authorized-udp-limit": {
+          "effective": 4096,
+          "source": "default"
+        },
+        "outbound-slot-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-outbound-slot-limit": {
+          "effective": 64,
+          "source": "default"
+        },
+        "listener-limit": {
+          "effective": 1024,
+          "source": "default"
+        }
+      }
+    },
+    {
+      "role": "egress",
+      "pid": 210097,
+      "binary_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        },
+        "inbound-transport-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "inbound-auth-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "authorized-udp-limit": {
+          "effective": 4096,
+          "source": "default"
+        },
+        "outbound-slot-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-outbound-slot-limit": {
+          "effective": 64,
+          "source": "default"
+        },
+        "listener-limit": {
+          "effective": 1024,
+          "source": "default"
+        }
+      }
+    },
+    {
+      "role": "target",
+      "pid": 109655,
+      "binary_sha256": "b08e0d76930e4e20607f603b3cf1349d3e019a8a4fce0c561c0cb71fc4ab16aa",
+      "numeric_settings": {
+        "process-tcp-limit": {
+          "effective": 16384,
+          "source": "default"
+        },
+        "process-pending-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-pending-limit": {
+          "effective": 128,
+          "source": "default"
+        },
+        "user-udp-buffer-bytes": {
+          "effective": 67108864,
+          "source": "default"
+        },
+        "inbound-transport-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "inbound-auth-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "authorized-udp-limit": {
+          "effective": 4096,
+          "source": "default"
+        },
+        "outbound-slot-limit": {
+          "effective": 1024,
+          "source": "default"
+        },
+        "peer-outbound-slot-limit": {
+          "effective": 64,
+          "source": "default"
+        },
+        "listener-limit": {
+          "effective": 1024,
+          "source": "default"
+        }
+      }
+    }
+  ]
+}

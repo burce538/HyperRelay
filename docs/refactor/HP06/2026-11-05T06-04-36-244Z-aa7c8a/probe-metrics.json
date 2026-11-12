@@ -1,0 +1,17 @@
+{
+  "websocket_pull": true,
+  "group_count": 8,
+  "group10_online": true,
+  "reported": {
+    "load1": 0.08,
+    "process_count": 48,
+    "disk_total": 42949672960,
+    "disk_used": 8589934592
+  },
+  "linux": {
+    "load1": 0.1630859375,
+    "process_count": 134,
+    "disk_total": 19947929600,
+    "disk_used": 17768198144
+  }
+}

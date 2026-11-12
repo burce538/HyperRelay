@@ -1,0 +1,663 @@
+{
+  "misses": {
+    "count": 197,
+    "buckets": {
+      "0": 197
+    },
+    "examples": [
+      {
+        "fid": 110,
+        "seq": 0,
+        "seconds": 0.036506522
+      },
+      {
+        "fid": 114,
+        "seq": 0,
+        "seconds": 0.036741041
+      },
+      {
+        "fid": 115,
+        "seq": 0,
+        "seconds": 0.036806346
+      },
+      {
+        "fid": 116,
+        "seq": 0,
+        "seconds": 0.03686785
+      },
+      {
+        "fid": 117,
+        "seq": 0,
+        "seconds": 0.036926055
+      },
+      {
+        "fid": 118,
+        "seq": 0,
+        "seconds": 0.03697946
+      },
+      {
+        "fid": 119,
+        "seq": 0,
+        "seconds": 0.037037964
+      },
+      {
+        "fid": 120,
+        "seq": 0,
+        "seconds": 0.03710367
+      },
+      {
+        "fid": 122,
+        "seq": 0,
+        "seconds": 0.03723478
+      },
+      {
+        "fid": 123,
+        "seq": 0,
+        "seconds": 0.037307686
+      },
+      {
+        "fid": 124,
+        "seq": 0,
+        "seconds": 0.037379792
+      },
+      {
+        "fid": 125,
+        "seq": 0,
+        "seconds": 0.037444597
+      }
+    ],
+    "all_sequence_zero": true,
+    "last_missing_send_seconds": 0.089765885
+  },
+  "first_elapsed": 0.05235029,
+  "last_elapsed": 86.3985607,
+  "last": [
+    {
+      "role": "ingress",
+      "resources": {
+        "work": {
+          "authorized_udp": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 4096,
+            "denied": 0
+          },
+          "listeners": {
+            "available": true,
+            "used": 13,
+            "peak": 13,
+            "limit": 1024,
+            "denied": 0
+          },
+          "provider_physical": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 1024,
+            "denied": 0
+          },
+          "tcp_work": {
+            "available": true,
+            "used": 0,
+            "peak": 32,
+            "limit": 16384,
+            "denied": 0
+          }
+        },
+        "pending": {
+          "available": true,
+          "used": 0,
+          "peak": 235,
+          "process_limit": 1024,
+          "rule_limit": 128,
+          "peer_limit": 128,
+          "rule_entries": 0,
+          "peer_entries": 0,
+          "process_denied": 0,
+          "rule_denied": 0,
+          "peer_denied": 197
+        },
+        "inbound": {
+          "available": true,
+          "transports": 0,
+          "authorizing": 0,
+          "peak_transports": 0,
+          "peak_authorizing": 0,
+          "transport_limit": 1024,
+          "auth_limit": 1024,
+          "connection_auth_limit": 128,
+          "transport_denied": 0,
+          "auth_denied": 0,
+          "connection_denied": 0
+        },
+        "outbound": {
+          "available": true,
+          "reserved": 16,
+          "peak": 16,
+          "limit": 1024,
+          "peer_limit": 64,
+          "peer_entries": 1,
+          "process_denied": 0,
+          "peer_denied": 0
+        }
+      },
+      "buffers": {
+        "quic_receive_bytes": {
+          "available": true,
+          "used": 0,
+          "peak": 73998,
+          "limit": 67108864,
+          "denied": 0
+        },
+        "udp_buffer_bytes": {
+          "available": true,
+          "used": 0,
+          "peak": 16248960,
+          "limit": 134217728,
+          "denied": 0
+        },
+        "udp_sessions": {
+          "available": true,
+          "used": 512,
+          "peak": 512,
+          "limit": 4096,
+          "denied": 0
+        }
+      },
+      "native": {
+        "charged_bytes": 37648768,
+        "reserved_bytes": 33554432,
+        "peak_charged_bytes": 38009012,
+        "limit_bytes": 536870912,
+        "rejected": 0,
+        "local_cached_bytes": 0,
+        "cache_available": true
+      },
+      "rules": [
+        {
+          "id": 101
+        },
+        {
+          "id": 102,
+          "udp": {
+            "cached_buffer_bytes": 0,
+            "buffer_cache_available": true,
+            "owned_sessions": 0,
+            "session_limit": 1024,
+            "pending_limit": 128,
+            "queue_depth": 128,
+            "buffer_limit_bytes": 33554432,
+            "buffer_denied": 0,
+            "user_buffer": {
+              "available": true,
+              "used": 0,
+              "peak": 0,
+              "limit": 67108864,
+              "denied": 0
+            },
+            "sessions": 0,
+            "pending": 0,
+            "queued_packets": 0,
+            "queued_buffer_bytes": 0,
+            "peak_buffer_bytes": 0,
+            "policy_drops": 0,
+            "resource_drops": 0,
+            "queue_drops": 0,
+            "packet_max_wait_ms": 5000,
+            "expired_drops": 0,
+            "return_expired_drops": 0,
+            "forward_wait_max_ns": 0,
+            "return_wait_max_ns": 0,
+            "dial_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "received_packets": 0,
+            "received_bytes": 0,
+            "forwarded_packets": 0,
+            "forwarded_bytes": 0,
+            "return_packets": 0,
+            "return_bytes": 0,
+            "sessions_created": 0,
+            "sessions_closed": 0,
+            "closed_idle": 0,
+            "closed_dial": 0,
+            "closed_read": 0,
+            "closed_write": 0,
+            "closed_shutdown": 0,
+            "queue_wait_samples": 0,
+            "queue_wait_ns": 0,
+            "queue_wait_max_ns": 0,
+            "socket": {
+              "available": true,
+              "read_bytes": 33554432,
+              "write_bytes": 33554432,
+              "read_set_failed": false,
+              "write_set_failed": false
+            }
+          }
+        },
+        {
+          "id": 103
+        },
+        {
+          "id": 104
+        },
+        {
+          "id": 2249,
+          "udp": {
+            "cached_buffer_bytes": 0,
+            "buffer_cache_available": true,
+            "owned_sessions": 128,
+            "session_limit": 1024,
+            "pending_limit": 128,
+            "queue_depth": 128,
+            "buffer_limit_bytes": 33554432,
+            "buffer_denied": 0,
+            "user_buffer": {
+              "available": true,
+              "used": 0,
+              "peak": 16248960,
+              "limit": 67108864,
+              "denied": 0
+            },
+            "sessions": 128,
+            "pending": 0,
+            "queued_packets": 0,
+            "queued_buffer_bytes": 0,
+            "peak_buffer_bytes": 7582848,
+            "policy_drops": 0,
+            "resource_drops": 13,
+            "queue_drops": 0,
+            "packet_max_wait_ms": 5000,
+            "expired_drops": 0,
+            "return_expired_drops": 0,
+            "forward_wait_max_ns": 60147022,
+            "return_wait_max_ns": 4442927,
+            "dial_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "received_packets": 96000,
+            "received_bytes": 115200000,
+            "forwarded_packets": 95987,
+            "forwarded_bytes": 115184400,
+            "return_packets": 95987,
+            "return_bytes": 115184400,
+            "sessions_created": 141,
+            "sessions_closed": 13,
+            "closed_idle": 0,
+            "closed_dial": 13,
+            "closed_read": 0,
+            "closed_write": 0,
+            "closed_shutdown": 0,
+            "queue_wait_samples": 1497,
+            "queue_wait_ns": 206611194,
+            "queue_wait_max_ns": 54219987,
+            "socket": {
+              "available": true,
+              "read_bytes": 33554432,
+              "write_bytes": 33554432,
+              "read_set_failed": false,
+              "write_set_failed": false
+            }
+          }
+        },
+        {
+          "id": 2250
+        },
+        {
+          "id": 2251,
+          "udp": {
+            "cached_buffer_bytes": 0,
+            "buffer_cache_available": true,
+            "owned_sessions": 128,
+            "session_limit": 1024,
+            "pending_limit": 128,
+            "queue_depth": 128,
+            "buffer_limit_bytes": 33554432,
+            "buffer_denied": 0,
+            "user_buffer": {
+              "available": true,
+              "used": 0,
+              "peak": 16248960,
+              "limit": 67108864,
+              "denied": 0
+            },
+            "sessions": 128,
+            "pending": 0,
+            "queued_packets": 0,
+            "queued_buffer_bytes": 0,
+            "peak_buffer_bytes": 7853664,
+            "policy_drops": 0,
+            "resource_drops": 50,
+            "queue_drops": 0,
+            "packet_max_wait_ms": 5000,
+            "expired_drops": 0,
+            "return_expired_drops": 0,
+            "forward_wait_max_ns": 88632617,
+            "return_wait_max_ns": 2006648,
+            "dial_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "received_packets": 96000,
+            "received_bytes": 115200000,
+            "forwarded_packets": 95950,
+            "forwarded_bytes": 115140000,
+            "return_packets": 95950,
+            "return_bytes": 115140000,
+            "sessions_created": 178,
+            "sessions_closed": 50,
+            "closed_idle": 0,
+            "closed_dial": 50,
+            "closed_read": 0,
+            "closed_write": 0,
+            "closed_shutdown": 0,
+            "queue_wait_samples": 1500,
+            "queue_wait_ns": 87008003,
+            "queue_wait_max_ns": 17237668,
+            "socket": {
+              "available": true,
+              "read_bytes": 33554432,
+              "write_bytes": 33554432,
+              "read_set_failed": false,
+              "write_set_failed": false
+            }
+          }
+        },
+        {
+          "id": 2252
+        },
+        {
+          "id": 2253,
+          "udp": {
+            "cached_buffer_bytes": 0,
+            "buffer_cache_available": true,
+            "owned_sessions": 128,
+            "session_limit": 1024,
+            "pending_limit": 128,
+            "queue_depth": 128,
+            "buffer_limit_bytes": 33554432,
+            "buffer_denied": 0,
+            "user_buffer": {
+              "available": true,
+              "used": 0,
+              "peak": 16248960,
+              "limit": 67108864,
+              "denied": 0
+            },
+            "sessions": 128,
+            "pending": 0,
+            "queued_packets": 0,
+            "queued_buffer_bytes": 0,
+            "peak_buffer_bytes": 7582848,
+            "policy_drops": 0,
+            "resource_drops": 83,
+            "queue_drops": 0,
+            "packet_max_wait_ms": 5000,
+            "expired_drops": 0,
+            "return_expired_drops": 0,
+            "forward_wait_max_ns": 144725941,
+            "return_wait_max_ns": 1092581,
+            "dial_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "received_packets": 96000,
+            "received_bytes": 115200000,
+            "forwarded_packets": 95917,
+            "forwarded_bytes": 115100400,
+            "return_packets": 95917,
+            "return_bytes": 115100400,
+            "sessions_created": 211,
+            "sessions_closed": 83,
+            "closed_idle": 0,
+            "closed_dial": 83,
+            "closed_read": 0,
+            "closed_write": 0,
+            "closed_shutdown": 0,
+            "queue_wait_samples": 1511,
+            "queue_wait_ns": 213614939,
+            "queue_wait_max_ns": 74821302,
+            "socket": {
+              "available": true,
+              "read_bytes": 33554432,
+              "write_bytes": 33554432,
+              "read_set_failed": false,
+              "write_set_failed": false
+            }
+          }
+        },
+        {
+          "id": 2254
+        },
+        {
+          "id": 2255,
+          "udp": {
+            "cached_buffer_bytes": 0,
+            "buffer_cache_available": true,
+            "owned_sessions": 128,
+            "session_limit": 1024,
+            "pending_limit": 128,
+            "queue_depth": 128,
+            "buffer_limit_bytes": 33554432,
+            "buffer_denied": 0,
+            "user_buffer": {
+              "available": true,
+              "used": 0,
+              "peak": 16248960,
+              "limit": 67108864,
+              "denied": 0
+            },
+            "sessions": 128,
+            "pending": 0,
+            "queued_packets": 0,
+            "queued_buffer_bytes": 0,
+            "peak_buffer_bytes": 4536168,
+            "policy_drops": 0,
+            "resource_drops": 51,
+            "queue_drops": 0,
+            "packet_max_wait_ms": 5000,
+            "expired_drops": 0,
+            "return_expired_drops": 0,
+            "forward_wait_max_ns": 60680662,
+            "return_wait_max_ns": 3492758,
+            "dial_errors": 0,
+            "read_errors": 0,
+            "write_errors": 0,
+            "received_packets": 95999,
+            "received_bytes": 115198800,
+            "forwarded_packets": 95948,
+            "forwarded_bytes": 115137600,
+            "return_packets": 95948,
+            "return_bytes": 115137600,
+            "sessions_created": 179,
+            "sessions_closed": 51,
+            "closed_idle": 0,
+            "closed_dial": 51,
+            "closed_read": 0,
+            "closed_write": 0,
+            "closed_shutdown": 0,
+            "queue_wait_samples": 1509,
+            "queue_wait_ns": 119834418,
+            "queue_wait_max_ns": 34023101,
+            "socket": {
+              "available": true,
+              "read_bytes": 33554432,
+              "write_bytes": 33554432,
+              "read_set_failed": false,
+              "write_set_failed": false
+            }
+          }
+        },
+        {
+          "id": 2256
+        }
+      ],
+      "quic": {
+        "datagram_sizes": [
+          21,
+          119921,
+          1067776,
+          0
+        ],
+        "fallback_sizes": [
+          0,
+          0,
+          4,
+          75
+        ],
+        "datagram_sent": 1187718,
+        "datagram_received": 119945,
+        "datagram_bytes": 1638791118,
+        "fallback_sent": 79,
+        "fallback_received": 79,
+        "fallback_bytes": 860277,
+        "fallback_size": 79,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "channel_init_failures": 0,
+        "stream_only_channels": 0,
+        "receive_drops": 0,
+        "unknown_channels": 0,
+        "target_write_errors": 0,
+        "receive_buffer_bytes": 0,
+        "receive_peak_bytes": 73998
+      }
+    },
+    {
+      "role": "egress",
+      "resources": {
+        "work": {
+          "authorized_udp": {
+            "available": true,
+            "used": 512,
+            "peak": 512,
+            "limit": 4096,
+            "denied": 0
+          },
+          "listeners": {
+            "available": true,
+            "used": 0,
+            "peak": 1,
+            "limit": 1024,
+            "denied": 0
+          },
+          "provider_physical": {
+            "available": true,
+            "used": 0,
+            "peak": 0,
+            "limit": 1024,
+            "denied": 0
+          },
+          "tcp_work": {
+            "available": true,
+            "used": 0,
+            "peak": 32,
+            "limit": 16384,
+            "denied": 0
+          }
+        },
+        "pending": {
+          "available": true,
+          "used": 0,
+          "peak": 12,
+          "process_limit": 1024,
+          "rule_limit": 128,
+          "peer_limit": 128,
+          "rule_entries": 0,
+          "peer_entries": 0,
+          "process_denied": 0,
+          "rule_denied": 0,
+          "peer_denied": 0
+        },
+        "inbound": {
+          "available": true,
+          "transports": 16,
+          "authorizing": 0,
+          "peak_transports": 16,
+          "peak_authorizing": 99,
+          "transport_limit": 1024,
+          "auth_limit": 1024,
+          "connection_auth_limit": 128,
+          "transport_denied": 0,
+          "auth_denied": 0,
+          "connection_denied": 0
+        },
+        "outbound": {
+          "available": true,
+          "reserved": 0,
+          "peak": 4,
+          "limit": 1024,
+          "peer_limit": 64,
+          "peer_entries": 0,
+          "process_denied": 0,
+          "peer_denied": 0
+        }
+      },
+      "buffers": {
+        "quic_receive_bytes": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 67108864,
+          "denied": 0
+        },
+        "udp_buffer_bytes": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 134217728,
+          "denied": 0
+        },
+        "udp_sessions": {
+          "available": true,
+          "used": 0,
+          "peak": 0,
+          "limit": 4096,
+          "denied": 0
+        }
+      },
+      "native": {
+        "charged_bytes": 37382752,
+        "reserved_bytes": 33554432,
+        "peak_charged_bytes": 41472408,
+        "limit_bytes": 536870912,
+        "rejected": 0,
+        "local_cached_bytes": 0,
+        "cache_available": true
+      },
+      "rules": [],
+      "quic": {
+        "datagram_sizes": [
+          21,
+          119921,
+          3,
+          0
+        ],
+        "fallback_sizes": [
+          0,
+          0,
+          4,
+          75
+        ],
+        "datagram_sent": 119945,
+        "datagram_received": 1180113,
+        "datagram_bytes": 143908918,
+        "fallback_sent": 79,
+        "fallback_received": 79,
+        "fallback_bytes": 860277,
+        "fallback_size": 79,
+        "fallback_other": 0,
+        "fallback_errors": 0,
+        "channel_init_failures": 0,
+        "stream_only_channels": 0,
+        "receive_drops": 0,
+        "unknown_channels": 70,
+        "target_write_errors": 0,
+        "receive_buffer_bytes": 0,
+        "receive_peak_bytes": 0
+      }
+    }
+  ],
+  "pending_peer_denied_before": 0,
+  "pending_peer_denied_delta": 197
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": [
+    "complete resource/Agent and CLI compile",
+    "affected authorization/pool/admission/close contracts and four protocol establishment lifetime",
+    "affected forwarder listener/admission/packet/close checks",
+    "complete pool/relay/lifecycle"
+  ],
+  "full_forwarder_passed": false,
+  "known_platform_limits": "Complete forwarder executes on original Linux VM; existing Windows clock/ICMP limits unchanged, affected Windows scope passed"
+}

@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "filter": "^TestTransportContract",
+  "raw": "release/bin/refactor/RF01/2026-11-02T03-14-58-568Z-cb4dac/windows-tunnel.log"
+}

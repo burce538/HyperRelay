@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "name": "单条添加、入口出口、目标、高级选项、端口冲突与 TCP/UDP 实流",
+      "status": "passed",
+      "evidence": {
+        "bytes": [
+          264231,
+          2048
+        ],
+        "expected_billed_bytes": 532558,
+        "simple_form_default_protocol": "tcp",
+        "udp_enabled_in_advanced_editor": true
+      }
+    },
+    {
+      "name": "Proxy Protocol 接受与发送选项、报头和实际 TCP/UDP",
+      "status": "passed",
+      "evidence": {
+        "accepts_header": true,
+        "rejects_plain": true,
+        "accept_clear_persisted": true,
+        "sends_tcp_v1": true,
+        "sends_tcp_v2": true,
+        "sends_tcp_only_v2": true,
+        "send_clear_persisted": true,
+        "sends_udp_v2": true,
+        "tcp_only_leaves_udp_plain": true
+      }
+    }
+  ],
+  "master_sha256": "18ea15d86a0bb372cccfb0d7a218946e756a4bbd4ecbe9d953d0c1540ed4129c"
+}

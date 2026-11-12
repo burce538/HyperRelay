@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "error": "client load command failed; see release/bin/refactor/HP06/2026-11-04T07-16-48-838Z-5b4b24/remote-failure-client.json",
+  "harness_only": true,
+  "cause": "warmup sent 60000 bytes, while original W target requires fixed 65536-byte TCP messages",
+  "resolution": "restore original 65536-byte warmup framing",
+  "workload_started": false
+}

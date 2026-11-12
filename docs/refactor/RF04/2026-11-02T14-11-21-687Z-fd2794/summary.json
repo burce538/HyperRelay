@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "acceptance_scope": "RF04b packet component; separately failed existing RF05 native physical exit and clean EOF gates remain failed",
+  "substep": "RF04b",
+  "whole_task_complete": false,
+  "awaits_deployed_verification": true,
+  "linux_top_level_tests": 111,
+  "linux_separately_failed_existing_gates": 2,
+  "full_linux_agent_package_passed": false,
+  "known_limitations": [
+    {
+      "issue": "RF05-POOL remote QUIC physical owner exit beyond five-second observation",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T13-59-06-448Z-752924/known-quic-exit.json",
+      "owner_stage": "RF05-POOL"
+    },
+    {
+      "issue": "RF05 transport close/EOF: TLS may return closed pipe after full payload",
+      "gate_passed": false,
+      "evidence": "docs/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/known-tls-eof.json",
+      "owner_stage": "RF05"
+    }
+  ],
+  "windows_tests_passed": true,
+  "new_packet_engine_tests": 7,
+  "queue_helper_gate_passed": true,
+  "performance_claim": false,
+  "race_detector_executed": false,
+  "remaining": [
+    "RF04c sharded UDP session index preserving rule/listener generation isolation",
+    "RF05-POOL remote QUIC owner five-second exit gate (baseline-controlled failure)",
+    "RF05 native TLS complete payload with intermittent closed-pipe instead of clean EOF"
+  ]
+}

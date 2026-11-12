@@ -1,0 +1,83 @@
+{
+  "rows": [
+    {
+      "name": "restart-1",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 136,
+        "proto": "quic",
+        "kind": "tcp",
+        "start_ns": 380515278132409,
+        "end_ns": 380515286571665,
+        "after_command_seconds": 1.722414494,
+        "request_rtt_seconds": 0.008439256
+      }
+    },
+    {
+      "name": "rules-1",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 139,
+        "proto": "quic",
+        "kind": "tcp",
+        "start_ns": 380563465072996,
+        "end_ns": 380563471519097,
+        "after_command_seconds": 1.787207484,
+        "request_rtt_seconds": 0.006446101
+      }
+    },
+    {
+      "name": "rollback-upgrade-1",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 142,
+        "proto": "ws",
+        "kind": "tcp",
+        "start_ns": 380607653054594,
+        "end_ns": 380607659083362,
+        "after_command_seconds": 1.655111313,
+        "request_rtt_seconds": 0.006028768
+      }
+    },
+    {
+      "name": "restart-2",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 135,
+        "proto": "http",
+        "kind": "tcp",
+        "start_ns": 380666215191719,
+        "end_ns": 380666221063074,
+        "after_command_seconds": 1.977475863,
+        "request_rtt_seconds": 0.005871355
+      }
+    },
+    {
+      "name": "rules-2",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 132,
+        "proto": "http",
+        "kind": "tcp",
+        "start_ns": 380710027632182,
+        "end_ns": 380710033630646,
+        "after_command_seconds": 1.75202109,
+        "request_rtt_seconds": 0.005998464
+      }
+    },
+    {
+      "name": "rollback-upgrade-2",
+      "flows_recovered": 144,
+      "slowest": {
+        "fid": 131,
+        "proto": "tls_simple",
+        "kind": "tcp",
+        "start_ns": 380759965973840,
+        "end_ns": 380759972190121,
+        "after_command_seconds": 4.932523536,
+        "request_rtt_seconds": 0.006216281
+      }
+    }
+  ],
+  "scope": "first successful request sent after command completion per flow; identifies last observed flow, does not infer kernel/protocol root cause"
+}

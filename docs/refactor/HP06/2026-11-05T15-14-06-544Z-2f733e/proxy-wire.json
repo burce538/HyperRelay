@@ -1,0 +1,11 @@
+{
+  "accepts_header": true,
+  "rejects_plain": true,
+  "accept_clear_persisted": true,
+  "sends_tcp_v1": true,
+  "sends_tcp_v2": true,
+  "sends_tcp_only_v2": true,
+  "send_clear_persisted": true,
+  "sends_udp_v2": true,
+  "tcp_only_leaves_udp_plain": true
+}

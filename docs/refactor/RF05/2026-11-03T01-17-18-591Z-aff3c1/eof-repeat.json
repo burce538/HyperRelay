@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "code": 0,
+  "top_level_tests_passed": 20,
+  "invocations_each": 10,
+  "original_four_protocol_halfclose_cases": 40,
+  "tls_cycles": 1000,
+  "response_bytes_per_cycle": 65536,
+  "healthy_sibling_and_same_physical_session_required": true,
+  "raw": "release/bin/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/eof-repeat.json",
+  "raw_sha256": "5ac15fc5db86119165fc924bc48c5d658940aa89ab1481b23cca7f07cc59a428"
+}

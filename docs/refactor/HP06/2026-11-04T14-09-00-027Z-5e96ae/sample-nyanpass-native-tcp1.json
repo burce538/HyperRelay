@@ -1,0 +1,89 @@
+{
+  "spec": {
+    "kind": "tcp",
+    "parallel": 1,
+    "route": "nyanpass-native",
+    "key": "nyanpass-native-tcp1",
+    "clientCPU": 1
+  },
+  "valid": true,
+  "rep": 1,
+  "stats": {
+    "receiver_mbps": 2427.879274731115,
+    "sender_mbps": 2433.8373982417347,
+    "receiver_seconds": 30.002004,
+    "reverse_receiver_mbps": null,
+    "retransmits": 279,
+    "cpu": {
+      "host_total": 17.458215461055758,
+      "host_user": 1.6772651359365591,
+      "host_system": 15.7809503251192,
+      "remote_total": 68.1652727073181,
+      "remote_user": 8.525830341155267,
+      "remote_system": 59.63944539626772
+    }
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 2427.879274731115,
+      "sender_mbps": 2433.8373982417347,
+      "receiver_seconds": 30.002004,
+      "reverse_receiver_mbps": null,
+      "retransmits": 279,
+      "cpu": {
+        "host_total": 17.458215461055758,
+        "host_user": 1.6772651359365591,
+        "host_system": 15.7809503251192,
+        "remote_total": 68.1652727073181,
+        "remote_user": 8.525830341155267,
+        "remote_system": 59.63944539626772
+      }
+    },
+    "source": "client JSON; TCP",
+    "notes": []
+  },
+  "offered_input": {
+    "fixed_rate": false,
+    "valid": null,
+    "reason": "saturation observation; no fixed offered-rate claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 264450,
+      "sampled_seconds": 34.000260829983745,
+      "cpu_seconds": 51.07,
+      "cpu_core_percent": 150.20473006184412,
+      "peak_rss_bytes": 29581312
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 239833,
+      "sampled_seconds": 34.000500894966535,
+      "cpu_seconds": 54.2,
+      "cpu_core_percent": 159.40941625369942,
+      "peak_rss_bytes": 29233152
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.235",
+    "-p",
+    "19181",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "1",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output"
+  ],
+  "folder": "release/bin/refactor/HP06/2026-11-04T14-09-00-027Z-5e96ae/nyanpass-native-tcp1",
+  "raw_sha256": "1fdad970fe13986263663fbe3047e3bfb524056097669476a06ded2f9240d396"
+}

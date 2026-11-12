@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "RF00-pre-refactor-once-reconciled",
+  "original_run": "docs/refactor/HP06/2026-11-04T12-59-49-377Z-fd80a6",
+  "orchestration_failure_preserved": true,
+  "reason": "Only absent summary legacy marker; manifest, hashes, scope and raw results validate the completed first measurement",
+  "node_sha256": "f6cb94f32abd340ecc7fff4c39800b3087229cac94437dd48ef5c65ed37e3ec2",
+  "rf00_checkpoint": "e66298ab32fbccceeec44973ed246f152d158971",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "master_fixed": true,
+  "current_node_restored_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+  "performance_run": "docs/refactor/HP06/2026-11-04T13-01-04-233Z-aeab6f",
+  "reference_release": "docs/refactor/HP06/2026-11-04T12-35-33-517Z-f68378",
+  "samples": 10,
+  "repetitions": 1,
+  "performance_repeated": false,
+  "original_rules": 8,
+  "ledger_continuous": true,
+  "full_pre_refactor_master_tested": false
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests": 1,
+  "raw": "release/bin/refactor/RF07/2026-11-03T12-05-37-057Z-01ff40/real-enospc.json",
+  "raw_sha256": "ecfdd58ee66c569c22e18cddab9371d3056689b22b39dd20dbf864a65928f29e",
+  "binary_sha256": "f7d1c1f2561308609dea00fab37d6f7dc2f72f46f95b78fb221c1143c6459ac5",
+  "actual_filesystem": "owned 16 MiB tmpfs on original VM1",
+  "separate_space_probe_stub": true
+}

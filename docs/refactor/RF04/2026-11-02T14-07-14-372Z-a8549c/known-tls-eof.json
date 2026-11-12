@@ -1,0 +1,21 @@
+{
+  "issue": "RF05 transport close/EOF: TLS may return closed pipe after full payload",
+  "gate_passed": false,
+  "owner_stage": "RF05",
+  "failed_test": "TestTunnelTCPResponseAfterEOF/tls_simple",
+  "full_run_raw": "release/bin/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/_pkg_tunnel.test.json",
+  "full_run_raw_sha256": "4eb3f71d5e774d5d6292c75f976307fdb657b5ec5b1cc3bdae82f5ef9185955e",
+  "binary_sha256": "a0517273fc65a9c880f0e65a000a844aaa40087b474c4fa362bb657cae182260",
+  "binary_identical_to_prior_pass": true,
+  "prior_pass": "docs/refactor/RF04/2026-11-02T13-53-08-337Z-3e3f50/linux-tests.json",
+  "symptom": [
+    "    tcp_halfclose_test.go:68: response length=360000 want=360000 err=io: read/write on closed pipe"
+  ],
+  "directed_raw": "release/bin/refactor/RF04/2026-11-02T14-07-14-372Z-a8549c/tls-directed.json",
+  "directed_raw_sha256": "b82a16171e068cd185719c04b0ae3ece2667a3001ec8ef8edf0711475bfada0f",
+  "directed_passed": true,
+  "directed_invocations": 3,
+  "directed_test_passes": 3,
+  "directed_test_failures": 0,
+  "scope": "Unchanged native tunnel binary; payload was complete but clean EOF assertion failed. A directed pass does not erase the full-run failure; no clean EOF reliability claim."
+}

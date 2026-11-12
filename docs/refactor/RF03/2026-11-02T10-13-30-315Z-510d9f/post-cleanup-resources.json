@@ -1,0 +1,24 @@
+{
+  "collected": true,
+  "all_observed_resources_zero": true,
+  "rows": [
+    {
+      "group": 10,
+      "udp_buffer_bytes": 0,
+      "udp_sessions": 0,
+      "quic_receive_buffer_bytes": 0
+    },
+    {
+      "group": 20,
+      "udp_buffer_bytes": 0,
+      "udp_sessions": 0,
+      "quic_receive_buffer_bytes": 0
+    },
+    {
+      "group": 30,
+      "udp_buffer_bytes": 0,
+      "udp_sessions": 0,
+      "quic_receive_buffer_bytes": 0
+    }
+  ]
+}

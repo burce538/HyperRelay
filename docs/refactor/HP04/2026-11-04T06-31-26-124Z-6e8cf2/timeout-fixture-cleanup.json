@@ -1,0 +1,15 @@
+{
+  "cleaned": true,
+  "owned_rules": [
+    2163,
+    2164,
+    2165,
+    2166
+  ],
+  "owned_user": 419,
+  "client": {
+    "stopped_owned_payload_clients": []
+  },
+  "database_restored": false,
+  "journal_restored": false
+}

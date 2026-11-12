@@ -1,0 +1,89 @@
+{
+  "spec": {
+    "kind": "tcp",
+    "parallel": 4,
+    "route": "direct",
+    "key": "direct-tcp4",
+    "clientCPU": 1
+  },
+  "valid": true,
+  "rep": 1,
+  "stats": {
+    "receiver_mbps": 7658.52489013929,
+    "sender_mbps": 7659.227549876136,
+    "receiver_seconds": 30.000716,
+    "reverse_receiver_mbps": null,
+    "retransmits": 4528,
+    "cpu": {
+      "host_total": 27.259969029728033,
+      "host_user": 4.873627340230793,
+      "host_system": 22.3865749997682,
+      "remote_total": 98.87596635441,
+      "remote_user": 3.368422385879019,
+      "remote_system": 95.507543968531
+    }
+  },
+  "derivation": {
+    "stats": {
+      "receiver_mbps": 7658.52489013929,
+      "sender_mbps": 7659.227549876136,
+      "receiver_seconds": 30.000716,
+      "reverse_receiver_mbps": null,
+      "retransmits": 4528,
+      "cpu": {
+        "host_total": 27.259969029728033,
+        "host_user": 4.873627340230793,
+        "host_system": 22.3865749997682,
+        "remote_total": 98.87596635441,
+        "remote_user": 3.368422385879019,
+        "remote_system": 95.507543968531
+      }
+    },
+    "source": "client JSON; TCP",
+    "notes": []
+  },
+  "offered_input": {
+    "fixed_rate": false,
+    "valid": null,
+    "reason": "saturation observation; no fixed offered-rate claim"
+  },
+  "resources": [
+    {
+      "role": "ingress",
+      "available": true,
+      "pid": 264450,
+      "sampled_seconds": 34.000253652979154,
+      "cpu_seconds": 0.14,
+      "cpu_core_percent": 0.4117616339833777,
+      "peak_rss_bytes": 27623424
+    },
+    {
+      "role": "egress",
+      "available": true,
+      "pid": 239833,
+      "sampled_seconds": 34.00021791795734,
+      "cpu_seconds": 0.14,
+      "cpu_core_percent": 0.4117620667544559,
+      "peak_rss_bytes": 29102080
+    }
+  ],
+  "command": [
+    "iperf3",
+    "-c",
+    "192.168.0.107",
+    "-p",
+    "5201",
+    "-t",
+    "30",
+    "-O",
+    "3",
+    "-P",
+    "4",
+    "-A",
+    "1",
+    "-J",
+    "--get-server-output"
+  ],
+  "folder": "release/bin/refactor/HP06/2026-11-04T13-58-16-825Z-148eca/direct-tcp4",
+  "raw_sha256": "5083fcdab13425763571d6fd4a5a0b419cc63512ef5df63b80f32fb80ddb0152"
+}

@@ -1,0 +1,15 @@
+{
+  "phase": "packets",
+  "spec": {
+    "key": "quic-packet60000",
+    "route": "quic",
+    "kind": "udp",
+    "parallel": 1,
+    "rate": 100000000,
+    "length": 60000,
+    "clientCPU": 1
+  },
+  "rep": 3,
+  "index": 3,
+  "folder": "release/bin/refactor/RF10/2026-11-04T01-33-16-041Z-6c372e/quic-packet60000/r3"
+}

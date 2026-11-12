@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "task": "RF04",
+  "node_sha256": "56f85e1e2c88fb26605a9d9073d4eb3061cc9f3e96aab82a7c8d57fe9268ed04",
+  "tests_run": "docs/refactor/RF04/2026-11-02T13-38-27-802Z-a24aa5",
+  "linux_top_level_tests": 212,
+  "windows_tests_passed": true,
+  "substep": "RF04a",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": true,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8
+}

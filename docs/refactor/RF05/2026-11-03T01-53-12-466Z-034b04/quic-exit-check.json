@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "tests": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-53-12-466Z-034b04/_pkg_tunnel.test.json",
+      "binary_sha256": "a19881d3975be546f4d223c0a974666188913fcd5a35fca1ee4c217889ac9cf1"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/RF05/2026-11-03T01-53-12-466Z-034b04/_internal_node_agent.test.json",
+      "binary_sha256": "136117af2f6cc09327470ff0dc6da609f5d8ef4d68d0564da2924d68828efe85"
+    }
+  ],
+  "original_five_second_gate_unchanged": true
+}

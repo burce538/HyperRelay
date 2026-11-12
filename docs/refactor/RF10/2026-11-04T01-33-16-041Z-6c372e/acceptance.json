@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "phase": "packets",
+  "samples": 12,
+  "helpers_verified": 5,
+  "frozen_go_sources": 496,
+  "raw_stats_rederived": true,
+  "original_rules": 8,
+  "ledger_owner_stream_continuity": true,
+  "processes_stable": true,
+  "fixed_input_valid": true,
+  "skipped_conditions": 1,
+  "whole_task_complete": false
+}

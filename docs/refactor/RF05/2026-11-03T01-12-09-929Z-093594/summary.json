@@ -1,0 +1,6 @@
+{
+  "baseline_failure_reproduced": true,
+  "component": "smux graceful FIN/cleanup wake",
+  "gate_passed": false,
+  "windows_test_executables_run": false
+}

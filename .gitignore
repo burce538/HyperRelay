@@ -1,0 +1,74 @@
+# Binaries and executables
+/*.exe
+/*.exe~
+/*.dll
+/*.so
+/*.dylib
+/master
+/master_linux
+/node
+/node_linux*
+
+# Release build artifacts
+release/bin/
+release/dist/
+release/docker/master
+release/docker/node
+release/docker/config.yml
+release/docker/public/download/node_*
+release/docker/public/download/*.tar.gz
+
+# Upstream original archives and binaries (large files)
+upstream_original/binaries/
+upstream_original/archives/
+upstream_original/geoip/
+upstream_original/tmp_offline/
+
+# Public downloads (large binaries)
+public/download/node_*
+public/download/*.tar.gz
+
+# Databases and temporary runtime data
+*.db
+*.db-shm
+*.db-wal
+*.dat
+qqwry.dat
+zxipv6wry.db
+scripts/tests/legacy/*.db
+
+# Dependencies
+node_modules/
+
+# Local runtime configs & logs
+config.yml
+*.log
+
+# Scratch scripts
+scripts/scratch/
+
+# Raw benchmark evidence remains local; commit its integrity index instead.
+/docs/benchmarks/*
+!/docs/benchmarks/ARTIFACT_INDEX.jsonl
+
+# RF10 peak snapshots: retain locally; commit measurements + integrity index.
+/docs/refactor/RF10/2026-*/progress.json
+/docs/refactor/RF10/2026-*/*-r[123].json
+
+# Python helper caches
+__pycache__/
+*.pyc
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local test archives, credentials and generated audit output
+/public.tar.gz
+/scratch_probe.js
+/scripts/tests/full_system_suite/clean_slate_audit_results.json
+.env
+.env.*
+!.env.example

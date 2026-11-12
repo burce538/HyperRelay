@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "name": "工具栏刷新、空选择与添加弹窗取消",
+      "status": "passed"
+    },
+    {
+      "name": "单条添加、入口出口、目标、高级选项、端口冲突与 TCP/UDP 实流",
+      "status": "passed",
+      "evidence": {
+        "bytes": [
+          264231,
+          2048
+        ],
+        "expected_billed_bytes": 532558,
+        "simple_form_default_protocol": "tcp",
+        "udp_enabled_in_advanced_editor": true
+      }
+    },
+    {
+      "name": "保存后暂停的表单开关与无效目标验证",
+      "status": "passed"
+    },
+    {
+      "name": "行编辑取消保存、复制随机端口、暂停恢复与实际诊断",
+      "status": "passed",
+      "evidence": {
+        "new_port": 10000,
+        "node_state_checked": true,
+        "diagnosis_reports_node_and_target_metadata": true
+      }
+    },
+    {
+      "name": "高级 JSON 编辑取消、无效 JSON 和保存读回",
+      "status": "passed"
+    },
+    {
+      "name": "Proxy Protocol 接受与发送选项、报头和实际 TCP/UDP",
+      "status": "passed",
+      "evidence": {
+        "accepts_header": true,
+        "rejects_plain": true,
+        "accept_clear_persisted": true,
+        "sends_tcp_v1": true,
+        "sends_tcp_v2": true,
+        "sends_tcp_only_v2": true,
+        "send_clear_persisted": true,
+        "sends_udp_v2": true,
+        "tcp_only_leaves_udp_plain": true
+      }
+    },
+    {
+      "name": "TLS 入站不可用提示与后端拒绝无效提交",
+      "status": "passed"
+    },
+    {
+      "name": "搜索名称、入口、出口、精确端口、目标和返回全部",
+      "status": "passed"
+    },
+    {
+      "name": "分组抽屉新增取消、保存、重命名、移动、筛选与删除",
+      "status": "passed"
+    },
+    {
+      "name": "批量导入与修改模式、JSON 设置、导出剪贴板及实际落库",
+      "status": "passed"
+    },
+    {
+      "name": "批量切换高级输入、弹窗内暂停恢复与浮动暂停启动",
+      "status": "passed"
+    },
+    {
+      "name": "规则统计、清空流量取消与确认、配额不被抵消",
+      "status": "passed"
+    },
+    {
+      "name": "普通用户隔离、分组归属和批量策略校验",
+      "status": "passed"
+    },
+    {
+      "name": "表头排序、状态筛选、分页和每页条数",
+      "status": "passed"
+    },
+    {
+      "name": "管理代理和单条定位、行删除和批量删除",
+      "status": "failed",
+      "error": "DELETE /user/forward：Timed out after waiting 8500ms",
+      "frames": [
+        "    at action (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:145:23)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:834:9",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:808:5)"
+      ]
+    }
+  ],
+  "master_sha256": "1a4165f84da40e7d07ac4425698ed82702e16eea971c0cd98373699dd75a50a1"
+}

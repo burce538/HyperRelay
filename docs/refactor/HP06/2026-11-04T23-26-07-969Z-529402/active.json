@@ -1,0 +1,13 @@
+{
+  "phase": "current",
+  "spec": {
+    "key": "ws-tcp4",
+    "route": "ws",
+    "kind": "tcp",
+    "parallel": 4,
+    "clientCPU": 1
+  },
+  "rep": 1,
+  "index": 9,
+  "folder": "release/bin/refactor/HP06/2026-11-04T23-26-07-969Z-529402/ws-tcp4/r1"
+}

@@ -1,0 +1,10 @@
+{
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-05T10-46-02-615Z-b2648a",
+  "backup": "/opt/nyanpass/review-backups/HP06/2026-11-05T10-46-02-615Z-b2648a",
+  "guards": [
+    {
+      "role": "master",
+      "unit": "nyanpass-review-hp06-restore-cea8fc468396"
+    }
+  ]
+}

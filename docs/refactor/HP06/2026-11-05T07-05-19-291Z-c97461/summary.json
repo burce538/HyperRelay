@@ -1,0 +1,12 @@
+{
+  "release": "docs/refactor/HP06/2026-11-05T07-03-02-248Z-e228ab",
+  "evidence": "docs/refactor/HP06/2026-11-05T07-05-19-291Z-c97461",
+  "pages": 20,
+  "ui_passed": 20,
+  "business_passed": 19,
+  "failed": [
+    "/shop"
+  ],
+  "cleaned": true,
+  "external_dependencies": []
+}

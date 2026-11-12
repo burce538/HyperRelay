@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": [
+    "complete Agent/resource",
+    "affected admission and TCP/UDP close checks"
+  ],
+  "full_forwarder_passed": false,
+  "reason": "Known Windows clock/ICMP platform assumptions remain in unmodified tests; complete forwarder package runs on original Linux VM"
+}

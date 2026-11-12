@@ -1,0 +1,106 @@
+{
+  "row": {
+    "route": "ws",
+    "condition": "udp1",
+    "evidence": "docs/refactor/HP06/2026-11-04T07-52-15-892Z-3c908c",
+    "spec": {
+      "key": "ws-udp1-unlimited",
+      "route": "ws",
+      "kind": "udp",
+      "parallel": 1,
+      "rate": 0,
+      "length": 1400,
+      "clientCPU": 1
+    },
+    "stats": {
+      "receiver_mbps": 150.8063093921168,
+      "sender_mbps": 575.8041502799404,
+      "receiver_seconds": 30.002193,
+      "reverse_receiver_mbps": null,
+      "packets": 1541792,
+      "lost_packets": 1137817,
+      "lost_percent": 73.7983463398435,
+      "jitter_ms_raw": 0.06537938104458883,
+      "weighted_flow_jitter_ms": 0.065,
+      "cpu": {
+        "host_total": 99.82498820101776,
+        "host_user": 49.17451051453742,
+        "host_system": 50.65032924302959,
+        "remote_total": 72.8311572570012,
+        "remote_user": 59.31518871312229,
+        "remote_system": 13.51596854387888
+      },
+      "server_final_jitter_ms": 0.065,
+      "server_final_received_packets": 403975,
+      "server_text_jitter_resolution_ms": 0.001,
+      "client_json_lost_percent": 80.44218525098228,
+      "client_json_lost_packets": 1240692,
+      "client_json_packets": 1532107,
+      "client_json_weighted_flow_jitter_ms": 0.06537938104458883,
+      "receiver_snapshot_byte_difference": 0
+    },
+    "resources": [
+      {
+        "role": "target",
+        "available": false
+      },
+      {
+        "role": "ingress",
+        "available": true,
+        "pid": 251197,
+        "sampled_seconds": 35.000071734015364,
+        "cpu_seconds": 90.99,
+        "cpu_core_percent": 259.970895749822,
+        "peak_rss_bytes": 68018176
+      },
+      {
+        "role": "client",
+        "available": false
+      },
+      {
+        "role": "egress",
+        "available": true,
+        "pid": 228043,
+        "sampled_seconds": 36.00014461396495,
+        "cpu_seconds": 61.09,
+        "cpu_core_percent": 169.69376277533718,
+        "peak_rss_bytes": 73273344
+      },
+      {
+        "role": "master",
+        "available": true,
+        "pid": 2558570,
+        "sampled_seconds": 34.00014645094052,
+        "cpu_seconds": 0.59,
+        "cpu_core_percent": 1.7352866431070306,
+        "peak_rss_bytes": 49016832
+      }
+    ],
+    "offered_input": {
+      "fixed_rate": false,
+      "valid": null,
+      "reason": "saturation observation; no fixed offered-rate claim"
+    },
+    "ingress_udp_delta": {
+      "received_packets": 1593486,
+      "forwarded_packets": 446547,
+      "queue_drops": 1146682,
+      "resource_drops": 0,
+      "expired_drops": 0
+    },
+    "raw_file": "release/bin/refactor/HP06/2026-11-04T07-52-15-892Z-3c908c/ws-udp1-unlimited/r1/client.stdout.json",
+    "raw_sha256": "87b62883d74ab8d743b15060a74d1ada92d6ab6d9e8211b6d2584748a52c5f20"
+  },
+  "source_records": [
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-52-15-892Z-3c908c/ws-udp1-unlimited-r1.json",
+      "sha256": "a4c6f765127b649ef6cb9e46da34f26841e74a8528ab01845ff994d301ff3712"
+    },
+    {
+      "path": "docs/refactor/HP06/2026-11-04T07-52-15-892Z-3c908c/progress.json",
+      "sha256": "744cd03243604dbde259ab4dd1b77fb43c7b2a943f39d9cc6826c4b2c09e05fd"
+    }
+  ],
+  "raw_files_preserved": true,
+  "restore_from_git_alone_possible": false
+}

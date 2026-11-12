@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "group": 10,
+      "profile": 0,
+      "phase": "applied",
+      "desired": 218,
+      "applied": 218
+    },
+    {
+      "group": 20,
+      "profile": 0,
+      "phase": "applied",
+      "desired": 221,
+      "applied": 221
+    },
+    {
+      "group": 30,
+      "profile": 0,
+      "desired": 0,
+      "applied": 0
+    }
+  ],
+  "node_sha256": "aa0119a70baf9c1540906451466e9d323705246188cfc66cd5679f2c8bf54748",
+  "master_sha256": "a90dcdee55e005b8866d53783914a7d4bcd6d15b63e571f947533981199f598c"
+}

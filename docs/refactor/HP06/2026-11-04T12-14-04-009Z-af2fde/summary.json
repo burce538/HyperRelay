@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "UB02",
+  "tests": [
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 1,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-14-04-009Z-af2fde/_pkg_forwarder.test.json",
+      "binary_sha256": "a6b44d40486fd8eff0719678e745799e65f7afc7f703748946b8ffd4157fe9b3"
+    }
+  ],
+  "linux_top_level_tests": 1,
+  "tests_reused": 0,
+  "whole_plan_complete": false
+}

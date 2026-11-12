@@ -1,0 +1,126 @@
+package tunnel
+
+import (
+	"bytes"
+	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"crypto/tls"
+	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/base64"
+	"errors"
+	"math/big"
+	"net"
+	"strconv"
+	"strings"
+	"time"
+)
+
+var ErrTunnelAuthorization = errors.New("tunnel identity or authorization rejected")
+
+type Identity struct {
+	private ed25519.PrivateKey
+	public  ed25519.PublicKey
+}
+
+func NewIdentity() *Identity {
+	pub, private, e := ed25519.GenerateKey(rand.Reader)
+	if e != nil {
+		panic(e)
+	}
+	return &Identity{private, pub}
+}
+func (i *Identity) PublicKey() string { return base64.RawStdEncoding.EncodeToString(i.public) }
+func ParsePublicKey(value string) (ed25519.PublicKey, error) {
+	data, e := base64.RawStdEncoding.Strict().DecodeString(value)
+	if e != nil || len(data) != ed25519.PublicKeySize {
+		return nil, ErrTunnelAuthorization
+	}
+	return ed25519.PublicKey(data), nil
+}
+func (i *Identity) TLSConfig() (*tls.Config, error) {
+	serial, e := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
+	if e != nil {
+		return nil, e
+	}
+	template := x509.Certificate{SerialNumber: serial, Subject: pkix.Name{CommonName: "hyperrelay-node"}, NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(365 * 24 * time.Hour), KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}}
+	der, e := x509.CreateCertificate(rand.Reader, &template, &template, i.public, i.private)
+	if e != nil {
+		return nil, e
+	}
+	return &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{{Certificate: [][]byte{der}, PrivateKey: i.private}}}, nil
+}
+
+type ClientSecurity struct {
+	Identity       *Identity
+	Peer           string
+	AllowPlaintext bool
+	DefaultScope   uint
+}
+type securityContextKey struct{}
+type scopeContextKey struct{}
+
+func WithScope(ctx context.Context, scope uint) context.Context {
+	return context.WithValue(ctx, scopeContextKey{}, scope)
+}
+func scopeFor(ctx context.Context, security *ClientSecurity) uint {
+	scope, _ := ctx.Value(scopeContextKey{}).(uint)
+	if scope == 0 && security != nil {
+		scope = security.DefaultScope
+	}
+	return scope
+}
+func clientTLSConfig(ctx context.Context, alpn string) *tls.Config {
+	config := &tls.Config{MinVersion: tls.VersionTLS13, NextProtos: []string{alpn}}
+	security, _ := ctx.Value(securityContextKey{}).(*ClientSecurity)
+	if security == nil {
+		return config
+	} // Ordinary PKI verification for unconfigured callers.
+	expected, e := ParsePublicKey(security.Peer)
+	// A custom VerifyConnection replaces DNS/CA verification with the exact node
+	// public key delivered over the trusted control channel; verification is mandatory.
+	config.InsecureSkipVerify = true
+	config.VerifyConnection = func(state tls.ConnectionState) error {
+		if e != nil || len(state.PeerCertificates) == 0 {
+			return ErrTunnelAuthorization
+		}
+		leaf := state.PeerCertificates[0]
+		key, ok := leaf.PublicKey.(ed25519.PublicKey)
+		now := time.Now()
+		if !ok || !bytes.Equal(key, expected) || now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
+			return ErrTunnelAuthorization
+		}
+		if leaf.CheckSignature(leaf.SignatureAlgorithm, leaf.RawTBSCertificate, leaf.Signature) != nil {
+			return ErrTunnelAuthorization
+		}
+		return nil
+	}
+	return config
+}
+func PrivateAddress(address string) bool {
+	host, _, e := net.SplitHostPort(address)
+	if e != nil {
+		return false
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && (ip.IsPrivate() || ip.IsLoopback())
+}
+func canonicalTarget(address string) (string, error) {
+	host, port, e := net.SplitHostPort(address)
+	number, parse := strconv.Atoi(port)
+	if e != nil || host == "" || len(host) > 255 || parse != nil || number < 1 || number > 65535 || strings.ContainsAny(host, "/\\ @\t\r\n") {
+		return "", ErrTunnelAuthorization
+	}
+	if ip := net.ParseIP(host); ip != nil {
+		host = ip.String()
+	} else {
+		host = strings.TrimSuffix(strings.ToLower(host), ".")
+		if host == "" {
+			return "", ErrTunnelAuthorization
+		}
+	}
+	return net.JoinHostPort(host, strconv.Itoa(number)), nil
+}
+
+func CanonicalTarget(address string) (string, error) { return canonicalTarget(address) }

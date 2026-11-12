@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "name": "Telegram 关联与取消关联的确认、取消和说明",
+      "status": "passed"
+    },
+    {
+      "name": "改密弹窗取消、必填和确认校验、旧密码拒绝与会话撤销",
+      "status": "passed"
+    },
+    {
+      "name": "管理员推送弹窗通道、提示、模式、名单、取消与保存",
+      "status": "passed"
+    },
+    {
+      "name": "邀请码复制、重置取消、重置确认及新旧链接业务结果",
+      "status": "passed"
+    },
+    {
+      "name": "佣金划转弹窗取消、超额、有效金额、流水及订单对账",
+      "status": "failed",
+      "error": "Waiting for selector `.ant-modal-content` failed",
+      "frames": [
+        "    at async dismiss (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:141:5)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:412:79",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:57:57)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_profile.js:403:5)"
+      ]
+    },
+    {
+      "name": "邀请记录列表、文本金额筛选、类型筛选、分页和账号隔离",
+      "status": "passed",
+      "evidence": {
+        "ledger_rows": 12,
+        "pagination_sizes": [
+          10,
+          20,
+          50,
+          100,
+          200,
+          500,
+          1000
+        ]
+      }
+    }
+  ],
+  "master_sha256": "569d00970a481190da2ba0b73f5ea3f4d26bbfa5e434b07565fd757ca89ac3af"
+}

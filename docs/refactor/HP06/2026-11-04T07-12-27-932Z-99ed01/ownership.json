@@ -1,0 +1,13 @@
+{
+  "mode": "capacity",
+  "remote": "/opt/nyanpass/review-tests/HP06/2026-11-04T07-12-27-932Z-99ed01",
+  "user_id": 431,
+  "rules": [],
+  "units": [
+    {
+      "role": "target",
+      "unit": "nyanpass-review-hp06-27b4e34984-target"
+    }
+  ],
+  "guards": []
+}

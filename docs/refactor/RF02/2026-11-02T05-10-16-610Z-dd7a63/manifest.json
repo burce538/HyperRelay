@@ -1,0 +1,40 @@
+{
+  "task": "RF02",
+  "substep": "RF02b2",
+  "scope": "bounded cross-version coordinator with fenced staged publication and retirement dependencies",
+  "verify_billing": true,
+  "sources": [
+    {
+      "path": "internal/node/agent/agent.go",
+      "sha256": "8c4d4c6b9d274d3cea49b33699ad1959ac8f6da41b5e01a9743311551f764ee6"
+    },
+    {
+      "path": "internal/node/agent/port_manager.go",
+      "sha256": "3e59c3ba3f51c208daf2e00c5ce13ed7cab027053af44724afd888d694674c93"
+    },
+    {
+      "path": "internal/node/agent/rule_reconcile.go",
+      "sha256": "617868d52b66dccf38c64d3982853d021edcf90c58dd2594af828b3d0b169d96"
+    },
+    {
+      "path": "internal/node/agent/rule_coordinator.go",
+      "sha256": "269d46b18b68da3ad749d6e2d5fe038258ebd7f373314db3bf6a8bbe6dfca0f0"
+    },
+    {
+      "path": "internal/node/agent/rule_control.go",
+      "sha256": "60fa2ac24ff5a6686e35ba57f123749aba233fde96f7f135ba07db0d3ad45e06"
+    },
+    {
+      "path": "internal/node/agent/rule_control_test.go",
+      "sha256": "1060921afd05608bcf0f126ed3355ad4386826dd713413eab35886ae0918398e"
+    },
+    {
+      "path": "internal/node/agent/rule_cross_batch_test.go",
+      "sha256": "48913ca2349e39c2d340da2ca168ee5b7c174e71b2b6b49ecc54cc964029c092"
+    },
+    {
+      "path": "internal/node/agent/user_policy_test.go",
+      "sha256": "2029deef59f679fbb710d421c7a451a34bb7254efb8789185f51b191b7dd473d"
+    }
+  ]
+}

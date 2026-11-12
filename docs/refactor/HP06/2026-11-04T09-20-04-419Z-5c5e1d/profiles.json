@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "profile_build": "docs/refactor/HP06/2026-11-04T09-18-18-018Z-81ab8b/build.json",
+  "sha256": "05bd9a528c93d5e2f3b65a65207a1cd8d18796b502a69381681741f47d42d941",
+  "route": "quic",
+  "rows": [
+    {
+      "role": "ingress",
+      "block_rate_ns": 0,
+      "completed_unix_ns": 1793784045571931100,
+      "elapsed_seconds": 20.014806391,
+      "label": "udp350-quic-63e43ba010",
+      "mutex_fraction": 0,
+      "passed": true,
+      "pid": 257709,
+      "seconds": 20,
+      "started_unix_ns": 1793784025557344300,
+      "files": [
+        {
+          "suffix": "done.json",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-done.json",
+          "sha256": "66d2376c4c5a0e44e58bb281496f800e552a9356d84b7890b5f783d1e3d08958"
+        },
+        {
+          "suffix": "cpu.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-cpu.pprof",
+          "sha256": "da884a83ec3ac4743b0d03a1f0df609f255a34fdcc44acd0a7093450435a13d2"
+        },
+        {
+          "suffix": "mutex-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-mutex-before.pprof",
+          "sha256": "6a2e1cf3a0c5a56df246cbad55ee1192c8c208055356eec713d88c16808ba4da"
+        },
+        {
+          "suffix": "mutex-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-mutex-after.pprof",
+          "sha256": "991063afb6ee699222887d5e1fc906b0fc42cac7dca7587b8d73159081ff372d"
+        },
+        {
+          "suffix": "block-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-block-before.pprof",
+          "sha256": "c450d5efc5feadb5a0040cddff753a8cd597d723c915a5ff7a2927938b0c2ab9"
+        },
+        {
+          "suffix": "block-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/ingress/udp350-quic-63e43ba010-block-after.pprof",
+          "sha256": "a32b1ebdbc4cc1a4badcb121e50835b8aa122cdc356b45b612526da4a86157c7"
+        }
+      ]
+    },
+    {
+      "role": "egress",
+      "block_rate_ns": 0,
+      "completed_unix_ns": 1793784045417668400,
+      "elapsed_seconds": 20.011223828,
+      "label": "udp350-quic-63e43ba010",
+      "mutex_fraction": 0,
+      "passed": true,
+      "pid": 234676,
+      "seconds": 20,
+      "started_unix_ns": 1793784025406463200,
+      "files": [
+        {
+          "suffix": "done.json",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-done.json",
+          "sha256": "c6772b511150eeca09de0c00a5812e510e9e2743a3817079f39eb3cc2e2c2b17"
+        },
+        {
+          "suffix": "cpu.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-cpu.pprof",
+          "sha256": "64d2b5d315257cf23aa525c5c17f201036b3ee539916768f332e101314aee342"
+        },
+        {
+          "suffix": "mutex-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-mutex-before.pprof",
+          "sha256": "99f45ad7780132de7a5c84dd04112b3a9bd4fa6900ad394b43512a10df228fbf"
+        },
+        {
+          "suffix": "mutex-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-mutex-after.pprof",
+          "sha256": "d1daada7a85bc1e2dc400115616cffe04bfa7c49804d187f09f12b1bc00add07"
+        },
+        {
+          "suffix": "block-before.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-block-before.pprof",
+          "sha256": "98663211018e0ce5afcfceafeab3cc918bf1460e91baaedca2e47cbc514f7302"
+        },
+        {
+          "suffix": "block-after.pprof",
+          "path": "release/bin/refactor/HP06/2026-11-04T09-20-04-419Z-5c5e1d/profiles/egress/udp350-quic-63e43ba010-block-after.pprof",
+          "sha256": "0dc947c727c099e3b3bd5847397755f3bcac66203a64be8e5c8e894deac97aaa"
+        }
+      ]
+    }
+  ],
+  "sampling_overhead_included": true,
+  "mutex_profile_is_cumulative_subtract_before": true,
+  "block_profile_is_cumulative_subtract_before": true
+}

@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/resource",
+      "code": 0,
+      "tests_passed": 20,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695/_pkg_resource.test.json",
+      "binary_sha256": "ed4bcafd559c3d63197c1e76323b3c985927181f6b76f67edb7bd428f52eb848"
+    },
+    {
+      "package": "./pkg/pool",
+      "code": 0,
+      "tests_passed": 12,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_pool.test.json",
+      "binary_sha256": "5640062a973393f8ad068444822d3581140716ca6ea86c1f77d6189baf779a24",
+      "reused_from": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_pool.test.json",
+      "rebuilt_binary_sha256": "5640062a973393f8ad068444822d3581140716ca6ea86c1f77d6189baf779a24"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_relay.test.json",
+      "binary_sha256": "60439b94e5c5d0b649b1f1c29cdb127311d8af48b338c90c3e2a5f2e2077718b",
+      "reused_from": "release/bin/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a/_pkg_relay.test.json",
+      "rebuilt_binary_sha256": "60439b94e5c5d0b649b1f1c29cdb127311d8af48b338c90c3e2a5f2e2077718b"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 92,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695/_pkg_tunnel.test.json",
+      "binary_sha256": "12d8aeb6d17ed538b6e51d8a7111cb2ee7c5ac227f6a5e4862dc57901e586411"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 88,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695/_pkg_forwarder.test.json",
+      "binary_sha256": "76a5c6d367586df89f910bfd18e60e427372f2a039503455d753c4dd8f435c4a"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695/_internal_node_agent.test.json",
+      "binary_sha256": "f70240ae6f92f01dc268d43cb97868eb5310f27a3431aecd145bb7952f80316f"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP05/2026-11-04T06-58-44-698Z-e7e695/_internal_master_service.test.json",
+      "binary_sha256": "0f0565262e58025b8932999c5264ee93946a88bd2ad8340160ab3d6b124d2eeb"
+    }
+  ]
+}

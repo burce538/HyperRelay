@@ -1,0 +1,16 @@
+FROM redis:7-alpine
+ENV TZ=Asia/Shanghai
+WORKDIR /app
+
+COPY release/bin/master_linux /app/master
+COPY release/bin/node_linux /app/node
+COPY public /app/public
+COPY release/docker/config.yml /app/config.yml
+
+RUN chmod +x /app/master /app/node && mkdir -p /app/data
+
+EXPOSE 18888
+VOLUME ["/app/data"]
+
+ENTRYPOINT ["/app/master"]
+CMD ["-config", "/app/config.yml"]

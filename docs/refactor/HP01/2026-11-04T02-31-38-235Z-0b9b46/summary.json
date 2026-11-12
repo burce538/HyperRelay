@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "task": "HP01",
+  "awaits_deployment": true,
+  "whole_plan_complete": false,
+  "tests": [
+    {
+      "package": "./pkg/meter",
+      "code": 0,
+      "tests_passed": 6,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_pkg_meter.test.json",
+      "binary_sha256": "af2fb3fbedda9a68747707ca426cdbc94c0cd6a2601ead2aea1a94da3ec2f5dc"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 69,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_internal_node_agent.test.json",
+      "binary_sha256": "7d79987a68709cacbff511a0d8d82899d2ef54a0519be383025cb94a8ce86d25"
+    },
+    {
+      "package": "./internal/master/service",
+      "code": 0,
+      "tests_passed": 45,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_internal_master_service.test.json",
+      "binary_sha256": "3d4e8589e19f920ef7d8750f0df2453f077f712c20a0a157374085b7f304fc34"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 5,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_pkg_forwarder.test.json",
+      "binary_sha256": "85e61cb50c99a759d5d4194eb2f017d95ac7a77917d4e1a30dfa9f57ef4e9a0b"
+    },
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 3,
+      "raw": "release/bin/refactor/HP01/2026-11-04T02-31-38-235Z-0b9b46/_pkg_relay.test.json",
+      "binary_sha256": "fbd6bfdfb149842ed572345eec1d96e55cadb55e5bf717783cc7f69839c29dd3"
+    }
+  ],
+  "linux_top_level_tests": 128,
+  "tests_reused": 0,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "meter, full Agent and Master service; forwarder billing and relay contracts; not the whole repository"
+}

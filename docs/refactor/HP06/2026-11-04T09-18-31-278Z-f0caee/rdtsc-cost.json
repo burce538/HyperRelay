@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "binary": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/probe",
+  "binary_sha256": "d3bbee665f1b5af9183f36ffc91be926c5e5b9030ff8a9044d9f69561df405ef",
+  "source_files": [
+    {
+      "path": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/main.go",
+      "sha256": "9ae54c17ed1111066faac2304b6031a8a22162b3097716e89fb1780e3fb9514c"
+    },
+    {
+      "path": "release/bin/refactor/HP06/2026-11-04T09-18-31-278Z-f0caee/clock-instruction/clock_amd64.s",
+      "sha256": "d767320809dab24500790935c77d8b8a0bffd76b0927c11556ad50830f869843"
+    }
+  ],
+  "rows": [
+    {
+      "role": "ingress",
+      "iterations": 20000,
+      "rdtsc_ns_per_call": [
+        3849.76005,
+        3584.9881,
+        3539.06925
+      ]
+    },
+    {
+      "role": "egress",
+      "iterations": 20000,
+      "rdtsc_ns_per_call": [
+        3700.3759,
+        3511.56205,
+        3539.21915
+      ]
+    },
+    {
+      "role": "client",
+      "iterations": 20000,
+      "rdtsc_ns_per_call": [
+        3792.6873,
+        3566.6849,
+        3540.88785
+      ]
+    }
+  ],
+  "scope": "Bare RDTSC instruction plus function/return measured on same idle VMs; no hypervisor setting change; no pre-refactor timing baseline"
+}

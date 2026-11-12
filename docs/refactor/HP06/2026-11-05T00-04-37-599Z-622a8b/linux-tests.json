@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "github.com/xtaci/smux",
+      "code": 0,
+      "tests_passed": 16,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-04-37-599Z-622a8b/githubcom_xtaci_smux.test.json",
+      "binary_sha256": "3e9fb5ba626d47da8ff0129469ba41f3d53c75785841723c81f21e096a6e9629"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 23,
+      "raw": "release/bin/refactor/HP06/2026-11-05T00-04-37-599Z-622a8b/_pkg_tunnel.test.json",
+      "binary_sha256": "11bad55d7dcd44cd5a7f4903152dba62a29fd851a4cd2ea61d55d34ad56c421e"
+    }
+  ]
+}

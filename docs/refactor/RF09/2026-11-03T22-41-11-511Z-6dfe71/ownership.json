@@ -1,0 +1,13 @@
+{
+  "remote": "/opt/nyanpass/review-tests/RF09/2026-11-03T22-41-11-511Z-6dfe71",
+  "backup": "/opt/nyanpass/review-backups/RF09/2026-11-03T22-41-11-511Z-6dfe71",
+  "target_unit": "nyanpass-review-rf09-load-71adf2a0e4",
+  "user_id": 375,
+  "rule_id": 1960,
+  "guards": [
+    {
+      "role": "ingress",
+      "unit": "nyanpass-review-rf09-restore-05cfbf9be59f"
+    }
+  ]
+}

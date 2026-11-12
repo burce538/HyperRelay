@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./pkg/relay",
+      "code": 0,
+      "tests_passed": 2,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-16-37-540Z-7eaf2d/_pkg_relay.test.json",
+      "binary_sha256": "65b2b79c7a62e16d0214f603c825043d67b7a4cd944b8c68c22f982af3f98ebd"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 0,
+      "raw": "release/bin/refactor/HP06/2026-11-04T12-16-37-540Z-7eaf2d/_pkg_tunnel.test.json",
+      "binary_sha256": "6a2fb5c625ef170d5dca15bc17e6598031404c331bc634aabdc750c6554812b8"
+    }
+  ]
+}

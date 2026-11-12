@@ -1,0 +1,34 @@
+{
+  "accepted_as_release_validation": false,
+  "rows": [
+    {
+      "run": "docs/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2",
+      "code": 1,
+      "reason": "one inbound owner had not returned within the initial five-second observation; not accepted as pass",
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-55-32-377Z-8b57c2/_internal_node_agent.test.json",
+      "raw_sha256": "1059f06c5cbf1ae4ee451d5f0bcfb087bb0aebf75f2925d828332ba52b47d9b0"
+    },
+    {
+      "run": "docs/refactor/RF03/2026-11-02T12-58-06-412Z-ace1fa",
+      "code": 1,
+      "reason": "all budgets returned but runtime baseline omitted the existing lazily started cleanup workers",
+      "raw": "release/bin/refactor/RF03/2026-11-02T12-58-06-412Z-ace1fa/_internal_node_agent.test.json",
+      "raw_sha256": "2ebc255a5530c1e18e554d29fc78ecaa0b411c3016bb1c55e81446fd70d50883"
+    },
+    {
+      "run": "docs/refactor/RF03/2026-11-02T13-00-34-874Z-3e5cd4",
+      "code": 1,
+      "reason": "stack confirmed eight resident CloseQueue workers; not per-cycle growth",
+      "raw": "release/bin/refactor/RF03/2026-11-02T13-00-34-874Z-3e5cd4/_internal_node_agent.test.json",
+      "raw_sha256": "b13e18fb70a1f53fa5e5030866cfc0070cc319eeb2ec1f1c78b19ff50abffe49"
+    },
+    {
+      "run": "docs/refactor/RF03/2026-11-02T13-04-04-501Z-ed55cd",
+      "code": 0,
+      "reason": "directed retest passed after actual grant revocation initialized the same fixed worker pool before baseline; not substituted for full final regression",
+      "raw": "release/bin/refactor/RF03/2026-11-02T13-04-04-501Z-ed55cd/_internal_node_agent.test.json",
+      "raw_sha256": "ade485d6cb5a8f97f7e0db6e71b571a84e9658d1832516736504bc0f1b547050"
+    }
+  ],
+  "resolution": "Actual grant revocation warms the existing eight-worker queue before baseline. Zero-budget, FD, goroutine and memory thresholds remain unchanged. Final complete regression and an additional isolated twenty-round run passed. No universal five-second single-sided remote-close recovery claim."
+}

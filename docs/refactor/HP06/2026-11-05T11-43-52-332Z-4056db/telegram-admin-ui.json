@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "masked_secret_input": true,
+  "live_route": "/admin/push_settings"
+}

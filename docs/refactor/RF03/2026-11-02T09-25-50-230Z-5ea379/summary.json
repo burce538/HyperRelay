@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "substep": "RF03a",
+  "whole_task_complete": false,
+  "linux_top_level_tests": 80,
+  "windows_tests_passed": true,
+  "old_counterexample_reproduced": true,
+  "performance_claim": false,
+  "race_detector_executed": false
+}

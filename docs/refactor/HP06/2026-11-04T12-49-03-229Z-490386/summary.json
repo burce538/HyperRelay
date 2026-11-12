@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "task": "HP06",
+  "substep": "UB06",
+  "substep_complete": true,
+  "whole_task_complete": false,
+  "whole_plan_complete": false,
+  "next": "HP06",
+  "baseline_run": "docs/refactor/HP00/2026-11-04T02-26-48-837Z-92ed73",
+  "tests_run": "docs/refactor/HP06/2026-11-04T12-33-38-174Z-7c5bc7",
+  "release_run": "docs/refactor/HP06/2026-11-04T12-35-33-517Z-f68378",
+  "quality_run": "docs/refactor/HP06/2026-11-04T12-37-26-086Z-f875e5",
+  "node_sha256": "7e9952123bededb2904826b48f99a6d84fbbee11090d018c710ae691e93cc3a1",
+  "master_sha256": "300cc402f7f0a8b78dc0b8f4359d30b6cc8e8f6505229a6191a68b9064cc232d",
+  "master_release": null,
+  "linux_top_level_tests": 343,
+  "udp_payload_packets": 420,
+  "tcp_halfclose_cases": 12,
+  "exact_billing_cases": 8,
+  "quality": {
+    "sent": 120000,
+    "received": 120000,
+    "loss": 0,
+    "p99_ms": 2.054354001302272,
+    "fd_growth": 0,
+    "pidfd_growth": 0,
+    "cpu_seconds": 41.487305,
+    "rule_bytes": 288000008,
+    "user_bytes": 576000016
+  },
+  "no_ab_tests": true,
+  "no_throughput_improvement_claim": true,
+  "windows_test_executables_run": false,
+  "race_detector_executed": false,
+  "scope": "HP06 item only; not peak, capacity or final soak acceptance",
+  "limitations": [
+    "350Mbps input previously insufficient; no long soak or old/new performance A/B"
+  ]
+}

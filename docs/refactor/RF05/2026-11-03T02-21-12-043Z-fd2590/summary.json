@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "whole_task_complete": false,
+  "tests": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 8,
+      "raw": "release/bin/refactor/RF05/2026-11-03T02-21-12-043Z-fd2590/_pkg_tunnel.test.json",
+      "binary_sha256": "229b469651dbc1ec5dd03611ee78c983c28680276171dc13ed9e9d80ae5264f3"
+    },
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 84,
+      "raw": "release/bin/refactor/RF05/2026-11-03T02-19-26-940Z-230573/_pkg_tunnel.test.json",
+      "binary_sha256": "59c07fd06d216590de15a7f25f71588ef47221e7858a5f6657e9329e4d92d581"
+    },
+    {
+      "package": "./pkg/forwarder",
+      "code": 0,
+      "tests_passed": 77,
+      "raw": "release/bin/refactor/RF05/2026-11-03T02-19-26-940Z-230573/_pkg_forwarder.test.json",
+      "binary_sha256": "dd89b83ef44de27335b965af5280eebfbc80b94ffdd4e2ddff356ff8707bf9f3"
+    },
+    {
+      "package": "./internal/node/agent",
+      "code": 0,
+      "tests_passed": 44,
+      "raw": "release/bin/refactor/RF05/2026-11-03T02-19-26-940Z-230573/_internal_node_agent.test.json",
+      "binary_sha256": "21424cac61cd4c86a990bab778b3a970424a6fa26bd3735b8e2eb1715aa5ad2b"
+    }
+  ],
+  "windows_test_executables_run": false
+}

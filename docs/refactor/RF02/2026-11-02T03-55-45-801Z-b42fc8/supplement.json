@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "scope": "existing same-user rule update while peer retirement blocked",
+  "source": {
+    "path": "internal/node/agent/rule_update_isolation_test.go",
+    "sha256": "9afbe4d26f8e7de9f958de29f20002b3d1d23141f0b45c6f8e559ff13dd559c7"
+  },
+  "windows_passed": true,
+  "linux_top_level_tests": 1,
+  "deployed_node_binary_unchanged": true
+}

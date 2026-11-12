@@ -1,0 +1,5 @@
+{
+  "phase": "RF05a2-baseline",
+  "scope": "Cancel client QUIC handshake exactly after remote admission, unchanged production source",
+  "windows_test_executables_run": false
+}

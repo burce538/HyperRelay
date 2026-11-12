@@ -1,0 +1,1547 @@
+{
+  "done": true,
+  "cancelled": false,
+  "elapsed_seconds": 372.00553234,
+  "planned_send_seconds": 360,
+  "start_monotonic_ns": 379914510956312,
+  "start_wall_ms": 1793779179945,
+  "client_cpu": [
+    1
+  ],
+  "udp": {
+    "tls_simple": {
+      "sent": 115200,
+      "received": 114599,
+      "on_time": 114599,
+      "late": 0,
+      "send_errors": 0,
+      "recv_errors": 0,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "corrupt": 0,
+      "foreign": 0,
+      "bytes_sent": 138240000,
+      "bytes_received": 137518800,
+      "rtt_sum_ms": 138763.08592900232,
+      "rtt_max_ms": 36.48034
+    },
+    "http": {
+      "sent": 115200,
+      "received": 115148,
+      "on_time": 115148,
+      "late": 0,
+      "send_errors": 0,
+      "recv_errors": 0,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "corrupt": 0,
+      "foreign": 0,
+      "bytes_sent": 138240000,
+      "bytes_received": 138177600,
+      "rtt_sum_ms": 139715.80353299883,
+      "rtt_max_ms": 15.740025
+    },
+    "quic": {
+      "sent": 115200,
+      "received": 115122,
+      "on_time": 115122,
+      "late": 0,
+      "send_errors": 0,
+      "recv_errors": 6,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "corrupt": 0,
+      "foreign": 0,
+      "bytes_sent": 138240000,
+      "bytes_received": 138146400,
+      "rtt_sum_ms": 152725.65919999927,
+      "rtt_max_ms": 38.937849
+    },
+    "ws": {
+      "sent": 115200,
+      "received": 115121,
+      "on_time": 115121,
+      "late": 0,
+      "send_errors": 0,
+      "recv_errors": 0,
+      "duplicate": 0,
+      "out_of_order": 0,
+      "corrupt": 0,
+      "foreign": 0,
+      "bytes_sent": 138240000,
+      "bytes_received": 138145200,
+      "rtt_sum_ms": 139583.58703299833,
+      "rtt_max_ms": 45.589149
+    }
+  },
+  "tcp": {
+    "tls_simple": {
+      "attempts": 1440,
+      "success": 1408,
+      "errors": 32,
+      "corrupt": 0,
+      "fresh_connections": 36,
+      "bytes_written": 94371840,
+      "bytes_received": 92274688
+    },
+    "http": {
+      "attempts": 1440,
+      "success": 1408,
+      "errors": 32,
+      "corrupt": 0,
+      "fresh_connections": 36,
+      "bytes_written": 94371840,
+      "bytes_received": 92274688
+    },
+    "quic": {
+      "attempts": 1440,
+      "success": 1408,
+      "errors": 32,
+      "corrupt": 0,
+      "fresh_connections": 36,
+      "bytes_written": 94371840,
+      "bytes_received": 92274688
+    },
+    "ws": {
+      "attempts": 1440,
+      "success": 1408,
+      "errors": 32,
+      "corrupt": 0,
+      "fresh_connections": 36,
+      "bytes_written": 94371840,
+      "bytes_received": 92274688
+    }
+  },
+  "udp_flows": [
+    {
+      "id": 0,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.901877084,
+      "last_send_reply": 359.900724794,
+      "max_gap": 0.9020236260000161,
+      "schedule_skips": 0
+    },
+    {
+      "id": 1,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.902015595,
+      "last_send_reply": 359.900842803,
+      "max_gap": 0.9018015080000055,
+      "schedule_skips": 0
+    },
+    {
+      "id": 2,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.902950568,
+      "last_send_reply": 359.901941989,
+      "max_gap": 0.902501897999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 3,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.904048754,
+      "last_send_reply": 359.903003972,
+      "max_gap": 0.9023989559999848,
+      "schedule_skips": 0
+    },
+    {
+      "id": 4,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.905389859,
+      "last_send_reply": 359.904113159,
+      "max_gap": 0.9014330140000055,
+      "schedule_skips": 0
+    },
+    {
+      "id": 5,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.90553377,
+      "last_send_reply": 359.904188865,
+      "max_gap": 0.9021994739999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 6,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.906487345,
+      "last_send_reply": 359.905457465,
+      "max_gap": 0.9018419460000047,
+      "schedule_skips": 0
+    },
+    {
+      "id": 7,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3580,
+      "last_reply": 359.906624556,
+      "last_send_reply": 359.905604876,
+      "max_gap": 0.9020291260000022,
+      "schedule_skips": 0
+    },
+    {
+      "id": 8,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3580,
+      "last_reply": 359.907551728,
+      "last_send_reply": 359.90654975,
+      "max_gap": 0.9014454149999978,
+      "schedule_skips": 0
+    },
+    {
+      "id": 9,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3580,
+      "last_reply": 359.908685317,
+      "last_send_reply": 359.907604332,
+      "max_gap": 0.901113788999993,
+      "schedule_skips": 0
+    },
+    {
+      "id": 10,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.910013921,
+      "last_send_reply": 359.908748322,
+      "max_gap": 0.9031625150000195,
+      "schedule_skips": 0
+    },
+    {
+      "id": 11,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.909967717,
+      "last_send_reply": 359.908825128,
+      "max_gap": 0.9019301190000135,
+      "schedule_skips": 0
+    },
+    {
+      "id": 12,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.911121607,
+      "last_send_reply": 359.910068425,
+      "max_gap": 0.9025574670000083,
+      "schedule_skips": 0
+    },
+    {
+      "id": 13,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.912321701,
+      "last_send_reply": 359.911183712,
+      "max_gap": 0.9014434810000012,
+      "schedule_skips": 0
+    },
+    {
+      "id": 14,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.912477313,
+      "last_send_reply": 359.911258718,
+      "max_gap": 0.9020817310000098,
+      "schedule_skips": 0
+    },
+    {
+      "id": 15,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.913395085,
+      "last_send_reply": 359.912383606,
+      "max_gap": 0.9021770389999801,
+      "schedule_skips": 0
+    },
+    {
+      "id": 16,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.914766693,
+      "last_send_reply": 359.91345499,
+      "max_gap": 0.9017675069999882,
+      "schedule_skips": 0
+    },
+    {
+      "id": 17,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.91472929,
+      "last_send_reply": 359.913527696,
+      "max_gap": 0.9024247570000057,
+      "schedule_skips": 0
+    },
+    {
+      "id": 18,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.916181804,
+      "last_send_reply": 359.914817797,
+      "max_gap": 0.9023414509999839,
+      "schedule_skips": 0
+    },
+    {
+      "id": 19,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.9161396,
+      "last_send_reply": 359.914925005,
+      "max_gap": 0.9029720000000054,
+      "schedule_skips": 0
+    },
+    {
+      "id": 20,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.917337194,
+      "last_send_reply": 359.916234508,
+      "max_gap": 0.9017610049999973,
+      "schedule_skips": 0
+    },
+    {
+      "id": 21,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.918575491,
+      "last_send_reply": 359.917393199,
+      "max_gap": 0.9013617089999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 22,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.918714802,
+      "last_send_reply": 359.917460104,
+      "max_gap": 0.9015363879999825,
+      "schedule_skips": 0
+    },
+    {
+      "id": 23,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.919645775,
+      "last_send_reply": 359.918642796,
+      "max_gap": 0.9015589239999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 24,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.920974279,
+      "last_send_reply": 359.91970638,
+      "max_gap": 0.9014619820000007,
+      "schedule_skips": 0
+    },
+    {
+      "id": 25,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.921016782,
+      "last_send_reply": 359.919774385,
+      "max_gap": 0.901900516000012,
+      "schedule_skips": 0
+    },
+    {
+      "id": 26,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.922252679,
+      "last_send_reply": 359.92111029,
+      "max_gap": 0.9010029800000012,
+      "schedule_skips": 0
+    },
+    {
+      "id": 27,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.922289382,
+      "last_send_reply": 359.921225198,
+      "max_gap": 0.9025896049999886,
+      "schedule_skips": 0
+    },
+    {
+      "id": 28,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.923345665,
+      "last_send_reply": 359.922339186,
+      "max_gap": 0.9012664680000171,
+      "schedule_skips": 0
+    },
+    {
+      "id": 29,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.924770076,
+      "last_send_reply": 359.923398869,
+      "max_gap": 0.9028995290000097,
+      "schedule_skips": 0
+    },
+    {
+      "id": 30,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3581,
+      "last_reply": 359.924726073,
+      "last_send_reply": 359.923504677,
+      "max_gap": 0.9014620830000126,
+      "schedule_skips": 0
+    },
+    {
+      "id": 31,
+      "name": "tls_simple",
+      "sent": 3600,
+      "received": 3582,
+      "last_reply": 359.925927567,
+      "last_send_reply": 359.92482308,
+      "max_gap": 0.9017567400000104,
+      "schedule_skips": 0
+    },
+    {
+      "id": 32,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.927225968,
+      "last_send_reply": 359.925991872,
+      "max_gap": 0.21022303000000164,
+      "schedule_skips": 0
+    },
+    {
+      "id": 33,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.927065456,
+      "last_send_reply": 359.926065077,
+      "max_gap": 0.21044484800000163,
+      "schedule_skips": 0
+    },
+    {
+      "id": 34,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.928194444,
+      "last_send_reply": 359.92712656,
+      "max_gap": 0.2085990019999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 35,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.929541549,
+      "last_send_reply": 359.928256649,
+      "max_gap": 0.199076785999992,
+      "schedule_skips": 0
+    },
+    {
+      "id": 36,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.929584652,
+      "last_send_reply": 359.928325354,
+      "max_gap": 0.20065530899999828,
+      "schedule_skips": 0
+    },
+    {
+      "id": 37,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.930720541,
+      "last_send_reply": 359.929637256,
+      "max_gap": 0.19899487899999713,
+      "schedule_skips": 0
+    },
+    {
+      "id": 38,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.930849852,
+      "last_send_reply": 359.929745365,
+      "max_gap": 0.19859254700000406,
+      "schedule_skips": 0
+    },
+    {
+      "id": 39,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.931843829,
+      "last_send_reply": 359.930781846,
+      "max_gap": 0.1986024480000026,
+      "schedule_skips": 0
+    },
+    {
+      "id": 40,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.932962317,
+      "last_send_reply": 359.931904934,
+      "max_gap": 0.19923549799999307,
+      "schedule_skips": 0
+    },
+    {
+      "id": 41,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.934486536,
+      "last_send_reply": 359.933017821,
+      "max_gap": 0.1980306020000029,
+      "schedule_skips": 0
+    },
+    {
+      "id": 42,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.934340225,
+      "last_send_reply": 359.933122429,
+      "max_gap": 0.1970347240000052,
+      "schedule_skips": 0
+    },
+    {
+      "id": 43,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.935507716,
+      "last_send_reply": 359.93440783,
+      "max_gap": 0.19809110800001406,
+      "schedule_skips": 0
+    },
+    {
+      "id": 44,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.935689531,
+      "last_send_reply": 359.93453724,
+      "max_gap": 0.19775128099999506,
+      "schedule_skips": 0
+    },
+    {
+      "id": 45,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.936681708,
+      "last_send_reply": 359.935615125,
+      "max_gap": 0.20292419399999062,
+      "schedule_skips": 0
+    },
+    {
+      "id": 46,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.937772394,
+      "last_send_reply": 359.936736412,
+      "max_gap": 0.20290439299998297,
+      "schedule_skips": 0
+    },
+    {
+      "id": 47,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.937940607,
+      "last_send_reply": 359.936845021,
+      "max_gap": 0.20136537299998736,
+      "schedule_skips": 0
+    },
+    {
+      "id": 48,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.939419823,
+      "last_send_reply": 359.937834898,
+      "max_gap": 0.20492795100000194,
+      "schedule_skips": 0
+    },
+    {
+      "id": 49,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.941237365,
+      "last_send_reply": 359.939246109,
+      "max_gap": 0.20325211999994508,
+      "schedule_skips": 0
+    },
+    {
+      "id": 50,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.941498085,
+      "last_send_reply": 359.939322715,
+      "max_gap": 0.20307340599998724,
+      "schedule_skips": 0
+    },
+    {
+      "id": 51,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.942182139,
+      "last_send_reply": 359.940580713,
+      "max_gap": 0.20129786799998328,
+      "schedule_skips": 0
+    },
+    {
+      "id": 52,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.942247444,
+      "last_send_reply": 359.940861835,
+      "max_gap": 0.20191141499998366,
+      "schedule_skips": 0
+    },
+    {
+      "id": 53,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.94270908,
+      "last_send_reply": 359.94156289,
+      "max_gap": 0.20232054699999935,
+      "schedule_skips": 0
+    },
+    {
+      "id": 54,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.943453339,
+      "last_send_reply": 359.942298848,
+      "max_gap": 0.20254026399999248,
+      "schedule_skips": 0
+    },
+    {
+      "id": 55,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.944613529,
+      "last_send_reply": 359.943515543,
+      "max_gap": 0.2019014150000089,
+      "schedule_skips": 0
+    },
+    {
+      "id": 56,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.945804323,
+      "last_send_reply": 359.944673834,
+      "max_gap": 0.2023343409999967,
+      "schedule_skips": 0
+    },
+    {
+      "id": 57,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.945966035,
+      "last_send_reply": 359.94474524,
+      "max_gap": 0.20150888400002032,
+      "schedule_skips": 0
+    },
+    {
+      "id": 58,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.946873806,
+      "last_send_reply": 359.945866127,
+      "max_gap": 0.20083812400000056,
+      "schedule_skips": 0
+    },
+    {
+      "id": 59,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.948258814,
+      "last_send_reply": 359.946930611,
+      "max_gap": 0.2014865750000041,
+      "schedule_skips": 0
+    },
+    {
+      "id": 60,
+      "name": "http",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.948221911,
+      "last_send_reply": 359.947015617,
+      "max_gap": 0.20185050400000648,
+      "schedule_skips": 0
+    },
+    {
+      "id": 61,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.949380202,
+      "last_send_reply": 359.948308518,
+      "max_gap": 0.20162475300000082,
+      "schedule_skips": 0
+    },
+    {
+      "id": 62,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.950659202,
+      "last_send_reply": 359.949433206,
+      "max_gap": 0.2020289859999984,
+      "schedule_skips": 0
+    },
+    {
+      "id": 63,
+      "name": "http",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.950621199,
+      "last_send_reply": 359.949499211,
+      "max_gap": 0.20083532399999626,
+      "schedule_skips": 0
+    },
+    {
+      "id": 64,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.951890199,
+      "last_send_reply": 359.950709906,
+      "max_gap": 0.20248712200000085,
+      "schedule_skips": 0
+    },
+    {
+      "id": 65,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.953235604,
+      "last_send_reply": 359.951954304,
+      "max_gap": 0.3017203210000048,
+      "schedule_skips": 0
+    },
+    {
+      "id": 66,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.953457121,
+      "last_send_reply": 359.952025609,
+      "max_gap": 0.30068564000001174,
+      "schedule_skips": 0
+    },
+    {
+      "id": 67,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.954537006,
+      "last_send_reply": 359.953293208,
+      "max_gap": 0.3020489459999993,
+      "schedule_skips": 0
+    },
+    {
+      "id": 68,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.954492702,
+      "last_send_reply": 359.953366614,
+      "max_gap": 0.30005718999998976,
+      "schedule_skips": 0
+    },
+    {
+      "id": 69,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.955987619,
+      "last_send_reply": 359.95459011,
+      "max_gap": 0.3008098500000074,
+      "schedule_skips": 0
+    },
+    {
+      "id": 70,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.957218516,
+      "last_send_reply": 359.955835207,
+      "max_gap": 0.3009895640000053,
+      "schedule_skips": 0
+    },
+    {
+      "id": 71,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.957179213,
+      "last_send_reply": 359.955922614,
+      "max_gap": 0.3021503550000091,
+      "schedule_skips": 0
+    },
+    {
+      "id": 72,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.958405209,
+      "last_send_reply": 359.95727052,
+      "max_gap": 0.30127638599999784,
+      "schedule_skips": 0
+    },
+    {
+      "id": 73,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.95854512,
+      "last_send_reply": 359.957339425,
+      "max_gap": 0.3012761859999955,
+      "schedule_skips": 0
+    },
+    {
+      "id": 74,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.959593802,
+      "last_send_reply": 359.958472514,
+      "max_gap": 0.30088635500000294,
+      "schedule_skips": 0
+    },
+    {
+      "id": 75,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.960941208,
+      "last_send_reply": 359.959651306,
+      "max_gap": 0.3017024189999944,
+      "schedule_skips": 0
+    },
+    {
+      "id": 76,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.961201428,
+      "last_send_reply": 359.959719712,
+      "max_gap": 0.30111707399998977,
+      "schedule_skips": 0
+    },
+    {
+      "id": 77,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.962335117,
+      "last_send_reply": 359.961007513,
+      "max_gap": 0.3014388980000007,
+      "schedule_skips": 0
+    },
+    {
+      "id": 78,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.96237822,
+      "last_send_reply": 359.961137923,
+      "max_gap": 0.3013741930000009,
+      "schedule_skips": 0
+    },
+    {
+      "id": 79,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.963662121,
+      "last_send_reply": 359.962431424,
+      "max_gap": 0.2996771609999911,
+      "schedule_skips": 0
+    },
+    {
+      "id": 80,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.965030028,
+      "last_send_reply": 359.963727926,
+      "max_gap": 0.30104676799999197,
+      "schedule_skips": 0
+    },
+    {
+      "id": 81,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.965073231,
+      "last_send_reply": 359.963805132,
+      "max_gap": 0.3006005329999937,
+      "schedule_skips": 0
+    },
+    {
+      "id": 82,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.966682257,
+      "last_send_reply": 359.965169439,
+      "max_gap": 0.29858497499999714,
+      "schedule_skips": 0
+    },
+    {
+      "id": 83,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.966645954,
+      "last_send_reply": 359.965246544,
+      "max_gap": 0.2991003149999898,
+      "schedule_skips": 0
+    },
+    {
+      "id": 84,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.967780243,
+      "last_send_reply": 359.966474741,
+      "max_gap": 0.29950024699999744,
+      "schedule_skips": 0
+    },
+    {
+      "id": 85,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.967737139,
+      "last_send_reply": 359.966548346,
+      "max_gap": 0.2993544349999979,
+      "schedule_skips": 0
+    },
+    {
+      "id": 86,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.969117247,
+      "last_send_reply": 359.967833347,
+      "max_gap": 0.20320790899999963,
+      "schedule_skips": 0
+    },
+    {
+      "id": 87,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.970586662,
+      "last_send_reply": 359.969176852,
+      "max_gap": 0.20410467899999674,
+      "schedule_skips": 0
+    },
+    {
+      "id": 88,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.970387446,
+      "last_send_reply": 359.969247857,
+      "max_gap": 0.2048261359999941,
+      "schedule_skips": 0
+    },
+    {
+      "id": 89,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.971845661,
+      "last_send_reply": 359.970454352,
+      "max_gap": 0.20440250199999355,
+      "schedule_skips": 0
+    },
+    {
+      "id": 90,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.971889364,
+      "last_send_reply": 359.970524757,
+      "max_gap": 0.2013829670000007,
+      "schedule_skips": 0
+    },
+    {
+      "id": 91,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.973476689,
+      "last_send_reply": 359.971943668,
+      "max_gap": 0.20244164899999362,
+      "schedule_skips": 0
+    },
+    {
+      "id": 92,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.973440186,
+      "last_send_reply": 359.972035175,
+      "max_gap": 0.201984613999997,
+      "schedule_skips": 0
+    },
+    {
+      "id": 93,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.974680683,
+      "last_send_reply": 359.973330277,
+      "max_gap": 0.20199481299999889,
+      "schedule_skips": 0
+    },
+    {
+      "id": 94,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.974813893,
+      "last_send_reply": 359.973547294,
+      "max_gap": 0.20208032000000742,
+      "schedule_skips": 0
+    },
+    {
+      "id": 95,
+      "name": "quic",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.975986385,
+      "last_send_reply": 359.974744587,
+      "max_gap": 0.2019481110000072,
+      "schedule_skips": 0
+    },
+    {
+      "id": 96,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.977170778,
+      "last_send_reply": 359.97605239,
+      "max_gap": 0.2010212379999956,
+      "schedule_skips": 0
+    },
+    {
+      "id": 97,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.977301988,
+      "last_send_reply": 359.976129496,
+      "max_gap": 0.20191450900000518,
+      "schedule_skips": 0
+    },
+    {
+      "id": 98,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.97821676,
+      "last_send_reply": 359.977232683,
+      "max_gap": 0.20096433399999114,
+      "schedule_skips": 0
+    },
+    {
+      "id": 99,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.979486059,
+      "last_send_reply": 359.978281265,
+      "max_gap": 0.22492391000000111,
+      "schedule_skips": 0
+    },
+    {
+      "id": 100,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.979447956,
+      "last_send_reply": 359.978357971,
+      "max_gap": 0.22435956500000032,
+      "schedule_skips": 0
+    },
+    {
+      "id": 101,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.98052724,
+      "last_send_reply": 359.979536463,
+      "max_gap": 0.2209407989999903,
+      "schedule_skips": 0
+    },
+    {
+      "id": 102,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.981684331,
+      "last_send_reply": 359.980588946,
+      "max_gap": 0.2231687729999976,
+      "schedule_skips": 0
+    },
+    {
+      "id": 103,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.981818542,
+      "last_send_reply": 359.980657551,
+      "max_gap": 0.22016863800000408,
+      "schedule_skips": 0
+    },
+    {
+      "id": 104,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.982724113,
+      "last_send_reply": 359.981745536,
+      "max_gap": 0.22202728400000638,
+      "schedule_skips": 0
+    },
+    {
+      "id": 105,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.983867802,
+      "last_send_reply": 359.982789018,
+      "max_gap": 0.22084419099999764,
+      "schedule_skips": 0
+    },
+    {
+      "id": 106,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.983998012,
+      "last_send_reply": 359.982897926,
+      "max_gap": 0.21918736099999592,
+      "schedule_skips": 0
+    },
+    {
+      "id": 107,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.984965688,
+      "last_send_reply": 359.983928907,
+      "max_gap": 0.22004842899998778,
+      "schedule_skips": 0
+    },
+    {
+      "id": 108,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.986029871,
+      "last_send_reply": 359.985022993,
+      "max_gap": 0.21814237899999966,
+      "schedule_skips": 0
+    },
+    {
+      "id": 109,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.987490485,
+      "last_send_reply": 359.986085676,
+      "max_gap": 0.2182544890000031,
+      "schedule_skips": 0
+    },
+    {
+      "id": 110,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.987528288,
+      "last_send_reply": 359.986152381,
+      "max_gap": 0.22363866800000665,
+      "schedule_skips": 0
+    },
+    {
+      "id": 111,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3596,
+      "last_reply": 359.988418858,
+      "last_send_reply": 359.987380777,
+      "max_gap": 0.23392310899998847,
+      "schedule_skips": 0
+    },
+    {
+      "id": 112,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3595,
+      "last_reply": 359.988557869,
+      "last_send_reply": 359.987598594,
+      "max_gap": 0.3241429759999903,
+      "schedule_skips": 0
+    },
+    {
+      "id": 113,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3595,
+      "last_reply": 359.989560347,
+      "last_send_reply": 359.988485163,
+      "max_gap": 0.32359863400000677,
+      "schedule_skips": 0
+    },
+    {
+      "id": 114,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3595,
+      "last_reply": 359.990653432,
+      "last_send_reply": 359.989621552,
+      "max_gap": 0.3215198719999961,
+      "schedule_skips": 0
+    },
+    {
+      "id": 115,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3596,
+      "last_reply": 359.991967236,
+      "last_send_reply": 359.990709137,
+      "max_gap": 0.2331473500000243,
+      "schedule_skips": 0
+    },
+    {
+      "id": 116,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3596,
+      "last_reply": 359.992003038,
+      "last_send_reply": 359.990777643,
+      "max_gap": 0.22992469899998014,
+      "schedule_skips": 0
+    },
+    {
+      "id": 117,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3596,
+      "last_reply": 359.993103725,
+      "last_send_reply": 359.992052542,
+      "max_gap": 0.23193845499997678,
+      "schedule_skips": 0
+    },
+    {
+      "id": 118,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 359.994426228,
+      "last_send_reply": 359.99316773,
+      "max_gap": 0.23017041800000015,
+      "schedule_skips": 0
+    },
+    {
+      "id": 119,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.994277016,
+      "last_send_reply": 359.993237535,
+      "max_gap": 0.20876064499999814,
+      "schedule_skips": 0
+    },
+    {
+      "id": 120,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.995319998,
+      "last_send_reply": 359.994335921,
+      "max_gap": 0.20736673599999733,
+      "schedule_skips": 0
+    },
+    {
+      "id": 121,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.996822616,
+      "last_send_reply": 359.995373602,
+      "max_gap": 0.2050067509999991,
+      "schedule_skips": 0
+    },
+    {
+      "id": 122,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.996786913,
+      "last_send_reply": 359.995456809,
+      "max_gap": 0.2044958099999974,
+      "schedule_skips": 0
+    },
+    {
+      "id": 123,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.9978931,
+      "last_send_reply": 359.996683205,
+      "max_gap": 0.20435119900000132,
+      "schedule_skips": 0
+    },
+    {
+      "id": 124,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3599,
+      "last_reply": 359.999217403,
+      "last_send_reply": 359.997954604,
+      "max_gap": 0.2060481320000065,
+      "schedule_skips": 0
+    },
+    {
+      "id": 125,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 359.999256307,
+      "last_send_reply": 359.99802431,
+      "max_gap": 0.2050302600000009,
+      "schedule_skips": 0
+    },
+    {
+      "id": 126,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3598,
+      "last_reply": 360.000612613,
+      "last_send_reply": 359.99930901,
+      "max_gap": 0.20605294099999583,
+      "schedule_skips": 0
+    },
+    {
+      "id": 127,
+      "name": "ws",
+      "sent": 3600,
+      "received": 3597,
+      "last_reply": 360.000651616,
+      "last_send_reply": 359.999394517,
+      "max_gap": 0.20442076599999837,
+      "schedule_skips": 0
+    }
+  ],
+  "tcp_flows": [
+    {
+      "id": 128,
+      "name": "tls_simple",
+      "success": 352,
+      "last_reply": 359.004369827,
+      "last_send_reply": 359.000663337,
+      "max_gap": 2.0034763589999898,
+      "schedule_skips": 0
+    },
+    {
+      "id": 129,
+      "name": "tls_simple",
+      "success": 352,
+      "last_reply": 359.0666126,
+      "last_send_reply": 359.063276438,
+      "max_gap": 2.003715581999998,
+      "schedule_skips": 0
+    },
+    {
+      "id": 130,
+      "name": "tls_simple",
+      "success": 352,
+      "last_reply": 359.129197999,
+      "last_send_reply": 359.125689824,
+      "max_gap": 2.0035819670000024,
+      "schedule_skips": 0
+    },
+    {
+      "id": 131,
+      "name": "tls_simple",
+      "success": 352,
+      "last_reply": 359.191130947,
+      "last_send_reply": 359.187629773,
+      "max_gap": 2.0041714250000098,
+      "schedule_skips": 0
+    },
+    {
+      "id": 132,
+      "name": "http",
+      "success": 352,
+      "last_reply": 359.254052273,
+      "last_send_reply": 359.250610703,
+      "max_gap": 2.0039452970000013,
+      "schedule_skips": 0
+    },
+    {
+      "id": 133,
+      "name": "http",
+      "success": 352,
+      "last_reply": 359.316716378,
+      "last_send_reply": 359.312703964,
+      "max_gap": 2.0047486659999976,
+      "schedule_skips": 0
+    },
+    {
+      "id": 134,
+      "name": "http",
+      "success": 352,
+      "last_reply": 359.379132465,
+      "last_send_reply": 359.375491879,
+      "max_gap": 2.0040132789999916,
+      "schedule_skips": 0
+    },
+    {
+      "id": 135,
+      "name": "http",
+      "success": 352,
+      "last_reply": 359.441952882,
+      "last_send_reply": 359.438241291,
+      "max_gap": 2.004532256999994,
+      "schedule_skips": 0
+    },
+    {
+      "id": 136,
+      "name": "quic",
+      "success": 352,
+      "last_reply": 359.504334966,
+      "last_send_reply": 359.500252946,
+      "max_gap": 2.0038460030000067,
+      "schedule_skips": 0
+    },
+    {
+      "id": 137,
+      "name": "quic",
+      "success": 352,
+      "last_reply": 359.567092078,
+      "last_send_reply": 359.562753938,
+      "max_gap": 2.0036210860000097,
+      "schedule_skips": 0
+    },
+    {
+      "id": 138,
+      "name": "quic",
+      "success": 352,
+      "last_reply": 359.629904495,
+      "last_send_reply": 359.625779772,
+      "max_gap": 2.003544722000001,
+      "schedule_skips": 0
+    },
+    {
+      "id": 139,
+      "name": "quic",
+      "success": 352,
+      "last_reply": 359.691328603,
+      "last_send_reply": 359.687730521,
+      "max_gap": 2.0039190089999863,
+      "schedule_skips": 0
+    },
+    {
+      "id": 140,
+      "name": "ws",
+      "success": 352,
+      "last_reply": 359.753917202,
+      "last_send_reply": 359.750384126,
+      "max_gap": 2.0042159940000026,
+      "schedule_skips": 0
+    },
+    {
+      "id": 141,
+      "name": "ws",
+      "success": 352,
+      "last_reply": 359.816345189,
+      "last_send_reply": 359.812889218,
+      "max_gap": 2.0103767819999945,
+      "schedule_skips": 0
+    },
+    {
+      "id": 142,
+      "name": "ws",
+      "success": 352,
+      "last_reply": 359.879609041,
+      "last_send_reply": 359.875474617,
+      "max_gap": 2.0031867510000154,
+      "schedule_skips": 0
+    },
+    {
+      "id": 143,
+      "name": "ws",
+      "success": 352,
+      "last_reply": 359.941151258,
+      "last_send_reply": 359.937903504,
+      "max_gap": 2.004004301000009,
+      "schedule_skips": 0
+    }
+  ],
+  "scheduler_stall_max_seconds": 0.012457787524908781,
+  "clock_discontinuities": [],
+  "examples": [],
+  "execution_passed": true
+}

@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "raw": "release/bin/refactor/RF03/2026-11-02T13-07-51-358Z-9cc82c/final-native-cycles.json",
+  "raw_sha256": "d96f57921e88c4a61a3eb17426c6137a238be1f817c0ac4746669c06b735fdb5",
+  "billed_bytes": 5280,
+  "budgets_after": {
+    "authorized_udp": 0,
+    "authorizing": 0,
+    "inbound_owners": 0,
+    "listeners": 0,
+    "outbound_endpoints": 0,
+    "outbound_reserved": 0,
+    "pending": 0,
+    "pending_peers": 0,
+    "pending_rules": 0,
+    "quic_application_bytes": 0,
+    "shared_pools": 0,
+    "tcp": 0,
+    "udp_bytes": 0,
+    "udp_ingress_sessions": 0
+  },
+  "budgets_before": {
+    "authorized_udp": 0,
+    "authorizing": 0,
+    "inbound_owners": 0,
+    "listeners": 0,
+    "outbound_endpoints": 0,
+    "outbound_reserved": 0,
+    "pending": 0,
+    "pending_peers": 0,
+    "pending_rules": 0,
+    "quic_application_bytes": 0,
+    "shared_pools": 0,
+    "tcp": 0,
+    "udp_bytes": 0,
+    "udp_ingress_sessions": 0
+  },
+  "fd_margin": 0,
+  "final": {
+    "HeapAlloc": 869296,
+    "HeapObjects": 3000,
+    "Goroutines": 20,
+    "FDs": 10,
+    "RSS": 27021312
+  },
+  "go": "go1.26.9",
+  "goroutine_margin": 4,
+  "heap_growth_margin_bytes": 33554432,
+  "heap_object_margin": 5000,
+  "protocols": 4,
+  "quic_modes": "alternating auto and stream",
+  "rounds": 20,
+  "rss_growth_margin_bytes": 67108864,
+  "samples": [
+    {
+      "HeapAlloc": 779160,
+      "HeapObjects": 2629,
+      "Goroutines": 20,
+      "FDs": 11,
+      "RSS": 25673728
+    },
+    {
+      "HeapAlloc": 860944,
+      "HeapObjects": 2976,
+      "Goroutines": 20,
+      "FDs": 12,
+      "RSS": 29925376
+    },
+    {
+      "HeapAlloc": 869992,
+      "HeapObjects": 3019,
+      "Goroutines": 20,
+      "FDs": 16,
+      "RSS": 29696000
+    }
+  ],
+  "scope": "short bounded cycle reclamation; no peak/capacity/long-soak claim"
+}

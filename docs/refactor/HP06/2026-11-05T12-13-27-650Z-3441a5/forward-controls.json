@@ -1,0 +1,115 @@
+{
+  "rows": [
+    {
+      "name": "工具栏刷新、空选择与添加弹窗取消",
+      "status": "passed"
+    },
+    {
+      "name": "单条添加、入口出口、目标、高级选项、端口冲突与 TCP/UDP 实流",
+      "status": "failed",
+      "error": "client Linux fixture command failed\n\n1 !== 0\n",
+      "frames": [
+        "    at checked (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:47:12)",
+        "    at async probe (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:221:19)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:292:21",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)"
+      ]
+    },
+    {
+      "name": "保存后暂停的表单开关与无效目标验证",
+      "status": "failed",
+      "error": "选择保存后暂停仍启用，或缺少端口的目标仍被保存",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:316:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:300:5)"
+      ]
+    },
+    {
+      "name": "行编辑取消保存、复制随机端口、暂停恢复与实际诊断",
+      "status": "failed",
+      "error": "Waiting failed: 8500ms exceeded",
+      "frames": [
+        "    at visibleText (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:74:55)",
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:323:13",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:319:5)"
+      ]
+    },
+    {
+      "name": "高级 JSON 编辑取消、无效 JSON 和保存读回",
+      "status": "passed"
+    },
+    {
+      "name": "搜索名称、入口、出口、精确端口、目标和返回全部",
+      "status": "failed",
+      "error": "目标过滤加入后漏掉了已确认存在且其他条件相同的规则",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:407:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:381:5)"
+      ]
+    },
+    {
+      "name": "分组抽屉新增取消、保存、重命名、移动、筛选与删除",
+      "status": "failed",
+      "error": "Waiting for selector `.ant-dropdown:not(.ant-dropdown-hidden) .ant-dropdown-menu-item` failed",
+      "frames": [
+        "    at async groupMenu (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:435:9)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:438:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:410:5)"
+      ]
+    },
+    {
+      "name": "批量导入与修改模式、JSON 设置、导出剪贴板及实际落库",
+      "status": "passed"
+    },
+    {
+      "name": "批量切换高级输入、弹窗内暂停恢复与浮动暂停启动",
+      "status": "passed"
+    },
+    {
+      "name": "规则统计、清空流量取消与确认、配额不被抵消",
+      "status": "failed",
+      "error": "统计弹窗声明流量不计倍率，接口实际返回计倍率后的用户流量",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:556:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:533:5)"
+      ]
+    },
+    {
+      "name": "普通用户隔离、分组归属和批量策略校验",
+      "status": "failed",
+      "error": "创建时可写入其他用户的分组关系，或批量切换可保存不存在的出口组",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:585:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:559:5)"
+      ]
+    },
+    {
+      "name": "表头排序、状态筛选、分页和每页条数",
+      "status": "failed",
+      "error": "规则名降序未生效，或已暂停筛选混入未暂停规则",
+      "frames": [
+        "    at D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:624:7",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:588:5)"
+      ]
+    },
+    {
+      "name": "管理代理和单条定位、行删除和批量删除",
+      "status": "failed",
+      "error": "DELETE /user/forward：Timed out after waiting 8500ms",
+      "frames": [
+        "    at action (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:139:23)",
+        "    at async D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:648:9",
+        "    at async scenario (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:39:60)",
+        "    at async main (D:\\nyanpass\\scripts\\tests\\verify_page_forward_controls.js:627:5)"
+      ]
+    }
+  ],
+  "master_sha256": "0b4dbb04dc62d69e1f7a9da6b2640e4edc0d470214dd88c95ea53c9a116a5a08"
+}

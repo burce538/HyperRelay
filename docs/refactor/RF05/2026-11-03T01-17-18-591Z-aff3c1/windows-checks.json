@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "test_executables_run": false,
+  "network_tests_run": false,
+  "scope": [
+    "cross-compilation prepares Linux executables",
+    "Windows tunnel test binary compile only",
+    "static go vet for affected packages/local smux"
+  ]
+}

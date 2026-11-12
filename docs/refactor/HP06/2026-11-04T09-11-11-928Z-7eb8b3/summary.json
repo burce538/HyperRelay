@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "reference": "docs/refactor/HP05/2026-11-04T07-09-45-620Z-b78e7f",
+  "build_run": "docs/refactor/HP06/2026-11-04T09-09-41-285Z-4494f1",
+  "node_sha256": "08dd01f74c6d59dc9a35d13500cdfb21e6ec24ddaf8fbf9ca7694d114f8d5dcf",
+  "profile_sha256": "57d76cee71277d9879556845a423b463f6e757d72134696f46f5c4f174f5c29a",
+  "samples": 4,
+  "fixed_350_input_valid": false,
+  "whole_plan_complete": false,
+  "no_ab_tests": true,
+  "scope": "CPU/mutex/block attribution at declared 350Mbps target; actual input gate and probe overhead kept explicit"
+}

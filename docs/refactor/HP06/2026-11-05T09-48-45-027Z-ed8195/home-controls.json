@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "name": "访客保护与普通用户主页版本、公告区域及角色隔离",
+      "status": "passed",
+      "evidence": {
+        "checked_backend_version": true
+      }
+    },
+    {
+      "name": "站点信息和后端信息各自展开、内容核对、收起",
+      "status": "passed"
+    },
+    {
+      "name": "纯文本和 HTML 公告保存、真实页面读回及刷新",
+      "status": "passed"
+    },
+    {
+      "name": "管理员授权信息与官方文档链接交接",
+      "status": "passed",
+      "evidence": {
+        "external_navigation_target_checked": true
+      }
+    },
+    {
+      "name": "普通用户和管理员桌面侧栏菜单逐项点击",
+      "status": "failed",
+      "error": "点击 邀请记录 失败：Waiting failed: 8000ms exceeded"
+    },
+    {
+      "name": "旧版和新版节点入口点击后打开对应实际页面",
+      "status": "passed"
+    },
+    {
+      "name": "移动端菜单按钮、遮罩关闭、菜单导航后关闭",
+      "status": "failed",
+      "error": "Waiting for selector `.ant-drawer-open .ant-drawer-title` failed"
+    },
+    {
+      "name": "亮暗和透明主题按钮、刷新保持、双向切换",
+      "status": "passed"
+    }
+  ],
+  "master_sha256": "ed980a75ef0bf0a10d094ea303e7eecdd598af20af0e97186841d0d87879e003"
+}

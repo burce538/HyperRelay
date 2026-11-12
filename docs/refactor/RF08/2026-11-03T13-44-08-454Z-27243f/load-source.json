@@ -1,0 +1,6 @@
+{
+  "sha256": "d6f5420be04c4f115efb4b3b3ec680c694a3355892cfe35c11a8335033d6744e",
+  "raw": "release/bin/refactor/RF08/2026-11-03T13-44-08-454Z-27243f/diagnostic_load.py",
+  "upstream": "scripts/tests/forwarding_review/diagnostic_load.py",
+  "only_change": "report measured send span"
+}

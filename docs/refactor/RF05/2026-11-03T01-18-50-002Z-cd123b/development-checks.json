@@ -1,0 +1,11 @@
+{
+  "baseline_failure": "docs/refactor/RF05/2026-11-03T01-12-09-929Z-093594/smux-tests.json",
+  "shared_fixture_failure": "docs/refactor/RF05/2026-11-03T01-15-13-755Z-fbe837/development-checks.json",
+  "intermediate_pass": "docs/refactor/RF05/2026-11-03T01-17-18-591Z-aff3c1/summary.json",
+  "final_refinement": "Both terminal wake branches now return EOF directly when empty, preserving the WriteTo termination path; strengthened controlled assertions and repeated the final scope",
+  "final_pass": "docs/refactor/RF05/2026-11-03T01-18-50-002Z-cd123b/summary.json",
+  "timeouts_or_assertions_relaxed": false,
+  "original_failures_preserved": true,
+  "early_windows_inventory_program_only": "docs/refactor/RF05/2026-11-03T01-15-13-755Z-fbe837/windows-checks.json",
+  "final_windows_test_programs_run": false
+}

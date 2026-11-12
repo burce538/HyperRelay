@@ -1,0 +1,31 @@
+{
+  "remote": "/opt/nyanpass/review-tests/RF10/2026-11-04T00-50-59-166Z-fda429",
+  "user_id": 394,
+  "rules": [
+    {
+      "id": 2057,
+      "route": "tls_simple",
+      "port": 19181,
+      "paused": true
+    },
+    {
+      "id": 2058,
+      "route": "http",
+      "port": 19182,
+      "paused": true
+    },
+    {
+      "id": 2059,
+      "route": "quic",
+      "port": 19183,
+      "paused": true
+    },
+    {
+      "id": 2060,
+      "route": "ws",
+      "port": 19184,
+      "paused": false
+    }
+  ],
+  "units": []
+}

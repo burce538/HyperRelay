@@ -1,0 +1,16 @@
+{
+  "anonymous_payment_config": {
+    "gateway_count": 1,
+    "secret_field_visible": true,
+    "nonempty_secret_visible": true
+  },
+  "deposit_created_by_api": true,
+  "anonymous_payment": {
+    "http": 302,
+    "balance_before": "0.00",
+    "balance_after": "10.00",
+    "order_status": "OrderStatus_Finished",
+    "unauthorized_credit": true
+  },
+  "temporary_data_cleaned": true
+}

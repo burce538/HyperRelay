@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "substep": "RF02c-master",
+  "master_sha256": "1bd30171b27e750c45210f21563f1ec927231ab193650f61e9aa5e1f2674c789",
+  "node_sha256": "513ead2139504d0d042cc6f1eeaab45c1d2da85a8c89b96014a6189d597cf0b4",
+  "tests_run": "docs/refactor/RF02/2026-11-02T06-35-19-896Z-30fcc9",
+  "node_release": "docs/refactor/RF02/2026-11-02T06-37-26-352Z-bfaa3b",
+  "original_rules": 8,
+  "diagnostic_states_visible": true,
+  "performance_claim": false
+}

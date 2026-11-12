@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "accepted_samples": 36,
+  "helpers_verified": 5,
+  "original_rules": 8,
+  "ledger_owner_stream_continuity": true,
+  "processes_stable": true,
+  "whole_task_complete": false,
+  "fixed_1g_input_valid": false
+}

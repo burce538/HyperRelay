@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "step": "full",
+  "error": "Linux contract regression failed; inspect release/bin/refactor/HP06/2026-11-05T00-08-47-691Z-323f48/githubcom_xtaci_smux.test.json"
+}

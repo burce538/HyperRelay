@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "package": "./pkg/tunnel",
+      "code": 0,
+      "tests_passed": 87,
+      "raw": "release/bin/refactor/RF05/2026-11-03T06-25-32-820Z-d0f2e0/_pkg_tunnel.test.json",
+      "binary_sha256": "a4c56bef8194af17d6627078ddf34383d5176a28bfa538e12856cc1f7214ecb2",
+      "raw_sha256": "18640291b8915699892c22d8f373b86a7de7e3912554bb96a40ef83f72025d39",
+      "reused_from": "release/bin/refactor/RF05/2026-11-03T03-07-20-764Z-faae31/_pkg_tunnel.test.json",
+      "executable_rebuilt_and_identical": true
+    }
+  ]
+}

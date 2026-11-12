@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "substep": "RF09-clock-evidence",
+  "whole_task_complete": false,
+  "original_lab": true,
+  "production_unchanged": true,
+  "clock": {
+    "clocksource": "tsc"
+  },
+  "binary_sha256": "f0048a88b30667a4e1424d026ac14f2e7ef613c37b54044b6d1b5f2b00b12f17",
+  "raw": "release/bin/refactor/RF09/2026-11-03T22-35-38-496Z-bf9cd0/benchmarks.json",
+  "raw_sha256": "2d770d5b0e1a18ffc88fe41f7ca6e4d5266f90306ed42b55f97d9839bb76d194",
+  "lines": [
+    "BenchmarkDiagnosticsUDPQueue/off-4         \t   16192\t     14754 ns/op\t  94.89 MB/s\t       0 B/op\t       0 allocs/op",
+    "BenchmarkDiagnosticsUDPQueue/off-4         \t   16105\t     14819 ns/op\t  94.47 MB/s\t       4 B/op\t       0 allocs/op",
+    "BenchmarkDiagnosticsUDPQueue/off-4         \t   16219\t     14887 ns/op\t  94.04 MB/s\t       4 B/op\t       0 allocs/op",
+    "BenchmarkDiagnosticsUDPQueue/on-4          \t   16473\t     14520 ns/op\t  96.42 MB/s\t       0 B/op\t       0 allocs/op",
+    "BenchmarkDiagnosticsUDPQueue/on-4          \t   16406\t     14676 ns/op\t  95.39 MB/s\t       0 B/op\t       0 allocs/op",
+    "BenchmarkDiagnosticsUDPQueue/on-4          \t   15921\t     14897 ns/op\t  93.98 MB/s\t       4 B/op\t       0 allocs/op",
+    "BenchmarkRF09ClockRead/now_unix-4          \t   32983\t      7288 ns/op",
+    "BenchmarkRF09ClockRead/now_unix-4          \t   33496\t      7196 ns/op",
+    "BenchmarkRF09ClockRead/now_unix-4          \t   33320\t      7197 ns/op",
+    "BenchmarkRF09ClockRead/captured_unix-4     \t373095962\t         0.6405 ns/op",
+    "BenchmarkRF09ClockRead/captured_unix-4     \t373760720\t         0.6649 ns/op",
+    "BenchmarkRF09ClockRead/captured_unix-4     \t369787982\t         0.6484 ns/op",
+    "BenchmarkRF09ClockRead/since-4             \t   67248\t      3611 ns/op",
+    "BenchmarkRF09ClockRead/since-4             \t   66471\t      3614 ns/op",
+    "BenchmarkRF09ClockRead/since-4             \t   67147\t      3581 ns/op"
+  ],
+  "performance_claim": false
+}

@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "rows": [
+    {
+      "package": "./internal/node/agent",
+      "code": 1,
+      "tests_passed": 43,
+      "raw": "release/bin/refactor/RF05/2026-11-03T06-27-43-656Z-1fb136/_internal_node_agent.test.json",
+      "binary_sha256": "ddd9c923db9dce45a85cf4d4a532572796bb8782d91fc80e17ecf7ceb3dc9391"
+    }
+  ]
+}

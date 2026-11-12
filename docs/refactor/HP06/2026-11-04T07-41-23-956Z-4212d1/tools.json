@@ -1,0 +1,34 @@
+{
+  "rows": [
+    {
+      "role": "master",
+      "hz": 100,
+      "iperf_version": null,
+      "iperf_sha256": null
+    },
+    {
+      "role": "ingress",
+      "hz": 100,
+      "iperf_version": "iperf 3.12 (cJSON 1.7.15)",
+      "iperf_sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909"
+    },
+    {
+      "role": "egress",
+      "hz": 100,
+      "iperf_version": "iperf 3.12 (cJSON 1.7.15)",
+      "iperf_sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909"
+    },
+    {
+      "role": "target",
+      "hz": 100,
+      "iperf_version": "iperf 3.12 (cJSON 1.7.15)",
+      "iperf_sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909"
+    },
+    {
+      "role": "client",
+      "hz": 100,
+      "iperf_version": "iperf 3.12 (cJSON 1.7.15)",
+      "iperf_sha256": "e8aa8bc4dc8837e0aa93845f2c805cc2af7365a50ac18a26b88f1ca85307e909"
+    }
+  ]
+}

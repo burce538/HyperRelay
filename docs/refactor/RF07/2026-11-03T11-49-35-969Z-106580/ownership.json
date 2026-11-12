@@ -1,0 +1,5 @@
+{
+  "mount": "/opt/nyanpass/review-tests/RF07/2026-11-03T11-49-35-969Z-106580/storage-fixture",
+  "unit": "nyanpass-review-rf07-disk-6caf49fcf2",
+  "role": "ingress"
+}

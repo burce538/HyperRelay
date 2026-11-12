@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "task": "HP04",
+  "node_sha256": "be72f9a619a32760176c0346796ca78119541f69e49cadb68c53d8c3dc92e703",
+  "tests_run": "docs/refactor/HP04/2026-11-04T03-35-19-787Z-71d75a",
+  "linux_top_level_tests": 353,
+  "windows_tests_passed": null,
+  "windows_test_executables_run": false,
+  "windows_checks_passed": true,
+  "substep": "HP04b",
+  "whole_task_complete": false,
+  "deployed_original_nodes": 3,
+  "existing_engine_unchanged": false,
+  "wire_format_unchanged": false,
+  "data_wire_format_unchanged": true,
+  "performance_claim": false,
+  "original_rules": 8,
+  "known_limitations": [
+    "Local cached credit is included in charged bytes; ancestors report only their own local cache, not a recursive idle sum"
+  ],
+  "full_linux_agent_package_passed": true
+}
