@@ -124,18 +124,22 @@ func NewQUICTunnelClient(serverAddr string) (Client, error) {
 
 // QUICTunnelServer 基于 quic-go 的出口多路复用隧道监听器
 type QUICTunnelServer struct {
-	nativeBudget *nativebudget.Budget
-	security     *ServerSecurity
-	ownsSecurity bool
-	connections  map[*quic.Conn]struct{}
-	listenPort   int
-	listener     *quic.Listener
-	closed       bool
-	mu           sync.Mutex
-	dialerFunc   func(network, addr string) (net.Conn, error)
-	inbound      *resource.InboundBudget
-	transport    *quic.Transport
-	udpSocket    *net.UDPConn
+	nativeBudget    *nativebudget.Budget
+	security        *ServerSecurity
+	ownsSecurity    bool
+	connections     map[*quic.Conn]struct{}
+	listenPort      int
+	listener        *quic.Listener
+	closed          bool
+	mu              sync.Mutex
+	dialerFunc      func(network, addr string) (net.Conn, error)
+	inbound         *resource.InboundBudget
+	transport       *quic.Transport
+	udpSocket       net.PacketConn
+	rust            *RustQUIC
+	rustListener    *net.UnixConn
+	rustAddr        net.Addr
+	rustConnections map[*rustQUICConn]struct{}
 }
 
 func NewQUICTunnelServer(listenPort int, dialerFunc func(network, addr string) (net.Conn, error)) *QUICTunnelServer {
@@ -158,6 +162,20 @@ func (qs *QUICTunnelServer) Start() error {
 	if qs.closed {
 		return net.ErrClosed
 	}
+	if qs.rust != nil {
+		ctx, cancel := context.WithTimeout(context.Background(), EstablishmentTimeout)
+		defer cancel()
+		addr := fmt.Sprintf("0.0.0.0:%d", qs.listenPort)
+		listener, actual, err := qs.rust.listen(ctx, addr, qs.security.Identity, int(min(qs.inbound.TransportLimit(), 4096)))
+		if err != nil {
+			return err
+		}
+		qs.rustListener = listener
+		qs.rustAddr = actual
+		qs.rustConnections = make(map[*rustQUICConn]struct{})
+		go qs.acceptRust(listener)
+		return nil
+	}
 	tlsConf, err := qs.security.Identity.TLSConfig()
 	if err != nil {
 		return err
@@ -175,10 +193,11 @@ func (qs *QUICTunnelServer) Start() error {
 	}
 
 	addr := fmt.Sprintf("0.0.0.0:%d", qs.listenPort)
-	socket, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4zero, Port: qs.listenPort})
+	udp, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4zero, Port: qs.listenPort})
 	if err != nil {
 		return fmt.Errorf("quic listen on %s failed: %w", addr, err)
 	}
+	socket := wrapQUICListenerSocket(udp)
 	transport := &quic.Transport{Conn: socket, ConnContext: qs.inboundContext, NativeMemoryBudget: qs.nativeBudget}
 	listener, err := transport.Listen(tlsConf, quicConf)
 	if err != nil {
@@ -191,6 +210,18 @@ func (qs *QUICTunnelServer) Start() error {
 	logrus.Infof("[QUIC Server] 出口 QUIC (UDP) 多路复用隧道已监听: %s (ALPN: %s)", addr, QuicALPN)
 
 	go qs.acceptLoop()
+	return nil
+}
+
+func (qs *QUICTunnelServer) Addr() net.Addr {
+	qs.mu.Lock()
+	defer qs.mu.Unlock()
+	if qs.rustAddr != nil {
+		return qs.rustAddr
+	}
+	if qs.listener != nil {
+		return qs.listener.Addr()
+	}
 	return nil
 }
 
@@ -232,7 +263,7 @@ func (qs *QUICTunnelServer) acceptLoop() {
 }
 
 type quicServerConnSession struct {
-	conn     *quic.Conn
+	conn     quicWire
 	channels sync.Map // map[uint32]*quicServerChannel
 }
 
@@ -240,7 +271,7 @@ type quicServerChannel struct {
 	ready      atomic.Bool
 	channelID  uint32
 	targetConn net.Conn
-	stream     *quic.Stream
+	stream     quicWireStream
 	closed     atomic.Bool
 }
 
@@ -293,6 +324,51 @@ func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 		delete(qs.connections, conn)
 		qs.mu.Unlock()
 	}()
+	qs.handleTransport(nativeQUICWire{conn}, admission)
+}
+
+func (qs *QUICTunnelServer) acceptRust(listener *net.UnixConn) {
+	for {
+		info, err := readRustReply(listener)
+		if err != nil {
+			return
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), EstablishmentTimeout)
+		watch, _, err := qs.rust.call(ctx, rustRequest{Op: "watch", ID: info.ID})
+		cancel()
+		if err != nil {
+			continue
+		}
+		conn := qs.rust.connection(watch, info)
+		admission, err := qs.inbound.BeginTransport()
+		if err != nil {
+			qs.inbound.ReportRejection(err)
+			_ = conn.CloseWithError(0, "transport budget")
+			continue
+		}
+		qs.mu.Lock()
+		if qs.closed {
+			qs.mu.Unlock()
+			_ = conn.CloseWithError(0, "server closed")
+			admission.Release()
+			return
+		}
+		qs.rustConnections[conn] = struct{}{}
+		qs.mu.Unlock()
+		go func() {
+			defer admission.Release()
+			defer func() {
+				_ = conn.CloseWithError(0, "session ended")
+				qs.mu.Lock()
+				delete(qs.rustConnections, conn)
+				qs.mu.Unlock()
+			}()
+			qs.handleTransport(conn, admission)
+		}()
+	}
+}
+
+func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.InboundTransport) {
 	logrus.Infof("[QUIC Server] 收到来自入口节点 %s 的 QUIC 隧道长连接", conn.RemoteAddr())
 	ctx := conn.Context()
 
@@ -307,7 +383,7 @@ func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 	go func() { defer receiver.Release(); sess.datagramReceiveLoop() }()
 
 	for {
-		stream, err := conn.AcceptStream(ctx)
+		stream, err := conn.Accept(ctx)
 		if err != nil {
 			break
 		}
@@ -315,15 +391,14 @@ func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 		authorizing, err := admission.BeginAuthorize()
 		if err != nil {
 			qs.inbound.ReportRejection(err)
-			stream.CancelRead(0)
-			stream.CancelWrite(0)
+			_ = stream.Close()
 			continue
 		}
-		go qs.handleStream(sess, stream, conn.RemoteAddr(), authorizing)
+		go qs.handleStream(sess, stream, authorizing)
 	}
 }
 
-func (qs *QUICTunnelServer) handleDatagramStream(sess *quicServerConnSession, stream *quic.Stream, remoteAddr net.Addr, request authorizedRequest, authorizing *resource.InboundAuthorization, reject func(byte)) {
+func (qs *QUICTunnelServer) handleDatagramStream(sess *quicServerConnSession, stream quicWireStream, request authorizedRequest, authorizing *resource.InboundAuthorization, reject func(byte)) {
 	channelID := request.channel
 	if channelID == 0 {
 		return
@@ -436,17 +511,16 @@ func (qs *QUICTunnelServer) handleDatagramStream(sess *quicServerConnSession, st
 	ch.closed.Store(true)
 }
 
-func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream *quic.Stream, remoteAddr net.Addr, authorizing *resource.InboundAuthorization) {
+func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream quicWireStream, authorizing *resource.InboundAuthorization) {
 	defer authorizing.Release()
 	replied := false
 	reject := func(status byte) { _, err := stream.Write([]byte{status}); replied = err == nil }
 	_ = stream.SetDeadline(time.Now().Add(EstablishmentTimeout))
 	defer func() {
-		stream.CancelRead(0)
-		if !authorizing.Accepted() && !replied {
-			stream.CancelWrite(0)
+		if authorizing.Accepted() || replied {
+			_ = stream.CloseWrite()
 		}
-		stream.Close()
+		_ = stream.Close()
 	}()
 
 	request, err := serverAuthorize(stream, qs.security)
@@ -455,7 +529,7 @@ func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream *qu
 		return
 	}
 	if request.mode == 2 {
-		qs.handleDatagramStream(sess, stream, remoteAddr, request, authorizing, reject)
+		qs.handleDatagramStream(sess, stream, request, authorizing, reject)
 		return
 	}
 	isUDP := request.mode == 1
@@ -474,7 +548,7 @@ func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream *qu
 		authorizing.Accept()
 
 		_ = stream.SetDeadline(time.Time{})
-		framed := NewFramedPacketConn(NewQuicStreamConn(stream, nil, remoteAddr))
+		framed := NewFramedPacketConn(stream)
 		errChan := make(chan error, 2)
 		forwardWork, returnWork := authorizing.RetainTransport(), authorizing.RetainTransport()
 		// Stream -> UDP
@@ -518,7 +592,7 @@ func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream *qu
 	authorizing.Accept()
 
 	_ = stream.SetDeadline(time.Time{})
-	relay.Streams(NewQuicStreamConn(stream, sess.conn.LocalAddr(), remoteAddr), targetConn)
+	relay.Streams(stream, targetConn)
 
 }
 
@@ -530,8 +604,11 @@ func (qs *QUICTunnelServer) Close() error {
 	}
 	qs.closed = true
 	listener := qs.listener
-	connections := make([]*quic.Conn, 0, len(qs.connections))
+	connections := make([]quicWire, 0, len(qs.connections)+len(qs.rustConnections))
 	for conn := range qs.connections {
+		connections = append(connections, nativeQUICWire{conn})
+	}
+	for conn := range qs.rustConnections {
 		connections = append(connections, conn)
 	}
 	qs.mu.Unlock()
@@ -541,6 +618,9 @@ func (qs *QUICTunnelServer) Close() error {
 	var e error
 	if listener != nil {
 		e = listener.Close()
+	}
+	if qs.rustListener != nil {
+		e = qs.rustListener.Close()
 	}
 	for _, conn := range connections {
 		conn.CloseWithError(0, "server closed")
@@ -554,10 +634,20 @@ func (qs *QUICTunnelServer) Close() error {
 	return e
 }
 
+func (qs *QUICTunnelServer) SetRustQUIC(worker *RustQUIC) error {
+	qs.mu.Lock()
+	defer qs.mu.Unlock()
+	if qs.listener != nil || qs.rustListener != nil || qs.closed {
+		return fmt.Errorf("QUIC backend must be configured before start")
+	}
+	qs.rust = worker
+	return nil
+}
+
 func (qs *QUICTunnelServer) SetSecurity(security *ServerSecurity) error {
 	qs.mu.Lock()
 	defer qs.mu.Unlock()
-	if qs.listener != nil || security == nil || security.Identity == nil {
+	if qs.listener != nil || qs.rustListener != nil || security == nil || security.Identity == nil {
 		return fmt.Errorf("security must be configured before start")
 	}
 	if qs.ownsSecurity {

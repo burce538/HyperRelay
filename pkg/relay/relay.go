@@ -45,6 +45,23 @@ func copyStream(dst io.Writer, src io.Reader) (int64, error) {
 	return io.CopyBuffer(dst, src, buf[:])
 }
 
+// CopyDirectTCP starts with a regular buffer and borrows a bulk buffer after
+// one buffer's worth of data. Callers pass the metered I/O views.
+func CopyDirectTCP(dst io.Writer, src io.Reader) (int64, error) {
+	prefix := io.LimitedReader{R: src, N: streamBufferSize}
+	small := streamBuffers.Get().(*[streamBufferSize]byte)
+	n, err := io.CopyBuffer(dst, &prefix, small[:])
+	streamBuffers.Put(small)
+	if err != nil || prefix.N != 0 {
+		return n, err
+	}
+
+	bulk := bulkStreamBuffers.Get().(*[2 * streamBufferSize]byte)
+	defer bulkStreamBuffers.Put(bulk)
+	m, err := io.CopyBuffer(dst, src, bulk[:])
+	return n + m, err
+}
+
 func CloseWrite(conn net.Conn) error {
 	if half, ok := conn.(interface{ CloseWrite() error }); ok {
 		return half.CloseWrite()

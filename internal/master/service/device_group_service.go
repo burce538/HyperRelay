@@ -427,39 +427,9 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 		g.DisplayProtocol = displayProto
 
 		// 用户端查询时，仅展示属于该用户的单端出口或公共出口/入口
-		if opt.IsUserQuery {
-			// 全部隐藏节点 (hide_status = 2) 对普通用户完全不可见
-			if g.HideStatus == 2 {
+		if opt.IsUserQuery && (opt.CurrentUser == nil || !opt.CurrentUser.Admin) {
+			if !canViewDevice(opt.CurrentUser, g) {
 				continue
-			}
-
-			if g.IsSingleTunnel() {
-				// 单端出口必须属于当前用户（如果是系统预置节点 uid=0 且当前是管理员则保留）
-				if opt.CurrentUser == nil {
-					continue
-				}
-				if g.UID != int64(opt.CurrentUser.ID) && !(opt.CurrentUser.Admin && g.UID == 0) {
-					continue
-				}
-			}
-
-			// 用户组等级权限白名单校验: 如果配置了 enable_for_gid
-			if g.EnableForGID != "" && opt.CurrentUser != nil {
-				allowed := false
-				for _, gidStr := range strings.Split(g.EnableForGID, ",") {
-					gidStr = strings.TrimSpace(gidStr)
-					if gidStr == strconv.FormatInt(opt.CurrentUser.GroupID, 10) {
-						allowed = true
-						break
-					}
-					if gidStr == "0" && opt.CurrentUser.GroupID == 0 {
-						allowed = true
-						break
-					}
-				}
-				if !allowed {
-					continue
-				}
 			}
 		} else if opt.TargetUser != nil {
 			// 管理员代理某用户查询时，过滤掉属于其他用户的私有单端出口
@@ -486,6 +456,10 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 		if viewer == nil || (!viewer.Admin && !(g.IsSingleTunnel() && g.UID == int64(viewer.ID))) {
 			g.Token = ""
 			g.Config = publicDeviceGroupConfig(g.Config)
+			for index := range servers {
+				servers[index].IP = ""
+				servers[index].Version = ""
+			}
 		}
 
 		res = append(res, DeviceGroupItem{

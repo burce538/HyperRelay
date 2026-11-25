@@ -38,20 +38,21 @@ type Message struct {
 
 // AuthPayload 节点鉴权载荷
 type AuthPayload struct {
-	PlanVersion      int             `json:"plan_version,omitempty"`
-	PlanCapabilities []string        `json:"plan_capabilities,omitempty"`
-	SecurityVersion  int             `json:"security_version,omitempty"`
-	TunnelPublicKey  string          `json:"tunnel_public_key,omitempty"`
-	Token            string          `json:"token"`
-	Version          string          `json:"version"`
-	IsOutbound       bool            `json:"is_outbound"`
-	Hostname         string          `json:"hostname"`
-	BootID           string          `json:"boot_id,omitempty"`
-	PolicyVersion    int             `json:"policy_version,omitempty"`
-	OutboundVersion  int             `json:"outbound_version,omitempty"`
-	OutboundStatus   *OutboundStatus `json:"outbound_status,omitempty"`
-	TrafficVersion   int             `json:"traffic_version,omitempty"`
-	TrafficStream    string          `json:"traffic_stream,omitempty"`
+	PlanVersion         int             `json:"plan_version,omitempty"`
+	PlanCapabilities    []string        `json:"plan_capabilities,omitempty"`
+	SecurityVersion     int             `json:"security_version,omitempty"`
+	TargetPolicyVersion int             `json:"target_policy_version,omitempty"`
+	TunnelPublicKey     string          `json:"tunnel_public_key,omitempty"`
+	Token               string          `json:"token"`
+	Version             string          `json:"version"`
+	IsOutbound          bool            `json:"is_outbound"`
+	Hostname            string          `json:"hostname"`
+	BootID              string          `json:"boot_id,omitempty"`
+	PolicyVersion       int             `json:"policy_version,omitempty"`
+	OutboundVersion     int             `json:"outbound_version,omitempty"`
+	OutboundStatus      *OutboundStatus `json:"outbound_status,omitempty"`
+	TrafficVersion      int             `json:"traffic_version,omitempty"`
+	TrafficStream       string          `json:"traffic_stream,omitempty"`
 }
 
 // AuthRespPayload 鉴权响应

@@ -13,6 +13,8 @@ fi
 IS_OUTBOUND=""
 TOKEN=""
 URL=""
+TRUST_PRIVATE=""
+PUBLIC_KEY="${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
 NET_MODE="${NET_MODE:-}"
 
 for ((i=1; i<=$#; i++)); do
@@ -20,7 +22,9 @@ for ((i=1; i<=$#; i++)); do
     next_index=$((i+1))
     next_val="${!next_index}"
     
-    if [ "$arg" = "-o" ]; then
+    if [ "$arg" = "--trust-private-network" ]; then
+        TRUST_PRIVATE="-trust-private-network"
+    elif [ "$arg" = "-o" ]; then
         IS_OUTBOUND="-o"
     elif [ "$arg" = "-t" ]; then
         TOKEN="$next_val"
@@ -31,10 +35,20 @@ for ((i=1; i<=$#; i++)); do
     fi
 done
 
-if [ -z "$TOKEN" ] || [ -z "$URL" ]; then
-    echo "用法: $0 rel_nodeclient [-o] -t <TOKEN> -u <MASTER_URL>"
+if [[ ! "$TOKEN" =~ ^[a-zA-Z0-9_-]+$ || ! "$URL" =~ ^https?://[][a-zA-Z0-9._:/-]+$ ]]; then
+    echo "用法: $0 [-o] -t TOKEN -u MASTER_URL [--trust-private-network]" >&2
     exit 1
 fi
+
+if [[ "$URL" != https://* && -z "$TRUST_PRIVATE" ]]; then
+    echo "HTTP 仅允许显式授权的私网测试，请使用 HTTPS 或添加 --trust-private-network。" >&2
+    exit 1
+fi
+if [ ! -r "$PUBLIC_KEY" ]; then
+    echo "请先从可信发布渠道安装独立取得的节点签名公钥。" >&2
+    exit 1
+fi
+URL="${URL%/}"
 
 echo "[1/5] 正在检测系统架构..."
 ARCH=$(uname -m)
@@ -43,14 +57,23 @@ if [ "$ARCH" = "x86_64" ]; then
 elif [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
     BIN_NAME="node_linux_arm64"
 else
-    echo "未识别的架构: $ARCH，默认使用 x86_64"
-    BIN_NAME="node_linux_amd64"
+    echo "不支持的架构: $ARCH" >&2
+    exit 1
 fi
 
 echo "[2/5] 正在从 $URL 下载专属节点程序 ($BIN_NAME)..."
 mkdir -p /opt/hyperrelay
-curl -fsSL "$URL/download/$BIN_NAME" -o /opt/hyperrelay/node
-chmod +x /opt/hyperrelay/node
+stage=$(mktemp -d /opt/hyperrelay/.install.XXXXXXXX)
+trap 'rm -f "$stage/node" "$stage/node.sig"; rmdir "$stage"' EXIT
+download_protocol="=https"
+if [[ "$URL" == http://* ]]; then
+    download_protocol="=http"
+fi
+curl --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME" -o "$stage/node"
+curl --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME.sig" -o "$stage/node.sig"
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$stage/node.sig" "$stage/node"
+chmod 0755 "$stage/node"
+mv -f "$stage/node" /opt/hyperrelay/node
 
 echo "[3/5] 正在配置系统内核网络栈与拥塞控制算法..."
 
@@ -130,8 +153,7 @@ After=network.target
 Type=simple
 LimitNOFILE=1048576
 LimitNPROC=512000
-Environment=HYPERRELAY_TRUST_PRIVATE_NETWORK=1
-ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL -trust-private-network
+ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE
 Restart=always
 RestartSec=5
 StandardOutput=append:/opt/hyperrelay/node.log
@@ -142,7 +164,8 @@ WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable --now hyperrelay-node
+systemctl enable hyperrelay-node
+systemctl restart hyperrelay-node
 
 echo "[5/5] 正在验证节点启动状态与系统参数..."
 sleep 2

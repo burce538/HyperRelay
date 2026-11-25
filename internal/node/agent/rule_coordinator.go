@@ -308,11 +308,11 @@ func (d *ruleReconciler) scan(stopping bool) {
 		if !wanted || !sameRuleOperation(item, r.item) || d.plan.restart[r.item.ID] > r.barrier || r.parent != d.parent(item) {
 			if wanted {
 				d.previous[r.item.ID] = r
-				if !item.Paused && !r.item.Paused && item.ListenPort == r.item.ListenPort {
+				if !item.Paused && !r.item.Paused && item.ListenPort == r.item.ListenPort && item.Relay == r.item.Relay {
 					for _, old := range ruleListeners(r.item) {
 						for _, next := range ruleListeners(item) {
 							if old == next {
-								d.pins[item.ID] = append(d.pins[item.ID], d.pm.listeners.Pin(old.network, old.port))
+								d.pins[item.ID] = append(d.pins[item.ID], d.pm.listeners.Pin(old.network, old.port, item.Relay))
 							}
 						}
 					}

@@ -11,6 +11,7 @@ import (
 	"hyperrelay/internal/node/agent"
 	"hyperrelay/pkg/forwarder"
 	"hyperrelay/pkg/resource"
+	"hyperrelay/pkg/tunnel"
 
 	"github.com/sirupsen/logrus"
 )
@@ -31,8 +32,12 @@ func main() {
 	versionFlag := flag.Bool("version", false, "Print version")
 	stateDir := flag.String("state-dir", os.Getenv("HYPERRELAY_STATE_DIR"), "Persistent traffic state directory (absolute; default OS application state directory)")
 	trustPrivateNetwork := flag.Bool("trust-private-network", os.Getenv("HYPERRELAY_TRUST_PRIVATE_NETWORK") == "1" || os.Getenv("NYANPASS_TRUST_PRIVATE_NETWORK") == "1", "Explicitly trust private network for plaintext control and HTTP/WS tunnels")
+	allowTargets := flag.String("allow-targets", os.Getenv("HYPERRELAY_ALLOW_TARGETS"), "Private destination exceptions: comma-separated CIDR or CIDR@port")
+	blockTargets := flag.String("block-targets", os.Getenv("HYPERRELAY_BLOCK_TARGETS"), "Additional blocked destination CIDRs, including management networks")
 	poolSizeFlag := flag.String("pool-size", envDefault("HYPERRELAY_TUNNEL_POOL_SIZE", "4"), "Tunnel pool slots (1..16; default 4)")
+	tlsSmuxV2 := flag.Bool("tls-smux-v2", envDefault("HYPERRELAY_TLS_SMUX_V2", "1") == "1", "Negotiate SMUX v2 on TLS tunnels when the peer supports it")
 	udpMode := flag.String("quic-udp-mode", envDefault("HYPERRELAY_QUIC_UDP_MODE", "auto"), "QUIC UDP mode: auto or stream (controlled experiments)")
+	rustQUICBinary := flag.String("rust-quic-binary", os.Getenv("NYANPASS_RUST_QUIC_BINARY"), "Use a Rust QUIC worker for this node (Linux)")
 	noPrewarm := flag.Bool("no-prewarm", os.Getenv("HYPERRELAY_NO_PREWARM") == "1", "Disable physical pool prewarming (controlled cold-start experiments)")
 	tcpWorkLimit := flag.String("process-tcp-limit", envDefault("HYPERRELAY_PROCESS_TCP_LIMIT", strconv.FormatInt(resource.DefaultTCPWorkLimit, 10)), "Process TCP forwarding/authorized-target work slots (positive; default 16384)")
 	processPending := flag.String("process-pending-limit", envDefault("HYPERRELAY_PROCESS_PENDING_LIMIT", strconv.FormatInt(resource.DefaultProcessPendingLimit, 10)), "Process business establishment slots (positive; default 1024)")
@@ -135,10 +140,27 @@ func main() {
 	if *udpMode != "auto" && *udpMode != "stream" {
 		logrus.Fatal("quic-udp-mode must be auto or stream")
 	}
+	destinationPolicy, err := forwarder.NewDestinationPolicy(*allowTargets, *blockTargets)
+	if err != nil {
+		logrus.Fatal(err)
+	}
+	var worker *tunnel.RustQUIC
+	var workerDone <-chan struct{}
+	if *rustQUICBinary != "" {
+		worker, err = tunnel.StartRustQUIC(*rustQUICBinary)
+		if err != nil {
+			logrus.Fatal(err)
+		}
+		defer worker.Close()
+		workerDone = worker.Done()
+		logrus.Info("QUIC backend: rust")
+	}
 	cfg := agent.NodeConfig{
 		UserUDPBufferBytes: userUDPBytes,
 		PoolSize:           poolSize, ForceUDPStream: *udpMode == "stream", DisablePrewarm: *noPrewarm,
+		TLSSmuxV2:           *tlsSmuxV2,
 		TrustPrivateNetwork: *trustPrivateNetwork,
+		DestinationPolicy:   destinationPolicy,
 		StateDir:            *stateDir,
 		Token:               *token,
 		MasterURL:           *masterURL,
@@ -146,6 +168,7 @@ func main() {
 		TunnelType:          *tunnelType,
 		IsOutbound:          *isOutbound,
 		Version:             version,
+		RustQUIC:            worker,
 	}
 
 	nodeAgent := agent.NewAgent(cfg)
@@ -157,7 +180,14 @@ func main() {
 	select {
 	case <-signals:
 		nodeAgent.Stop()
+	case <-workerDone:
+		nodeAgent.Stop()
+		worker.Close()
+		logrus.Fatal("Rust QUIC worker exited")
 	case <-done:
+		if worker != nil {
+			worker.Close()
+		}
 		logrus.Fatal("节点已停止")
 	}
 }

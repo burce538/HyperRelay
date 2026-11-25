@@ -87,3 +87,33 @@ func TestUB01QUICQueueRejectsBeforeCopy(t *testing.T) {
 		t.Fatal("queue or storage retained")
 	}
 }
+
+func TestQUICNativeDatagramTransfersBufferAndChargesCapacity(t *testing.T) {
+	c := ownershipDatagram(t)
+	c.recvQueue = make(chan pool.Packet, 1)
+	data := make([]byte, 8, 32)
+	copy(data[4:], "held")
+	cost := int64(cap(data)) + pool.PacketMetadataBytes
+	c.receiveBudget = pool.NewByteBudget(cost)
+	before := datagramReceiveBudget.Used()
+	c.enqueuePacket(data, true)
+	c.enqueuePacket([]byte{0, 0, 0, 1, 9}, true)
+	if c.receiveBudget.Denied() != 0 || c.receiveDrops.Load() != 1 {
+		t.Fatal("a full queue tried to reserve storage for another datagram")
+	}
+	p := <-c.recvQueue
+	c.receiveSlots.Release()
+	defer p.Release()
+	got := p.Bytes()
+	if string(got) != "held" || &got[0] != &data[4] || cap(got) != len(got) {
+		t.Fatal("datagram was copied or exposed the wrong payload")
+	}
+	c.Close()
+	if c.receiveBudget.Used() != cost || datagramReceiveBudget.Used() != before+cost {
+		t.Fatal("in-flight datagram lost its backing capacity reservation")
+	}
+	p.Release()
+	if c.receiveBudget.Used() != 0 || c.receiveSlots.Used() != 0 || datagramReceiveBudget.Used() != before {
+		t.Fatal("datagram release did not refund its reservations")
+	}
+}

@@ -103,20 +103,21 @@ func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayl
 	_ = conn.SetReadDeadline(time.Now().Add(10 * time.Second))
 	hostname, _ := os.Hostname()
 	payload := protocol.AuthPayload{
-		PlanVersion:      protocol.PlanSchema,
-		PlanCapabilities: protocol.PlanCapabilities(),
-		SecurityVersion:  1,
-		TunnelPublicKey:  a.identity.PublicKey(),
-		Token:            a.cfg.Token,
-		Version:          a.cfg.Version,
-		IsOutbound:       a.cfg.IsOutbound,
-		Hostname:         hostname,
-		BootID:           a.bootID,
-		PolicyVersion:    1,
-		OutboundVersion:  1,
-		OutboundStatus:   a.outboundSnapshot(),
-		TrafficVersion:   2,
-		TrafficStream:    a.traffic.stream(),
+		PlanVersion:         protocol.PlanSchema,
+		PlanCapabilities:    protocol.PlanCapabilities(),
+		SecurityVersion:     1,
+		TargetPolicyVersion: 1,
+		TunnelPublicKey:     a.identity.PublicKey(),
+		Token:               a.cfg.Token,
+		Version:             a.cfg.Version,
+		IsOutbound:          a.cfg.IsOutbound,
+		Hostname:            hostname,
+		BootID:              a.bootID,
+		PolicyVersion:       1,
+		OutboundVersion:     1,
+		OutboundStatus:      a.outboundSnapshot(),
+		TrafficVersion:      2,
+		TrafficStream:       a.traffic.stream(),
 	}
 	var auth protocol.AuthRespPayload
 	if err := a.sendControl(conn, protocol.MsgTypeAuth, payload); err != nil {

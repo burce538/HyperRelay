@@ -34,6 +34,8 @@ const (
 type ClientOptions struct {
 	ForceUDPStream bool
 	DisablePrewarm bool
+	TLSSmuxV2      bool
+	RustQUIC       *RustQUIC
 	logicalLimit   int64
 	slotBudget     *resource.OutboundBudget // private dependency injection for ownership tests
 }
@@ -173,6 +175,7 @@ func (c *FramedPacketConn) Read(b []byte) (int, error) {
 type SmuxSessionWrapper struct {
 	*smux.Session
 	transport net.Conn
+	version   int
 }
 
 func (s *SmuxSessionWrapper) OpenStreamContext(ctx context.Context) (net.Conn, error) {
@@ -364,7 +367,11 @@ func (p *MultiSessionPool) getSession(ctx context.Context, idx int) (Session, er
 	}
 
 	p.sessions[idx] = newSess
-	logrus.Infof("[%s Client Pool] Multi-Session 槽位 #%d 建立成功至 %s", strings.ToUpper(p.protocol), idx, p.serverAddr)
+	var fields logrus.Fields
+	if sess, ok := newSess.(*SmuxSessionWrapper); ok {
+		fields = logrus.Fields{"smux_version": sess.version}
+	}
+	logrus.WithFields(fields).Infof("[%s Client Pool] Multi-Session 槽位 #%d 建立成功至 %s", strings.ToUpper(p.protocol), idx, p.serverAddr)
 	return newSess, nil
 }
 
@@ -657,6 +664,10 @@ func DialQUIC(ctx context.Context, serverAddr string, slot int) (Session, error)
 
 // DialTLS TLS 1.3 (TCP) 加密链路拨号 (tls_simple / tls)
 func DialTLS(ctx context.Context, serverAddr string, slot int) (Session, error) {
+	return dialTLS(ctx, serverAddr, slot, false)
+}
+
+func dialTLS(ctx context.Context, serverAddr string, slot int, enableV2 bool) (Session, error) {
 	ctx, cancel := context.WithTimeout(ctx, EstablishmentTimeout)
 	defer cancel()
 	dialer := net.Dialer{Timeout: 5 * time.Second, Control: tunnelTCPControl}
@@ -668,19 +679,24 @@ func DialTLS(ctx context.Context, serverAddr string, slot int) (Session, error) 
 		_ = tcpConn.SetNoDelay(true)
 	}
 
-	tlsConfig := clientTLSConfig(ctx, "hyperrelay-tls")
+	tlsConfig := clientTLSConfig(ctx, tlsTunnelALPN)
+	if enableV2 {
+		tlsConfig.NextProtos = tlsTunnelALPNs(true)
+	}
 	tlsConn := tls.Client(rawConn, tlsConfig)
 	if err := tlsConn.HandshakeContext(ctx); err != nil {
 		_ = rawConn.Close()
 		return nil, fmt.Errorf("tls handshake to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
 
-	sess, err := smux.Client(tlsConn, defaultSmuxConfig(ctx))
+	config := defaultSmuxConfig(ctx)
+	configureTLSSmux(config, tlsConn)
+	sess, err := smux.Client(tlsConn, config)
 	if err != nil {
 		_ = tlsConn.Close()
 		return nil, fmt.Errorf("smux client init to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
-	return newSmuxSession(sess, rawConn), nil
+	return newSmuxSession(sess, rawConn, config.Version), nil
 }
 
 // DialHTTPPlaintext 内网明文 TCP 链路拨号 (http)
@@ -696,7 +712,8 @@ func DialHTTPPlaintext(ctx context.Context, serverAddr string, slot int) (Sessio
 		_ = tcpConn.SetNoDelay(true)
 	}
 
-	sess, err := smux.Client(withTCPVectorWrites(rawConn, rawConn), defaultSmuxConfig(ctx))
+	config := defaultSmuxConfig(ctx)
+	sess, err := smux.Client(withTCPVectorWrites(rawConn, rawConn), config)
 	if err != nil {
 		_ = rawConn.Close()
 		return nil, fmt.Errorf("smux plaintext init to %s (slot %d) failed: %w", serverAddr, slot, err)
@@ -707,7 +724,7 @@ func DialHTTPPlaintext(ctx context.Context, serverAddr string, slot int) (Sessio
 		_ = sess.Close()
 		return nil, fmt.Errorf("smux plaintext prime to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
-	return newSmuxSession(sess, rawConn), nil
+	return newSmuxSession(sess, rawConn, config.Version), nil
 }
 
 // DialWS WebSocket 链路拨号 (ws)
@@ -722,13 +739,17 @@ func DialWS(ctx context.Context, serverAddr string, slot int) (Session, error) {
 		return nil, fmt.Errorf("dial ws to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
 
+	if tcp, ok := ws.UnderlyingConn().(*net.TCPConn); ok {
+		tuneTunnelTCPWriteQueue(tcp)
+	}
 	rawConn := NewWsConnWrapper(ws)
-	sess, err := smux.Client(rawConn, defaultSmuxConfig(ctx))
+	config := defaultSmuxConfig(ctx)
+	sess, err := smux.Client(rawConn, config)
 	if err != nil {
 		_ = ws.Close()
 		return nil, fmt.Errorf("smux ws init to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
-	return newSmuxSession(sess, rawConn), nil
+	return newSmuxSession(sess, rawConn, config.Version), nil
 }
 
 // =========================================================================
@@ -777,8 +798,19 @@ func NewClientWithOptions(protocol, serverAddr string, poolSize int, options Cli
 		if poolSize <= 0 {
 			poolSize = DefaultPoolSize
 		}
+		if options.RustQUIC != nil {
+			if security == nil {
+				return nil, ErrTunnelAuthorization
+			}
+			return wrap("quic", options.RustQUIC.dial)
+		}
 		return wrap("quic", DialQUIC)
 	case "tls_simple", "tls", "smux":
+		if options.TLSSmuxV2 {
+			return wrap(proto, func(ctx context.Context, address string, slot int) (Session, error) {
+				return dialTLS(ctx, address, slot, true)
+			})
+		}
 		return wrap(proto, DialTLS)
 	case "http":
 		return wrap("http", DialHTTPPlaintext)
@@ -789,8 +821,8 @@ func NewClientWithOptions(protocol, serverAddr string, poolSize int, options Cli
 	}
 }
 
-func newSmuxSession(session *smux.Session, transport net.Conn) *SmuxSessionWrapper {
-	wrapper := &SmuxSessionWrapper{Session: session, transport: transport}
+func newSmuxSession(session *smux.Session, transport net.Conn, version int) *SmuxSessionWrapper {
+	wrapper := &SmuxSessionWrapper{Session: session, transport: transport, version: version}
 	go func() {
 		select {
 		case <-session.CloseChan():

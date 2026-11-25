@@ -18,6 +18,14 @@ import (
 )
 
 const ContextUserKey = "auth_user"
+const ContextSessionKey = "auth_session"
+const StatusWebSocketProtocol = "hyperrelay-status"
+
+var dummyPasswordHash, _ = bcrypt.GenerateFromPassword([]byte("unused-login-timing-hash"), bcrypt.DefaultCost)
+
+func PadPasswordCheck(password string) {
+	_ = bcrypt.CompareHashAndPassword(dummyPasswordHash, []byte(password))
+}
 
 // HashPassword 对密码进行加盐哈希
 func HashPassword(password string) (string, error) {
@@ -43,27 +51,39 @@ func GenerateToken() string {
 
 // AuthRequired 登录鉴权中间件
 func AuthRequired() gin.HandlerFunc {
+	return authenticate(RequestSessionToken)
+}
+
+func RequestSessionToken(c *gin.Context) string {
+	authHeader := c.GetHeader("Authorization")
+	if authHeader == "" {
+		return c.GetHeader("Token")
+	}
+	parts := strings.SplitN(authHeader, " ", 2)
+	if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") {
+		return parts[1]
+	}
+	return authHeader
+}
+
+// Browser WebSocket clients can carry the bearer in a request subprotocol.
+// The server only negotiates StatusWebSocketProtocol, never the bearer itself.
+func StatusWebSocketAuth() gin.HandlerFunc {
+	return authenticate(func(c *gin.Context) string {
+		offered := strings.Split(c.GetHeader("Sec-WebSocket-Protocol"), ",")
+		if len(offered) != 2 || strings.TrimSpace(offered[0]) != StatusWebSocketProtocol {
+			return ""
+		}
+		if token, ok := strings.CutPrefix(strings.TrimSpace(offered[1]), "session."); ok {
+			return token
+		}
+		return ""
+	})
+}
+
+func authenticate(readToken func(*gin.Context) string) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		token := ""
-
-		// 1. 从 Authorization 获取 (支持 Bearer <token> 或直接 <token>)
-		authHeader := c.GetHeader("Authorization")
-		if authHeader != "" {
-			parts := strings.SplitN(authHeader, " ", 2)
-			if len(parts) == 2 && strings.EqualFold(parts[0], "Bearer") {
-				token = parts[1]
-			} else {
-				token = authHeader
-			}
-		}
-
-		// 2. 从自定义 Header 或 Query 获取
-		if token == "" {
-			token = c.GetHeader("Token")
-		}
-		if token == "" {
-			token = c.Query("token")
-		}
+		token := readToken(c)
 
 		if token == "" {
 			c.JSON(http.StatusOK, gin.H{"code": 401, "msg": "请先登录", "logout": true})
@@ -96,6 +116,7 @@ func AuthRequired() gin.HandlerFunc {
 		}
 
 		c.Set(ContextUserKey, &user)
+		c.Set(ContextSessionKey, session)
 		c.Next()
 	}
 }

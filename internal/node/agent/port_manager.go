@@ -36,6 +36,9 @@ type PortManager struct {
 	clientOptions       tunnel.ClientOptions
 	identity            *tunnel.Identity
 	trustPrivateNetwork bool
+	destinationPolicy   forwarder.DestinationPolicy
+	masterHost          string
+	directDial          forwarder.DialFunc
 	applyMu             sync.Mutex // Serializes complete snapshots; never used by diagnostics.
 	mu                  sync.RWMutex
 	rules               map[uint]*RunningRule

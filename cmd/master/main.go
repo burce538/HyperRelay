@@ -2,9 +2,12 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
+	"net/http"
 	"os"
+	"time"
 
 	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/model"
@@ -32,12 +35,10 @@ func main() {
 	// 1. 读取配置文件
 	cfg, err := config.LoadConfig(*configPath)
 	if err != nil {
-		logrus.Warnf("未找到配置文件 %s，使用默认配置: %v", *configPath, err)
-		cfg = &config.Config{
-			DatabasePath: "sqlite3://data.db",
-			Listen:       "127.0.0.1:18888",
-			HTMLPath:     "./public",
-		}
+		logrus.Fatalf("读取配置失败: %v", err)
+	}
+	if (cfg.TLSCert == "") != (cfg.TLSKey == "") {
+		logrus.Fatal("tls-cert 和 tls-key 必须一起配置")
 	}
 
 	if cfg.Diagnostics {
@@ -54,7 +55,9 @@ func main() {
 	if err := model.AutoMigrate(db); err != nil {
 		logrus.Fatalf("数据库迁移失败: %v", err)
 	}
-	model.BootstrapDefaultData(db, *adminPassFlag)
+	if err := model.BootstrapDefaultData(db, *adminPassFlag); err != nil {
+		logrus.Fatalf("初始化管理员失败: %v", err)
+	}
 	if os.Getenv("MIGRATE") == "1" {
 		return
 	}
@@ -70,7 +73,17 @@ func main() {
 	defer service.GlobalTrafficAggregator.Stop()
 
 	logrus.Infof("HyperRelay 主控面板启动成功，监听地址: %s", cfg.Listen)
-	if err := engine.Run(cfg.Listen); err != nil {
+	server := &http.Server{
+		Addr: cfg.Listen, Handler: engine,
+		ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 20 * time.Second,
+		IdleTimeout: 60 * time.Second, MaxHeaderBytes: 32 << 10,
+	}
+	if cfg.TLSCert != "" {
+		err = server.ListenAndServeTLS(cfg.TLSCert, cfg.TLSKey)
+	} else {
+		err = server.ListenAndServe()
+	}
+	if err != nil && !errors.Is(err, http.ErrServerClosed) {
 		logrus.Fatalf("服务启动失败: %v", err)
 	}
 }

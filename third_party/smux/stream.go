@@ -656,18 +656,19 @@ func (s *stream) writeV2Context(ctx context.Context, b []byte) (n int, err error
 				n = int(win)
 			}
 
-			// frame split and transmit
+			// Batch up to two frames within the available stream window.
 			bts := b[:n]
 			for len(bts) > 0 {
-				// splitting frame
 				size := len(bts)
+				if size > s.StreamWriteSize() {
+					size = s.StreamWriteSize()
+				}
+				splitAt := 0
 				if size > s.frameSize {
-					size = s.frameSize
+					splitAt = s.frameSize
 				}
 				frame.data = bts[:size]
-
-				// transmit of frame
-				nw, err := s.sess.writeFrameContext(frame, deadline, CLSDATA, ctx)
+				nw, err := s.sess.writeFramesContext(frame, splitAt, deadline, CLSDATA, ctx)
 				atomic.AddUint32(&s.numWritten, uint32(size))
 				sent += nw
 				if err != nil {

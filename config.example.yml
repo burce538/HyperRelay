@@ -5,7 +5,7 @@
 database-path: "sqlite3://data.db"
 
 # 监听地址与网络
-listen: "0.0.0.0:18888"
+listen: "127.0.0.1:18888"
 listen-network: "tcp"
 
 # 静态前端资源目录
@@ -18,8 +18,15 @@ debug: false
 default-rate-limit: 120
 user-rate-limit: 60
 
-# 跨域配置 (默认 * 允许所有)
-allow-origins: "*"
+# 同源面板无需跨域。独立 API 客户端可用逗号分隔列出允许的来源。
+allow-origins: ""
+
+# List only reverse proxies you operate. An empty list ignores forwarding headers.
+trusted-proxies: []
+
+# 可在 Master 终止 TLS，或使用同机 HTTPS 反向代理。
+tls-cert: ""
+tls-key: ""
 
 # Redis 缓存与分布式队列配置 (可选，未启用或连接失败自动平滑降级至高性能内存模式)
 redis:

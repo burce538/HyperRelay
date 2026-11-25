@@ -40,7 +40,7 @@ func TestRF04StreamEngineStandaloneHalfCloseAndBilling(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer l.Close()
-	upload, response := bytes.Repeat([]byte("request"), 123), bytes.Repeat([]byte("response"), 4321)
+	upload, response := bytes.Repeat([]byte("request"), 20_003), bytes.Repeat([]byte("response"), 18_007)
 	targetResult := make(chan bool, 1)
 	go func() {
 		c, err := l.Accept()

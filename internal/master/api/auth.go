@@ -2,6 +2,7 @@ package api
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -31,27 +32,33 @@ type RegisterReq struct {
 }
 
 // HandleLogin 登录
-func HandleLogin(c *gin.Context) {
-	var req LoginReq
-	if err := c.ShouldBindJSON(&req); err != nil {
-		Fail(c, "参数错误: "+err.Error())
-		return
-	}
+func HandleLogin(accountLimit *middleware.AuthRateLimit) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		var req LoginReq
+		if err := c.ShouldBindJSON(&req); err != nil || len(req.Username) > 255 || len(req.Password) > 1024 {
+			Fail(c, "用户名或密码格式无效")
+			return
+		}
+		if !accountLimit.Allow(c, strings.ToLower(strings.TrimSpace(req.Username))) {
+			return
+		}
 
-	_, token, err := service.DefaultUserService.Login(c.Request.Context(), req.Username, req.Password)
-	if err != nil {
-		Fail(c, err.Error())
-		return
+		_, token, err := service.DefaultUserService.Login(c.Request.Context(), req.Username, req.Password)
+		if err != nil {
+			failAuth(c, err)
+			return
+		}
+		c.Header("Cache-Control", "no-store")
+		SuccessMsg(c, "登录成功", token)
 	}
-
-	SuccessMsg(c, "登录成功", token)
 }
 
 // HandleRegister 用户注册
 func HandleRegister(c *gin.Context) {
 	var req RegisterReq
-	if err := c.ShouldBindJSON(&req); err != nil {
-		Fail(c, "参数错误: "+err.Error())
+	if err := c.ShouldBindJSON(&req); err != nil || len(req.Username) > 255 || len(req.Password) > 72 ||
+		len(req.InviteCode) > 255 || len(req.CaptchaKey) > 128 {
+		Fail(c, "注册参数格式无效")
 		return
 	}
 
@@ -64,20 +71,28 @@ func HandleRegister(c *gin.Context) {
 
 	_, token, err := service.DefaultUserService.Register(c.Request.Context(), svcReq)
 	if err != nil {
-		Fail(c, err.Error())
+		failAuth(c, err)
 		return
 	}
 
+	c.Header("Cache-Control", "no-store")
 	SuccessMsg(c, "注册成功", token)
+}
+
+func failAuth(c *gin.Context, err error) {
+	if errors.Is(err, service.ErrAuthUnavailable) {
+		FailStatus(c, http.StatusServiceUnavailable, 503, err.Error())
+		return
+	}
+	Fail(c, err.Error())
 }
 
 // HandleLogout 登出
 func HandleLogout(c *gin.Context) {
-	token := c.GetHeader("Authorization")
-	if token == "" {
-		token = c.GetHeader("Token")
+	if err := service.DefaultUserService.Logout(c.Request.Context(), middleware.RequestSessionToken(c)); err != nil {
+		failAuth(c, service.ErrAuthUnavailable)
+		return
 	}
-	_ = service.DefaultUserService.Logout(c.Request.Context(), token)
 	SuccessMsg(c, "已成功登出")
 }
 
@@ -199,8 +214,12 @@ func HandleResetPassword(c *gin.Context) {
 
 // HandleGetCaptcha 行为点选验证码生成 (wenlng/go-captcha 真实点选图形与目标字符)
 func HandleGetCaptcha(c *gin.Context) {
+	if cache.GlobalCache == nil {
+		failAuth(c, service.ErrAuthUnavailable)
+		return
+	}
 	capt := captcha.GetCaptcha()
-	dots, b64, tb64, key, err := capt.Generate()
+	dots, b64, tb64, _, err := capt.Generate()
 	if err != nil {
 		logrus.Errorf("[Captcha] 生成验证码失败: %v", err)
 		Fail(c, "生成验证码失败")
@@ -208,9 +227,14 @@ func HandleGetCaptcha(c *gin.Context) {
 	}
 
 	// 将验证码点选目标点序列持久化至缓存，有效期 5 分钟
-	_ = cache.GlobalCache.Set(c.Request.Context(), "captcha:"+key, dots, 5*time.Minute)
+	key := middleware.GenerateToken()
+	if err := cache.GlobalCache.Set(c.Request.Context(), "captcha:"+key, dots, 5*time.Minute); err != nil {
+		failAuth(c, service.ErrAuthUnavailable)
+		return
+	}
 
 	// 严格契约：前端直接读取 top-level 的 captcha_key, image_base64, thumb_base64
+	c.Header("Cache-Control", "no-store")
 	c.JSON(http.StatusOK, gin.H{
 		"code":         0,
 		"captcha_key":  key,
@@ -237,15 +261,23 @@ func HandleCheckCaptcha(c *gin.Context) {
 		}
 	}
 
-	if key == "" || dotsStr == "" {
+	if key == "" || dotsStr == "" || len(key) > 128 || len(dotsStr) > 256 {
 		Fail(c, "人机验证参数缺失")
 		return
 	}
 
-	// 从缓存读取目标点信息
-	dotsJSON, err := cache.GlobalCache.Get(c.Request.Context(), "captcha:"+key)
-	if err != nil || dotsJSON == "" {
+	if cache.GlobalCache == nil {
+		failAuth(c, service.ErrAuthUnavailable)
+		return
+	}
+	// Each image permits one answer. The panel fetches a new one after failure.
+	dotsJSON, err := cache.GlobalCache.Take(c.Request.Context(), "captcha:"+key)
+	if errors.Is(err, cache.ErrNil) {
 		Fail(c, "验证码已过期，请刷新重试")
+		return
+	}
+	if err != nil {
+		failAuth(c, service.ErrAuthUnavailable)
 		return
 	}
 
@@ -293,16 +325,17 @@ func HandleCheckCaptcha(c *gin.Context) {
 			padding,
 		)
 		if !matched {
-			logrus.Warnf("[Captcha] 点选校验失败: 序 %d 点击 (%d, %d), 目标 (%d, %d, %dx%d)", i, click.X, click.Y, target.Dx, target.Dy, target.Width, target.Height)
 			Fail(c, "人机验证失败，请重新点击")
 			return
 		}
 	}
 
-	// 验证成功：标记此 key 已通过人机验证 (有效期 10 分钟)，并清除原图片缓存
-	_ = cache.GlobalCache.Set(c.Request.Context(), "captcha_verified:"+key, "1", 10*time.Minute)
-	_ = cache.GlobalCache.Del(c.Request.Context(), "captcha:"+key)
+	if err := cache.GlobalCache.Set(c.Request.Context(), "captcha_verified:"+key, "1", 10*time.Minute); err != nil {
+		failAuth(c, service.ErrAuthUnavailable)
+		return
+	}
 
+	c.Header("Cache-Control", "no-store")
 	SuccessMsg(c, "人机验证成功", gin.H{"success": true})
 }
 

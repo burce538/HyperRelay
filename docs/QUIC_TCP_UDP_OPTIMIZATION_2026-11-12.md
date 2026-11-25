@@ -64,7 +64,44 @@ VM1 根分区在测试途中可用空间降到 0，触发节点流量存储保�
 临时转发规则、用户、设备组和运行进程均已清理。各轮清理后核对原有业务记录、数据库 `PRAGMA quick_check`、Master 与原节点的 PID 和二进制哈希。TCP 和 UDP 测试流量的主控接收记录已结算，待处理账本批次为 0。
 
 - TCP 基线收发批、回退与取时数据，以及同目录的 Linux CPU profiles。[基线诊断](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-8e2ad7/summary.json)
+
+## 2026-11-20 原生 DATAGRAM 回程缓冲交接
+
+quic-go 出队后交付独立缓冲，Go Node 的入口 DATAGRAM 分发将该缓冲直接交给业务接收队列。按整个缓冲容量（含通道号前缀）和包所有权元数据扣额，队列满时先按包数拒绝，消费者释放时归还。备用 Stream 读取仍从可复用缓冲复制出独立包。 [分发和入队](../pkg/tunnel/quic_datagram.go) · [所有权和计量](../pkg/pool/packet.go)
+
+使用现有 Go Master、4 个已连接槽位和 Linux 临时节点。基线与候选交错，各包长每版 3 个 8 秒窗口，四个会话合计约 15,000 PPS。共 1,439,995 个数据包正确回显，压测窗口的 DATAGRAM 计数增加，Stream 回退计数未增加。每版另以 11 个混合大小报文核对内容和 239,160 B 的规则计费，覆盖空包及大包。
+
+| 载荷 | P99 ms（基线 → 交接） | 双端 CPU 核（基线 → 交接） | 双端峰值 RSS MiB（基线 → 交接） |
+| --- | ---: | ---: | ---: |
+| 64 B | 1.554 → 1.586 | 4.072 → 4.114 | 68.74 → 68.09 |
+| 1,400 B | 1.732 → 1.620 | 4.217 → 4.160 | 72.34 → 72.49 |
+
+指标取每窗统计的中位数。1,400 B 档的 CPU 和 P99 小幅下降，64 B 档接近基线。两档未呈现一致的 RSS 变化。 [汇总](../release/bin/go-quic-rx-owner/quic-rx-84f4df4f/summary.json) · [逐轮数据](../release/bin/go-quic-rx-owner/quic-rx-84f4df4f/results.json) · [清理复核](../release/bin/go-quic-rx-owner/quic-rx-84f4df4f/cleanup-audit.json)
+
+Linux 入队存储微基准从 quic-go 已分配的独立缓冲开始。64 B 档从 72.62 到 52.02 ns/op，1,400 B 档从 154.4 到 51.57 ns/op，均从每包一次额外分配降为零。该结果只计入队存储，包含扣额和释放。候选在 Go 源码中直接启用。Linux 的隧道、缓冲池、节点和 CLI 合计 192 项通过，3 项专用夹具跳过。缓冲队列四个专项各重复 20 次，覆盖队列满、关闭后的消费者持有、空包和短读。 [微基准输出](../release/bin/go-quic-rx-owner/quic-rx-84f4df4f/queue-bench.json) · [重复回归](../release/bin/go-quic-rx-owner/quic-rx-84f4df4f/ownership-repeat.json)
 - TCP 8 个 A/B 窗口及每端的 Linux 系统调用原始计数。[TCP A/B](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-3a5526/progress.json)
 - UDP 两轮初测和同速补测。[UDP 初测](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-54f5fa/progress.json) [UDP 单流补测](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-73e4a0/summary.json)
 - 逐包回环校验、哈希和双端回退计数。[MTU 基线](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-cd6b8a/mtu-fallback.json) [MTU 新版](D:/nyanpass/release/bin/quic-ab-20261112/quicab261112-26c1ec/mtu-fallback.json)
 - Linux 代码回归原始输出。[quic-go](D:/nyanpass/release/bin/quic-ab-20261112/linux-quic.test.txt) [隧道包](D:/nyanpass/release/bin/quic-ab-20261112/linux-tunnel.test.txt)
+
+## 2026-11-20 正式版本 QUIC TCP 反向四流定位
+
+在同一批 Linux VM 上，用与正式节点 SHA-256 相同的临时实例复现反向四流 **1.05–1.08 Gbps**，反向八流 **1.13 Gbps**。每轮四个物理连接均有业务字节，池代码采用轮询选择起始槽。VMXNET3 的单播收包集中到 Rx0，正向和 HTTP 反向对照也呈现这个分布，两轮 QUIC 反向四流入口最忙核心分别为 77.0% 和 78.2%，UDP 收发缓冲错误增量均为零。入口四个测试 socket 的 `ss` 接收缓冲均为 14 MiB。 [选槽](../pkg/tunnel/pool_channel.go#L128) · [采样汇总](benchmarks/2026-11-20/quic-reverse/results.json)
+
+正式出口的四个 QUIC 连接共用一个 UDP listener，各连接的发送队列走 `WriteMsgUDP`，需取得该文件描述符的写锁。临时构建保持一台出口、一个 Node 进程、四个物理槽和同一生产授权路径，比较共用一个 UDP socket 与四个槽使用四个 UDP socket。四流反向吞吐分别为 **1.101 / 1.155 Gbps** 和 **1.860 / 1.823 Gbps**，中位数从 **1.128 升至 1.841 Gbps**，提高约 **63%**。两组入口单播流量仍集中在 Rx0。 [出口共享 socket](../pkg/tunnel/quic.go#L196) · [发送代码](../third_party/quic-go/sys_conn_oob.go#L263) · [Go 写锁](https://go.dev/src/internal/poll/fd_unix.go#L546)
+
+另按四 socket、单 socket 的顺序重复采样，吞吐为 **1.878 / 1.062 Gbps**。单 socket 在 7 秒 Go 阻塞采样中，`WriteMsgUDP → FD.writeLock → fdMutex.rwlock` 的累计等待为 **18.60 秒**，跨发送 goroutine 累加。四 socket 的同一调用栈未采到可计量的阻塞。瓶颈落在出口的共享 UDP 写入路径。隔离候选使用多个监听端口，正式节点保留原构建和服务配置，临时规则、节点和进程均已清理。 [阻塞采样与吞吐](benchmarks/2026-11-20/quic-reverse/results.json)
+
+## 2026-11-20 Linux 单端口修复发布
+
+Go 出口在 Linux 上为一个已绑定 UDP socket 创建三个额外的 Go 写描述符。四个描述符保留同一源地址、端口和内核缓冲，各用独立的 Go 写锁。接收沿用原描述符。额外描述符分配失败时继续使用原 UDP socket，停止出口时一起关闭。 [Linux UDP 写入实现](../pkg/tunnel/quic_udp_writers_linux.go) · [共用端口与关闭测试](../pkg/tunnel/quic_udp_writers_linux_test.go)
+
+| Linux 对照 | 旧版 | 单端口修复 |
+| --- | ---: | ---: |
+| TCP 反向四流，两轮中位数 | 1.045 Gbps | 1.837 Gbps |
+| TCP 正向四流，三轮中位数 | 1.901 Gbps | 1.969 Gbps |
+| UDP 四流 300 Mbps，正向和反向 | 0 丢包 | 0 丢包 |
+
+使用真实 Master 规则在同一组 Linux VM 的临时实例上测试。QUIC 反向 TCP 四流提高 75.8%。旧入口连接新出口通过 TCP 半关闭、11 个 UDP 报文的逐字节校验、65,507 B 大包回退及精确计费。Linux 隧道和节点包共通过 178 项，3 项专用夹具跳过，写描述符专项另重复 30 次。 [构建验收](benchmarks/2026-11-20/go-forwarding-release/go-fwd-release-1aeba132/quic-attestation.json)
+
+四台正式 Node 均已运行同一 SHA-256 的 Linux 构建，三台出口各在 `28888/udp` 保留一个内核 socket，实测每个有四个写描述符。原 8 条规则的 10 项探针均通过。入口根分区在初次尝试时因保留回滚件而低于计费存储保护阈值，先恢复旧版，再归档三份闲置测试二进制后通过验收。Master 和规则配置保持，四台节点均保留回滚件。 [运行核验](benchmarks/2026-11-20/go-forwarding-release/go-fwd-release-1aeba132/quic-release-live.json)

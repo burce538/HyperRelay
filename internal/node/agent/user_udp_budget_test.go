@@ -15,7 +15,7 @@ import (
 
 func TestRF03StagedUserUDPByteBudgetWiringAndIdentity(t *testing.T) {
 	pm := NewPortManager()
-	pm.userUDPBufferBytes = pool.PooledPacketBytes - 1
+	pm.userUDPBufferBytes = pool.SmallPacketBytes - 1
 	defer pm.CloseAll()
 	sink, e := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
 	if e != nil {
@@ -88,7 +88,7 @@ func (c *userBudgetWriteConn) Close() error { c.closeOnce.Do(func() { close(c.cl
 
 func TestRF03UserUDPByteBudgetReplacementWaitsForActualWrite(t *testing.T) {
 	pm := NewPortManager()
-	pm.userUDPBufferBytes = pool.PooledPacketBytes
+	pm.userUDPBufferBytes = pool.SmallPacketBytes
 	release := make(chan struct{})
 	var once sync.Once
 	unblock := func() { once.Do(func() { close(release) }) }
@@ -147,7 +147,7 @@ func TestRF03UserUDPByteBudgetReplacementWaitsForActualWrite(t *testing.T) {
 	replacement := pm.userPolicies[7].policy
 	early := pm.rules[1] != nil || pm.rules[2] != nil || pm.preparing[1] != nil || pm.preparing[2] != nil
 	pm.mu.RUnlock()
-	if old.UDPBufferStats().Used != pool.PooledPacketBytes || replacement == old || replacement.UDPBufferStats().Used != 0 || early {
+	if old.UDPBufferStats().Used != pool.SmallPacketBytes || replacement == old || replacement.UDPBufferStats().Used != 0 || early {
 		t.Fatal("replacement bypassed live old packet", old.UDPBufferStats(), early)
 	}
 	unblock()

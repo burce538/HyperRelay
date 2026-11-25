@@ -6,4 +6,4 @@
 !release/bin/master_linux
 !release/bin/node_linux
 !release/docker/
-!release/docker/config.yml
+!release/docker/config.example.yml

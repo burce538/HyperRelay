@@ -161,9 +161,15 @@ func sharedClientKey(protocol, address string, size int, security *ClientSecurit
 	}
 	key := struct {
 		Protocol, Endpoint, Epoch, Peer, Identity string
+		Backend                                   string
 		Size                                      int
 		ForceStream, Cold, Plain                  bool
+		TLSSmuxV2                                 bool `json:",omitempty"`
 	}{Protocol: protocol, Endpoint: resource.EndpointPendingPeer("tunnel", address), Epoch: e, Size: size, ForceStream: options.ForceUDPStream, Cold: options.DisablePrewarm}
+	key.TLSSmuxV2 = protocol == "tls_simple" && options.TLSSmuxV2
+	if protocol == "quic" && options.RustQUIC != nil {
+		key.Backend = options.RustQUIC.socket
+	}
 	if security != nil {
 		key.Peer = security.Peer
 		key.Identity = security.Identity.PublicKey()

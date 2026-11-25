@@ -1,9 +1,9 @@
 package agent
 
 import (
+	"hyperrelay/pkg/protocol"
 	"io"
 	"net"
-	"hyperrelay/pkg/protocol"
 	"strconv"
 	"testing"
 	"time"
@@ -23,6 +23,7 @@ func TestBillingManagedRelayDoesNotReportAgain(t *testing.T) {
 	port := spare.Addr().(*net.TCPAddr).Port
 	spare.Close()
 	pm := NewPortManager()
+	pm.directDial = (&net.Dialer{}).DialContext
 	defer pm.CloseAll()
 	result := pm.SyncRules([]protocol.RuleItem{{ID: 100001, Relay: true, ListenPort: port, Protocol: "tcp", TargetHost: "127.0.0.1", TargetPort: target.Addr().(*net.TCPAddr).Port}})
 	if result[0].State != "running" {

@@ -33,7 +33,7 @@ func userBudgetHeldDial(ctx context.Context, _, _ string) (net.Conn, error) {
 
 func TestRF03UDPUserBytesSharedAcrossRulesAndIndependentUsers(t *testing.T) {
 	baseline := globalUDPBufferBudget.Used()
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	user := NewUserPolicy(0, 0, 0, 2*cost)
 	other := NewUserPolicy(0, 0, 0, cost)
 	a, b, c := userBudgetForwarder(t, 1, user, userBudgetHeldDial), userBudgetForwarder(t, 2, user, userBudgetHeldDial), userBudgetForwarder(t, 3, other, userBudgetHeldDial)
@@ -64,7 +64,7 @@ func TestRF03UDPUserBytesSharedAcrossRulesAndIndependentUsers(t *testing.T) {
 }
 func TestRF03UDPUserBytesRollbackAtRuleAndQueueBounds(t *testing.T) {
 	baseline := globalUDPBufferBudget.Used()
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	for _, queueBound := range []bool{false, true} {
 		user := NewUserPolicy(0, 0, 0, 3*cost)
 		f := userBudgetForwarder(t, 1, user, userBudgetHeldDial)
@@ -90,7 +90,7 @@ func TestRF03UDPUserBytesRollbackAtRuleAndQueueBounds(t *testing.T) {
 }
 func TestRF03UDPUserBytesHoldThroughWriteAfterClose(t *testing.T) {
 	baseline := globalUDPBufferBudget.Used()
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	user := NewUserPolicy(0, 0, 0, cost)
 	r, w, c := make(chan struct{}), make(chan struct{}), make(chan struct{})
 	close(c)
@@ -121,7 +121,7 @@ func TestRF03UDPUserBytesHoldThroughWriteAfterClose(t *testing.T) {
 	}
 }
 func TestRF03UDPUserBytesExpiryReturnsOriginalOwnerWithoutBilling(t *testing.T) {
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	user := NewUserPolicy(0, 0, 0, cost)
 	entered, release := make(chan struct{}), make(chan struct{})
 	unblock := leaseRelease(release)
@@ -146,7 +146,7 @@ func TestRF03UDPUserBytesExpiryReturnsOriginalOwnerWithoutBilling(t *testing.T) 
 }
 func TestRF03UDPUserBytesConcurrentCyclesReclaim(t *testing.T) {
 	baseline := globalUDPBufferBudget.Used()
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	for cycle := 0; cycle < 25; cycle++ {
 		user := NewUserPolicy(0, 0, 0, 4*cost)
 		fs := make([]*UDPForwarder, 4)
@@ -176,7 +176,7 @@ func TestRF03UDPUserBytesConcurrentCyclesReclaim(t *testing.T) {
 	}
 }
 func TestRF03UDPUserBytesLegacyAndFrozenCapture(t *testing.T) {
-	cost := pool.PooledPacketBytes
+	cost := pool.SmallPacketBytes
 	user := NewUserPolicy(0, 0, 0, cost)
 	f := userBudgetForwarder(t, 1, user, userBudgetHeldDial)
 	// The runtime captures one stable pointer, and Packet captures it again.

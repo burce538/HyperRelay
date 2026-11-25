@@ -5,8 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
-	"os/exec"
-	"runtime"
+	"net/netip"
 	"strconv"
 	"strings"
 	"sync"
@@ -15,9 +14,11 @@ import (
 	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/cache"
+	"hyperrelay/pkg/forwarder"
 )
 
 var (
+	ErrProbeDeviceDenied    = errors.New("请选择有权限的在线拨测节点")
 	ErrLookingGlassDisabled = errors.New("站点管理员已关闭 LookingGlass 拨测功能")
 	ErrLookingGlassInFlight = errors.New("正在执行拨测任务，请勿频繁提交")
 	ErrLookingGlassCooldown = errors.New("拨测请求过于频繁，请稍候再试")
@@ -65,7 +66,7 @@ func ResolveNodeToken(handle string) string {
 
 // TelemetryService 系统遥测与网络拨测领域服务接口 (Station 18)
 type TelemetryService interface {
-	ExecuteLookingGlass(ctx context.Context, uid uint, handle, method, target string) (string, error)
+	ExecuteLookingGlass(ctx context.Context, user *model.User, handle, method, target string) (string, error)
 	GetSystemInfo(ctx context.Context) map[string]interface{}
 	GetQueueInfo(ctx context.Context) (map[string]interface{}, error)
 	GetNodeRuleStatus(ctx context.Context, groupID uint) (*RuleSyncStatus, error)
@@ -80,76 +81,45 @@ type telemetryService struct{}
 var DefaultTelemetryService TelemetryService = &telemetryService{}
 
 // ExecuteLookingGlass 执行网络拨测
-func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, uid uint, handle, method, target string) (string, error) {
-	// 1. 检查站点配置是否允许 LookingGlass
+func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.User, handle, method, target string) (string, error) {
 	siteInfo, err := DefaultConfigService.GetSiteInfo(ctx)
-	if err == nil && !siteInfo.AllowLookingGlass {
+	if err != nil || !siteInfo.AllowLookingGlass {
 		return "", ErrLookingGlassDisabled
 	}
-
-	// 2. 单用户并发与频控
-	if uid > 0 {
-		if _, running := lgInFlight.LoadOrStore(uid, struct{}{}); running {
-			return "", ErrLookingGlassInFlight
-		}
-		defer lgInFlight.Delete(uid)
-
-		if lastTime, ok := lgCooldown.Load(uid); ok {
-			if time.Since(lastTime.(time.Time)) < 3*time.Second {
-				return "", ErrLookingGlassCooldown
-			}
-		}
-		defer func() {
-			lgCooldown.Store(uid, time.Now())
-		}()
-	}
-
 	target = strings.TrimSpace(target)
-	if !IsValidProbeTarget(target) {
+	method = strings.ToLower(strings.TrimSpace(method))
+	if !IsValidProbeTarget(target) || (method != "" && method != "ping") {
 		return "", ErrInvalidTarget
 	}
-
-	method = strings.ToLower(strings.TrimSpace(method))
-	if method == "" {
-		method = "ping"
+	if ip, err := netip.ParseAddr(target); err == nil && forwarder.AlwaysDeniedDestination(ip) {
+		return "", forwarder.ErrDestinationDenied
 	}
 
-	var output string
-	var executionPrefix string
-
-	// 3. 分布式边缘节点代测
-	token := ResolveNodeToken(handle)
-	if token != "" {
-		if node, exists := GlobalNodeManager.GetNode(token); exists && node.Online {
-			res, err := GlobalNodeManager.ExecuteLookingGlass(ctx, token, method, target, 7*time.Second)
-			if err == nil && res != "" {
-				output = res
-				executionPrefix = fmt.Sprintf("--- 节点 [%s] 真实拨测输出 ---\n", node.Name)
-			}
-		}
+	id, err := strconv.ParseUint(strings.TrimPrefix(handle, "node-"), 10, 32)
+	if err != nil || !strings.HasPrefix(handle, "node-") {
+		return "", ErrProbeDeviceDenied
+	}
+	var group model.DeviceGroup
+	if err := model.DB.WithContext(ctx).First(&group, uint(id)).Error; err != nil ||
+		!canViewDevice(user, group) || (!user.Admin && group.HideStatus == 1) {
+		return "", ErrProbeDeviceDenied
 	}
 
-	// 4. 节点未响应或主控本地测试
-	if output == "" {
-		pingCtx, cancel := context.WithTimeout(ctx, 8*time.Second)
-		defer cancel()
-
-		cmd := exec.CommandContext(pingCtx, "ping", "-c", "4", target)
-		if runtime.GOOS == "windows" {
-			cmd = exec.CommandContext(pingCtx, "ping", "-n", "4", target)
-		}
-
-		out, err := cmd.CombinedOutput()
-		output = string(out)
-		if err != nil && output == "" {
-			output = fmt.Sprintf("Ping 失败: %v", err)
-		}
-		if handle != "" {
-			executionPrefix = "--- [目标节点未响应或离线，由 Master 主控节点代测输出] ---\n"
-		}
+	uid := user.ID
+	if _, running := lgInFlight.LoadOrStore(uid, struct{}{}); running {
+		return "", ErrLookingGlassInFlight
 	}
+	defer lgInFlight.Delete(uid)
+	if lastTime, ok := lgCooldown.Load(uid); ok && time.Since(lastTime.(time.Time)) < 3*time.Second {
+		return "", ErrLookingGlassCooldown
+	}
+	defer func() { lgCooldown.Store(uid, time.Now()) }()
 
-	return executionPrefix + output, nil
+	output, err := GlobalNodeManager.ExecuteLookingGlass(ctx, group.Token, "ping", target, 10*time.Second)
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("--- 节点 [%s] 拨测输出 ---\n%s", group.Name, output), nil
 }
 
 // GetSystemInfo 系统授权与基础特性元数据
@@ -282,4 +252,3 @@ func (s *telemetryService) KickOfflineNodes(ctx context.Context) error {
 	}
 	return nil
 }
-

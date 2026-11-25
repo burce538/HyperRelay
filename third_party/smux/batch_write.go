@@ -7,12 +7,9 @@ import (
 
 const maxStreamWriteBatch = 64 * 1024
 
-// Hint only: two existing wire frames can share one cancellable submission.
-// v2 retains its original sliding-window submission algorithm.
+// Hint only: two existing wire frames can share a cancellable submission.
+// The v2 write path still caps each submission at the peer's available window.
 func (s *stream) StreamWriteSize() int {
-	if s.sess.config.Version != 1 {
-		return s.frameSize
-	}
 	n := 2 * s.frameSize
 	if n > maxStreamWriteBatch {
 		n = maxStreamWriteBatch

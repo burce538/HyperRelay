@@ -20,7 +20,7 @@ type Packet struct {
 type packetOwner struct {
 	generation atomic.Uint64 // odd: checked out; even: released
 	data       []byte
-	buffer     *[]byte // non-nil only for a fixed-size pooled buffer
+	buffer     *[]byte // non-nil for pooled buffers
 	budgets    [MaxPacketBudgetLayers]*ByteBudget
 	cost       int64
 	arena      *PacketArena
@@ -30,6 +30,7 @@ type packetOwner struct {
 // unused queue slots and other protocol/worker buffers are mapped separately.
 const PacketMetadataBytes = int64(unsafe.Sizeof(packetOwner{}) + unsafe.Sizeof(Packet{}))
 const PooledPacketBytes = int64(BufferSize) + PacketMetadataBytes + int64(unsafe.Sizeof([]byte{}))
+const SmallPacketBytes = int64(smallPacketBufferSize) + PacketMetadataBytes + int64(unsafe.Sizeof([]byte{}))
 
 var packetOwners = sync.Pool{New: func() any { return new(packetOwner) }}
 
@@ -96,6 +97,21 @@ func CopyPacket(src []byte, budgets ...*ByteBudget) (Packet, bool) {
 	return packetOwners.Get().(*packetOwner).bind(data, nil, cost, held), true
 }
 
+// AdoptPacket takes ownership of a standalone allocation on success. Pass the
+// full buffer before slicing off its prefix so its backing capacity is charged.
+func AdoptPacket(data []byte, prefix int, budgets ...*ByteBudget) (Packet, bool) {
+	if prefix < 0 || prefix > len(data) {
+		return Packet{}, false
+	}
+	cost := int64(cap(data)) + PacketMetadataBytes
+	held, ok := reservePacket(cost, budgets)
+	if !ok {
+		return Packet{}, false
+	}
+	payload := data[prefix:len(data):len(data)]
+	return packetOwners.Get().(*packetOwner).bind(payload, nil, cost, held), true
+}
+
 func (p Packet) Bytes() []byte {
 	if p.owner == nil || p.generation&1 == 0 || p.owner.generation.Load() != p.generation {
 		return nil
@@ -123,7 +139,11 @@ func freePacketOwner(o *packetOwner, recycle bool) {
 		}
 	}
 	if o.buffer != nil {
-		PutBuffer(o.buffer)
+		if cap(*o.buffer) == smallPacketBufferSize {
+			smallPacketBuffers.Put(o.buffer)
+		} else {
+			PutBuffer(o.buffer)
+		}
 	}
 	o.data, o.buffer, o.cost, o.arena = nil, nil, 0, nil
 	// Do not recycle an owner whose generation would wrap back to an old ticket.

@@ -18,6 +18,7 @@ var ErrNil = errors.New("cache: nil")
 // Cache 定义统一缓存接口，支持分布式 Redis 与本地内存双模
 type Cache interface {
 	Get(ctx context.Context, key string) (string, error)
+	Take(ctx context.Context, key string) (string, error)
 	Set(ctx context.Context, key string, value interface{}, expiration time.Duration) error
 	Del(ctx context.Context, keys ...string) error
 	Exists(ctx context.Context, keys ...string) (bool, error)
@@ -99,6 +100,15 @@ func newRedisCache(cfg Config) (*redisCache, error) {
 
 func (r *redisCache) Get(ctx context.Context, key string) (string, error) {
 	val, err := r.client.Get(ctx, key).Result()
+	if errors.Is(err, redis.Nil) {
+		return "", ErrNil
+	}
+	return val, err
+}
+
+// Take atomically reads and deletes a one-time value.
+func (r *redisCache) Take(ctx context.Context, key string) (string, error) {
+	val, err := r.client.GetDel(ctx, key).Result()
 	if errors.Is(err, redis.Nil) {
 		return "", ErrNil
 	}
@@ -203,6 +213,20 @@ func (m *memoryCache) Get(ctx context.Context, key string) (string, error) {
 		return "", ErrNil
 	}
 	if !item.expiresAt.IsZero() && time.Now().After(item.expiresAt) {
+		return "", ErrNil
+	}
+	return item.val, nil
+}
+
+func (m *memoryCache) Take(ctx context.Context, key string) (string, error) {
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	item, ok := m.items[key]
+	delete(m.items, key)
+	if !ok || (!item.expiresAt.IsZero() && !time.Now().Before(item.expiresAt)) {
 		return "", ErrNil
 	}
 	return item.val, nil

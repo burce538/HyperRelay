@@ -5,6 +5,7 @@ type TunnelGrant struct {
 	Peer      string   `json:"peer"`
 	Protocol  string   `json:"protocol"`
 	Targets   []string `json:"targets"`
+	Relay     bool     `json:"relay,omitempty"`
 	ExpiresAt int64    `json:"expires_at,omitempty"`
 }
 type TunnelPolicy struct {

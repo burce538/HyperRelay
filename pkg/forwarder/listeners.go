@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"net/netip"
+	"strconv"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -51,8 +52,9 @@ func NewListenerManager() *ListenerManager {
 	return &ListenerManager{ports: make(map[string]*managedListener), budget: resource.ProcessListeners()}
 }
 
-func (m *ListenerManager) Prepare(network string, port int) (*ListenerLease, error) {
-	key := fmt.Sprintf("%s:%d", network, port)
+func (m *ListenerManager) Prepare(network string, port int, loopback ...bool) (*ListenerLease, error) {
+	host := listenerHost(loopback)
+	key := network + net.JoinHostPort(host, strconv.Itoa(port))
 	m.mu.Lock()
 	e := m.ports[key]
 	if e != nil && e.leases != 0 {
@@ -68,9 +70,9 @@ func (m *ListenerManager) Prepare(network string, port int) (*ListenerLease, err
 		e = &managedListener{manager: m, key: key, budget: m.budget}
 		var err error
 		if network == "tcp" {
-			e.tcp, err = net.Listen("tcp", fmt.Sprintf(":%d", port))
+			e.tcp, err = net.Listen("tcp", net.JoinHostPort(host, strconv.Itoa(port)))
 		} else if network == "udp" {
-			e.udp, err = net.ListenUDP("udp", &net.UDPAddr{Port: port})
+			e.udp, err = net.ListenUDP("udp", &net.UDPAddr{IP: net.ParseIP(host), Port: port})
 			if err == nil {
 				r, w := e.udp.SetReadBuffer(16*1024*1024), e.udp.SetWriteBuffer(16*1024*1024)
 				e.stats = diagnostics.SocketBuffers(e.udp)
@@ -94,9 +96,16 @@ func (m *ListenerManager) Prepare(network string, port int) (*ListenerLease, err
 }
 
 // Pin retains only an existing socket, without binding or enabling dispatch.
-func (m *ListenerManager) Pin(network string, port int) func() {
+func listenerHost(loopback []bool) string {
+	if len(loopback) > 0 && loopback[0] {
+		return "127.0.0.1"
+	}
+	return ""
+}
+
+func (m *ListenerManager) Pin(network string, port int, loopback ...bool) func() {
 	m.mu.Lock()
-	e := m.ports[fmt.Sprintf("%s:%d", network, port)]
+	e := m.ports[network+net.JoinHostPort(listenerHost(loopback), strconv.Itoa(port))]
 	if e != nil {
 		e.refs++
 	}
@@ -281,16 +290,16 @@ func (l *ListenerLease) WriteToUDP(data []byte, addr *net.UDPAddr) (int, error) 
 	return e.udp.WriteToUDP(data, addr)
 }
 
-func (f *TCPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, uint64)) (*ListenerLease, error) {
-	l, err := m.Prepare("tcp", f.listenPort)
+func (f *TCPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, uint64), loopback ...bool) (*ListenerLease, error) {
+	l, err := m.Prepare("tcp", f.listenPort, loopback...)
 	if err != nil {
 		return nil, err
 	}
 	f.serve(l, onTraffic)
 	return l, nil
 }
-func (f *UDPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, uint64)) (*ListenerLease, error) {
-	l, err := m.Prepare("udp", f.listenPort)
+func (f *UDPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, uint64), loopback ...bool) (*ListenerLease, error) {
+	l, err := m.Prepare("udp", f.listenPort, loopback...)
 	if err != nil {
 		return nil, err
 	}

@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"hyperrelay/internal/master/model"
+	"hyperrelay/pkg/forwarder"
 
 	"gorm.io/gorm"
 )
@@ -32,6 +33,12 @@ func ValidateForwardDestination(raw string) error {
 	number, numberErr := strconv.ParseUint(port, 10, 16)
 	if err != nil || numberErr != nil || number == 0 || host == "" || strings.ContainsAny(host, " /\\\t\r\n") {
 		return ErrForwardDestination
+	}
+	if strings.EqualFold(strings.TrimSuffix(host, "."), "localhost") {
+		return forwarder.ErrDestinationDenied
+	}
+	if ip, parseErr := netip.ParseAddr(host); parseErr == nil && forwarder.AlwaysDeniedDestination(ip) {
+		return forwarder.ErrDestinationDenied
 	}
 	return nil
 }

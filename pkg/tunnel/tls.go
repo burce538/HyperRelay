@@ -9,17 +9,50 @@ import (
 	"github.com/quic-go/quic-go/nativebudget"
 	"io"
 	"net"
-	"net/http"
 	"sync"
 	"time"
 
-	"github.com/gorilla/websocket"
 	"github.com/sirupsen/logrus"
 	"github.com/xtaci/smux"
 
 	"hyperrelay/pkg/relay"
 	"hyperrelay/pkg/resource"
 )
+
+const (
+	tlsTunnelALPN  = "hyperrelay-tls"
+	tlsSmuxV2ALPN  = "hyperrelay-tls-smux-v2"
+	tlsSmuxLongRTT = 40 * time.Millisecond
+)
+
+func tlsTunnelALPNs(enableV2 bool) []string {
+	if enableV2 {
+		return []string{tlsSmuxV2ALPN, tlsTunnelALPN}
+	}
+	return []string{tlsTunnelALPN}
+}
+
+func tlsSmuxVersion(state tls.ConnectionState) int {
+	if state.NegotiatedProtocol == tlsSmuxV2ALPN {
+		return 2
+	}
+	return 1
+}
+
+func configureTLSSmux(cfg *smux.Config, conn *tls.Conn) {
+	cfg.Version = tlsSmuxVersion(conn.ConnectionState())
+	if cfg.Version != 2 {
+		return
+	}
+	raw := conn.NetConn()
+	if peek, ok := raw.(*PeekConn); ok {
+		raw = peek.Conn
+	}
+	if tunnelTCPRTT(raw) >= tlsSmuxLongRTT {
+		// Leave 1 MiB of the session credit outside any one stream's window.
+		cfg.MaxStreamBuffer = 3 * 1024 * 1024
+	}
+}
 
 // PeekConn 包装带有探测前缀字节的 net.Conn
 type PeekConn struct {
@@ -45,6 +78,7 @@ type TLSTunnelServer struct {
 	listenPort   int
 	tlsConfig    *tls.Config
 	listener     net.Listener
+	wsListener   *wsTunnelListener
 	mu           sync.Mutex
 	closed       bool
 	dialerFunc   func(network, addr string) (net.Conn, error)
@@ -67,7 +101,7 @@ func NewTLSTunnelServer(listenPort int, dialerFunc ...func(network, addr string)
 		logrus.Errorf("GenerateTLSConfig for TLSTunnelServer failed: %v", err)
 	}
 	if tlsConf != nil {
-		tlsConf.NextProtos = []string{"hyperrelay-tls"}
+		tlsConf.NextProtos = tlsTunnelALPNs(false)
 	}
 	return &TLSTunnelServer{
 		nativeBudget: nativebudget.New(nativebudget.Process, nativebudget.PoolLimit),
@@ -91,7 +125,11 @@ func (ts *TLSTunnelServer) Start() error {
 		return err
 	}
 	ts.listener = l
-	logrus.Infof("[TLS Tunnel Server] 出口 TLS/tls_simple (TCP) 多路复用隧道已监听: 0.0.0.0:%d (ALPN: hyperrelay-tls)", ts.listenPort)
+	var alpn []string
+	if ts.tlsConfig != nil {
+		alpn = ts.tlsConfig.NextProtos
+	}
+	logrus.Infof("[TLS Tunnel Server] 出口 TLS/tls_simple (TCP) 多路复用隧道已监听: 0.0.0.0:%d (ALPN: %v)", ts.listenPort, alpn)
 
 	go func() {
 		for {
@@ -101,7 +139,7 @@ func (ts *TLSTunnelServer) Start() error {
 			}
 			if tcpConn, ok := rawConn.(*net.TCPConn); ok {
 				_ = tcpConn.SetNoDelay(true)
-				tuneAcceptedTunnelTCP(tcpConn)
+				tuneTunnelTCPWriteQueue(tcpConn)
 			}
 			if admission := ts.admitIncoming(rawConn); admission != nil {
 				go ts.serveIncoming(rawConn, admission)
@@ -111,26 +149,6 @@ func (ts *TLSTunnelServer) Start() error {
 
 	return nil
 }
-
-var wsUpgrader = websocket.Upgrader{
-	CheckOrigin: func(r *http.Request) bool { return true },
-}
-
-type singleConnListener struct {
-	conn net.Conn
-	once sync.Once
-}
-
-func (l *singleConnListener) Accept() (net.Conn, error) {
-	var c net.Conn
-	l.once.Do(func() { c = l.conn })
-	if c != nil {
-		return c, nil
-	}
-	return nil, io.EOF
-}
-func (l *singleConnListener) Close() error   { return nil }
-func (l *singleConnListener) Addr() net.Addr { return l.conn.LocalAddr() }
 
 func (ts *TLSTunnelServer) handleIncomingConn(conn net.Conn) {
 	if admission := ts.admitIncoming(conn); admission != nil {
@@ -157,9 +175,22 @@ func (ts *TLSTunnelServer) admitIncoming(conn net.Conn) *resource.InboundTranspo
 	return admission
 }
 
+func (ts *TLSTunnelServer) releaseIncoming(conn net.Conn, admission *resource.InboundTransport) error {
+	err := conn.Close()
+	ts.mu.Lock()
+	delete(ts.connections, conn)
+	ts.mu.Unlock()
+	admission.Release()
+	return err
+}
+
 func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.InboundTransport) {
-	defer admission.Release()
-	defer func() { conn.Close(); ts.mu.Lock(); delete(ts.connections, conn); ts.mu.Unlock() }()
+	var handedOff bool
+	defer func() {
+		if !handedOff {
+			_ = ts.releaseIncoming(conn, admission)
+		}
+	}()
 	_ = conn.SetDeadline(time.Now().Add(EstablishmentTimeout))
 	// 探测首字节判断协议类型:
 	// 0x16: TLS 握手 (tls / tls_simple)
@@ -167,7 +198,6 @@ func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.Inbo
 	// 其他 (如 0x01 / 0x02): 内网明文 smux (http)
 	firstByte := make([]byte, 1)
 	if _, err := io.ReadFull(conn, firstByte); err != nil {
-		_ = conn.Close()
 		return
 	}
 	peekConn := &PeekConn{Conn: conn, r: io.MultiReader(bytes.NewReader(firstByte), conn)}
@@ -177,7 +207,6 @@ func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.Inbo
 		tlsConn := tls.Server(peekConn, ts.tlsConfig)
 		if err := tlsConn.Handshake(); err != nil {
 			logrus.Debugf("[TLS Tunnel Server] Handshake failed: %v", err)
-			_ = conn.Close()
 			return
 		}
 		ts.serveSmux(tlsConn, admission)
@@ -185,39 +214,16 @@ func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.Inbo
 	}
 
 	if !ts.security.AllowPlaintext || !PrivateAddress(conn.RemoteAddr().String()) {
-		conn.Close()
 		return
 	}
 	if firstByte[0] == 'G' || firstByte[0] == 'P' {
 		// WebSocket HTTP 升级请求 (ws)
-		ts.serveWebSocket(peekConn, admission)
+		handedOff = ts.dispatchWebSocket(peekConn, admission)
 		return
 	}
 
 	// 内网明文 smux (http)
 	ts.serveSmux(withTCPVectorWrites(peekConn, conn), admission)
-}
-
-func (ts *TLSTunnelServer) serveWebSocket(conn net.Conn, admission *resource.InboundTransport) {
-	done := make(chan struct{})
-	var finished sync.Once
-	finish := func() { finished.Do(func() { close(done) }) }
-	handler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		defer finish()
-		ws, err := wsUpgrader.Upgrade(w, r, nil)
-		if err != nil {
-			return
-		}
-		rawConn := NewWsConnWrapper(ws)
-		ts.serveSmux(rawConn, admission)
-	})
-	srv := &http.Server{Handler: handler, ReadHeaderTimeout: EstablishmentTimeout, ConnState: func(_ net.Conn, state http.ConnState) {
-		if state == http.StateClosed {
-			finish()
-		}
-	}}
-	_ = srv.Serve(&singleConnListener{conn: conn})
-	<-done // Serve returns after its one Accept; the hijacked handler owns the socket until it finishes.
 }
 
 func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundTransport) {
@@ -226,6 +232,9 @@ func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundT
 	smuxCfg.NativeMemoryBudget = ts.nativeBudget
 	smuxCfg.MaxReceiveBuffer = 4 * 1024 * 1024
 	smuxCfg.MaxStreamBuffer = 2 * 1024 * 1024
+	if tlsConn, ok := conn.(*tls.Conn); ok {
+		configureTLSSmux(smuxCfg, tlsConn)
+	}
 	sess, err := smux.Server(conn, smuxCfg)
 	if err != nil {
 		_ = conn.Close()
@@ -333,11 +342,15 @@ func (ts *TLSTunnelServer) Close() error {
 	}
 	ts.closed = true
 	listener := ts.listener
+	wsListener := ts.wsListener
 	connections := make([]net.Conn, 0, len(ts.connections))
 	for conn := range ts.connections {
 		connections = append(connections, conn)
 	}
 	ts.mu.Unlock()
+	if wsListener != nil {
+		_ = wsListener.Close()
+	}
 	if ts.ownsSecurity {
 		ts.security.Close()
 	}
@@ -361,12 +374,26 @@ func (ts *TLSTunnelServer) SetSecurity(security *ServerSecurity) error {
 	if e != nil {
 		return e
 	}
-	config.NextProtos = []string{"hyperrelay-tls"}
+	config.NextProtos = tlsTunnelALPNs(false)
+	if ts.tlsConfig != nil {
+		config.NextProtos = ts.tlsConfig.NextProtos
+	}
 	if ts.ownsSecurity {
 		ts.security.Close()
 	}
 	ts.security = security
 	ts.ownsSecurity = false
 	ts.tlsConfig = config
+	return nil
+}
+
+// EnableTLSSmuxV2 advertises TLS SMUX v2 while retaining ALPN for v1 peers.
+func (ts *TLSTunnelServer) EnableTLSSmuxV2() error {
+	ts.mu.Lock()
+	defer ts.mu.Unlock()
+	if ts.listener != nil || ts.closed || ts.tlsConfig == nil {
+		return errors.New("TLS SMUX version must be configured before start")
+	}
+	ts.tlsConfig.NextProtos = tlsTunnelALPNs(true)
 	return nil
 }

@@ -78,7 +78,19 @@ func writeTCPReceipt(dst io.Writer, b []byte, onWrite func(uint64)) (int, error)
 func (c *tcpWriteMeter) CloseWrite() error    { return relay.CloseWrite(c.Conn) }
 func (c *tcpWriteMeter) StreamWriteSize() int { return relay.StreamWriteSize(c.Conn) }
 func (c *tcpWriteMeter) CopyStreamTo(dst io.Writer, onRead func(int)) (int64, error, bool) {
+	if target, ok := dst.(*tcpWriteMeter); ok && onRead == nil && isDirectTCPIO(c.Conn) && isDirectTCPIO(target.Conn) {
+		n, err := relay.CopyDirectTCP(dst, c)
+		return n, err, true
+	}
 	return relay.CopyStreamSource(dst, c.Conn, onRead)
+}
+
+func isDirectTCPIO(conn net.Conn) bool {
+	if view, ok := conn.(*relay.WorkerIO); ok && view.Check == nil {
+		conn = view.Conn
+	}
+	_, ok := conn.(*net.TCPConn)
+	return ok
 }
 
 // Build the client or target relay endpoint once, after borrowing the worker's

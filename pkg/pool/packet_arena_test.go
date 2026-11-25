@@ -15,13 +15,13 @@ func arenaBorrow(t *testing.T, a *PacketArena) Packet {
 }
 
 func TestHP03ArenaReuseStaleReturnAndDrainedRefund(t *testing.T) {
-	b := NewByteBudget(4 * PooledPacketBytes)
+	b := NewByteBudget(4 * SmallPacketBytes)
 	a := NewPacketArena(b, b)
 	defer a.Close()
 	x, y, z := arenaBorrow(t, a), arenaBorrow(t, a), arenaBorrow(t, a)
 	stale := z
 	z.Release()
-	if n, ok := a.CachedBytes(); !ok || n != PooledPacketBytes || b.Used() != 3*PooledPacketBytes {
+	if n, ok := a.CachedBytes(); !ok || n != SmallPacketBytes || b.Used() != 3*SmallPacketBytes {
 		t.Fatal("spare not held against captured quota")
 	}
 	for i := 0; i < 1000; i++ {
@@ -47,16 +47,16 @@ func TestHP03ArenaReuseStaleReturnAndDrainedRefund(t *testing.T) {
 }
 
 func TestHP03PressureReclaimsOnlyIdleAcrossBudgetDomains(t *testing.T) {
-	process, user, rule := NewByteBudget(3*PooledPacketBytes), NewByteBudget(3*PooledPacketBytes), NewByteBudget(3*PooledPacketBytes)
+	process, user, rule := NewByteBudget(3*SmallPacketBytes), NewByteBudget(3*SmallPacketBytes), NewByteBudget(3*SmallPacketBytes)
 	a := NewPacketArena(process, user, rule)
 	defer a.Close()
 	x, y, z := arenaBorrow(t, a), arenaBorrow(t, a), arenaBorrow(t, a)
 	z.Release()
 	// A different owner can admit only after the same process's spare is evicted.
-	other := NewPacketArena(process, NewByteBudget(PooledPacketBytes))
+	other := NewPacketArena(process, NewByteBudget(SmallPacketBytes))
 	defer other.Close()
 	p := arenaBorrow(t, other)
-	if len(x.Bytes()) != 1400 || len(y.Bytes()) != 1400 || rule.Used() != 2*PooledPacketBytes || process.Used() != 3*PooledPacketBytes {
+	if len(x.Bytes()) != 1400 || len(y.Bytes()) != 1400 || rule.Used() != 2*SmallPacketBytes || process.Used() != 3*SmallPacketBytes {
 		t.Fatal("pressure reclaimed live storage or crossed accounting domains")
 	}
 	p.Release()
@@ -68,7 +68,7 @@ func TestHP03PressureReclaimsOnlyIdleAcrossBudgetDomains(t *testing.T) {
 }
 
 func TestHP03CloseHoldsLivePacketsAndRollback(t *testing.T) {
-	b, denied := NewByteBudget(3*PooledPacketBytes), NewByteBudget(0)
+	b, denied := NewByteBudget(3*SmallPacketBytes), NewByteBudget(0)
 	a := NewPacketArena(b, denied)
 	if _, ok := a.Borrow(1); ok || b.Used() != 0 {
 		t.Fatal("failed refill retained partial budget")
@@ -79,7 +79,7 @@ func TestHP03CloseHoldsLivePacketsAndRollback(t *testing.T) {
 		x, y, z := arenaBorrow(t, a), arenaBorrow(t, a), arenaBorrow(t, a)
 		z.Release()
 		a.Close()
-		if b.Used() != 2*PooledPacketBytes {
+		if b.Used() != 2*SmallPacketBytes {
 			t.Fatal("close refunded live packets")
 		}
 		if _, ok := a.Borrow(1); ok {
@@ -98,7 +98,7 @@ func TestHP03CloseHoldsLivePacketsAndRollback(t *testing.T) {
 }
 
 func TestHP03ConcurrentBorrowCloseAndReturns(t *testing.T) {
-	b := NewByteBudget(32 * PooledPacketBytes)
+	b := NewByteBudget(32 * SmallPacketBytes)
 	for cycle := 0; cycle < 40; cycle++ {
 		a := NewPacketArena(b)
 		var wg sync.WaitGroup
@@ -120,5 +120,43 @@ func TestHP03ConcurrentBorrowCloseAndReturns(t *testing.T) {
 		if b.Used() != 0 {
 			t.Fatal("close race leaked")
 		}
+	}
+}
+
+func TestPacketArenaMixedSizesAndBudget(t *testing.T) {
+	limit := 2*SmallPacketBytes + PooledPacketBytes
+	process, user, rule := NewByteBudget(limit), NewByteBudget(limit), NewByteBudget(limit)
+	a := NewPacketArena(process, user, rule)
+	defer a.Close()
+	empty, ok := a.Borrow(0)
+	if !ok || empty.Bytes() == nil || len(empty.Bytes()) != 0 {
+		t.Fatal("empty datagram lost")
+	}
+	edge, ok := a.Borrow(smallPacketBufferSize)
+	if !ok || cap(edge.Bytes()) != smallPacketBufferSize {
+		t.Fatal("small bucket boundary")
+	}
+	spare := arenaBorrow(t, a)
+	spare.Release()
+	if got, ok := a.CachedBytes(); !ok || got != SmallPacketBytes {
+		t.Fatal("expected a small spare")
+	}
+	large, ok := a.Borrow(BufferSize)
+	if !ok || len(large.Bytes()) != BufferSize {
+		t.Fatal("large packet could not replace cached small storage")
+	}
+	spare.Release()
+	if process.Used() != limit || user.Used() != limit || rule.Used() != limit {
+		t.Fatal("mixed buckets charged incorrectly")
+	}
+	if _, ok := a.Borrow(smallPacketBufferSize + 1); ok {
+		t.Fatal("large packet bypassed budget")
+	}
+	a.Close()
+	large.Release()
+	edge.Release()
+	empty.Release()
+	if process.Used() != 0 || user.Used() != 0 || rule.Used() != 0 {
+		t.Fatal("mixed buckets leaked a reservation")
 	}
 }

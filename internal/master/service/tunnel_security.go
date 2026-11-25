@@ -66,7 +66,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 	byGroup, byUser := input.groups, input.users
 	rules := input.rules
 
-	add := func(scope uint, requestor uint, targets []string, proto string, expires int64) {
+	add := func(scope uint, requestor uint, targets []string, proto string, expires int64, relay bool) {
 		group, ok := byGroup[requestor]
 		if !ok {
 			return
@@ -76,7 +76,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 			if proto == "" {
 				proto = "tcp"
 			}
-			policy.PendingGrants = append(policy.PendingGrants, protocol.TunnelGrant{Scope: scope, Protocol: proto, Targets: targets, ExpiresAt: expires})
+			policy.PendingGrants = append(policy.PendingGrants, protocol.TunnelGrant{Scope: scope, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
 			return
 		}
 		if !peer.Online || peer.SecurityVersion < 1 {
@@ -96,7 +96,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 				return
 			}
 		}
-		policy.Grants = append(policy.Grants, protocol.TunnelGrant{Scope: scope, Peer: peer.TunnelPublicKey, Protocol: proto, Targets: targets, ExpiresAt: expires})
+		policy.Grants = append(policy.Grants, protocol.TunnelGrant{Scope: scope, Peer: peer.TunnelPublicKey, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
 	}
 	for _, r := range rules {
 		if !activeRuleOwner(r, byUser, now.Unix()) {
@@ -117,7 +117,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 		}
 		if !out.IsChain() {
 			if out.ID == self.ID || out.FallbackGroup == int64(self.ID) {
-				add(r.ID, uint(r.DeviceGroupIn), targets, cfg.Protocol, expires)
+				add(r.ID, uint(r.DeviceGroupIn), targets, cfg.Protocol, expires, false)
 			}
 			continue
 		}
@@ -135,19 +135,21 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 			if first.NextHop > 0 {
 				initial = relayTargets
 			}
-			add(r.ID, uint(r.DeviceGroupIn), initial, cfg.Protocol, expires)
+			add(r.ID, uint(r.DeviceGroupIn), initial, cfg.Protocol, expires, first.NextHop > 0)
 		}
 		for _, h := range chain {
 			if uint(h.NextHop) != self.ID || h.NextHop == 0 {
 				continue
 			}
 			nextTargets := targets
+			relay := false
 			for _, next := range chain {
 				if next.ThisHop == h.NextHop && next.NextHop > 0 {
 					nextTargets = relayTargets
+					relay = true
 				}
 			}
-			add(uint(100000+r.ID*10+uint(h.Seq)), uint(h.ThisHop), nextTargets, cfg.Protocol, expires)
+			add(uint(100000+r.ID*10+uint(h.Seq)), uint(h.ThisHop), nextTargets, cfg.Protocol, expires, relay)
 		}
 	}
 	sort.Slice(policy.Grants, func(i, j int) bool {

@@ -1,9 +1,9 @@
 package agent
 
 import (
+	"hyperrelay/pkg/protocol"
 	"io"
 	"net"
-	"hyperrelay/pkg/protocol"
 	"strconv"
 	"testing"
 	"time"
@@ -45,6 +45,7 @@ func TestRuleUnchangedKeepsConnectionPauseClosesIt(t *testing.T) {
 	port := probe.Addr().(*net.TCPAddr).Port
 	probe.Close()
 	pm := NewPortManager()
+	pm.directDial = (&net.Dialer{}).DialContext
 	defer pm.CloseAll()
 	item := protocol.RuleItem{ID: 1, ListenPort: port, TargetHost: "127.0.0.1", TargetPort: target.Addr().(*net.TCPAddr).Port, Protocol: "tcp"}
 	result := pm.SyncRules([]protocol.RuleItem{item})

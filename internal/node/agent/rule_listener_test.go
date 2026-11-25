@@ -19,6 +19,7 @@ func TestRF02PreparedListenersCannotForward(t *testing.T) {
 	for _, network := range []string{"tcp", "udp", "all"} {
 		t.Run(network, func(t *testing.T) {
 			pm := NewPortManager()
+			pm.directDial = (&net.Dialer{}).DialContext
 			defer pm.CloseAll()
 			item := protocol.RuleItem{ID: 1, ListenPort: policyFreePort(t), Protocol: network, TargetHost: "127.0.0.1", TargetPort: 9}
 			var dials atomic.Int32

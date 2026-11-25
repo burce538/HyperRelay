@@ -5,10 +5,12 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"fmt"
+	"net/url"
 	"sync"
 	"time"
 
 	"hyperrelay/pkg/diagnostics"
+	"hyperrelay/pkg/forwarder"
 	"hyperrelay/pkg/lifecycle"
 	"hyperrelay/pkg/tunnel"
 
@@ -20,8 +22,10 @@ type NodeConfig struct {
 	PoolSize            int
 	ForceUDPStream      bool
 	DisablePrewarm      bool
+	TLSSmuxV2           bool
 	UserUDPBufferBytes  int64
 	TrustPrivateNetwork bool
+	DestinationPolicy   forwarder.DestinationPolicy
 	Token               string
 	MasterURL           string
 	WSPort              int
@@ -29,6 +33,7 @@ type NodeConfig struct {
 	IsOutbound          bool
 	Version             string
 	StateDir            string
+	RustQUIC            *tunnel.RustQUIC
 }
 
 type Agent struct {
@@ -79,9 +84,16 @@ func NewAgent(cfg NodeConfig) *Agent {
 	if cfg.PoolSize > 0 {
 		manager.poolSize = cfg.PoolSize
 	}
-	manager.clientOptions = tunnel.ClientOptions{ForceUDPStream: cfg.ForceUDPStream, DisablePrewarm: cfg.DisablePrewarm}
+	manager.clientOptions = tunnel.ClientOptions{
+		ForceUDPStream: cfg.ForceUDPStream, DisablePrewarm: cfg.DisablePrewarm,
+		TLSSmuxV2: cfg.TLSSmuxV2, RustQUIC: cfg.RustQUIC,
+	}
 	manager.identity = identity
 	manager.trustPrivateNetwork = cfg.TrustPrivateNetwork
+	manager.destinationPolicy = cfg.DestinationPolicy
+	if endpoint, err := url.Parse(cfg.MasterURL); err == nil {
+		manager.masterHost = endpoint.Hostname()
+	}
 	directory, journalErr := trafficDirectory(cfg)
 	var journal *trafficJournal
 	if journalErr == nil {
@@ -96,6 +108,7 @@ func NewAgent(cfg NodeConfig) *Agent {
 	}
 	manager.trafficAdmission = func() bool { return a.traffic != nil && a.traffic.allowNewTraffic() }
 	a.ruleControl = newRuleControl(a)
+	security.DialRelay = a.dialRelay
 	return a
 }
 
@@ -215,6 +228,9 @@ func (a *Agent) startOutboundServers() error {
 		if err := server.SetSecurity(a.security); err != nil {
 			return err
 		}
+		if err := server.SetRustQUIC(a.cfg.RustQUIC); err != nil {
+			return err
+		}
 		if err := server.Start(); err != nil {
 			return fmt.Errorf("start QUIC tunnel: %w", err)
 		}
@@ -224,6 +240,11 @@ func (a *Agent) startOutboundServers() error {
 		server := tunnel.NewTLSTunnelServer(a.cfg.WSPort, dial)
 		if err := server.SetSecurity(a.security); err != nil {
 			return err
+		}
+		if a.cfg.TLSSmuxV2 {
+			if err := server.EnableTLSSmuxV2(); err != nil {
+				return err
+			}
 		}
 		if err := server.Start(); err != nil {
 			return fmt.Errorf("start TLS tunnel: %w", err)

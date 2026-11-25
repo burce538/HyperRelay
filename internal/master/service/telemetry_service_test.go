@@ -2,10 +2,12 @@ package service
 
 import (
 	"context"
+	"errors"
 	"path/filepath"
 	"testing"
 
 	"hyperrelay/internal/master/model"
+	"hyperrelay/pkg/forwarder"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
@@ -50,17 +52,13 @@ func TestTelemetryService_LookingGlassAndSystemInfo(t *testing.T) {
 		t.Fatalf("expected space host invalid")
 	}
 
-	// 2. 本地 LookingGlass 拨测执行 (127.0.0.1)
-	out, err := svc.ExecuteLookingGlass(ctx, 1, "", "ping", "127.0.0.1")
-	if err != nil {
-		t.Fatalf("ExecuteLookingGlass failed: %v", err)
-	}
-	if out == "" {
-		t.Fatalf("expected non-empty ping output")
+	user := &model.User{ID: 1}
+	if _, err := svc.ExecuteLookingGlass(ctx, user, "", "ping", "127.0.0.1"); !errors.Is(err, forwarder.ErrDestinationDenied) {
+		t.Fatalf("expected loopback denial, got %v", err)
 	}
 
 	// 3. 非法目标拦截
-	if _, err := svc.ExecuteLookingGlass(ctx, 2, "", "ping", "bad;cmd"); err != ErrInvalidTarget {
+	if _, err := svc.ExecuteLookingGlass(ctx, user, "", "ping", "bad;cmd"); err != ErrInvalidTarget {
 		t.Fatalf("expected ErrInvalidTarget, got %v", err)
 	}
 

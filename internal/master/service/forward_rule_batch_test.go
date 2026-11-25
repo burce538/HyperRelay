@@ -46,7 +46,7 @@ func TestForwardRuleService_SingleAndBatchPortHandling(t *testing.T) {
 	uid := int64(user.ID)
 	req := ForwardRuleSaveRequest{
 		Name: "single", DeviceGroupIn: int64(in.ID), DeviceGroupOut: int64(out.ID),
-		ListenPort: 20000, TargetHost: "127.0.0.1", TargetPort: 8080,
+		ListenPort: 20000, TargetHost: "192.0.2.1", TargetPort: 8080,
 	}
 	if _, err := svc.CreateRule(ctx, &user, uid, 0, req); err != nil {
 		t.Fatal(err)
@@ -57,7 +57,7 @@ func TestForwardRuleService_SingleAndBatchPortHandling(t *testing.T) {
 	batch := BatchCreateRequest{
 		DeviceGroupIn: req.DeviceGroupIn, DeviceGroupOut: req.DeviceGroupOut,
 		JsonSettings: `{"protocol":"tcp"}`,
-		Content:      `{"name":"batch","listen_port":20000,"dest":["127.0.0.1:8081"]}` + "\ninvalid,127.0.0.1:0",
+		Content:      `{"name":"batch","listen_port":20000,"dest":["192.0.2.1:8081"]}` + "\ninvalid,192.0.2.1:0",
 	}
 	created, rejected, err := svc.BatchCreateRules(ctx, &user, uid, 0, batch)
 	if err != nil || created != 1 || rejected != 1 {
@@ -68,7 +68,7 @@ func TestForwardRuleService_SingleAndBatchPortHandling(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfg := imported.GetParsedConfig()
-	if imported.ListenPort != 20001 || cfg.Protocol != "tcp" || len(cfg.Targets) != 1 || cfg.Targets[0] != "127.0.0.1:8081" {
+	if imported.ListenPort != 20001 || cfg.Protocol != "tcp" || len(cfg.Targets) != 1 || cfg.Targets[0] != "192.0.2.1:8081" {
 		t.Fatalf("batch rule: port=%d config=%s", imported.ListenPort, imported.Config)
 	}
 }

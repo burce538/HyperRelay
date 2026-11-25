@@ -113,3 +113,38 @@ func TestStreamsLargeContentAndHalfClose(t *testing.T) {
 		})
 	}
 }
+
+type readSizeRecorder struct {
+	reader  io.Reader
+	largest int
+}
+
+func (r *readSizeRecorder) Read(p []byte) (int, error) {
+	r.largest = max(r.largest, len(p))
+	return r.reader.Read(p)
+}
+
+func TestCopyDirectTCPGrowsAfterInitialBuffer(t *testing.T) {
+	for _, tc := range []struct {
+		size, wantReadSize int
+	}{
+		{streamBufferSize - 1, streamBufferSize},
+		{3*streamBufferSize + 17, 2 * streamBufferSize},
+	} {
+		t.Run(fmt.Sprint(tc.size), func(t *testing.T) {
+			data := make([]byte, tc.size)
+			for i := range data {
+				data[i] = byte(i ^ (i >> 8))
+			}
+			input := &readSizeRecorder{reader: bytes.NewReader(data)}
+			var output bytes.Buffer
+			n, err := CopyDirectTCP(struct{ io.Writer }{&output}, input)
+			if err != nil || n != int64(len(data)) || !bytes.Equal(data, output.Bytes()) {
+				t.Fatalf("copied %d of %d bytes, err=%v", n, len(data), err)
+			}
+			if input.largest != tc.wantReadSize {
+				t.Fatalf("largest read %d, want %d", input.largest, tc.wantReadSize)
+			}
+		})
+	}
+}

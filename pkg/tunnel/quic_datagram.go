@@ -27,13 +27,17 @@ const (
 
 // QuicSessionWrapper 将 *quic.Conn 封装为既支持 Stream 又支持原生 RFC 9221 Datagram 的物理会话
 type QuicSessionWrapper struct {
-	conn           *quic.Conn
+	conn           quicWire
 	channels       sync.Map // map[uint32]*QuicDatagramConn
 	channelCounter uint32
 	dgOnce         sync.Once
 }
 
 func NewQuicSessionWrapper(conn *quic.Conn) *QuicSessionWrapper {
+	return newQUICSession(nativeQUICWire{conn})
+}
+
+func newQUICSession(conn quicWire) *QuicSessionWrapper {
 	return &QuicSessionWrapper{
 		conn: conn,
 	}
@@ -44,16 +48,11 @@ func (q *QuicSessionWrapper) OpenStream() (net.Conn, error) {
 }
 
 func (q *QuicSessionWrapper) OpenStreamContext(ctx context.Context) (net.Conn, error) {
-	stream, err := q.conn.OpenStreamSync(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return NewQuicStreamConn(stream, q.conn.LocalAddr(), q.conn.RemoteAddr()), nil
+	return q.conn.Open(ctx)
 }
 
 func (q *QuicSessionWrapper) SupportsDatagrams() bool {
-	state := q.conn.ConnectionState()
-	return state.SupportsDatagrams.Remote && state.SupportsDatagrams.Local
+	return q.conn.SupportsDatagrams()
 }
 
 func (q *QuicSessionWrapper) receiveDatagramLoop() {
@@ -70,10 +69,9 @@ func (q *QuicSessionWrapper) receiveDatagramLoop() {
 		if diagnostics.Enabled.Load() {
 			quicCounters.datagramReceived.Add(1)
 		}
-		payload := data[4:]
 		if val, ok := q.channels.Load(chID); ok {
 			dgConn := val.(*QuicDatagramConn)
-			dgConn.deliverPacket(payload)
+			dgConn.enqueuePacket(data, true)
 		} else if diagnostics.Enabled.Load() {
 			quicCounters.unknownChannels.Add(1)
 		}
@@ -95,7 +93,7 @@ func (q *QuicSessionWrapper) OpenDatagramPacketConnContext(ctx context.Context, 
 		go q.receiveDatagramLoop()
 	})
 
-	stream, err := q.conn.OpenStreamSync(ctx)
+	stream, err := q.conn.Open(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("open datagram control stream failed: %w", err)
 	}
@@ -116,9 +114,9 @@ func (q *QuicSessionWrapper) OpenDatagramPacketConnContext(ctx context.Context, 
 	header[9] = byte(len(hostBytes))
 	copy(header[10:], hostBytes)
 
-	err = establishConn(ctx, NewQuicStreamConn(stream, q.conn.LocalAddr(), q.conn.RemoteAddr()), func() error {
+	err = establishConn(ctx, stream, func() error {
 		if security, _ := ctx.Value(securityContextKey{}).(*ClientSecurity); security != nil {
-			if e := clientAuthorize(ctx, NewQuicStreamConn(stream, q.conn.LocalAddr(), q.conn.RemoteAddr()), security, 2, chID, targetHost, targetPort); e != nil {
+			if e := clientAuthorize(ctx, stream, security, 2, chID, targetHost, targetPort); e != nil {
 				return stageError(StageAuthorization, e)
 			}
 		} else {
@@ -176,8 +174,8 @@ func (q *QuicSessionWrapper) Close() error {
 // QuicDatagramConn 满足标准 net.Conn 接口的 RFC 9221 Datagram 连接
 type QuicDatagramConn struct {
 	channelID       uint32
-	conn            *quic.Conn
-	stream          *quic.Stream
+	conn            quicWire
+	stream          quicWireStream
 	session         *QuicSessionWrapper
 	recvQueue       chan pool.Packet
 	closed          atomic.Bool
@@ -196,6 +194,10 @@ type QuicDatagramConn struct {
 }
 
 func (c *QuicDatagramConn) deliverPacket(payload []byte) {
+	c.enqueuePacket(payload, false)
+}
+
+func (c *QuicDatagramConn) enqueuePacket(data []byte, hasChannelID bool) {
 	c.deliveryMu.RLock()
 	defer c.deliveryMu.RUnlock()
 	if c.closed.Load() {
@@ -208,7 +210,13 @@ func (c *QuicDatagramConn) deliverPacket(payload []byte) {
 		}
 		return
 	}
-	pkt, ok := pool.CopyPacket(payload, datagramReceiveBudget, c.receiveBudget)
+	var pkt pool.Packet
+	var ok bool
+	if hasChannelID {
+		pkt, ok = pool.AdoptPacket(data, 4, datagramReceiveBudget, c.receiveBudget)
+	} else {
+		pkt, ok = pool.CopyPacket(data, datagramReceiveBudget, c.receiveBudget)
+	}
 	if !ok {
 		c.receiveSlots.Release()
 		c.receiveDrops.Add(1)
@@ -398,8 +406,7 @@ func (c *QuicDatagramConn) Close() error {
 		c.writeCancel()
 		c.deadlineMu.Unlock()
 		c.session.channels.Delete(c.channelID)
-		c.stream.CancelRead(0)
-		c.stream.CancelWrite(0)
+		_ = c.stream.Close()
 		close(c.recvQueue)
 		c.deliveryMu.Unlock()
 		for packet := range c.recvQueue {

@@ -355,11 +355,10 @@
         let canShowError = true;
 
         function connect() {
-            let wsurl = (window.location.protocol === 'https:' ? 'wss://' : 'ws://') + window.location.host + '/api/v1/system/node/status_ws?token=' + (localStorage.getItem("Authorization") || "")
-            if (localStorage.getItem("adminShowUserOutbound") == "1") {
-                wsurl += "&adminShowUserOutbound=1"
-            }
-            const ws = new WebSocket(wsurl);
+            const token = localStorage.getItem("Authorization");
+            if (!token) return;
+            const wsurl = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/api/v1/system/node/status_ws";
+            const ws = new WebSocket(wsurl, ["hyperrelay-status", "session." + token]);
             ws.onopen = function (evt) {
                 canShowError = true;
                 mdui.snackbar({

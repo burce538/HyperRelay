@@ -7,9 +7,10 @@ services:
     container_name: hyperrelay-master
     restart: always
     ports:
-      - "18888:18888"
+      - "127.0.0.1:18888:18888"
     volumes:
       - ./data:/app/data
+      - ${HYPERRELAY_CONFIG:-./config.example.yml}:/app/config.yml:ro
     environment:
       - ADMIN=admin
       - ADMIN_PASS=${ADMIN_PASS:-}

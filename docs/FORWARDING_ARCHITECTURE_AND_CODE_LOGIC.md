@@ -6,7 +6,7 @@ RF01已增加流/报文/物理会话能力契约和旧Client适配，现有转�
 
 RF02a/b1/b2已缩短管理锁、解除接收与跨批次的整批等待，并保护准备结果代际、用户预算及端口依赖。RF02c进一步由ListenerManager持有socket，候选提交前不转发；兼容同端口更新保留socket，但仍关闭旧业务，并不承诺无损切换。规则先停止接入再并行回收，出站/授权慢关闭使用有界队列及残留准入；诊断输出准备、停止和等待回收状态，Master同步支持这些字段。RF02已完成阶段验收，见[RF02c结果](refactor/RF02/LISTENER_AND_CLOSE_RESULTS.md)及[推进记录](refactor/RF02/PROGRESS.md)。
 
-RF03已完成资源租约、应用报文凭据和预算映射。TCP默认进程16,384；入口UDP4096、规则1024，授权出口UDP另有进程4096；真正Close/I/O退出才归还，不把两阶段工作重复计用户流量。业务pending为进程1,024、端点/认证peer128、规则128；入站物理所有者1,024、逻辑建立1,024、每物理连接建立128。应用UDP采用原66 KiB存储、每包67,696B预算，进程128 MiB/用户64 MiB/规则32 MiB共同生效；QUIC应用队列按payload＋88B，原字节上限和业务计费保持。
+RF03已完成资源租约、应用报文凭据和预算映射。TCP默认进程16,384，入口UDP4096、规则1024，授权出口UDP另有进程4096。资源在实际I/O退出后归还。业务pending为进程1,024、端点/认证peer128、规则128。入站物理所有者1,024、逻辑建立1,024、每物理连接建立128。入口UDP入队按载荷加附加头的长度选2 KiB或66 KiB存储。x86-64每个报文分别按2,168 B或67,704 B占用进程、用户、规则三层预算，对应默认上限128 MiB、64 MiB和32 MiB。QUIC应用接收队列按载荷和所有权元数据计入其独立内存预算。用户流量按成功写入的业务字节计量。
 
 RF03最终补齐主动出站配置槽进程1,024/端点64（每池1..16，冷池也预留）和转发物理监听1,024；共享引用/交接不重复扣，迟到拨号、开流、关闭及仍持有的工作保留原额度。三Node原环境发布、211项、70个CLI用例及四协议20轮循环通过，见[最终验收](refactor/RF03/FINAL_RESULTS.md)。完整分类、结构大小及原生协议/内核/运行时边界见[内存映射和移交门限](refactor/RF03/MEMORY_ACCOUNTING_AND_HANDOFF.md)；统一严格RSS、provider/磁盘/完整观测及新版峰值/长稳仍归后续阶段，不计成通过。
 
@@ -97,9 +97,50 @@ flowchart TD
 | ws | HTTP/1.1 Upgrade + WebSocket + smux | 有WS握手/帧，与http裸TCP不同 |
 | quic | UDP上的QUIC Stream与RFC9221 DATAGRAM | TCP用可靠Stream；UDP可原生或回退，仍受拥塞与预算影响 |
 
-smux当前v1，4MiB为载荷token而非全部内存；2MiB流缓冲设置主要用于v2窗口，不能当成v1每流硬内存上限，小帧元数据和一帧接收越界另计。QUIC Stream接收窗口初始16MiB/最高64MiB，连接初始32MiB/最高128MiB；是配置边界，不是启动即占用或已验收容量。当前使用`quic.DialAddr`，不能因库支持0-RTT就宣称项目已使用。
+Go Node 的 TLS 隧道默认通过 ALPN 优先协商 SMUX v2，旧对端在同一次握手中选回 v1。可用 `-tls-smux-v2=false` 或 `HYPERRELAY_TLS_SMUX_V2=0` 强制使用 v1，命令行参数优先。WS 和内网明文 SMUX 仍使用 v1。4 MiB 会话预算计 SMUX 有效载荷，元数据和单帧接收越界另计。TLS v2 默认每流 2 MiB，Linux 在握手后读到至少 40 ms 的平滑 TCP RTT 时，为该物理会话配置 3 MiB 的单流窗口。RTT 在每次物理建连时读取一次。 [双帧、ALPN 与 RTT 验证](P03_SMALL_REQUEST_RESULTS.md)
 
-TCP隧道读写缓冲在connect/listen前请求各4MiB，原Linux返回各8MiB；实际接收窗口须另看运行证据。Linux拨号/已接受socket设置64KiB TCP_NOTSENT_LOWAT，接受端显式设置；它是写入/可写通知阈值，允许分段粒度越过，不限制在途字节，不支持时一次警告后回到OS行为。其他OS保持原队列行为，WS客户端未加此选项。见[窗口修复](P03_TCP_WINDOW_FIX_RESULTS.md)、[同槽修复](P03_SMALL_REQUEST_RESULTS.md)。
+QUIC Stream接收窗口初始16MiB/最高64MiB，连接初始32MiB/最高128MiB；是配置边界，不是启动即占用或已验收容量。当前使用`quic.DialAddr`，不能因库支持0-RTT就宣称项目已使用。
+
+TLS 和明文 SMUX 隧道在 connect/listen 前各请求 4 MiB 的 TCP 读写缓冲，原 Linux 返回各 8 MiB。实际接收窗口取决于运行环境。Linux 对 TLS 和明文拨号 socket、共用监听器接受的 socket 及完成升级后的 WS 拨号 socket 设置 64 KiB `TCP_NOTSENT_LOWAT`。内核按此阈值决定写入就绪，分段和写入粒度可以使队列越过阈值。在途数据另计。不支持此选项时，每个进程记录一次警告并沿用系统行为。其他系统沿用原队列行为。 [窗口修复](P03_TCP_WINDOW_FIX_RESULTS.md) · [同槽修复与 WS 复测](P03_SMALL_REQUEST_RESULTS.md)
+
+### HTTP/2 CONNECT 出站兼容评估
+
+现有 `http` 节点间承载走可信内网的明文 TCP 和 SMUX v1。另有独立的 `https://` 出站代理路径，当前使用 HTTP/1.1 CONNECT。实验构建通过出站代理路径发送标准 HTTP/2 CONNECT，每个 CONNECT 使用一条 HTTP/2 流并复用到代理的 TLS 连接。请求携带实际目标的 authority 和代理认证。 [现有代理拨号](../pkg/forwarder/http_proxy.go) · [标准](https://www.rfc-editor.org/rfc/rfc9113.html#section-8.5) · [GOST connector](https://github.com/go-gost/x/blob/v0.28.1/connector/http2/connector.go)
+
+在 Linux 上使用现有 Master 下发真实转发规则。HTTP/1.1 和 HTTP/2 共用同一个受限代理端点和 TLS 证书，明文 SMUX 作为独立参照。每种路径按方向各测两轮单流，每轮采样 8 秒。测得的 CPU 为入口和处理 CONNECT 或 SMUX 的出口进程之和，以下取各轮中位数。
+
+| 路径 | 正向 Gbps | 反向 Gbps | 正向 CPU 核秒/GiB | 反向 CPU 核秒/GiB |
+| --- | ---: | ---: | ---: | ---: |
+| 明文 SMUX v1 | 3.28 | 3.49 | 6.39 | 6.67 |
+| HTTPS HTTP/1.1 CONNECT | 2.81 | 2.89 | 6.01 | 5.93 |
+| HTTPS HTTP/2 CONNECT 原型 | 1.90 | 1.61 | 13.64 | 14.15 |
+
+实验代理日志确认每个 HTTP/2 窗口中，iperf 的控制流和业务流在同一 TLS 连接上完成两次 CONNECT，HTTP/1.1 使用两条 TLS 连接。两个 CONNECT 版本都验证了客户端先半关闭后收到 256 KiB 上传数据的 SHA-256 回执、拒绝未允许的目标。HTTP/2 专项还验证了错误凭据、非可信证书、仅 HTTP/1 的对端和握手取消。初测使用标准 Go 代理夹具。临时规则、用户、组、进程和路径均已清理。 [性能数据](../release/bin/go-http2-connect/h2-lab-13bd3dad/summary.json) · [兼容性测试](../release/bin/go-http2-connect/h2-lab-13bd3dad/linux-compatibility.json) · [清理审计](../release/bin/go-http2-connect/h2-lab-13bd3dad/cleanup-audit.json)
+
+后续使用 GOST v3.3.3 官方 Linux 二进制作为代理，通过现有 Master 下发规则。入口以 Basic 认证建立 CONNECT，GOST 对来源和目标应用白名单。旧版和逐流超时版原型各验证了 8 条并发 CONNECT，通过代理日志核对每组均复用 1 条 TLS 连接。关闭其中 1 条后，其余 7 条仍可收发。两个版本都通过客户端先半关闭后的 256 KiB SHA-256 回执和目标白名单用例。 [GOST v3.3.3](https://github.com/go-gost/gost/releases/tag/v3.3.3) · [互通结果](../release/bin/go-http2-connect/h2-gost-2868a586/summary.json)
+
+实验适配器为每条流实现独立读写期限，下载方向每条活跃流使用一个复制 goroutine 和一个 32 KiB 池化缓冲。Linux 专项以可控制流窗口的 Go HTTP/2 对端连续验证 10 次。清除读或写期限后，同一流可继续传输，发生部分写入后补发剩余字节可完整交付 8 MiB。超时和关闭期间，同一 TLS 连接中另一条流仍通过回显。共享连接窗口耗尽仍会让同一连接的多条流等待。 [原型](../release/bin/go-http2-connect/h2_connect_lab.go) · [逐流期限测试](../release/bin/go-http2-connect/h2-gost-2868a586/linux-deadlines.json)
+
+固定 GOST 出口，按 A/B/B/A 顺序在 Linux 上测两个 HTTP/2 原型。每个方向各两轮，每轮采样 8 秒，表中为中位数。CPU 合计入口与出口，RSS 合计两个进程各自的采样峰值。
+
+| HTTP/2 CONNECT 原型 | 正向 Gbps | 反向 Gbps | 正向 CPU 核秒/GiB | 反向 CPU 核秒/GiB | 正向 RSS MiB | 反向 RSS MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 基线 | 2.03 | 1.70 | 12.28 | 13.37 | 83.69 | 84.32 |
+| 逐流超时 | 1.94 | 1.66 | 12.94 | 14.01 | 84.47 | 89.38 |
+
+逐流超时版通过功能验收，本轮吞吐下降约 2%–4%，单位流量 CPU 增加约 5%。HTTP/2 CONNECT 保留在实验构建，生产 `http` 节点间转发继续使用 SMUX v1，`https://` 出站代理继续使用 HTTP/1.1 CONNECT。临时规则、用户、组、进程和文件均已审计清理。 [A/B 汇总](../release/bin/go-http2-connect/h2-gost-2868a586/summary.json) · [清理审计](../release/bin/go-http2-connect/h2-gost-2868a586/cleanup-audit.json)
+
+### 五类转发优化的采用结果
+
+| 转发路径 | Go 源码中的默认行为和实测依据 |
+| --- | --- |
+| 原生 UDP 及隧道 UDP 入口 | 入队按 2 KiB 和 66 KiB 分档，按实际容量扣减缓冲预算，继续保留大包收发能力。限速突发的入队预算峰值从 31.96 降至 6.29 MiB，入口进程 RSS 峰值从 59.80 降至 36.23 MiB。 [分档结果](UDP_PACKET_BUCKETS_2026-11-19.md) |
+| QUIC | DATAGRAM 回程直接交接接收缓冲，入队少一次复制和一次分配。默认继续预热 4 槽。2 槽在四出口测试中减少约 4.5 MiB 空闲 RSS 和 8 个 FD，四流吞吐低约 11%。此证据用于保留 4 槽默认和显式槽数配置。 [缓冲交接](QUIC_TCP_UDP_OPTIMIZATION_2026-11-12.md) · [槽数 A/B](QUIC_POOL_SIZE_2026-11-19.md) |
+| WS | 出口默认共用 HTTP 升级服务。持有 256 条物理连接时，新增 goroutine 从 1,536 降至 1,280。额外的 TCP 向量写候选在固定速率下未稳定降低 CPU，保留实验结果。 [共享升级](WS_SHARED_UPGRADE_2026-11-19.md) · [向量写复测](WS_TCP_IO_2026-11-20.md) |
+| 直连 TCP、TLS/SMUX | 无速率限制且满足原生 TCP 按实际写入计量条件时，复制缓冲由 32 KiB 按需增长至 64 KiB。直连单流正向、反向中位吞吐分别提高 7.6%、13.4%。TLS v2 随握手测得的 RTT 选择单流窗口，约 81 ms 的单流吞吐提高约 50%。 [直连 A/B 与热点](TLS_SINGLE_STREAM_AB_2026-11-12.md) · [TLS 窗口 A/B](P03_SMALL_REQUEST_RESULTS.md) |
+| 内网 HTTP/SMUX | 明文承载保留 SMUX v1，TCP 未发送队列的写入就绪阈值为 64 KiB。已做同槽多流、慢流停读、大流恢复及内容校验。独立的 HTTP/2 CONNECT 兼容原型已完成真实 GOST 互通和性能 A/B。 [同槽 P99 和停读压测](P03_SMALL_REQUEST_RESULTS.md) · [GOST 互通](#http2-connect-出站兼容评估) |
+
+用当前 Go 源码构建入口和出口，在 Linux 临时节点接入现有 Master。直连、QUIC、TLS、WS 和内网 HTTP 各通过一条 TCP 半关闭规则和一条 UDP 规则。TCP 每条上传 256 KiB 并核对回程 SHA-256。UDP 每条核对含空包、2 KiB 附近及 65,507 B 大包的 11 个报文。10 条规则的账本增量均等于实际收发，QUIC 默认 4 槽全部连通。七个 Linux 测试包共通过 384 项，3 项因依赖专用夹具跳过。缓冲分档、直连复制扩容、QUIC 缓冲交接、WS 服务关闭和 TLS ALPN 专项共 100 次复跑通过。临时规则、进程及文件已核验清理。 [五路径联测](../release/bin/go-udp-buckets/forward-five-f952d16f/acceptance.json) · [Linux 回归](../release/bin/go-tls-smux-delay/tls-window-74b73460/linux-regression-summary.json) · [清理审计](../release/bin/go-udp-buckets/forward-five-f952d16f/cleanup-audit.json)
 
 ## 5. 认证、Datagram与回退
 
@@ -109,7 +150,7 @@ QUIC原生UDP当前调用本地quic-go v0.64.1兼容补丁的`SendDatagramContex
 
 DATAGRAM前置4字节ChannelID，丢失不重传该帧，但仍加密、受拥塞控制并可能等发送队列；API成功入队不代表内核已发送或对端收到。可靠流回退可改善部分大包/能力不匹配的连通性，也引入保序、重传和排队，不保证100%连通。大小边界由协商和路径决定，不写死1400B，不把IP分片当作必然处理。见[实现](../pkg/tunnel/quic_datagram.go)及[quic-go说明](https://quic-go.net/docs/quic/datagrams/)。
 
-Datagram接收另有每通道128项、4MiB和全局64MiB预算，与forwarder的66 KiB存储＋已知表示开销应用预算不同。QUIC运行中1500→1280后的持续失效/自动恢复未通过，按用户要求[暂缓](P02_QUIC_MTU_RECOVERY_PATH.md)；冷启动可连不等于热变更恢复通过。
+Datagram接收另有每通道128项、4 MiB和全局64 MiB预算。入口forwarder的独立UDP队列按所选缓冲容量与所有权元数据占用预算。QUIC运行中1500→1280后的持续失效和自动恢复验收暂缓。 [MTU 记录](P02_QUIC_MTU_RECOVERY_PATH.md)
 
 ## 6. 规则、出站、计量与观测
 

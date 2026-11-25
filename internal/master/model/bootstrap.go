@@ -16,13 +16,13 @@ func hashPassword(password string) (string, error) {
 }
 
 // BootstrapDefaultData 初始化数据库默认数据 (默认管理员、默认用户组、默认设备组、默认套餐、默认站点设置)
-func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) {
+func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) error {
 	adminName := os.Getenv("ADMIN")
 	if adminName == "" {
 		adminName = "admin"
 	}
 	if err := bootstrapAdmin(db, adminName, adminPassFlag, os.Getenv("ADMIN_PASS")); err != nil {
-		logrus.WithError(err).Error("初始化管理员账户失败")
+		return err
 	}
 
 	// 确保默认用户组存在
@@ -87,6 +87,7 @@ func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) {
 		defaultNotice := `## 🎉 欢迎使用 HyperRelay 专线转发系统\n- 系统已就绪，节点与网络状态正常\n- 支持多端专线、单端隧道与智能流量监控`
 		db.Create(&KV{Key: "site_notice", Value: defaultNotice})
 	}
+	return nil
 }
 
 func bootstrapAdmin(db *gorm.DB, username, resetPassword, initialPassword string) error {
@@ -96,6 +97,9 @@ func bootstrapAdmin(db *gorm.DB, username, resetPassword, initialPassword string
 		return err
 	}
 	if err == nil {
+		if !admin.Admin || admin.Banned {
+			return errors.New("configured administrator is not an active administrator")
+		}
 		if resetPassword == "" {
 			logrus.Infof("系统管理员: %s (如需重设密码可加参数: -admin-pass <新密码>)", username)
 			return nil

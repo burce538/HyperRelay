@@ -72,6 +72,7 @@ func TestUserAdmissionCombinesTCPAndUDPAcrossRules(t *testing.T) {
 		}
 	}()
 	pm := NewPortManager()
+	pm.directDial = (&net.Dialer{}).DialContext
 	defer pm.CloseAll()
 	limits := protocol.PolicyLimits{ConnectionLimit: 2, IPLimit: 1}
 	rules := []protocol.RuleItem{

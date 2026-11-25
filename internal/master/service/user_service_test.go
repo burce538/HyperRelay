@@ -2,11 +2,15 @@ package service
 
 import (
 	"context"
+	"errors"
 	"path/filepath"
+	"sync"
 	"testing"
+	"time"
 
 	"hyperrelay/internal/master/middleware"
 	"hyperrelay/internal/master/model"
+	"hyperrelay/pkg/cache"
 
 	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
@@ -28,6 +32,75 @@ func setupUserTestDB(t *testing.T) *gorm.DB {
 	}
 	model.DB = db
 	return db
+}
+
+func TestRegisterRequiresPersistedPolicyAndConsumesOneVerification(t *testing.T) {
+	db := setupUserTestDB(t)
+	ctx := context.Background()
+	svc := DefaultUserService
+	req := RegisterRequest{Username: "one-time-first", Password: "fixture-password"}
+	previousCache := cache.GlobalCache
+	t.Cleanup(func() { cache.SetGlobalCacheForTest(previousCache) })
+
+	expect := func(want error) {
+		t.Helper()
+		if _, _, err := svc.Register(ctx, &req); !errors.Is(err, want) {
+			t.Fatalf("registration returned %v, expected %v", err, want)
+		}
+	}
+	setPolicy := func(raw string) {
+		t.Helper()
+		if err := db.Save(&model.KV{Key: "site_info", Value: raw}).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	expect(ErrAuthUnavailable)
+	setPolicy("malformed")
+	expect(ErrAuthUnavailable)
+	setPolicy(`{"allow_register":false}`)
+	expect(ErrRegistrationDisabled)
+	setPolicy(`{"allow_register":true,"register_policy":2}`)
+	expect(ErrInviteRegistrationRequired)
+	setPolicy(`{"allow_register":true,"register_captcha_policy":1}`)
+	expect(ErrCaptchaRequired)
+	req.CaptchaKey = "one-use-token"
+	cache.SetGlobalCacheForTest(nil)
+	expect(ErrAuthUnavailable)
+
+	verification := cache.NewCache(cache.Config{})
+	cache.SetGlobalCacheForTest(verification)
+	if err := verification.Set(ctx, "captcha_verified:"+req.CaptchaKey, "1", time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	var workers sync.WaitGroup
+	results := make(chan error, 2)
+	for _, name := range []string{"one-time-first", "one-time-second"} {
+		workers.Go(func() {
+			attempt := req
+			attempt.Username = name
+			_, _, err := svc.Register(ctx, &attempt)
+			results <- err
+		})
+	}
+	workers.Wait()
+	close(results)
+	var accepted, rejected int
+	for err := range results {
+		switch {
+		case err == nil:
+			accepted++
+		case errors.Is(err, ErrCaptchaInvalid):
+			rejected++
+		default:
+			t.Fatal(err)
+		}
+	}
+	var users, sessions int64
+	db.Model(&model.User{}).Count(&users)
+	db.Model(&model.UserSession{}).Count(&sessions)
+	if accepted != 1 || rejected != 1 || users != 1 || sessions != 1 {
+		t.Fatalf("accepted=%d rejected=%d users=%d sessions=%d", accepted, rejected, users, sessions)
+	}
 }
 
 func TestUserService_LoginAndLogout(t *testing.T) {
@@ -78,6 +151,9 @@ func TestUserService_RegisterAndInviter(t *testing.T) {
 	db := setupUserTestDB(t)
 	ctx := context.Background()
 	svc := DefaultUserService
+	if err := db.Create(&model.KV{Key: "site_info", Value: `{"allow_register":true}`}).Error; err != nil {
+		t.Fatal(err)
+	}
 
 	inviter := &model.User{
 		Username:   "inviter_bob",

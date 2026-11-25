@@ -102,6 +102,12 @@ func (p *MultiSessionPool) observeTimeout(slot int, err error) {
 }
 func (p *MultiSessionPool) diagnostics() diagnostics.PoolStats {
 	result := diagnostics.PoolStats{ID: p.observationID, Protocol: p.protocol}
+	if p.protocol == "quic" {
+		result.QUICBackend = "go"
+		if p.options.RustQUIC != nil {
+			result.QUICBackend = "rust"
+		}
+	}
 	result.Timings = map[string]diagnostics.TimingStats{"physical_dial": p.dialTiming.Stats(), "logical_open": p.openTiming.Stats()}
 	if p.nativeBudget != nil {
 		result.NativeMemory = p.nativeBudget.Stats()
@@ -126,6 +132,9 @@ func (p *MultiSessionPool) diagnostics() diagnostics.PoolStats {
 				s.State = "closed"
 				if !session.IsClosed() {
 					s.State, s.Connected = "connected", true
+					if sess, ok := session.(*SmuxSessionWrapper); ok {
+						s.SmuxVersion = sess.version
+					}
 				}
 			}
 			p.sessionMus[i].Unlock()
@@ -134,6 +143,7 @@ func (p *MultiSessionPool) diagnostics() diagnostics.PoolStats {
 		if p.closed.Load() {
 			s.State = "closing"
 			s.Connected = false
+			s.SmuxVersion = 0
 		}
 		result.Slots = append(result.Slots, s)
 	}

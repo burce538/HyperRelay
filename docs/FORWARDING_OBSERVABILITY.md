@@ -46,7 +46,7 @@ RF02b2已有内部准备索引和跨版本协调，但该历史阶段未新增�
 
 RF03a不增加字段：UDP `sessions`仍为当前会话索引大小，`udp_sessions`进程计数则随所有工作共享的真实接入租约归还，可能包含已移出索引但尚未退出的会话。`pending`保留失败/迟到拨号清理期间的占用，正常建立后结束；`sessions_closed`在实际Close、发送和回程读取全部结束后记录。不能把索引为空解释成资源已经清空。该口径已随原三Node发布，Master解析格式不变，见[RF03a结果](refactor/RF03/ADMISSION_LEASE_RESULTS.md)。
 
-RF03b继续沿用原字段，但活动报文预算纳入已知表示开销：原VM1的UDP为67,696字节/池化包（66 KiB＋112字节），QUIC接收为payload＋88字节；上限仍为原32/128 MiB及4/64 MiB。字段不再都按旧66 KiB或payload＋24解释。已出队、尚未消费完的QUIC报文在连接Close后仍可能占预算。归还的池缓存、分配器取整及其他存储不由这些值完整覆盖，预算层也不能相加当作RSS。详见[RF03b结果](refactor/RF03/PACKET_OWNERSHIP_RESULTS.md)。
+当前 x86-64 的入口UDP按缓冲容量加120 B已知表示开销计入活动报文预算，常见小包为2,168 B，大包为67,704 B。QUIC接收按载荷和所有权元数据计入独立预算。入口规则和进程上限为32/128 MiB，QUIC通道和全局上限为4/64 MiB。已出队、尚未消费完的QUIC报文在连接Close后仍可能占预算。RSS还包含其他分配，同一报文可同时占用不同层级的预算。旧版计算口径见 [RF03b结果](refactor/RF03/PACKET_OWNERSHIP_RESULTS.md)。
 
 RF03c1新增进程TCP业务槽，默认16,384，通过`-process-tcp-limit`或`NYANPASS_PROCESS_TCP_LIMIT`设置正整数，启动后冻结；入口转发/授权出口共用，包含仍在拨号或Close后尚未退出的I/O。上限不是实测容量、全部socket数量或内存预留。当前来源通过启动日志和每30秒至多一条的`budget=process_tcp`拒绝日志提供；没有增加管理员诊断字段，不能从既有规则TCP计数直接推算整个进程的槽位占用。完整范围及缺口见[预算清单](refactor/RF03/RESOURCE_BUDGET_MAP.md)。
 
@@ -59,12 +59,13 @@ RF03c1新增进程TCP业务槽，默认16,384，通过`-process-tcp-limit`或`NY
 | UDP 时效策略（P02新增） | `packet_max_wait_ms=5000`；`expired_drops` 为上行报文在建连/应用队列或用户与规则限速等待中已过期，或预计无法在剩余期限取得令牌；`return_expired_drops` 为从目标读取报文后回程限速等待的同类丢弃。两者均不关闭健康会话、不标记目标失败，也不计未转发字节。缺少字段的旧版本不能补0。 |
 | 开始写入前等待（P02新增） | `forward_wait_max_ns` 是本节点入口到开始目标Write前的最大观测等待，`return_wait_max_ns` 是读取目标报文到开始回写客户端前的最大观测等待；仅诊断开启时收集，排除过期丢弃，不含Write自身/封装重传/网络/下一跳，也不是RTT。年龄使用本机单调时钟，不需要跨主机时钟同步。 |
 | UDP 会话 | `sessions` 包括正在拨号的占位，`pending` 是其子集；`sessions_created/closed`、`closed_idle/dial/read/write/shutdown` 记录实例建立/关闭及首先选定的关闭原因。 |
-| UDP 队列 | `queued_packets` 是采样时各发送队列长度之和；`queued_buffer_bytes` 是队列及正在处理的自有报文预算，非有效载荷大小。RF03b原VM1每包为67,696字节（此前为66 KiB），峰值除以相应版本的每包占用得到峰值持有包数，不能误称为同时等待的队列峰值；这些预算不参与用户流量扣费。 |
+| UDP 队列 | `queued_packets` 是采样时各发送队列长度之和。`queued_buffer_bytes` 是队列、发送途中和已计预算的暂存缓冲的总字节。高水位可能同时包含两种容量的报文，队列包数以包计数为准。用户流量由独立的业务计量记录。 |
 | 等待抽样 | 约每 64 个入口报文记录一次入队到出队时间，含首次拨号等待；`queue_wait_samples/ns/max_ns` 为样本数、总和及最大值，不包含出队之后的限速与 socket 写等待，不是精确分位数。未取到样本时不能推断零等待。 |
 | 全进程 UDP 预算 | `udp_buffer_bytes/peak_bytes` 与 `udp_sessions` 为该节点所有应用转发器共享预算和会话租约，包含链式中继，不包括全部协议库/内核内存。 |
 | socket | `socket.available/read_bytes/write_bytes` 为实际 getsockopt 值；Linux 值包含内核记账倍数。`read_set_failed/write_set_failed` 报告请求 16 MiB 失败与否；请求成功也可能被内核上限裁剪。其他平台标记 unavailable。 |
 | TCP | `tcp_connections` 是该规则尚未退出的已接受客户端连接数，包含等待准入/拨号阶段；不是主机全部 TCP socket 数。 |
 | 池槽位 | `state=connected/closed/empty/busy`；快照遇到槽位锁被占用立即报 busy，不等拨号。`dials/dial_errors` 是物理拨号次数/失败，后续成功拨号表示重建；`opens/open_errors/timeouts` 是逻辑流成功建立、开流/认证/目标 ACK 失败和相应超时事件；一次请求可有多次尝试。成功回退后字节归实际槽位。 |
+| SMUX 版本 | `slots[].smux_version` 为已连接槽位实际使用的版本。Go Node 的物理槽建连日志也记录 `smux_version`。旧 Master 可能省略新增字段，未连接槽位和 QUIC 省略此字段。 |
 | 池字节 | `read_bytes/write_bytes` 是逻辑连接业务载荷，不含授权、目标头、UDP 长度帧、TLS/QUIC/WS 封装；TCP 的可选业务 PROXY 头处于此层上方，可能计入。部分写入按实际返回 n 计数；每条业务流只使用选中的槽位，不会自动拆成四条。 |
 | QUIC Datagram | `datagram_sent/bytes` 是 SendDatagram 成功提交，不代表对端收到；`datagram_received` 是本机协议循环读取到合法通道头的数据报，可能随后遇到未知通道/本地队列丢弃。 |
 | QUIC 回退 | `fallback_sent/bytes` 是 Datagram 伴随可靠流完整写入的报文，`fallback_received` 是伴随流读出完整帧；`fallback_size` 仅标识锁定 quic-go 版本返回 DatagramTooLargeError，`fallback_other` 为其他发送错误，不武断归因为拥塞。`fallback_errors` 是流写入失败。 |

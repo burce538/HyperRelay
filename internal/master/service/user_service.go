@@ -17,6 +17,7 @@ import (
 )
 
 var (
+	ErrAuthUnavailable              = errors.New("认证服务暂不可用，请稍后重试")
 	ErrInvalidCredentials           = errors.New("用户不存在或密码错误")
 	ErrUserBanned                   = errors.New("账号已被封禁")
 	ErrTargetUserNotFound           = errors.New("目标用户不存在")
@@ -126,66 +127,64 @@ var DefaultUserService UserService = &userService{}
 // Login 登录业务
 func (s *userService) Login(ctx context.Context, username, password string) (*model.User, string, error) {
 	var user model.User
-	if err := model.DB.WithContext(ctx).Where("username = ?", username).First(&user).Error; err != nil {
+	err := model.DB.WithContext(ctx).Where("username = ?", username).First(&user).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		middleware.PadPasswordCheck(password)
 		return nil, "", ErrInvalidCredentials
 	}
-
+	if err != nil {
+		return nil, "", ErrAuthUnavailable
+	}
+	if !middleware.VerifyPassword(password, user.Password) {
+		return nil, "", ErrInvalidCredentials
+	}
 	if user.Banned {
 		return nil, "", ErrUserBanned
 	}
 
-	if !middleware.VerifyPassword(password, user.Password) {
-		return nil, "", ErrInvalidCredentials
+	token, err := createUserSession(model.DB.WithContext(ctx), &user)
+	if err != nil {
+		return nil, "", ErrAuthUnavailable
 	}
-
-	token := middleware.GenerateToken()
-	expire := time.Now().Add(7 * 24 * time.Hour).Unix()
-
-	session := model.UserSession{
-		UID:         int64(user.ID),
-		Token:       token,
-		TokenExpire: expire,
-	}
-	_ = model.DB.WithContext(ctx).Create(&session)
-
 	return &user, token, nil
+}
+
+func createUserSession(db *gorm.DB, user *model.User) (string, error) {
+	token := middleware.GenerateToken()
+	lifetime := 7 * 24 * time.Hour
+	if user.Admin {
+		lifetime = 12 * time.Hour
+	}
+	err := db.Create(&model.UserSession{
+		UID: int64(user.ID), Token: token, TokenExpire: time.Now().Add(lifetime).Unix(),
+	}).Error
+	return token, err
 }
 
 // Register 用户注册
 func (s *userService) Register(ctx context.Context, req *RegisterRequest) (*model.User, string, error) {
 	var inviterID int64 = 0
 
-	// 检查站点注册与人机验证策略
+	// Read the persisted policy. The public site-info fallback can advertise
+	// defaults, but it must never authorize an account creation.
 	var kv model.KV
-	if err := model.DB.WithContext(ctx).Where("`key` = ?", "site_info").First(&kv).Error; err == nil {
-		var siteInfo struct {
-			AllowRegister         bool `json:"allow_register"`
-			RegisterPolicy        int  `json:"register_policy"`
-			RegisterCaptchaPolicy int  `json:"register_captcha_policy"`
-		}
-		if json.Unmarshal([]byte(kv.Value), &siteInfo) == nil {
-			if !siteInfo.AllowRegister {
-				return nil, "", ErrRegistrationDisabled
-			}
-			if siteInfo.RegisterPolicy == 1 && req.InviteCode != "" {
-				return nil, "", ErrInviteRegistrationNotAllowed
-			}
-			if siteInfo.RegisterPolicy == 2 && req.InviteCode == "" {
-				return nil, "", ErrInviteRegistrationRequired
-			}
-			if siteInfo.RegisterCaptchaPolicy == 1 {
-				if req.CaptchaKey == "" {
-					return nil, "", ErrCaptchaRequired
-				}
-				if cache.GlobalCache != nil {
-					verified, _ := cache.GlobalCache.Exists(ctx, "captcha_verified:"+req.CaptchaKey)
-					if !verified {
-						return nil, "", ErrCaptchaInvalid
-					}
-					_ = cache.GlobalCache.Del(ctx, "captcha_verified:"+req.CaptchaKey)
-				}
-			}
-		}
+	var policy SiteInfoConfig
+	if err := model.DB.WithContext(ctx).Where("`key` = ?", "site_info").Take(&kv).Error; err != nil {
+		return nil, "", ErrAuthUnavailable
+	}
+	if json.Unmarshal([]byte(kv.Value), &policy) != nil ||
+		policy.RegisterPolicy < 0 || policy.RegisterPolicy > 2 ||
+		policy.RegisterCaptchaPolicy < 0 || policy.RegisterCaptchaPolicy > 1 {
+		return nil, "", ErrAuthUnavailable
+	}
+	if !policy.AllowRegister {
+		return nil, "", ErrRegistrationDisabled
+	}
+	if policy.RegisterPolicy == 1 && req.InviteCode != "" {
+		return nil, "", ErrInviteRegistrationNotAllowed
+	}
+	if policy.RegisterPolicy == 2 && req.InviteCode == "" {
+		return nil, "", ErrInviteRegistrationRequired
 	}
 
 	if req.InviteCode != "" {
@@ -197,9 +196,27 @@ func (s *userService) Register(ctx context.Context, req *RegisterRequest) (*mode
 	}
 
 	var count int64
-	model.DB.WithContext(ctx).Model(&model.User{}).Where("username = ?", req.Username).Count(&count)
+	if err := model.DB.WithContext(ctx).Model(&model.User{}).Where("username = ?", req.Username).Count(&count).Error; err != nil {
+		return nil, "", ErrAuthUnavailable
+	}
 	if count > 0 {
 		return nil, "", ErrUsernameTaken
+	}
+
+	if policy.RegisterCaptchaPolicy == 1 {
+		if req.CaptchaKey == "" {
+			return nil, "", ErrCaptchaRequired
+		}
+		if cache.GlobalCache == nil {
+			return nil, "", ErrAuthUnavailable
+		}
+		verified, err := cache.GlobalCache.Take(ctx, "captcha_verified:"+req.CaptchaKey)
+		if err != nil && !errors.Is(err, cache.ErrNil) {
+			return nil, "", ErrAuthUnavailable
+		}
+		if verified != "1" {
+			return nil, "", ErrCaptchaInvalid
+		}
 	}
 
 	hashedPassword, err := middleware.HashPassword(req.Password)
@@ -219,17 +236,22 @@ func (s *userService) Register(ctx context.Context, req *RegisterRequest) (*mode
 		TrafficEnable: 0, // 默认 0 流量
 		Expire:        0, // 未购买套餐无有效期
 	}
-	if err := model.DB.WithContext(ctx).Create(&newUser).Error; err != nil {
-		return nil, "", fmt.Errorf("注册创建失败: %w", err)
-	}
-
-	token := middleware.GenerateToken()
-	expire := time.Now().Add(7 * 24 * time.Hour).Unix()
-	_ = model.DB.WithContext(ctx).Create(&model.UserSession{
-		UID:         int64(newUser.ID),
-		Token:       token,
-		TokenExpire: expire,
+	var token string
+	err = model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&newUser).Error; err != nil {
+			return err
+		}
+		var err error
+		token, err = createUserSession(tx, &newUser)
+		return err
 	})
+	if err != nil {
+		var exists int64
+		if lookupErr := model.DB.WithContext(ctx).Model(&model.User{}).Where("username = ?", req.Username).Count(&exists).Error; lookupErr == nil && exists > 0 {
+			return nil, "", ErrUsernameTaken
+		}
+		return nil, "", ErrAuthUnavailable
+	}
 
 	return &newUser, token, nil
 }

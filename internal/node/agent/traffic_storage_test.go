@@ -186,6 +186,7 @@ func TestRF07StorageGuardGatesNewTCPAndUDPSessionsOnly(t *testing.T) {
 		}
 	}()
 	a := NewAgent(NodeConfig{StateDir: t.TempDir()})
+	a.portMgr.directDial = (&net.Dialer{}).DialContext
 	defer a.Stop()
 	j := a.traffic
 	available := uint64(512 << 20)

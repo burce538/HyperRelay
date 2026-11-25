@@ -3,6 +3,7 @@ package tunnel
 import (
 	"net"
 	"sync"
+	"time"
 
 	"github.com/sirupsen/logrus"
 	"golang.org/x/sys/unix"
@@ -23,9 +24,9 @@ func setTunnelTCPNotSentLowat(fd uintptr) {
 	}
 }
 
-// Linux does not inherit this option from the listening socket. Apply only
-// the queue hint here; resetting SO_RCVBUF after the handshake is avoided.
-func tuneAcceptedTunnelTCP(conn *net.TCPConn) {
+// Apply the write queue hint to an established socket. Receive window
+// negotiation and the socket buffer settings are independent of this hint.
+func tuneTunnelTCPWriteQueue(conn *net.TCPConn) {
 	raw, err := conn.SyscallConn()
 	if err == nil {
 		err = raw.Control(setTunnelTCPNotSentLowat)
@@ -33,6 +34,24 @@ func tuneAcceptedTunnelTCP(conn *net.TCPConn) {
 	if err != nil {
 		warnTCPNotSentLowat(err)
 	}
+}
+
+func tunnelTCPRTT(conn net.Conn) time.Duration {
+	tcp, ok := conn.(*net.TCPConn)
+	if !ok {
+		return 0
+	}
+	raw, err := tcp.SyscallConn()
+	if err != nil {
+		return 0
+	}
+	var rtt time.Duration
+	_ = raw.Control(func(fd uintptr) {
+		if info, err := unix.GetsockoptTCPInfo(int(fd), unix.IPPROTO_TCP, unix.TCP_INFO); err == nil {
+			rtt = time.Duration(info.Rtt) * time.Microsecond
+		}
+	})
+	return rtt
 }
 
 func warnTCPNotSentLowat(err error) {

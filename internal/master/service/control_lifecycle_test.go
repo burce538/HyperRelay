@@ -33,7 +33,7 @@ func TestDisconnectDoesNotRemoveReplacement(t *testing.T) {
 func TestSecurityTokenRevocationClosesExistingControlConnection(t *testing.T) {
 	accepted := make(chan *websocket.Conn, 1)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		conn, e := upgrader.Upgrade(w, r, nil)
+		conn, e := controlUpgrader.Upgrade(w, r, nil)
 		if e == nil {
 			accepted <- conn
 		}
@@ -61,7 +61,7 @@ func TestSecurityTokenRevocationClosesExistingControlConnection(t *testing.T) {
 func TestFullRuleQueueClosesConnectionForReconciliation(t *testing.T) {
 	accepted := make(chan *websocket.Conn, 1)
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		c, err := upgrader.Upgrade(w, r, nil)
+		c, err := controlUpgrader.Upgrade(w, r, nil)
 		if err == nil {
 			accepted <- c
 		}

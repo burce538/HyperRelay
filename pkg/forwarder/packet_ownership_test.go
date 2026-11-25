@@ -17,7 +17,7 @@ func TestRF03PacketReturnsToCapturedBudgets(t *testing.T) {
 	f.forwardPacket([]byte("owned"), addr, nil)
 	p := <-s.sendQueue
 	original := f.bufferBudget
-	if string(p.packet.Bytes()) != "owned" || original.Used() != pool.PooledPacketBytes {
+	if string(p.packet.Bytes()) != "owned" || original.Used() != pool.SmallPacketBytes {
 		t.Fatal("packet was not budgeted")
 	}
 	f.bufferBudget = pool.NewByteBudget(1) // No live producer; simulate component handoff/reconfiguration.
@@ -37,7 +37,7 @@ func TestRF03PacketQueueRejectionReturnsOnlyRejectedOwnership(t *testing.T) {
 	testStoreUDPSession(f.PacketEngine, getClientKey(addr), s)
 	f.forwardPacket([]byte("first"), addr, nil)
 	f.forwardPacket([]byte("reject"), addr, nil)
-	if f.bufferBudget.Used() != pool.PooledPacketBytes || f.queueDrops.Load() != 1 {
+	if f.bufferBudget.Used() != pool.SmallPacketBytes || f.queueDrops.Load() != 1 {
 		t.Fatal("full queue lost the accepted owner or leaked the rejected one")
 	}
 	(<-s.sendQueue).packet.Release()

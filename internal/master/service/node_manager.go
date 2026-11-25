@@ -10,6 +10,7 @@ import (
 	"sync"
 	"time"
 
+	"hyperrelay/internal/master/middleware"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/diagnostics"
 	"hyperrelay/pkg/protocol"
@@ -71,8 +72,11 @@ type NodeManager struct {
 	pushMu          sync.Mutex
 	startedAt       time.Time
 	nodes           map[string]*ConnectedNode // Key: Token (UUID)
-	pendingLG       sync.Map                  // map[string]chan string
+	pendingLG       sync.Map                  // map[string]pendingProbe
 	weights         sync.Map                  // map[string]int
+	probeMu         sync.Mutex
+	probeUsers      map[uint]int
+	probeCount      int
 	ruleVersion     uint64
 }
 
@@ -81,13 +85,20 @@ var GlobalNodeManager = &NodeManager{
 	startedAt: time.Now(),
 }
 
-var upgrader = websocket.Upgrader{
-	CheckOrigin: func(r *http.Request) bool { return true },
+var controlUpgrader = websocket.Upgrader{
+	CheckOrigin: func(r *http.Request) bool { return len(r.Header.Values("Origin")) == 0 },
+}
+
+var probeUpgrader = websocket.Upgrader{Subprotocols: []string{middleware.StatusWebSocketProtocol}, CheckOrigin: middleware.SameOrigin}
+
+type pendingProbe struct {
+	node     *ConnectedNode
+	response chan protocol.LookingGlassRespPayload
 }
 
 // HandleWebSocketConnection 处理节点端长连接握手与控制信道
 func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.Request) {
-	conn, err := upgrader.Upgrade(w, r, nil)
+	conn, err := controlUpgrader.Upgrade(w, r, nil)
 	if err != nil {
 		logrus.Errorf("WebSocket 升级失败: %v", err)
 		return
@@ -115,6 +126,12 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 	_ = json.Unmarshal(authPayloadBytes, &authPayload)
 
 	if len(authPayload.Token) > 256 || len(authPayload.BootID) > 64 || len(authPayload.Hostname) > 256 || len(authPayload.Version) > 128 || len(authPayload.TunnelPublicKey) > 128 || len(authPayload.TrafficStream) > 64 || len(authPayload.PlanCapabilities) > 8 {
+		return
+	}
+	if authPayload.TargetPolicyVersion != 1 {
+		_ = conn.WriteJSON(protocol.Message{Type: protocol.MsgTypeAuthResp, Payload: protocol.AuthRespPayload{
+			Message: "节点需要升级至支持目标地址安全策略的版本",
+		}})
 		return
 	}
 	if authPayload.Token != "" {
@@ -322,13 +339,9 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 			var respPayload protocol.LookingGlassRespPayload
 			if err := json.Unmarshal(respBytes, &respPayload); err == nil && respPayload.ReqID != "" {
 				if chVal, ok := m.pendingLG.Load(respPayload.ReqID); ok {
-					if ch, ok := chVal.(chan string); ok {
-						output := respPayload.Output
-						if respPayload.Error != "" && output == "" {
-							output = "拨测出错: " + respPayload.Error
-						}
+					if pending := chVal.(pendingProbe); pending.node == node {
 						select {
-						case ch <- output:
+						case pending.response <- respPayload:
 						default:
 						}
 					}
@@ -481,15 +494,16 @@ func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, token string, met
 	}
 	m.mu.RLock()
 	node, exists := m.nodes[token]
+	online := exists && node.Online && node.Conn != nil
 	m.mu.RUnlock()
 
-	if !exists || !node.Online || node.Conn == nil {
+	if !online {
 		return "", fmt.Errorf("节点不在线或未建立长连接通道")
 	}
 
-	reqID := fmt.Sprintf("lg-%d", time.Now().UnixNano())
-	respChan := make(chan string, 1)
-	m.pendingLG.Store(reqID, respChan)
+	reqID := middleware.GenerateToken()
+	respChan := make(chan protocol.LookingGlassRespPayload, 1)
+	m.pendingLG.Store(reqID, pendingProbe{node: node, response: respChan})
 	defer m.pendingLG.Delete(reqID)
 
 	reqMsg := protocol.Message{
@@ -516,8 +530,11 @@ func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, token string, met
 	select {
 	case <-ctx.Done():
 		return "", ctx.Err()
-	case output := <-respChan:
-		return output, nil
+	case response := <-respChan:
+		if response.Error != "" {
+			return "", fmt.Errorf("节点拨测失败: %s", response.Error)
+		}
+		return response.Output, nil
 	case <-time.After(timeout):
 		return "", fmt.Errorf("节点拨测执行超时")
 	}
@@ -587,7 +604,7 @@ func (m *NodeManager) KickOfflineNodes() int {
 }
 
 // GetStatusList 获取所有节点的状态列表 (供后台、LookingGlass 与 tz.html / tz2.html 探针展示)
-func (m *NodeManager) GetStatusList() []interface{} {
+func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 	var dgs []model.DeviceGroup
 	if err := model.DB.Find(&dgs).Error; err != nil {
 		return []interface{}{}
@@ -600,7 +617,7 @@ func (m *NodeManager) GetStatusList() []interface{} {
 	result := make([]interface{}, 0, len(dgs))
 	for _, dg := range dgs {
 		// 在探针中隐藏：hide_status 为 1 (仅隐藏探针) 或 2 (全部隐藏) 时，探针接口中过滤该节点
-		if dg.HideStatus == 1 || dg.HideStatus == 2 {
+		if !canViewDevice(user, dg) || (!user.Admin && dg.HideStatus == 1) {
 			continue
 		}
 
@@ -653,6 +670,18 @@ func (m *NodeManager) GetStatusList() []interface{} {
 		}
 
 		servers := []map[string]interface{}{{
+			"handle": fmt.Sprintf("node-%d", dg.ID),
+			"name":   nodeName,
+			"online": online,
+		}}
+		if !user.Admin {
+			result = append(result, map[string]interface{}{
+				"id": dg.ID, "gid": dg.ID, "name": nodeName, "type": dg.Type,
+				"gType": dg.FullType(), "online": online, "display_num": len(servers), "servers": servers,
+			})
+			continue
+		}
+		servers = []map[string]interface{}{{
 			"handle":    fmt.Sprintf("node-%d", dg.ID),
 			"name":      nodeName,
 			"online":    online,
@@ -709,55 +738,4 @@ func (m *NodeManager) GetStatusList() []interface{} {
 	}
 
 	return result
-}
-
-// HandleStatusWsPull 处理 tz2.html 探针 WebSocket 拉取通道
-func (m *NodeManager) HandleStatusWsPull(w http.ResponseWriter, r *http.Request) {
-	conn, err := upgrader.Upgrade(w, r, nil)
-	if err != nil {
-		logrus.Errorf("tz2 status_ws_pull upgrade error: %v", err)
-		return
-	}
-	defer conn.Close()
-
-	for {
-		_, msgBytes, err := conn.ReadMessage()
-		if err != nil {
-			break
-		}
-		_ = msgBytes
-		statusList := m.GetStatusList()
-		respBytes, _ := json.Marshal(statusList)
-		if err := conn.WriteMessage(websocket.TextMessage, respBytes); err != nil {
-			break
-		}
-	}
-}
-
-// HandleStatusWs 处理 tz.html 探针 WebSocket 实时通道
-func (m *NodeManager) HandleStatusWs(w http.ResponseWriter, r *http.Request) {
-	conn, err := upgrader.Upgrade(w, r, nil)
-	if err != nil {
-		logrus.Errorf("tz status_ws upgrade error: %v", err)
-		return
-	}
-	defer conn.Close()
-
-	ticker := time.NewTicker(2 * time.Second)
-	defer ticker.Stop()
-
-	// 首帧推送
-	statusList := m.GetStatusList()
-	respBytes, _ := json.Marshal(statusList)
-	if err := conn.WriteMessage(websocket.TextMessage, respBytes); err != nil {
-		return
-	}
-
-	for range ticker.C {
-		statusList := m.GetStatusList()
-		respBytes, _ := json.Marshal(statusList)
-		if err := conn.WriteMessage(websocket.TextMessage, respBytes); err != nil {
-			break
-		}
-	}
 }

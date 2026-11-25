@@ -6,6 +6,12 @@ const rootDir = path.resolve(__dirname, '..', '..');
 const binNode = path.join(rootDir, 'release', 'bin', 'node_linux');
 const distDir = path.join(rootDir, 'release', 'dist');
 const downloadDir = path.join(rootDir, 'public', 'download');
+const signingKey = process.env.HYPERRELAY_RELEASE_SIGNING_KEY;
+
+if (!signingKey || !fs.existsSync(signingKey)) {
+  console.error('[Error] Set HYPERRELAY_RELEASE_SIGNING_KEY to the private signing key file.');
+  process.exit(1);
+}
 
 if (!fs.existsSync(binNode)) {
   console.error('[Error] release/bin/node_linux not found. Run build_node.js first.');
@@ -19,6 +25,8 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 IS_OUTBOUND=""
 TOKEN=""
 URL=""
+TRUST_PRIVATE=""
+PUBLIC_KEY="\${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
 for ((i=1; i<=$#; i++)); do
     arg="\${!i}"
     next_index=$((i+1))
@@ -26,14 +34,23 @@ for ((i=1; i<=$#; i++)); do
     if [ "$arg" = "-o" ]; then IS_OUTBOUND="-o"; fi
     if [ "$arg" = "-t" ]; then TOKEN="$next_val"; fi
     if [ "$arg" = "-u" ]; then URL="$next_val"; fi
+    if [ "$arg" = "--trust-private-network" ]; then TRUST_PRIVATE="-trust-private-network"; fi
 done
 
-if [[ ! "$TOKEN" =~ ^[a-zA-Z0-9_-]+$ || ! "$URL" =~ ^https?://[^[:space:]]+$ ]]; then
-    echo "用法: bash offline.sh [-o] -t TOKEN -u MASTER_URL" >&2
+if [[ ! "$TOKEN" =~ ^[a-zA-Z0-9_-]+$ || ! "$URL" =~ ^https?://[][a-zA-Z0-9._:/-]+$ ]]; then
+    echo "用法: bash offline.sh [-o] -t TOKEN -u MASTER_URL [--trust-private-network]" >&2
     exit 1
 fi
+if [[ "$URL" != https://* && -z "$TRUST_PRIVATE" ]]; then
+    echo "HTTP 需要显式指定 --trust-private-network" >&2
+    exit 1
+fi
+openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$DIR/rel_nodeclient.sig" "$DIR/rel_nodeclient"
 install -d /opt/hyperrelay
-install -m 0755 "$DIR/rel_nodeclient" /opt/hyperrelay/node
+stage=$(mktemp /opt/hyperrelay/.node.XXXXXXXX)
+trap 'rm -f "$stage"' EXIT
+install -m 0755 "$DIR/rel_nodeclient" "$stage"
+mv -f "$stage" /opt/hyperrelay/node
 
 cat << EOF > /etc/systemd/system/hyperrelay-node.service
 [Unit]
@@ -42,7 +59,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL -trust-private-network
+ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE
 Restart=always
 RestartSec=5
 StandardOutput=append:/opt/hyperrelay/node.log
@@ -53,7 +70,8 @@ WantedBy=multi-user.target
 EOF
 
 systemctl daemon-reload
-systemctl enable --now hyperrelay-node
+systemctl enable hyperrelay-node
+systemctl restart hyperrelay-node
 sleep 2
 systemctl status hyperrelay-node --no-pager
 `;
@@ -64,7 +82,9 @@ const stagedNode = path.join(tmpDir, 'rel_nodeclient');
 
 function packageNode(binary, archive) {
   fs.copyFileSync(binary, stagedNode);
-  execFileSync('tar', ['-czf', archive, '-C', tmpDir, 'offline.sh', 'rel_nodeclient']);
+  const signature = stagedNode + '.sig';
+  execFileSync('openssl', ['dgst', '-sha256', '-sign', signingKey, '-out', signature, stagedNode]);
+  execFileSync('tar', ['-czf', archive, '-C', tmpDir, 'offline.sh', 'rel_nodeclient', 'rel_nodeclient.sig']);
   console.log('[Success] ' + path.relative(rootDir, archive));
 }
 
@@ -74,16 +94,15 @@ try {
   if (process.argv.includes('--web')) {
     fs.mkdirSync(downloadDir, { recursive: true });
     for (const arch of ['amd64', 'arm64']) {
-      let binary = path.join(downloadDir, 'node_linux_' + arch);
-      if (!fs.existsSync(binary)) {
-        binary = path.join(distDir, 'offline-node-linux-' + arch);
-        execFileSync('go', ['build', '-ldflags', '-s -w', '-o', binary, './cmd/node'], {
+      const binary = path.join(tmpDir, 'node_linux_' + arch);
+      execFileSync('go', ['build', '-ldflags', '-s -w', '-o', binary, './cmd/node'], {
           cwd: rootDir,
           env: { ...process.env, CGO_ENABLED: '0', GOOS: 'linux', GOARCH: arch },
           stdio: 'inherit',
-        });
-      }
+      });
       packageNode(binary, path.join(downloadDir, 'hyperrelay-offline-linux-' + arch + '.tar.gz'));
+      fs.copyFileSync(binary, path.join(downloadDir, 'node_linux_' + arch));
+      fs.copyFileSync(stagedNode + '.sig', path.join(downloadDir, 'node_linux_' + arch + '.sig'));
     }
   }
 } finally {

@@ -51,6 +51,7 @@ func (b *InboundBudget) Stats() InboundStats {
 	defer b.mu.Unlock()
 	return InboundStats{b.transports, b.authorizing, b.peakTransports, b.peakAuthorizing, b.transportDenied, b.authDenied, b.connectionDenied}
 }
+func (b *InboundBudget) TransportLimit() int64 { return b.transportLimit }
 func (b *InboundBudget) ReportRejection(err error) {
 	var kind inboundError
 	if !errors.As(err, &kind) {

@@ -2,6 +2,13 @@ package pool
 
 import "sync"
 
+const smallPacketBufferSize = 2 * 1024
+
+var smallPacketBuffers = sync.Pool{New: func() any {
+	buf := make([]byte, smallPacketBufferSize)
+	return &buf
+}}
+
 // PacketArena is one immutable budget domain. Reuse one already charged spare
 // only while two other packets remain live. Idle sessions reserve nothing.
 type PacketArena struct {
@@ -56,10 +63,19 @@ func (a *PacketArena) Borrow(size int) (Packet, bool) {
 	if a.closed {
 		return Packet{}, false
 	}
+	cost := PooledPacketBytes
+	if size <= smallPacketBufferSize {
+		cost = SmallPacketBytes
+	}
 	o := a.idle
 	if o != nil {
 		a.idle = nil
-	} else {
+		if o.cost != cost {
+			freePacketOwner(o, true)
+			o = nil
+		}
+	}
+	if o == nil {
 		var held [MaxPacketBudgetLayers]*ByteBudget
 		n := 0
 		for _, b := range a.budgets {
@@ -69,13 +85,17 @@ func (a *PacketArena) Borrow(size int) (Packet, bool) {
 			}
 		}
 		var ok bool
-		held, ok = reservePacket(PooledPacketBytes, held[:n])
+		held, ok = reservePacket(cost, held[:n])
 		if !ok {
 			return Packet{}, false
 		}
 		o = packetOwners.Get().(*packetOwner)
-		o.buffer = GetBuffer()
-		o.cost = PooledPacketBytes
+		if cost == SmallPacketBytes {
+			o.buffer = smallPacketBuffers.Get().(*[]byte)
+		} else {
+			o.buffer = GetBuffer()
+		}
+		o.cost = cost
 		o.budgets = held
 		o.arena = a
 	}
@@ -146,7 +166,7 @@ func (a *PacketArena) CachedBytes() (int64, bool) {
 	}
 	defer a.mu.Unlock()
 	if a.idle != nil {
-		return PooledPacketBytes, true
+		return a.idle.cost, true
 	}
 	return 0, true
 }

@@ -11,9 +11,24 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// Verify the actual connected sockets, including inheritance from the shared
-// listener. A large SO_SNDBUF alone does not bound unsent TCP backlog.
+// Verify the option on both the dialed socket and the shared listener's
+// accepted socket.
 func TestTCPTransportUnsentThreshold(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		dial DialSessionFunc
+	}{
+		{"http", DialHTTPPlaintext},
+		{"ws", DialWS},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			testTCPTransportUnsentThreshold(t, tc.dial)
+		})
+	}
+}
+
+func testTCPTransportUnsentThreshold(t *testing.T, dial DialSessionFunc) {
+	t.Helper()
 	server := testTLSServer(t, 0)
 	if err := server.Start(); err != nil {
 		t.Fatal(err)
@@ -22,12 +37,16 @@ func TestTCPTransportUnsentThreshold(t *testing.T) {
 	port := server.listener.Addr().(*net.TCPAddr).Port
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
-	session, err := DialHTTPPlaintext(ctx, net.JoinHostPort("127.0.0.1", strconv.Itoa(port)), 0)
+	session, err := dial(ctx, net.JoinHostPort("127.0.0.1", strconv.Itoa(port)), 0)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer session.Close()
-	client := session.(*SmuxSessionWrapper).transport.(*net.TCPConn)
+	raw := session.(*SmuxSessionWrapper).transport
+	if ws, ok := raw.(*WsConnWrapper); ok {
+		raw = ws.UnderlyingConn()
+	}
+	client := raw.(*net.TCPConn)
 	check := func(side string, conn *net.TCPConn) {
 		t.Helper()
 		raw, err := conn.SyscallConn()

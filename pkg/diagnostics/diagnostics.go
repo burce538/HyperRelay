@@ -85,16 +85,17 @@ type SocketStats struct {
 }
 
 type SlotStats struct {
-	Slot       int    `json:"slot"`
-	State      string `json:"state"`
-	Connected  bool   `json:"connected"`
-	Dials      uint64 `json:"dials"`
-	DialErrors uint64 `json:"dial_errors"`
-	Opens      uint64 `json:"opens"`
-	OpenErrors uint64 `json:"open_errors"`
-	Timeouts   uint64 `json:"timeouts"`
-	ReadBytes  uint64 `json:"read_bytes"`
-	WriteBytes uint64 `json:"write_bytes"`
+	Slot        int    `json:"slot"`
+	State       string `json:"state"`
+	Connected   bool   `json:"connected"`
+	SmuxVersion int    `json:"smux_version,omitempty"`
+	Dials       uint64 `json:"dials"`
+	DialErrors  uint64 `json:"dial_errors"`
+	Opens       uint64 `json:"opens"`
+	OpenErrors  uint64 `json:"open_errors"`
+	Timeouts    uint64 `json:"timeouts"`
+	ReadBytes   uint64 `json:"read_bytes"`
+	WriteBytes  uint64 `json:"write_bytes"`
 }
 type PoolStats struct {
 	Timings        map[string]TimingStats `json:"timings,omitempty"`
@@ -104,6 +105,7 @@ type PoolStats struct {
 	WarmupFinished bool                   `json:"warmup_finished"`
 	ID             uint64                 `json:"id"`
 	Protocol       string                 `json:"protocol"`
+	QUICBackend    string                 `json:"quic_backend,omitempty"`
 	References     int                    `json:"references"`
 	Slots          []SlotStats            `json:"slots"`
 }

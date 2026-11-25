@@ -2,15 +2,15 @@ package forwarder
 
 import (
 	"context"
-	"net"
 	"hyperrelay/pkg/pool"
+	"net"
 	"testing"
 )
 
 func TestUB01FullQueueRejectsBeforeStorage(t *testing.T) {
 	f := NewPacketEngine(PacketEngineConfig{RuleID: 1, TargetAddr: "test:1", Dialer: func(ctx context.Context, _, _ string) (net.Conn, error) { <-ctx.Done(); return nil, ctx.Err() }})
 	f.queueDepth = 1
-	f.bufferBudget = pool.NewByteBudget(pool.PooledPacketBytes)
+	f.bufferBudget = pool.NewByteBudget(pool.SmallPacketBytes)
 	defer f.Close()
 	addr := &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 1234}
 	f.HandlePacket([]byte("first"), addr, nil)

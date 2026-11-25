@@ -12,11 +12,7 @@ import (
 
 // HandleLookingGlass 执行节点网络拨测 (ping) (Station 18)
 func HandleLookingGlass(c *gin.Context) {
-	var uid uint = 0
-	current, exists := c.Get(middleware.ContextUserKey)
-	if exists && current != nil {
-		uid = current.(*model.User).ID
-	}
+	user := c.MustGet(middleware.ContextUserKey).(*model.User)
 
 	var req struct {
 		Handle string `json:"handle"`
@@ -28,7 +24,7 @@ func HandleLookingGlass(c *gin.Context) {
 		return
 	}
 
-	fullMsg, err := service.DefaultTelemetryService.ExecuteLookingGlass(c.Request.Context(), uid, req.Handle, req.Method, req.Target)
+	fullMsg, err := service.DefaultTelemetryService.ExecuteLookingGlass(c.Request.Context(), user, req.Handle, req.Method, req.Target)
 	if err != nil {
 		Fail(c, err.Error())
 		return

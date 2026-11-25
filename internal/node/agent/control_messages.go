@@ -102,7 +102,7 @@ func (a *Agent) handleRuleSync(ctx context.Context, conn *websocket.Conn, plan *
 }
 
 func (a *Agent) replyLookingGlass(conn *websocket.Conn, request protocol.LookingGlassReqPayload) {
-	output, err := executeLocalLookingGlass(request.Method, request.Target)
+	output, err := a.executeLookingGlass(request.Method, request.Target)
 	response := protocol.LookingGlassRespPayload{ReqID: request.ReqID, Output: output}
 	if err != nil && output == "" {
 		response.Error = err.Error()
@@ -110,14 +110,23 @@ func (a *Agent) replyLookingGlass(conn *websocket.Conn, request protocol.Looking
 	_ = a.sendControl(conn, protocol.MsgTypeLookingGlassResp, response)
 }
 
-func executeLocalLookingGlass(method, target string) (string, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+func (a *Agent) executeLookingGlass(method, target string) (string, error) {
+	ctx, cancel := context.WithTimeout(a.ctx, 8*time.Second)
 	defer cancel()
 
 	target = strings.TrimSpace(target)
-	if strings.ContainsAny(target, "&;|`$><\n\r ") {
-		return "无效的目标地址", fmt.Errorf("invalid target")
+	if method != "ping" || target == "" || strings.HasPrefix(target, "-") {
+		return "", fmt.Errorf("invalid probe request")
 	}
+	protected, err := a.portMgr.protectedDestinations(ctx)
+	if err != nil {
+		return "", err
+	}
+	addresses, err := a.portMgr.destinationPolicy.Resolve(ctx, target, 0, protected)
+	if err != nil {
+		return "", err
+	}
+	target = addresses[0].String()
 
 	cmd := exec.CommandContext(ctx, "ping", "-c", "4", target)
 	if runtime.GOOS == "windows" {

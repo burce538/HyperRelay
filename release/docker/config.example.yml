@@ -1,0 +1,7 @@
+# The container listens on its internal interface. Compose publishes it only
+# on the host loopback for a local HTTPS reverse proxy.
+listen: "0.0.0.0:18888"
+database-path: "sqlite3:///app/data/data.db"
+html-path: "/app/public"
+allow-origins: ""
+trusted-proxies: []

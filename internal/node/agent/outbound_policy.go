@@ -120,10 +120,6 @@ func (a *Agent) applyOutboundPolicy(policy protocol.OutboundPolicy) {
 func (a *Agent) dialOutbound(network, addr string) (net.Conn, error) {
 	ctx, cancel := context.WithTimeout(a.ctx, 5*time.Second)
 	defer cancel()
-	if a.portMgr.isRelayTarget(network, addr) {
-		var d net.Dialer
-		return d.DialContext(ctx, network, addr)
-	}
 	a.outboundMu.RLock()
 	current := a.outbound
 	if current == nil || current.status.Error != "" || current.dialer == nil {
@@ -132,7 +128,17 @@ func (a *Agent) dialOutbound(network, addr string) (net.Conn, error) {
 	}
 	dial := current.dialer.Dial
 	a.outboundMu.RUnlock()
-	return dial(ctx, network, addr)
+	return a.portMgr.guardDestination(dial)(ctx, network, addr)
+}
+
+func (a *Agent) dialRelay(network, addr string) (net.Conn, error) {
+	if !a.portMgr.isRelayTarget(network, addr) {
+		return nil, forwarder.ErrDestinationDenied
+	}
+	ctx, cancel := context.WithTimeout(a.ctx, 5*time.Second)
+	defer cancel()
+	var dialer net.Dialer
+	return dialer.DialContext(ctx, network, addr)
 }
 func (pm *PortManager) isRelayTarget(network, addr string) bool {
 	host, port, err := net.SplitHostPort(addr)

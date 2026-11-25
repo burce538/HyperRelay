@@ -75,7 +75,12 @@ func (pm *PortManager) prepareRuleDialers(rule *RunningRule, targetAddr string) 
 		return pm.prepareRuleTunnel(rule, targetAddr)
 	}
 	if item.OutboundConfig == "" && item.OutboundType == "" {
-		return ruleDialers{}, nil
+		guarded := pm.directDial
+		if guarded == nil {
+			var dialer net.Dialer
+			guarded = pm.guardDestination(dialer.DialContext)
+		}
+		return ruleDialers{tcp: guarded, udp: guarded}, nil
 	}
 	network := "tcp"
 	if item.Protocol == "udp" || item.Protocol == "all" {
@@ -89,7 +94,8 @@ func (pm *PortManager) prepareRuleDialers(rule *RunningRule, targetAddr string) 
 		return ruleDialers{}, invalidRoute("invalid outbound configuration")
 	}
 	rule.outboundClose = provider.Close
-	return ruleDialers{tcp: provider.Dial, udp: provider.Dial}, nil
+	guarded := pm.guardDestination(provider.Dial)
+	return ruleDialers{tcp: guarded, udp: guarded}, nil
 }
 
 func (pm *PortManager) prepareRuleTunnel(rule *RunningRule, targetAddr string) (ruleDialers, error) {
@@ -170,7 +176,7 @@ func (pm *PortManager) prepareRuleListeners(rule *RunningRule, targetAddr string
 		if err := tcp.SetRulePolicy(policy); err != nil {
 			return err
 		}
-		lease, err := tcp.PrepareListener(pm.listeners, onTraffic)
+		lease, err := tcp.PrepareListener(pm.listeners, onTraffic, item.Relay)
 		if err != nil {
 			return fmt.Errorf("TCP listen :%d: %w", item.ListenPort, err)
 		}
@@ -191,7 +197,7 @@ func (pm *PortManager) prepareRuleListeners(rule *RunningRule, targetAddr string
 		if err := udp.SetRulePolicy(policy, balancer); err != nil {
 			return err
 		}
-		lease, err := udp.PrepareListener(pm.listeners, onTraffic)
+		lease, err := udp.PrepareListener(pm.listeners, onTraffic, item.Relay)
 		if err != nil {
 			return fmt.Errorf("UDP listen :%d: %w", item.ListenPort, err)
 		}

@@ -1,6 +1,8 @@
 package config
 
 import (
+	"fmt"
+	"net/netip"
 	"os"
 
 	"hyperrelay/pkg/cache"
@@ -24,6 +26,7 @@ type Config struct {
 	TLSCert          string       `yaml:"tls-cert"`
 	TLSKey           string       `yaml:"tls-key"`
 	AllowOrigins     string       `yaml:"allow-origins"`
+	TrustedProxies   []string     `yaml:"trusted-proxies"`
 	Redis            cache.Config `yaml:"redis"`
 }
 
@@ -43,6 +46,14 @@ func LoadConfig(path string) (*Config, error) {
 
 	if err := yaml.Unmarshal(data, &cfg); err != nil {
 		return nil, err
+	}
+	for _, proxy := range cfg.TrustedProxies {
+		if _, err := netip.ParseAddr(proxy); err == nil {
+			continue
+		}
+		if prefix, err := netip.ParsePrefix(proxy); err != nil || prefix.Bits() == 0 {
+			return nil, fmt.Errorf("invalid or unrestricted trusted proxy %q", proxy)
+		}
 	}
 
 	GlobalConfig = cfg

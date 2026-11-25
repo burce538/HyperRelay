@@ -9,10 +9,12 @@ import (
 	"hyperrelay/internal/master/api"
 	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/middleware"
+	"hyperrelay/internal/master/model"
 	"hyperrelay/internal/master/service"
 	"hyperrelay/pkg/terminal"
 
 	"github.com/gin-gonic/gin"
+	"github.com/sirupsen/logrus"
 )
 
 // SetupRouter 构建并配置完整的 Gin HTTP 引擎与路由树
@@ -21,19 +23,17 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		gin.SetMode(gin.ReleaseMode)
 	}
 	r := gin.New()
-	r.Use(middleware.SafeAccessLog(nil), middleware.SafeRecovery(nil), middleware.ConfigBodyLimit())
+	if err := r.SetTrustedProxies(cfg.TrustedProxies); err != nil {
+		_ = r.SetTrustedProxies(nil)
+		logrus.Warn("Invalid trusted proxies; using the direct peer address")
+	}
+	r.Use(middleware.SafeAccessLog(nil), middleware.SafeRecovery(nil), middleware.BrowserPolicy(cfg.AllowOrigins), middleware.ConfigBodyLimit())
 
-	// CORS 跨域中间件
-	r.Use(func(c *gin.Context) {
-		c.Writer.Header().Set("Access-Control-Allow-Origin", "*")
-		c.Writer.Header().Set("Access-Control-Allow-Methods", "POST, GET, OPTIONS, PUT, DELETE")
-		c.Writer.Header().Set("Access-Control-Allow-Headers", "Content-Type, Content-Length, Accept-Encoding, X-CSRF-Token, Authorization, Token, accept, origin, Cache-Control, X-Requested-With")
-		if c.Request.Method == "OPTIONS" {
-			c.AbortWithStatus(204)
-			return
-		}
-		c.Next()
-	})
+	loginSource := middleware.NewAuthRateLimit(30, 15)
+	loginAccount := middleware.NewAuthRateLimit(8, 15)
+	registerSource := middleware.NewAuthRateLimit(12, 8)
+	captchaGenerate := middleware.NewAuthRateLimit(20, 5)
+	captchaCheck := middleware.NewAuthRateLimit(24, 15)
 
 	// 挂载 REST API
 	v1 := r.Group("/api/v1")
@@ -42,27 +42,25 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		v1.GET("/guest/kv/:key", api.HandleGuestKV)
 		v1.GET("/guest/telegram/webhook", api.HandleTelegramWebhook)
 		v1.POST("/guest/telegram/webhook", api.HandleTelegramWebhook)
-		v1.POST("/auth/login", api.HandleLogin)
-		v1.POST("/auth/register", api.HandleRegister)
+		v1.POST("/auth/login", loginSource.BySource, api.HandleLogin(loginAccount))
+		v1.POST("/auth/register", registerSource.BySource, api.HandleRegister)
 		v1.POST("/auth/logout", api.HandleLogout)
-		v1.GET("/auth/captcha/get", api.HandleGetCaptcha)
-		v1.POST("/auth/captcha/get", api.HandleGetCaptcha)
-		v1.POST("/auth/captcha/check", api.HandleCheckCaptcha)
+		v1.GET("/auth/captcha/get", captchaGenerate.BySource, api.HandleGetCaptcha)
+		v1.POST("/auth/captcha/get", captchaGenerate.BySource, api.HandleGetCaptcha)
+		v1.POST("/auth/captcha/check", captchaCheck.BySource, api.HandleCheckCaptcha)
 
 		// 系统与状态
 		v1.GET("/system/info", api.HandleSystemInfo)
-		v1.GET("/system/info/queue", api.HandleQueueInfo)
-		v1.GET("/system/node/status", func(c *gin.Context) {
-			c.JSON(http.StatusOK, gin.H{"code": 0, "data": service.GlobalNodeManager.GetStatusList()})
+		v1.GET("/system/info/queue", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleQueueInfo)
+		v1.GET("/system/node/status", middleware.AuthRequired(), func(c *gin.Context) {
+			user := c.MustGet(middleware.ContextUserKey).(*model.User)
+			c.Header("Cache-Control", "no-store")
+			c.JSON(http.StatusOK, gin.H{"code": 0, "data": service.GlobalNodeManager.GetStatusList(user)})
 		})
 
 		// 探针 WebSocket 实时通道 (tz.html 与 tz2.html)
-		v1.GET("/system/node/status_ws_pull", func(c *gin.Context) {
-			service.GlobalNodeManager.HandleStatusWsPull(c.Writer, c.Request)
-		})
-		v1.GET("/system/node/status_ws", func(c *gin.Context) {
-			service.GlobalNodeManager.HandleStatusWs(c.Writer, c.Request)
-		})
+		v1.GET("/system/node/status_ws_pull", middleware.StatusWebSocketAuth(), api.HandleStatusWebSocket(true))
+		v1.GET("/system/node/status_ws", middleware.StatusWebSocketAuth(), api.HandleStatusWebSocket(false))
 
 		// 网页交互式终端 WebSocket 通道 (terminal.html)
 		v1.GET("/system/node/terminal_ws/:sessionId", middleware.AuthRequired(), middleware.AdminRequired(), terminal.HandleTerminalWS)
