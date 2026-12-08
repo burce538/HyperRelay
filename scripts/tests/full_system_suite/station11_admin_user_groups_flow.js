@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation11Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation11Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -287,35 +284,32 @@ async function runStation11Test() {
   // 12. Test Feature: Puppeteer UI E2E Verification
   console.log('\n--- 11. Testing User Groups UI Rendering via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
   await page.setViewport({ width: 1600, height: 1000 });
 
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username');
-  await page.type('input#username', 'admin');
-  await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]');
+  await page.type('input[name="username"]', 'admin');
+  await page.type('input[name="password"]', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
 
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
   // Navigate to /#/admin/user_group
-  await page.goto(`${BASE_URL}/#/admin/user_group`, { waitUntil: 'networkidle2' });
+  await page.goto(`${BASE_URL}/console/#/admin/user_group`, { waitUntil: 'networkidle2' });
   await sleep(2500);
 
-  const pageText = await page.evaluate(() => document.body.innerText);
-  if (pageText.includes('用户组管理') && pageText.includes('添加用户组') && pageText.includes('查看说明') && pageText.includes('用户数量')) {
-    record('Admin User Groups UI E2E', 'Web UI (/#/admin/user_group)', 'Toolbar, Table, Action Buttons & Modals', 'PASS', 'Admin user groups management page rendered completely with table and action tools');
-  } else {
-    record('Admin User Groups UI E2E', 'Web UI (/#/admin/user_group)', 'Toolbar, Table, Action Buttons & Modals', 'FAIL', 'Missing expected elements on user groups page');
-    throw new Error('Admin user groups UI check failed');
+  try {
+    await verifyPage(page, { headings: ['用户组'], buttons: ['新建', '排序'], columns: ['组 ID', '用户数量', '操作'] });
+    record('Admin User Groups UI E2E', '/admin/user_group', 'Visible controls and data', 'PASS', 'New console verified');
+  } finally {
+    await browser.close();
   }
-
-  await browser.close();
 
   console.log('\n>>> STATION 11 ALL TESTS PASSED! <<<');
   return { station: 'Station 11: Admin User Groups', passed: true, results };

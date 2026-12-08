@@ -37,6 +37,7 @@ type DeviceGroupItem struct {
 	Servers         []DeviceGroupServerItem `json:"servers"`
 	DisplayNum      int                     `json:"display_num"`
 	DisplayProtocol string                  `json:"display_protocol,omitempty"`
+	AllowTargets    string                  `json:"allow_targets,omitempty"`
 }
 
 // DeviceGroupListOption 设备组列表查询规约
@@ -246,6 +247,12 @@ func (s *deviceGroupService) CreateDeviceGroup(ctx context.Context, currentUser 
 		if userTunnelCount >= 50 {
 			return nil, ErrSingleTunnelQuota
 		}
+		// Keep administrative routing and telemetry settings at their defaults on self-service creation.
+		*group = model.DeviceGroup{
+			Name: group.Name, Type: model.DGTypeOutboundByUser, ConnectHost: group.ConnectHost,
+			Note: group.Note, DownSec: group.DownSec, FallbackGroup: group.FallbackGroup,
+			ShowOrder: group.ShowOrder, Config: group.Config,
+		}
 	}
 
 	if isUserRoute || group.Type == "" {
@@ -256,6 +263,9 @@ func (s *deviceGroupService) CreateDeviceGroup(ctx context.Context, currentUser 
 	}
 
 	group.Type = group.NormalizedType()
+	if !group.IsOutbound() {
+		group.FallbackGroup = 0
+	}
 
 	if group.Token == "" {
 		group.Token = middleware.GenerateToken()
@@ -290,6 +300,15 @@ func (s *deviceGroupService) UpdateDeviceGroup(ctx context.Context, currentUser 
 	}
 
 	updates := req.ToUpdatesMap()
+	if currentUser != nil && !currentUser.Admin {
+		for field := range updates {
+			switch field {
+			case "name", "connect_host", "note", "down_sec", "fallback_group", "show_order", "config":
+			default:
+				delete(updates, field)
+			}
+		}
+	}
 
 	if nameVal, exists := updates["name"]; exists {
 		nameStr := strings.TrimSpace(fmt.Sprintf("%v", nameVal))
@@ -299,11 +318,18 @@ func (s *deviceGroupService) UpdateDeviceGroup(ctx context.Context, currentUser 
 		updates["name"] = nameStr
 	}
 
+	finalType := group.Type
 	if typeVal, exists := updates["type"]; exists {
 		if t, ok := typeVal.(string); ok && t != "" {
 			tmp := model.DeviceGroup{Type: t}
-			updates["type"] = tmp.NormalizedType()
+			norm := tmp.NormalizedType()
+			updates["type"] = norm
+			finalType = norm
 		}
+	}
+	finalDG := model.DeviceGroup{Type: finalType}
+	if !finalDG.IsOutbound() {
+		updates["fallback_group"] = 0
 	}
 
 	if cfgRaw, exists := updates["config"]; exists {
@@ -332,6 +358,7 @@ func (s *deviceGroupService) UpdateDeviceGroup(ctx context.Context, currentUser 
 	}
 
 	if group.Token != previousToken {
+		_ = model.DB.WithContext(ctx).Model(&group).Update("allow_stream_replace", true).Error
 		GlobalNodeManager.DisconnectDeviceGroup(group.ID)
 	}
 	SyncChainOutbounds(&group)
@@ -357,6 +384,7 @@ func (s *deviceGroupService) DeleteDeviceGroups(ctx context.Context, currentUser
 				GlobalNodeManager.CheckAndPushFailoverRules(group.ID)
 				model.DB.WithContext(ctx).Where("group_id = ?", id).Delete(&model.ChainOutbound{})
 				model.DB.WithContext(ctx).Where("dg_id = ?", id).Delete(&model.DeviceGroupFolderRel{})
+				model.DB.WithContext(ctx).Where("device_group_id = ?", id).Delete(&model.TrafficStream{})
 			}
 		}
 	}
@@ -374,7 +402,10 @@ func (s *deviceGroupService) ResetToken(ctx context.Context, currentUser *model.
 	}
 
 	newToken := middleware.GenerateToken()
-	if err := model.DB.WithContext(ctx).Model(&group).Update("token", newToken).Error; err != nil {
+	if err := model.DB.WithContext(ctx).Model(&group).Updates(map[string]interface{}{
+		"token":                newToken,
+		"allow_stream_replace": true,
+	}).Error; err != nil {
 		return "", errors.New("重置失败")
 	}
 	GlobalNodeManager.DisconnectDeviceGroup(group.ID)
@@ -416,6 +447,27 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 		}
 	}
 
+	viewer := opt.CurrentUser
+	var deployableGroups []model.DeviceGroup
+	for _, g := range groups {
+		if opt.IsUserQuery && (opt.CurrentUser == nil || !opt.CurrentUser.Admin) {
+			if !canViewDevice(opt.CurrentUser, g) {
+				continue
+			}
+		} else if opt.TargetUser != nil {
+			if g.IsSingleTunnel() && g.UID != int64(opt.TargetUser.ID) && g.UID != 0 {
+				continue
+			}
+		}
+		if viewer != nil && (viewer.Admin || (g.IsSingleTunnel() && g.UID == int64(viewer.ID))) {
+			deployableGroups = append(deployableGroups, g)
+		}
+	}
+	var allowTargetsByGroup map[uint]string
+	if len(deployableGroups) > 0 {
+		allowTargetsByGroup = computeDeviceGroupAllowTargets(ctx, deployableGroups)
+	}
+
 	res := make([]DeviceGroupItem, 0, len(groups))
 	for _, g := range groups {
 		if g.Config == "" {
@@ -452,7 +504,7 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 			})
 		}
 
-		viewer := opt.CurrentUser
+		allowTargets := ""
 		if viewer == nil || (!viewer.Admin && !(g.IsSingleTunnel() && g.UID == int64(viewer.ID))) {
 			g.Token = ""
 			g.Config = publicDeviceGroupConfig(g.Config)
@@ -460,6 +512,8 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 				servers[index].IP = ""
 				servers[index].Version = ""
 			}
+		} else if allowTargetsByGroup != nil {
+			allowTargets = allowTargetsByGroup[g.ID]
 		}
 
 		res = append(res, DeviceGroupItem{
@@ -468,6 +522,7 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 			Servers:         servers,
 			DisplayNum:      len(servers),
 			DisplayProtocol: displayProto,
+			AllowTargets:    allowTargets,
 		})
 	}
 

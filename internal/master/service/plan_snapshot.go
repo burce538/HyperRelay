@@ -52,10 +52,10 @@ func loadPlanSnapshot(db *gorm.DB) (*planSnapshot, error) {
 				return tx.Select("id,name,uid,paused,listen_port,device_group_in,device_group_out,config").Order("id ASC").Limit(maxPlanRules + 1).Find(&rules).Error
 			},
 			func() error {
-				return tx.Select("id,type,uid,token,connect_host,config,down_sec,fallback_group").Order("id ASC").Limit(maxPlanGroups + 1).Find(&groups).Error
+				return tx.Select("id,type,uid,token,connect_host,config,down_sec,fallback_group,enable_for_gid,allowed_in,allowed_out,port_range").Order("id ASC").Limit(maxPlanGroups + 1).Find(&groups).Error
 			},
 			func() error {
-				return tx.Select("id,speed_limit,ip_limit,connection_limit,banned,expire,traffic_enable,traffic_used").Order("id ASC").Limit(maxPlanUsers + 1).Find(&users).Error
+				return tx.Select("id,group_id,admin,speed_limit,ip_limit,connection_limit,banned,expire,traffic_enable,traffic_used").Order("id ASC").Limit(maxPlanUsers + 1).Find(&users).Error
 			},
 			func() error { return tx.Order("seq ASC, group_id ASC").Limit(maxPlanHops + 1).Find(&hops).Error },
 		} {
@@ -72,6 +72,25 @@ func loadPlanSnapshot(db *gorm.DB) (*planSnapshot, error) {
 		return nil, err
 	}
 	return indexPlanSnapshot(rules, groups, users, hops), nil
+}
+
+func (s *planSnapshot) ruleDeviceError(r model.ForwardRule) string {
+	in := s.groups[uint(r.DeviceGroupIn)]
+	out := s.groups[uint(r.DeviceGroupOut)]
+	if r.UID > 0 {
+		user, exists := s.users[r.UID]
+		if !exists || checkForwardDeviceAccess(&user, r.UID, in, "入口") != nil ||
+			checkForwardDeviceAccess(&user, r.UID, out, "出口") != nil {
+			return "device group access revoked"
+		}
+	}
+	if err := checkDeviceGroupPolicy(in, out, r.DeviceGroupIn, r.DeviceGroupOut, true); err != nil {
+		return "device group routing policy disallows this rule"
+	}
+	if !IsPortAllowed(r.ListenPort, ParsePortRanges(in.PortRange)) {
+		return "listen port outside the current ingress range"
+	}
+	return ""
 }
 
 func indexPlanSnapshot(rules []model.ForwardRule, groups []model.DeviceGroup, users []model.User, hops []model.ChainOutbound) *planSnapshot {

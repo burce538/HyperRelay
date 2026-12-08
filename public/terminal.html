@@ -450,7 +450,7 @@
 
         const hashs = window.location.hash.split("#");
 
-        if (hashs.length < 2 || !hashs[1]) {
+        if (!/^[a-f0-9]{48}$/.test(hashs[1] || "")) {
             alert("网页参数有误");
             throw new Error("缺少 terminal sessionId");
         }
@@ -459,13 +459,11 @@
 
         const sessionId = hashs[1];
         const proto = window.location.protocol === "https:" ? "wss://" : "ws://";
-        let wsurl = proto + window.location.host
-            + "/api/v1/system/node/terminal_ws/" + sessionId
-            + "?token=" + (localStorage.getItem("Authorization") || localStorage.getItem("token") || "");
-
-        if (sessionId.includes("://")) {
-            wsurl = sessionId;
-        }
+        const wsurl = proto + window.location.host + "/api/v1/system/node/terminal_ws/" + sessionId;
+        const consoleSession = new URLSearchParams(window.location.search).get("console") === "1";
+        const sessionToken = (consoleSession ? sessionStorage.getItem("hyperrelay.console.session")
+            : localStorage.getItem("Authorization") || localStorage.getItem("token") || "")
+            ?.replace(/^Bearer\s+/i, "") || "";
 
         const terminalContainer = document.getElementById("terminal-container");
         const extraKeys = document.getElementById("extra-keys");
@@ -512,7 +510,7 @@
             xtermTextarea.setAttribute("aria-label", "终端输入");
         }
 
-        const socket = new WebSocket(wsurl);
+        const socket = new WebSocket(wsurl, ["hyperrelay-terminal", "session." + sessionToken]);
         socket.binaryType = "arraybuffer";
 
         socket.addEventListener("message", async (event) => {
@@ -532,12 +530,11 @@
         });
 
         socket.addEventListener("close", () => {
-            alert("Terminal 连接超时或会话已结束");
-            window.close();
+            term.writeln("\r\n终端会话已结束。");
         });
 
         socket.addEventListener("error", () => {
-            alert("Terminal 连接失败，请检查 /terminal/* 的 WebSocket 反代情况");
+            term.writeln("\r\n终端连接失败，请返回节点探针重新连接。");
         });
 
         let toastTimer = 0;
@@ -645,7 +642,10 @@
                 return false;
             }
 
-            socket.send(data);
+            const bytes = typeof data === "string" ? new TextEncoder().encode(data) : data;
+            for (let offset = 0; offset < bytes.length; offset += 4096) {
+                socket.send(bytes.subarray(offset, offset + 4096));
+            }
             return true;
         }
 

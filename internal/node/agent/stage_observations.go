@@ -38,8 +38,8 @@ func (a *Agent) resourceSnapshot(s *diagnostics.Snapshot) {
 		c.mu.Unlock()
 	}
 	s.Timings = map[string]diagnostics.TimingStats{"control_queue": pm.observed.queue.Stats(), "rule_build": pm.observed.build.Stats(), "rule_close": pm.observed.close.Stats(), "reconcile": pm.observed.reconcile.Stats(), "plan_complete": pm.observed.complete.Stats(), "outbound_prepare": pm.observed.outbound.Stats(), "control_auth": a.authTiming.Stats()}
-	if a.traffic != nil {
-		s.Timings["checkpoint"] = a.traffic.observed.checkpointTime.Stats()
-		s.Timings["ack_persist"] = a.traffic.observed.ackTime.Stats()
+	if j := a.journal(); j != nil {
+		s.Timings["checkpoint"] = j.observed.checkpointTime.Stats()
+		s.Timings["ack_persist"] = j.observed.ackTime.Stats()
 	}
 }

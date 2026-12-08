@@ -28,19 +28,19 @@ func (m *NodeManager) routeSnapshot() map[string]routeNode {
 	defer m.mu.RUnlock()
 	nodes := make(map[string]routeNode, len(m.nodes))
 	for token, n := range m.nodes {
-		nodes[token] = routeNode{Online: n.Online, LastSeen: n.LastSeen, RemoteIP: n.RemoteIP, BootID: n.BootID, OutboundVersion: n.OutboundVersion, Outbound: n.Outbound, SecurityVersion: n.SecurityVersion, TunnelPublicKey: n.TunnelPublicKey}
+		nodes[token] = routeNode{Disabled: m.GetNodeWeight(token) == 0, Online: n.Online, LastSeen: n.LastSeen, RemoteIP: n.RemoteIP, BootID: n.BootID, OutboundVersion: n.OutboundVersion, Outbound: n.Outbound, SecurityVersion: n.SecurityVersion, TunnelPublicKey: n.TunnelPublicKey, UDPSourceBind: n.UDPSourceBind}
 	}
 	return nodes
 }
-func activeRuleOwner(r model.ForwardRule, users map[int64]model.User, now int64) bool {
-	if r.Paused {
+func (s *planSnapshot) activeRule(r model.ForwardRule, now int64) bool {
+	if r.Paused || s.ruleDeviceError(r) != "" {
 		return false
 	}
 	if r.UID <= 0 {
 		return true
 	}
-	u, exists := users[r.UID]
-	return exists && !u.Banned && !RenewalDue(u, now)
+	u := s.users[r.UID]
+	return !u.Banned && !RenewalDue(u, now)
 }
 func (m *NodeManager) serverTunnelPolicy(self model.DeviceGroup, nodes map[string]routeNode) (*protocol.TunnelPolicy, error) {
 	if !self.IsOutbound() || self.IsChain() {
@@ -63,6 +63,9 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 		return nil
 	}
 	policy := &protocol.TunnelPolicy{LeaseUntil: now.Add(90 * time.Second).Unix(), Grants: []protocol.TunnelGrant{}}
+	if nodes[self.Token].Disabled {
+		return policy
+	}
 	byGroup, byUser := input.groups, input.users
 	rules := input.rules
 
@@ -79,7 +82,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 			policy.PendingGrants = append(policy.PendingGrants, protocol.TunnelGrant{Scope: scope, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
 			return
 		}
-		if !peer.Online || peer.SecurityVersion < 1 {
+		if peer.Disabled || !peer.Online || peer.SecurityVersion < 1 {
 			return
 		}
 		if _, e := tunnel.ParsePublicKey(peer.TunnelPublicKey); e != nil {
@@ -99,7 +102,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 		policy.Grants = append(policy.Grants, protocol.TunnelGrant{Scope: scope, Peer: peer.TunnelPublicKey, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
 	}
 	for _, r := range rules {
-		if !activeRuleOwner(r, byUser, now.Unix()) {
+		if !input.activeRule(r, now.Unix()) {
 			continue
 		}
 		out, exists := byGroup[uint(r.DeviceGroupOut)]

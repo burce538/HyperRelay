@@ -2,7 +2,9 @@ package service
 
 import (
 	"context"
+	"errors"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -28,6 +30,71 @@ func setupSubscriptionTestDB(t *testing.T) *gorm.DB {
 	}
 	model.DB = db
 	return db
+}
+
+func TestSubscriptionService_InvitedFirstPurchaseRequiresTelegram(t *testing.T) {
+	db := setupSubscriptionTestDB(t)
+	create := func(value any) {
+		t.Helper()
+		if err := db.Create(value).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	create(&model.KV{Key: "invite_config", Value: `{"enable":true,"force_bind_telegram":true}`})
+	inviter := model.User{Username: "purchase_inviter"}
+	create(&inviter)
+	buyer := model.User{Username: "invited_buyer", Balance: "20.00", Inviter: int64(inviter.ID)}
+	create(&buyer)
+	plan := model.Plan{Name: "Monthly", Type: "PlanType_Month", Price: "2.00", Traffic: 1024, MaxRules: 2}
+	create(&plan)
+	for _, orderNo := range []string{"REDEEM_previous", "RENEW_previous"} {
+		create(&model.Order{UID: int64(buyer.ID), OrderNo: orderNo, Type: purchaseOrderType, Status: OrderStatusFinished})
+	}
+
+	now := time.Now()
+	svc := DefaultSubscriptionService
+	_, err := svc.ApplySubscription(db, buyer.ID, int64(plan.ID), false, now)
+	var rejection SubscriptionRejection
+	if !errors.As(err, &rejection) || !strings.Contains(rejection.Error(), "绑定 Telegram") {
+		t.Fatalf("expected a binding rejection, got %v", err)
+	}
+	if err := db.First(&buyer, buyer.ID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if buyer.Balance != "20.00" || buyer.PlanID != 0 || buyer.Expire != 0 || buyer.TrafficEnable != 0 {
+		t.Fatalf("rejected purchase changed account: balance %s, plan %d, expiry %d, traffic %d", buyer.Balance, buyer.PlanID, buyer.Expire, buyer.TrafficEnable)
+	}
+	var orders, commissions int64
+	if err := db.Model(&model.Order{}).Where("uid = ?", buyer.ID).Count(&orders).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Model(&model.AffiliateLog{}).Where("uid = ?", inviter.ID).Count(&commissions).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := db.First(&inviter, inviter.ID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if orders != 2 || commissions != 0 || inviter.AffBalance != "0.00" {
+		t.Fatalf("rejected purchase changed ledgers: orders %d, commissions %d, wallet %s", orders, commissions, inviter.AffBalance)
+	}
+
+	if err := db.Model(&buyer).Update("telegram_id", 91812001).Error; err != nil {
+		t.Fatal(err)
+	}
+	paid, err := svc.ApplySubscription(db, buyer.ID, int64(plan.ID), false, now)
+	if err != nil || paid.Balance != "18.00" || paid.PlanID != int64(plan.ID) {
+		t.Fatalf("bound purchase: balance %s, plan %d, error %v", paid.Balance, paid.PlanID, err)
+	}
+	if err := db.First(&inviter, inviter.ID).Error; err != nil || inviter.AffBalance != "0.20" {
+		t.Fatalf("bound purchase commission: wallet %s, error %v", inviter.AffBalance, err)
+	}
+
+	if err := db.Model(&buyer).Update("telegram_id", 0).Error; err != nil {
+		t.Fatal(err)
+	}
+	if paid, err := svc.ApplySubscription(db, buyer.ID, int64(plan.ID), false, now); err != nil || paid.Balance != "16.00" {
+		t.Fatalf("later purchase after unbind: balance %s, error %v", paid.Balance, err)
+	}
 }
 
 func TestSubscriptionService_ApplySubscription_And_Renewal(t *testing.T) {

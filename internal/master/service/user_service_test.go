@@ -34,6 +34,104 @@ func setupUserTestDB(t *testing.T) *gorm.DB {
 	return db
 }
 
+func TestAdminUserEditRejectsNegativeValuesWithoutWriting(t *testing.T) {
+	db := setupUserTestDB(t)
+	user := model.User{Username: "limits-check", MaxRules: 7, TrafficEnable: 1024}
+	if err := db.Create(&user).Error; err != nil {
+		t.Fatal(err)
+	}
+	negative, negativeWide := -1, int64(-1)
+	for name, edit := range map[string]AdminUserUpdateRequest{
+		"rules": {MaxRules: &negative}, "quota": {TrafficEnable: &negativeWide},
+		"quota alias": {Traffic: &negativeWide}, "usage": {TrafficUsed: &negativeWide}, "expiration": {Expire: &negativeWide},
+	} {
+		t.Run(name, func(t *testing.T) {
+			note := "should not be committed"
+			edit.Note = &note
+			if _, err := DefaultUserService.AdminUpdateUser(t.Context(), int(user.ID), edit); !errors.Is(err, ErrLimitsOutOfRange) {
+				t.Fatalf("rejected edit returned %v", err)
+			}
+			var stored model.User
+			if err := db.First(&stored, user.ID).Error; err != nil || stored.MaxRules != 7 || stored.TrafficEnable != 1024 ||
+				stored.TrafficUsed != 0 || stored.Expire != 0 || stored.Note != "" {
+				t.Fatalf("rejected edit changed the account: %v", err)
+			}
+		})
+	}
+}
+
+func TestInviteEditsShareDuplicateValidation(t *testing.T) {
+	db := setupUserTestDB(t)
+	first, second := model.User{Username: "first-inviter"}, model.User{Username: "second-inviter"}
+	if err := db.Create(&first).Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Create(&second).Error; err != nil {
+		t.Fatal(err)
+	}
+
+	code := "claim-code"
+	var wg sync.WaitGroup
+	results := make(chan error, 2)
+	wg.Go(func() {
+		_, err := DefaultUserService.AdminUpdateUser(t.Context(), int(first.ID), AdminUserUpdateRequest{InviteCode: &code})
+		results <- err
+	})
+	wg.Go(func() { results <- DefaultUserService.UpdateUserColumn(t.Context(), second.ID, "invite_code", code) })
+	wg.Wait()
+	close(results)
+	var succeeded, rejected int
+	for err := range results {
+		switch {
+		case err == nil:
+			succeeded++
+		case errors.Is(err, ErrInviteCodeTaken):
+			rejected++
+		default:
+			t.Fatal(err)
+		}
+	}
+	var assigned int64
+	if err := db.Model(&model.User{}).Where("invite_code = ?", code).Count(&assigned).Error; err != nil ||
+		assigned != 1 || succeeded != 1 || rejected != 1 {
+		t.Fatalf("invite code split: success=%d rejection=%d assigned=%d err=%v", succeeded, rejected, assigned, err)
+	}
+}
+
+func TestAdminBlankResetGeneratesPasswordAndRevokesSessions(t *testing.T) {
+	db := setupUserTestDB(t)
+	hashed, err := middleware.HashPassword("initial-test-password")
+	if err != nil {
+		t.Fatal(err)
+	}
+	user := model.User{Username: "blank-reset-target", Password: hashed}
+	if err := db.Create(&user).Error; err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := DefaultUserService.Login(t.Context(), user.Username, "initial-test-password"); err != nil {
+		t.Fatal(err)
+	}
+	admin := &model.User{Admin: true}
+	first, err := DefaultUserService.AdminResetPassword(t.Context(), admin, user.ID, "")
+	if err != nil || len(first) < 12 {
+		t.Fatalf("blank reset did not generate a strong password: %v", err)
+	}
+	var sessions int64
+	if err := db.Model(&model.UserSession{}).Where("uid = ?", user.ID).Count(&sessions).Error; err != nil || sessions != 0 {
+		t.Fatalf("blank reset left %d sessions: %v", sessions, err)
+	}
+	if _, _, err := DefaultUserService.Login(t.Context(), user.Username, first); err != nil {
+		t.Fatal(err)
+	}
+	second, err := DefaultUserService.AdminResetPassword(t.Context(), admin, user.ID, "")
+	if err != nil || first == second {
+		t.Fatalf("consecutive blank resets reused a password: %v", err)
+	}
+	if _, _, err := DefaultUserService.Login(t.Context(), user.Username, first); !errors.Is(err, ErrInvalidCredentials) {
+		t.Fatalf("previous password was not invalidated: %v", err)
+	}
+}
+
 func TestRegisterRequiresPersistedPolicyAndConsumesOneVerification(t *testing.T) {
 	db := setupUserTestDB(t)
 	ctx := context.Background()

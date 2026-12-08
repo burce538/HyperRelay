@@ -12,6 +12,7 @@ import (
 	"hyperrelay/pkg/diagnostics"
 	"hyperrelay/pkg/forwarder"
 	"hyperrelay/pkg/lifecycle"
+	"hyperrelay/pkg/protocol"
 	"hyperrelay/pkg/tunnel"
 
 	"github.com/gorilla/websocket"
@@ -25,6 +26,9 @@ type NodeConfig struct {
 	TLSSmuxV2           bool
 	UserUDPBufferBytes  int64
 	TrustPrivateNetwork bool
+	RemoteTerminal      bool
+	RemoteUpdate        bool
+	ReleasePublicKey    string
 	DestinationPolicy   forwarder.DestinationPolicy
 	Token               string
 	MasterURL           string
@@ -60,9 +64,13 @@ type Agent struct {
 	outboundRetiring map[*outboundRuntime]bool
 	outboundCleanup  *lifecycle.CloseQueue
 	outboundStopped  bool
+	trafficMu        sync.Mutex
 	traffic          *trafficJournal
 	trafficErr       error
 	trafficWG        sync.WaitGroup
+	restart          chan struct{}
+	updateMu         sync.Mutex
+	maintenance      *protocol.NodeMaintenance
 }
 
 func NewAgent(cfg NodeConfig) *Agent {
@@ -94,10 +102,14 @@ func NewAgent(cfg NodeConfig) *Agent {
 	if endpoint, err := url.Parse(cfg.MasterURL); err == nil {
 		manager.masterHost = endpoint.Hostname()
 	}
-	directory, journalErr := trafficDirectory(cfg)
+	var directory string
+	var journalErr error
 	var journal *trafficJournal
-	if journalErr == nil {
-		journal, journalErr = openTrafficJournal(directory)
+	if cfg.StateDir != "" || cfg.MasterURL == "" {
+		directory, journalErr = trafficDirectory(cfg)
+		if journalErr == nil {
+			journal, journalErr = openTrafficJournal(directory)
+		}
 	}
 	a := &Agent{
 		identity: identity, security: security,
@@ -105,12 +117,25 @@ func NewAgent(cfg NodeConfig) *Agent {
 		cfg: cfg, bootID: hex.EncodeToString(boot), ctx: ctx, cancel: cancel,
 		portMgr:  manager,
 		stopChan: make(chan struct{}),
+		restart:  make(chan struct{}),
 	}
-	manager.trafficAdmission = func() bool { return a.traffic != nil && a.traffic.allowNewTraffic() }
+	manager.trafficAdmission = func() bool {
+		j := a.journal()
+		return j != nil && j.allowNewTraffic()
+	}
 	a.ruleControl = newRuleControl(a)
+	a.maintenance = maintenanceCapabilities(cfg)
 	security.DialRelay = a.dialRelay
 	return a
 }
+
+func (a *Agent) journal() *trafficJournal {
+	a.trafficMu.Lock()
+	defer a.trafficMu.Unlock()
+	return a.traffic
+}
+
+func (a *Agent) RestartRequested() <-chan struct{} { return a.restart }
 
 // Start 启动节点代理并进入自动重连循环
 func (a *Agent) Start() {
@@ -205,9 +230,9 @@ func (a *Agent) Stop() {
 			<-a.ruleControl.done
 		}
 		a.trafficWG.Wait()
-		if a.traffic != nil {
+		if j := a.journal(); j != nil {
 			a.checkpointTraffic()
-			_ = a.traffic.close()
+			_ = j.close()
 		}
 	})
 }

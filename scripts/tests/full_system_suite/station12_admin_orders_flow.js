@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation12Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation12Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -48,6 +45,16 @@ async function runStation12Test() {
   console.log(`Setup Test User #${testUid} (${testUsername}), initial balance: ${initialBal}`);
 
   try {
+    // Two owners' orders seed filtering without changing the opening balance.
+    await execRemote(`python3 -c "
+import sqlite3
+c = sqlite3.connect('/opt/hyperrelay/data/data.db')
+c.executemany('INSERT INTO orders (uid, type, status, order_no, amount) VALUES (?, ?, ?, ?, ?)', [
+  (${testUid}, 'OrderType_Accounting', 'OrderStatus_Finished', 'S12-filter-subject', '0.00'),
+  (1, 'OrderType_Accounting', 'OrderStatus_Finished', 'S12-filter-other', '0.00')
+])
+c.commit()
+"`);
     // Flow 1: Order List Query & DB Consistency
     console.log('\n--- 1. Testing Order List Query & DB Consistency ---');
     const listRes = await (await fetch(`${BASE_URL}/api/v1/admin/shop/order?page=1&size=20`, {
@@ -66,11 +73,12 @@ async function runStation12Test() {
 
     // Flow 2: Multi-Field Query & Filtering
     console.log('\n--- 2. Testing Multi-Field Query & Filtering ---');
-    const sampleUid = listRes.data.length > 0 ? listRes.data[0].uid : testUid;
+    const sampleUid = testUid;
     const filterUidRes = await (await fetch(`${BASE_URL}/api/v1/admin/shop/order?uid=${sampleUid}&page=1&size=10`, {
       headers: { 'Authorization': authAdmin }
     })).json();
-    const allUidMatched = filterUidRes.data.length > 0 && filterUidRes.data.every(o => o.uid === sampleUid);
+    const allUidMatched = Array.isArray(filterUidRes.data) && filterUidRes.data.length === 1 &&
+      filterUidRes.data[0].uid === sampleUid && filterUidRes.data[0].order_no === 'S12-filter-subject';
 
     if (filterUidRes.code === 0 && allUidMatched) {
       record('Order UID Filtering', `GET /api/v1/admin/shop/order?uid=${sampleUid}`, 'Filtered record UID constraint', 'PASS', `Filtered ${filterUidRes.data.length} orders, all belong to UID ${sampleUid}`);
@@ -244,41 +252,64 @@ print(json.dumps([o_status, o_paid > 0, float(u_bal)]))
       throw new Error('Batch order deletion failed');
     }
 
+    const gateway = process.env.CONSOLE_TEST_GATEWAY;
+    const configured = await (await fetch(`${BASE_URL}/api/v1/admin/kv/payment_info`, {
+      method: 'PUT', headers: { 'Authorization': authAdmin, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ min_deposit: 10, gateways: [{
+        name: 'epay-sandbox', type: 'epay', enable: true, url: gateway, pid: '12345',
+        secret: process.env.CONSOLE_TEST_PAYMENT_SECRET, callback_host: BASE_URL, fee_ratio: 0.02,
+      }] }),
+    })).json();
+    if (configured.code !== 0) throw new Error('Failed to configure sandbox payment gateway');
+    const deposit = await (await fetch(`${BASE_URL}/api/v1/user/shop/deposit`, {
+      method: 'POST', headers: { 'Authorization': authTestUser, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ gateway_name: 'epay-sandbox', amount: 50 }),
+    })).json();
+    if (deposit.code !== 0 || new URL(deposit.data.url).origin !== gateway) {
+      throw new Error('The checkout did not use the isolated gateway');
+    }
+    const checkout = new URL(deposit.data.url);
+    if (checkout.searchParams.get('money') !== '51.00') throw new Error('Checkout fee is incorrect');
+    const entry = () => fetch(checkout).then(response => response.text());
+    if (await entry() !== 'success' || await entry() !== 'success') throw new Error('Signed gateway callback did not settle');
+    const sandboxBalance = parseFloat((await execRemote(repeatBalSql)).stdout.trim());
+    const statusResult = await (await fetch(`${BASE_URL}/api/v1/user/shop/order?order_no=${checkout.searchParams.get('out_trade_no')}`, {
+      headers: { 'Authorization': authTestUser },
+    })).json();
+    if (sandboxBalance !== 115 || statusResult.data?.[0]?.status !== 'OrderStatus_Finished') {
+      throw new Error('Gateway settlement did not credit exactly 50.00 once');
+    }
+    record('Sandbox Payment Checkout', 'Checkout with fee and signed gateway callback', 'Settled order and exactly-once balance', 'PASS', 'The repeated callback credited only once');
+
     // Flow 10: Puppeteer UI E2E Verification & Component Validation
     console.log('\n--- 10. Testing Admin Orders Management UI E2E ---');
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1600, height: 1000 });
 
-    await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-    await page.waitForSelector('input#username');
-    await page.type('input#username', 'admin');
-    await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+    await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('input[name="username"]');
+    await page.type('input[name="username"]', 'admin');
+    await page.type('input[name="password"]', ADMIN_PASSWORD);
     await page.click('button[type="submit"]');
 
-    await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+    await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
     await sleep(1000);
 
     // Navigate to /#/admin/orders
-    await page.goto(`${BASE_URL}/#/admin/orders`, { waitUntil: 'networkidle2' });
+    await page.goto(`${BASE_URL}/console/#/admin/orders`, { waitUntil: 'networkidle2' });
     await sleep(2500);
 
-    const pageText = await page.evaluate(() => document.body.innerText);
-    const hasOrderToolbar = pageText.includes('手动记账') && pageText.includes('删除选中');
-    const hasTableColumns = pageText.includes('订单号') && pageText.includes('用户') && pageText.includes('金额') && pageText.includes('类型') && pageText.includes('状态');
-
-    if (hasOrderToolbar && hasTableColumns) {
-      record('Admin Orders UI E2E', 'Web UI (/#/admin/orders)', 'Toolbar, Table Columns & Action Handlers', 'PASS', 'Admin orders management page rendered completely with operational toolbar and data table');
-    } else {
-      record('Admin Orders UI E2E', 'Web UI (/#/admin/orders)', 'Toolbar, Table Columns & Action Handlers', 'FAIL', 'Missing expected elements on orders page');
-      throw new Error('Admin orders UI check failed');
+    try {
+      await verifyPage(page, { headings: ['订单管理'], buttons: ['手工记账', '删除选中'], columns: ['订单号', '用户', '金额', '类型', '状态'] });
+      record('Admin Orders UI E2E', '/admin/orders', 'Visible controls and data', 'PASS', 'New console verified');
+    } finally {
+      await browser.close();
     }
-
-    await browser.close();
 
   } finally {
     // Cleanup test user and any remaining orders

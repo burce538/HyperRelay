@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 4 章：套餐商城、订单充值与邀请返佣 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="user/04-shop-orders-affiliate.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link active" href="04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="../admin/index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="../admin/01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="../admin/02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="../admin/03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="../admin/04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="../admin/05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>普通用户使用手册</span>
+        <span>/</span>
+        <strong>4. 商城、订单与邀请返佣</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-4-章套餐商城订单充值与邀请返佣">第 4 章：套餐商城、订单充值与邀请返佣<a class="anchor-link" href="#第-4-章套餐商城订单充值与邀请返佣" aria-label="本节链接">#</a></h1>
+<p>本章覆盖用户侧完整商业闭环：<strong>套餐商城（<code>#/shop</code>）</strong>、<strong>我的订单（<code>#/orders</code>）</strong> 与 <strong>邀请返佣（<code>#/afflog</code>）</strong>。</p>
+<hr />
+<h2 id="1-套餐商城shop">1. 套餐商城（<code>#/shop</code>）<a class="anchor-link" href="#1-套餐商城shop" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/user-shop.png" alt="套餐商城页面" decoding="async" data-zoomable="1" /><figcaption>套餐商城页面</figcaption></figure>
+<h3 id="11-四种套餐类型与购买续费规则对比">1.1 四种套餐类型与购买/续费规则对比<a class="anchor-link" href="#11-四种套餐类型与购买续费规则对比" aria-label="本节链接">#</a></h3>
+<p>系统内所有套餐通过 <strong>账户余额</strong> 扣除（若余额不足，请先在本页点击 <strong>余额充值</strong>）：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">套餐类型</th><th style="text-align:left">到期时间计算</th><th style="text-align:left">购买 / 切换套餐时的流量与配额行为</th></tr></thead><tbody><tr><td style="text-align:left"><strong>月付 (<code>PlanType_Month</code>)</strong></td><td style="text-align:left">从 <code>max(原到期时间, 当前时间)</code> 起增加 <code>周期倍数 × 30 天</code></td><td style="text-align:left">覆盖 <code>traffic_enable = 套餐流量</code>、<strong>清零 <code>traffic_used = 0</code></strong>，同步更新 <code>plan_id</code>、<code>group_id</code>、限速与规则上限。</td></tr><tr><td style="text-align:left"><strong>日/天付 (<code>PlanType_Day</code>)</strong></td><td style="text-align:left">从 <code>max(原到期时间, 当前时间)</code> 起增加 <code>周期倍数 × 1 天</code></td><td style="text-align:left">同上。</td></tr><tr><td style="text-align:left"><strong>一次性流量包 (<code>PlanType_TrafficPack</code>)</strong></td><td style="text-align:left"><strong>清除到期限制 (<code>expire = 0</code>)</strong>，用完为止</td><td style="text-align:left">覆盖 <code>traffic_enable = 套餐流量</code>、<strong>清零 <code>traffic_used = 0</code></strong>，同时切换 <code>plan_id</code> 与 <code>group_id</code>。</td></tr><tr><td style="text-align:left"><strong>可叠加流量包 (<code>PlanType_TrafficPack_CanStacked</code>)</strong></td><td style="text-align:left"><strong>清除到期限制 (<code>expire = 0</code>)</strong></td><td style="text-align:left"><strong>叠加流量</strong>：<code>traffic_enable = 原总额度 + 本次套餐流量</code>，<strong>保留原 <code>traffic_used</code> 不清零</strong>；适合流量快用完时直接扩容加油。<em>(注：若在“个人资料”对它点手动续费，则会重设为单份流量并清零已用。)</em></td></tr></tbody></table></div>
+<blockquote class="callout callout-warn"><p><strong>购买前置提示</strong>：</p><p>- 购买后会立刻推送节点恢复之前因到期/超额被标为 <strong>额度受限</strong> 的转发规则。</p><p>- <strong>首次购买拦截</strong>：若你的邀请人开启了“必须先绑定 Telegram”，且你当前尚未完成 <a href="01-account-and-overview.html#33-telegram-绑定与消息通知">Telegram 绑定</a>，首次购买（或切换）套餐会被拦截提示先去个人资料绑定。</p><p>- <strong>套餐升级切换注意</strong>：从非叠加的月付套餐购买普通流量包时，<code>expire</code> 会变成 <code>0</code> 且总额度会被新套餐覆盖；如果只是想临时加流量而不丢失原套餐，请选择 <strong>可叠加流量包</strong>。</p></blockquote>
+<h3 id="12-在线余额充值">1.2 在线余额充值<a class="anchor-link" href="#12-在线余额充值" aria-label="本节链接">#</a></h3>
+<p>点击右上角 <strong>充值</strong>（仅当管理员启用了至少 1 个 <code>epay</code> 支付通道时可用）：</p>
+<ul><li><strong>最低充值金额</strong>：受后台 <code>min_deposit</code> 限制（默认 <code>10</code> 元）。</li><li><strong>通道手续费</strong>：支付通道若配置了 <code>fee_ratio</code>（例如 <code>2%</code>），收银台实际支付金额为 <code>充值面额 + 手续费</code>，到账后你的账户余额增加 <strong>充值面额</strong>（例如充 <code>¥100</code> 手续费 <code>¥2</code>，实付 <code>¥102</code>，余额增加 <code>¥100.00</code>）。</li><li>下单后会跳转到支付链接；支付成功回调后订单自动转为已完成并发送 Telegram 到账通知。</li></ul>
+<h3 id="13-卡密兑换">1.3 卡密兑换<a class="anchor-link" href="#13-卡密兑换" aria-label="本节链接">#</a></h3>
+<p>点击 <strong>卡密兑换</strong> 按钮，分两步核验（防止误扣）：</p>
+<ol><li>输入卡密字符串查询折扣详情，系统会预览该卡密绑定的 <strong>套餐名称</strong> 与 <strong>折后实付价格</strong>（折扣率 <code>0</code> 表示 <code>¥0.00</code> 免费兑换，<code>0.5</code> 表示 5 折从账户余额扣款）。</li><li>点击确认兑换后从余额扣除折后金额并立刻激活对应套餐，同时该卡密可用次数 <code>-1</code>（次数耗尽自动作废）。<em>(卡密兑换不触发邀请返佣。)</em></li></ol>
+<hr />
+<h2 id="2-我的订单orders">2. 我的订单（<code>#/orders</code>）<a class="anchor-link" href="#2-我的订单orders" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/user-orders.png" alt="我的订单页面" decoding="async" data-zoomable="1" /><figcaption>我的订单页面</figcaption></figure>
+<h3 id="21-订单类型与状态">2.1 订单类型与状态<a class="anchor-link" href="#21-订单类型与状态" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">取值说明</th></tr></thead><tbody><tr><td style="text-align:left"><strong>类型 (<code>type</code>)</strong></td><td style="text-align:left"><strong>余额充值 (<code>OrderType_DepositToBalance</code>)</strong>：在线支付充值（<code>DEP_</code>）或返佣佣金划转（<code>AFF_</code>）<br /><strong>套餐购买/续费 (<code>OrderType_PurchaseByBalance</code>)</strong>：余额买套餐（<code>PURCHASE_</code>）、续费（<code>RENEW_</code>）、卡密兑换（<code>REDEEM_</code>）<br /><strong>账户记账 (<code>OrderType_Accounting</code>)</strong>：管理员后台手工调账（<code>MANUAL_</code>）</td></tr><tr><td style="text-align:left"><strong>状态 (<code>status</code>)</strong></td><td style="text-align:left"><strong>待支付 (<code>OrderStatus_Open</code>)</strong>：等待支付回调（不会自动超时关闭）<br /><strong>已完成 (<code>OrderStatus_Finished</code>)</strong>：已入账或已扣款生效<br /><strong>已关闭 (<code>OrderStatus_Closed</code>)</strong>：用户主动取消</td></tr></tbody></table></div>
+<h3 id="22-常用操作与筛选">2.2 常用操作与筛选<a class="anchor-link" href="#22-常用操作与筛选" aria-label="本节链接">#</a></h3>
+<ul><li>支持按 <strong>订单号</strong>、<strong>说明</strong>、<strong>金额</strong>、<strong>类型</strong>、<strong>状态</strong> 组合检索，及按创建时间/支付时间/金额排序。</li><li>点击行右侧 <strong>详情（👁）</strong> 可查看订单完整字段并一键复制订单号。</li><li>对于 <strong>待支付</strong> 的充值订单，支持点击 <strong>继续支付</strong> 重新拉起收银台链接，或点击 <strong>取消订单</strong> 将其关闭。</li></ul>
+<hr />
+<h2 id="3-邀请返佣afflog">3. 邀请返佣（<code>#/afflog</code>）<a class="anchor-link" href="#3-邀请返佣afflog" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/user-affiliate.png" alt="邀请返佣页面" decoding="async" data-zoomable="1" /><figcaption>邀请返佣页面</figcaption></figure>
+<h3 id="31-推广链接与返佣机制">3.1 推广链接与返佣机制<a class="anchor-link" href="#31-推广链接与返佣机制" aria-label="本节链接">#</a></h3>
+<ul><li>页面顶部展示你的当前 <code>可提现佣金余额</code> 与专属邀请注册链接（格式 <code>https://域名/console/#/register/&lt;邀请码&gt;</code>），点击复制即可分享给好友。</li><li>若想修改或作废旧邀请码，点击 <strong>前往个人资料设置邀请码</strong>（详情见 <a href="01-account-and-overview.html#31-账户设置">第 1 章</a>）。</li></ul>
+<h3 id="32-返佣何时到账">3.2 返佣何时到账？<a class="anchor-link" href="#32-返佣何时到账" aria-label="本节链接">#</a></h3>
+<ul><li><strong>实时结算（无冻结等待期）</strong>：只要通过你邀请注册的下级用户用余额购买/续费套餐（卡密兑换除外）且实付金额 <code>&gt; 0</code>，系统会在<strong>扣款同一事务内</strong>立即计算 <code>round(实付金额 × 返佣比例)</code>（至少 <code>0.01</code> 元才会发放）并直接记入你的 <code>aff_balance</code>（佣金余额）。</li><li><strong>首单 vs 循环返佣</strong>：由管理员（或针对你的账号单独配置的返佣策略）决定：<ul><li><code>cycle = false</code>（默认）：仅对被邀请人的<strong>首次购买</strong>返佣，后续续费不再重复发放。</li><li><code>cycle = true</code>：每次购买、手动续费与自动续费均按比例持续返佣。</li></ul></li></ul>
+<h3 id="33-佣金划转到余额">3.3 佣金划转到余额<a class="anchor-link" href="#33-佣金划转到余额" aria-label="本节链接">#</a></h3>
+<p>点击页面右上角 <strong>划转到余额</strong>：</p>
+<ul><li>输入要划转的金额（不可超过当前可用 <code>aff_balance</code>），确认后系统实时扣减 <code>aff_balance</code>、等额增加账户 <code>balance</code>，同时生成一条 <code>AFF_</code> 充值订单和一条佣金划转流水（并可触发个人 <code>balance</code> 余额变动 Telegram 通知）。划转后的余额可直接用于购买或续费套餐。</li></ul>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="03-single-tunnel-and-tools.html"><span class="pager-dir">← 上一篇</span><strong>3. 单端隧道、探针与拨测</strong><small>普通用户使用手册</small></a>
+    <a class="pager-card pager-next" href="../admin/index.html"><span class="pager-dir">下一篇 →</span><strong>管理手册导读与建站流程</strong><small>管理员运维手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-套餐商城shop">1. 套餐商城（#/shop）</a></li><li class="toc-l3"><a href="#11-四种套餐类型与购买续费规则对比">1.1 四种套餐类型与购买/续费规则对比</a></li><li class="toc-l3"><a href="#12-在线余额充值">1.2 在线余额充值</a></li><li class="toc-l3"><a href="#13-卡密兑换">1.3 卡密兑换</a></li><li class="toc-l2"><a href="#2-我的订单orders">2. 我的订单（#/orders）</a></li><li class="toc-l3"><a href="#21-订单类型与状态">2.1 订单类型与状态</a></li><li class="toc-l3"><a href="#22-常用操作与筛选">2.2 常用操作与筛选</a></li><li class="toc-l2"><a href="#3-邀请返佣afflog">3. 邀请返佣（#/afflog）</a></li><li class="toc-l3"><a href="#31-推广链接与返佣机制">3.1 推广链接与返佣机制</a></li><li class="toc-l3"><a href="#32-返佣何时到账">3.2 返佣何时到账？</a></li><li class="toc-l3"><a href="#33-佣金划转到余额">3.3 佣金划转到余额</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

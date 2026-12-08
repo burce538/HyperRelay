@@ -5,6 +5,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
+	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -31,6 +34,20 @@ type SiteInfoConfig struct {
 	ThemePolicy               int    `json:"theme_policy"`
 	TransparentThemeBgDesktop string `json:"transparent_theme_bg_desktop"`
 	TransparentThemeBgMobile  string `json:"transparent_theme_bg_mobile"`
+	UIStyle                   string `json:"ui_style,omitempty"`
+}
+
+func validateSiteInfoConfiguration(raw string) error {
+	var cfg SiteInfoConfig
+	if err := json.Unmarshal([]byte(raw), &cfg); err != nil {
+		return errors.New("站点配置必须是有效的 JSON 对象")
+	}
+	switch strings.TrimSpace(cfg.UIStyle) {
+	case "", "obsidian", "infra", "emerald", "swiss":
+		return nil
+	default:
+		return errors.New("不支持的界面风格")
+	}
 }
 
 // InviteConfig 邀请与返利配置
@@ -39,6 +56,22 @@ type InviteConfig struct {
 	CommissionRate    string `json:"commission_rate"`
 	Cycle             bool   `json:"cycle"`
 	ForceBindTelegram bool   `json:"force_bind_telegram"`
+}
+
+func parseCommissionRate(value string) (float64, bool) {
+	rate, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	return rate, err == nil && !math.IsNaN(rate) && rate >= 0 && rate <= 1
+}
+
+func validateInviteConfiguration(raw string) error {
+	settings := &InviteConfig{CommissionRate: "0.10"}
+	if err := json.Unmarshal([]byte(raw), &settings); err != nil || settings == nil {
+		return errors.New("邀请返佣配置必须是有效的 JSON 对象")
+	}
+	if _, valid := parseCommissionRate(settings.CommissionRate); !valid {
+		return errors.New("返佣比例必须在 0% 至 100% 之间")
+	}
+	return nil
 }
 
 // PaymentInfoConfig 支付网关配置
@@ -54,6 +87,32 @@ type TelegramBotConfig struct {
 	WebhookURL    string `json:"webhook_url"`
 	WebhookSecret string `json:"webhook_secret"`
 	APIBaseURL    string `json:"api_base_url"`
+	BotUsername   string `json:"bot_username,omitempty"`
+}
+
+var telegramBotUsernamePattern = regexp.MustCompile(`^[A-Za-z0-9_]{3,64}$`)
+
+// NormalizeTelegramBotUsername 标准化并校验公开展示的 Telegram Bot 用户名
+func NormalizeTelegramBotUsername(raw string) (string, error) {
+	value := strings.TrimSpace(raw)
+	lower := strings.ToLower(value)
+	for _, prefix := range []string{"https://t.me/", "http://t.me/", "t.me/"} {
+		if strings.HasPrefix(lower, prefix) {
+			value = value[len(prefix):]
+			break
+		}
+	}
+	if cut := strings.IndexAny(value, "?#/"); cut >= 0 {
+		value = value[:cut]
+	}
+	value = strings.TrimPrefix(strings.TrimSpace(value), "@")
+	if value == "" {
+		return "", nil
+	}
+	if !telegramBotUsernamePattern.MatchString(value) {
+		return "", errors.New("Telegram Bot 用户名格式无效，请填写如 @OurHyperRelayBot")
+	}
+	return value, nil
 }
 
 // ConfigService 系统配置领域服务接口
@@ -212,6 +271,28 @@ func (s *configService) PutKV(ctx context.Context, key string, rawBytes []byte) 
 			if err := json.Unmarshal([]byte(finalValue), &check); err != nil {
 				return fmt.Errorf("%s 必须为有效 JSON 格式", key)
 			}
+		}
+	}
+	switch key {
+	case "site_info":
+		if err := validateSiteInfoConfiguration(finalValue); err != nil {
+			return err
+		}
+	case "invite_config":
+		if err := validateInviteConfiguration(finalValue); err != nil {
+			return err
+		}
+	case "device-offline-notify-config":
+		if err := validateOfflineSettings(finalValue); err != nil {
+			return err
+		}
+	case "telegram-bot-config":
+		var tgCfg TelegramBotConfig
+		if err := json.Unmarshal([]byte(finalValue), &tgCfg); err != nil {
+			return err
+		}
+		if _, err := NormalizeTelegramBotUsername(tgCfg.BotUsername); err != nil {
+			return err
 		}
 	}
 

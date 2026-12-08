@@ -2,10 +2,34 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"hyperrelay/internal/master/model"
 )
+
+func TestRedeemService_ImportAtomicAcrossBatches(t *testing.T) {
+	db := setupTestDB(t)
+	ctx := context.Background()
+	codes := make([]string, 105)
+	for i := range codes {
+		codes[i] = fmt.Sprintf("fixture-code-%03d", i)
+	}
+	if err := db.Exec(`CREATE TRIGGER reject_fixture_code BEFORE INSERT ON redeem_codes
+		WHEN NEW.code = 'fixture-code-104' BEGIN SELECT RAISE(ABORT, 'test constraint'); END`).Error; err != nil {
+		t.Fatal(err)
+	}
+	if count, err := DefaultRedeemService.BatchImportCodes(ctx, 1, "1", 1, codes); err == nil || count != 0 {
+		t.Fatalf("failed import returned count=%d err=%v", count, err)
+	}
+	var saved int64
+	if err := db.Model(&model.RedeemCode{}).Count(&saved).Error; err != nil || saved != 0 {
+		t.Fatalf("failed import left %d rows: %v", saved, err)
+	}
+	if count, err := DefaultRedeemService.BatchImportCodes(ctx, 1, "1", 1, codes[:21]); err != nil || count != 21 {
+		t.Fatalf("single import returned count=%d err=%v", count, err)
+	}
+}
 
 func TestRedeemService_BatchImportAndDelete(t *testing.T) {
 	db := setupTestDB(t)

@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"hyperrelay/pkg/protocol"
+	"slices"
 )
 
 // Called only after the group's control token and tunnel identity were checked.
@@ -22,6 +23,7 @@ func (n *ConnectedNode) negotiatePlan(auth protocol.AuthPayload) bool {
 	}
 	n.PlanVersion = protocol.PlanSchema
 	n.PlanSession = hex.EncodeToString(nonce[:])
+	n.UDPSourceBind = slices.Contains(auth.PlanCapabilities, protocol.UDPSourceBindCapability)
 	return true
 }
 func (n *ConnectedNode) planCapabilities() []string {

@@ -77,7 +77,7 @@ func TestPaymentService_Deposit_And_Notify(t *testing.T) {
 	db.Create(&user)
 
 	// 4. 发起充值请求: 充值 50 元 (手续费 2% = 1 元，实际支付 51.00 元)
-	payURL, err := svc.CreateDepositOrder(ctx, user.ID, "epay_alipay", "50.00")
+	payURL, err := svc.CreateDepositOrder(ctx, user.ID, "epay_alipay", "50.00", false)
 	if err != nil {
 		t.Fatalf("CreateDepositOrder failed: %v", err)
 	}
@@ -91,6 +91,23 @@ func TestPaymentService_Deposit_And_Notify(t *testing.T) {
 	}
 	if order.Amount != "50.00" || order.PaymentAmount != "51.00" || order.PaymentPID != "10086" {
 		t.Fatalf("unexpected order amounts: Amount=%s, PaymentAmount=%s", order.Amount, order.PaymentAmount)
+	}
+	legacy, err := url.Parse(payURL)
+	if err != nil || legacy.Query().Get("return_url") != "https://nyanpass.example.com/#/orders" {
+		t.Fatal("legacy checkout must return to the legacy order page")
+	}
+	resume, err := svc.GetDepositPaymentURL(ctx, user.ID, order.OrderNo, true)
+	if err != nil {
+		t.Fatalf("GetDepositPaymentURL failed: %v", err)
+	}
+	console, err := url.Parse(resume)
+	if err != nil || console.Query().Get("return_url") != "https://nyanpass.example.com/console/#/orders" {
+		t.Fatal("console checkout must return to the new order page")
+	}
+	consoleParams := console.Query()
+	expectedSign := svc.EpaySignature(consoleParams, secret)
+	if consoleParams.Get("sign") != hex.EncodeToString(expectedSign[:]) {
+		t.Fatal("return URL must be part of the checkout signature")
 	}
 
 	// 5. 模拟支付回调通知 (Epay Webhook)

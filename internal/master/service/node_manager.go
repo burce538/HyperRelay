@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"net"
 	"net/http"
+	"net/netip"
 	"strings"
 	"sync"
 	"time"
@@ -34,13 +34,16 @@ type ConnectedNode struct {
 	TunnelStatus                protocol.TunnelStatus `json:"-"`
 	lastSecurityPush            time.Time
 	isTunnelServer              bool
-	TrafficVersion              int       `json:"-"`
-	TrafficStream               string    `json:"-"`
-	ID                          uint      `json:"id"`
-	Name                        string    `json:"name"`
-	Token                       string    `json:"token"`
-	Type                        string    `json:"type"`
-	RemoteIP                    string    `json:"remote_ip"`
+	TrafficVersion              int    `json:"-"`
+	TrafficStream               string `json:"-"`
+	ID                          uint   `json:"id"`
+	Name                        string `json:"name"`
+	Hostname                    string `json:"-"`
+	UDPSourceBind               bool   `json:"-"`
+	Token                       string `json:"token"`
+	Type                        string `json:"type"`
+	RemoteIP                    string `json:"remote_ip"`
+	probeIP                     netip.Addr
 	Version                     string    `json:"version"`
 	Online                      bool      `json:"online"`
 	LastSeen                    time.Time `json:"last_seen"`
@@ -54,10 +57,12 @@ type ConnectedNode struct {
 	RuleResults                 []protocol.RuleApplyResult `json:"-"`
 	expectedRuleIDs             map[uint]bool
 	lastRulePush                time.Time
-	BootID                      string                  `json:"-"`
-	PolicyVersion               int                     `json:"-"`
-	OutboundVersion             int                     `json:"-"`
-	Outbound                    protocol.OutboundStatus `json:"-"`
+	lastRuleSync                time.Time
+	BootID                      string                   `json:"-"`
+	Maintenance                 protocol.NodeMaintenance `json:"-"`
+	PolicyVersion               int                      `json:"-"`
+	OutboundVersion             int                      `json:"-"`
+	Outbound                    protocol.OutboundStatus  `json:"-"`
 	expectedOutboundFingerprint string
 	rulesDirty                  bool
 	done                        chan struct{}
@@ -78,6 +83,9 @@ type NodeManager struct {
 	probeUsers      map[uint]int
 	probeCount      int
 	ruleVersion     uint64
+	maintenanceMu   sync.Mutex
+	terminals       map[string]*terminalTicket
+	updates         map[string]*nodeUpdateJob
 }
 
 var GlobalNodeManager = &NodeManager{
@@ -97,7 +105,7 @@ type pendingProbe struct {
 }
 
 // HandleWebSocketConnection 处理节点端长连接握手与控制信道
-func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.Request) {
+func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.Request, clientIP string) {
 	conn, err := controlUpgrader.Upgrade(w, r, nil)
 	if err != nil {
 		logrus.Errorf("WebSocket 升级失败: %v", err)
@@ -158,9 +166,11 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 		ID:             dg.ID,
 		TrafficVersion: authPayload.TrafficVersion, TrafficStream: authPayload.TrafficStream,
 		Name:            dg.Name,
+		Hostname:        strings.TrimSpace(authPayload.Hostname),
 		Token:           token,
 		Type:            dg.Type,
 		RemoteIP:        remoteIP,
+		probeIP:         parseProbeIP(clientIP),
 		Version:         authPayload.Version,
 		BootID:          authPayload.BootID,
 		PolicyVersion:   authPayload.PolicyVersion,
@@ -171,6 +181,12 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 		Conn:            conn,
 		SendChan:        make(chan []byte, 64),
 		done:            make(chan struct{}),
+	}
+	if r.TLS != nil && authPayload.Maintenance != nil {
+		cap := *authPayload.Maintenance
+		if len(cap.Build) <= 64 && len(cap.Arch) <= 16 {
+			node.Maintenance = cap
+		}
 	}
 	if !node.captureTunnelIdentity(authPayload, dg) || !node.negotiatePlan(authPayload) {
 		return
@@ -285,6 +301,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 					node.LastSeen = time.Now()
 				}
 				m.mu.Unlock()
+				m.observeUpdateRestart(node)
 				_ = conn.SetReadDeadline(time.Now().Add(timeout))
 			}
 		case protocol.MsgTypeRuleReport:
@@ -346,6 +363,18 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 						}
 					}
 				}
+			}
+		case protocol.MsgTypeTerminal:
+			raw, _ := json.Marshal(msg.Payload)
+			var frame protocol.TerminalFrame
+			if json.Unmarshal(raw, &frame) == nil {
+				m.acceptTerminalFrame(node, frame)
+			}
+		case protocol.MsgTypeUpdateReport:
+			raw, _ := json.Marshal(msg.Payload)
+			var report protocol.NodeUpdateReport
+			if json.Unmarshal(raw, &report) == nil {
+				m.acceptUpdateReport(node, report)
 			}
 		}
 	}
@@ -542,7 +571,10 @@ func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, token string, met
 
 // SetNodeWeight 设置指定节点权重
 func (m *NodeManager) SetNodeWeight(token string, weight int) {
-	m.weights.Store(token, weight)
+	previous, _ := m.weights.Swap(token, weight)
+	if (previous == 0) != (weight == 0) {
+		m.ScheduleAllRulePlans()
+	}
 }
 
 // GetNodeWeight 获取指定节点权重 (默认为 1)
@@ -610,10 +642,7 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 		return []interface{}{}
 	}
 	offline := readOfflineSettings(context.Background())
-	m.mu.RLock()
-	defer m.mu.RUnlock()
-
-	now := time.Now().Unix()
+	now := time.Now()
 	result := make([]interface{}, 0, len(dgs))
 	for _, dg := range dgs {
 		// 在探针中隐藏：hide_status 为 1 (仅隐藏探针) 或 2 (全部隐藏) 时，探针接口中过滤该节点
@@ -625,23 +654,53 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 
 		online := false
 		var metrics protocol.SystemMetrics
-		remoteIP := dg.ConnectHost
-		var lastSeen int64
-		var version string
+		var probeIP netip.Addr
+		var lastSeen, lastSync int64
+		var version, hostname string
+		var maintenance protocol.NodeMaintenance
+		m.mu.RLock()
 		if node := m.nodes[dg.Token]; node != nil {
-			online = node.Online && time.Since(node.LastSeen) < downThreshold
-			metrics = node.Metrics
-			lastSeen = node.LastSeen.Unix()
-			version = node.Version
-			if host, _, err := net.SplitHostPort(node.RemoteIP); err == nil {
-				remoteIP = host
-			} else if node.RemoteIP != "" {
-				remoteIP = node.RemoteIP
+			online = node.Online && now.Sub(node.LastSeen) < downThreshold
+			if user.Admin {
+				metrics, lastSeen, version, maintenance = node.Metrics, node.LastSeen.Unix(), node.Version, node.Maintenance
+				hostname = node.Hostname
+				if !node.lastRuleSync.IsZero() {
+					lastSync = node.lastRuleSync.Unix()
+				}
+				probeIP = node.probeIP
+				if !probeIP.IsValid() {
+					probeIP = parseProbeIP(node.RemoteIP)
+				}
 			}
 		}
-		ip4, ip6 := remoteIP, ""
-		if ip := net.ParseIP(remoteIP); ip != nil && ip.To4() == nil {
-			ip4, ip6 = "", remoteIP
+		m.mu.RUnlock()
+		nodeName := strings.TrimSpace(dg.Name)
+		if nodeName == "" {
+			nodeName = fmt.Sprintf("未命名节点 (#%d)", dg.ID)
+		}
+		if !user.Admin {
+			result = append(result, map[string]interface{}{
+				"id": dg.ID, "gid": dg.ID, "name": nodeName, "type": dg.Type,
+				"gType": dg.FullType(), "online": online, "display_num": 1,
+				"servers": []map[string]interface{}{{"handle": fmt.Sprintf("node-%d", dg.ID), "name": nodeName, "online": online}},
+			})
+			continue
+		}
+		addressSource := "control"
+		if !probeIP.IsValid() {
+			probeIP, addressSource = parseProbeIP(dg.ConnectHost), "configured"
+		}
+		var ip4, ip6, geo4, geo6, scope4, scope6 string
+		configuredAddress := ""
+		if probeIP.Is4() {
+			ip4 = probeIP.String()
+			geo4, scope4 = probeRegion(probeIP)
+		} else if probeIP.Is6() {
+			ip6 = probeIP.String()
+			geo6, scope6 = probeRegion(probeIP)
+		} else {
+			configuredAddress = strings.TrimSpace(dg.ConnectHost)
+			addressSource = ""
 		}
 		var bootTime int64
 		if metrics.Uptime > 0 && lastSeen > 0 && metrics.Uptime < uint64(lastSeen) {
@@ -651,7 +710,17 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 		if host == nil {
 			host = &protocol.ProbeHostMetrics{}
 		}
-		unavailable := []string{"tcp_conn_count", "udp_conn_count"}
+		tcp, udp := host.TCPConnCount, host.UDPConnCount
+		if !online {
+			tcp, udp = nil, nil
+		}
+		unavailable := make([]string, 0, 7)
+		if tcp == nil {
+			unavailable = append(unavailable, "tcp_conn_count")
+		}
+		if udp == nil {
+			unavailable = append(unavailable, "udp_conn_count")
+		}
 		if host.DiskUsed == nil {
 			unavailable = append(unavailable, "disk_used")
 		}
@@ -664,36 +733,26 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 		if host.ProcessCount == nil {
 			unavailable = append(unavailable, "process_count")
 		}
-		nodeName := strings.TrimSpace(dg.Name)
-		if nodeName == "" {
-			nodeName = fmt.Sprintf("未命名节点 (#%d)", dg.ID)
-		}
-
-		servers := []map[string]interface{}{{
-			"handle": fmt.Sprintf("node-%d", dg.ID),
-			"name":   nodeName,
-			"online": online,
-		}}
-		if !user.Admin {
-			result = append(result, map[string]interface{}{
-				"id": dg.ID, "gid": dg.ID, "name": nodeName, "type": dg.Type,
-				"gType": dg.FullType(), "online": online, "display_num": len(servers), "servers": servers,
-			})
-			continue
-		}
-		servers = []map[string]interface{}{{
-			"handle":    fmt.Sprintf("node-%d", dg.ID),
-			"name":      nodeName,
-			"online":    online,
-			"last_seen": lastSeen,
-			"last_pull": now,
-			"ip4":       ip4,
-			"ip6":       ip6,
-			"ip4_geo":   "",
-			"ip6_geo":   "",
-			"weight":    m.GetNodeWeight(dg.Token),
+		server := map[string]interface{}{
+			"handle":             fmt.Sprintf("node-%d", dg.ID),
+			"name":               nodeName,
+			"online":             online,
+			"remote_terminal":    online && maintenance.Terminal,
+			"remote_update":      online && maintenance.Update,
+			"last_seen":          lastSeen,
+			"last_pull":          now.Unix(),
+			"last_sync":          lastSync,
+			"ip4":                ip4,
+			"ip6":                ip6,
+			"ip4_geo":            geo4,
+			"ip6_geo":            geo6,
+			"ip4_scope":          scope4,
+			"ip6_scope":          scope6,
+			"ip_source":          addressSource,
+			"configured_address": configuredAddress,
+			"weight":             m.GetNodeWeight(dg.Token),
 			"system_info": map[string]interface{}{
-				"hostname":         nodeName,
+				"hostname":         hostname,
 				"boot_time":        bootTime,
 				"mem_total":        metrics.MemTotal,
 				"disk_total":       host.DiskTotal,
@@ -718,11 +777,11 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 				"net_out_speed":       metrics.NetUpSpeed,
 				"net_in_transfer":     metrics.NetTotalDown,
 				"net_out_transfer":    metrics.NetTotalUp,
-				"tcp_conn_count":      nil,
-				"udp_conn_count":      nil,
+				"tcp_conn_count":      tcp,
+				"udp_conn_count":      udp,
 				"metrics_unavailable": unavailable,
 			},
-		}}
+		}
 
 		result = append(result, map[string]interface{}{
 			"id":           dg.ID,
@@ -732,8 +791,8 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 			"gType":        dg.FullType(),
 			"online":       online,
 			"traffic_used": dg.TrafficUsed,
-			"display_num":  len(servers),
-			"servers":      servers,
+			"display_num":  1,
+			"servers":      []map[string]interface{}{server},
 		})
 	}
 

@@ -156,8 +156,7 @@ func (a *Agent) collectDiagnosticSnapshot(ctx context.Context) *diagnostics.Snap
 	s.NativeStorage = tunnel.NativeStorageDiagnostics()
 	s.NativeStorageAvailable = tunnel.NativeStorageAvailable()
 	s.UDPBufferBytes, s.UDPBufferPeakBytes, s.UDPSessions = forwarder.UDPGlobalResources()
-	if a.traffic != nil {
-		j := a.traffic
+	if j := a.journal(); j != nil {
 		storage := j.storageStats()
 		s.Traffic.Storage = &storage
 		if j.mu.TryLock() {

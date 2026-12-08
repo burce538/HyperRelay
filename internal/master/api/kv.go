@@ -1,6 +1,7 @@
 package api
 
 import (
+	"encoding/json"
 	"net/http"
 
 	"hyperrelay/internal/master/service"
@@ -20,6 +21,20 @@ func HandleGuestKV(c *gin.Context) {
 func HandleUserKV(c *gin.Context) {
 	if c.Param("key") == "site_notice" {
 		HandleGetKV(c)
+		return
+	}
+	if c.Param("key") == "telegram_bot" {
+		cfg, err := service.DefaultConfigService.GetTelegramBotConfig(c.Request.Context())
+		if err != nil {
+			Fail(c, err.Error())
+			return
+		}
+		username, _ := service.NormalizeTelegramBotUsername(cfg.BotUsername)
+		payload, _ := json.Marshal(gin.H{
+			"enable":       cfg.Enable,
+			"bot_username": username,
+		})
+		Success(c, string(payload))
 		return
 	}
 	HandleGuestKV(c)

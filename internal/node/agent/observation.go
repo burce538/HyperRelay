@@ -89,6 +89,11 @@ func (a *Agent) cachedObservations() (protocol.SystemMetrics, *diagnostics.Snaps
 		meta.DurationMS = frame.duration.Milliseconds()
 		meta.DurationNS = uint64(frame.duration)
 		meta.Stale = time.Since(frame.started) > observationStale
+		if meta.Stale && metrics.Host != nil {
+			host := *metrics.Host
+			host.TCPConnCount, host.UDPConnCount = nil, nil
+			metrics.Host = &host
+		}
 		meta.OverBudget = frame.duration > observationBudget
 		if frame.snapshot.Collection != nil {
 			meta.Missing = frame.snapshot.Collection.Missing

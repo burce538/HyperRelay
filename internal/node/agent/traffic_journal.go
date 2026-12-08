@@ -17,6 +17,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -314,44 +316,117 @@ func (j *trafficJournal) close() error {
 	}
 	return nil
 }
-func trafficDirectory(config NodeConfig) (string, error) {
-	base := config.StateDir
-	if base != "" {
-		if !filepath.IsAbs(base) {
+func trafficBaseDirectory(config NodeConfig) (string, error) {
+	if config.StateDir != "" {
+		if !filepath.IsAbs(config.StateDir) {
 			return "", fmt.Errorf("state directory must be absolute")
 		}
-		return base, nil
+		return config.StateDir, nil
 	}
-	if base == "" {
-		if runtime.GOOS != "windows" && os.Geteuid() == 0 {
-			base = "/var/lib/hyperrelay/state"
-		} else if runtime.GOOS == "windows" {
-			cache, e := os.UserCacheDir()
-			if e != nil {
-				return "", e
-			}
-			base = filepath.Join(cache, "hyperrelay", "state")
-		} else {
-			base = os.Getenv("XDG_STATE_HOME")
-			if base == "" {
-				home, e := os.UserHomeDir()
-				if e != nil {
-					current, lookup := user.Current()
-					if lookup != nil {
-						return "", lookup
-					}
-					home = current.HomeDir
-				}
-				base = filepath.Join(home, ".local", "state")
-			}
-			base = filepath.Join(base, "hyperrelay")
+	var base string
+	if runtime.GOOS != "windows" && os.Geteuid() == 0 {
+		base = "/var/lib/hyperrelay/state"
+	} else if runtime.GOOS == "windows" {
+		cache, e := os.UserCacheDir()
+		if e != nil {
+			return "", e
 		}
+		base = filepath.Join(cache, "hyperrelay", "state")
+	} else {
+		base = os.Getenv("XDG_STATE_HOME")
+		if base == "" {
+			home, e := os.UserHomeDir()
+			if e != nil {
+				current, lookup := user.Current()
+				if lookup != nil {
+					return "", lookup
+				}
+				home = current.HomeDir
+			}
+			base = filepath.Join(home, ".local", "state")
+		}
+		base = filepath.Join(base, "hyperrelay")
 	}
-	identity := sha256.Sum256([]byte(config.MasterURL + "\x00" + config.Token))
 	if !filepath.IsAbs(base) {
 		return "", fmt.Errorf("state directory must be absolute")
 	}
+	return base, nil
+}
+
+func trafficDirectory(config NodeConfig) (string, error) {
+	base, err := trafficBaseDirectory(config)
+	if err != nil || config.StateDir != "" {
+		return base, err
+	}
+	identity := sha256.Sum256([]byte(config.MasterURL + "\x00" + config.Token))
 	return filepath.Join(base, hex.EncodeToString(identity[:16])), nil
+}
+
+// groupTrafficDirectory derives a token-independent state directory per (MasterURL, groupID)
+// so token rotation on the same host keeps the existing ledger intact.
+func groupTrafficDirectory(config NodeConfig, groupID uint) (string, error) {
+	base, err := trafficBaseDirectory(config)
+	if err != nil || config.StateDir != "" {
+		return base, err
+	}
+	origin := strings.TrimRight(config.MasterURL, "/")
+	identity := sha256.Sum256([]byte(origin + "\x00group\x00" + strconv.FormatUint(uint64(groupID), 10)))
+	return filepath.Join(base, hex.EncodeToString(identity[:16])), nil
+}
+
+func adoptLegacyGroupDirectory(base, masterURL string, groupID uint, target string) {
+	if _, err := os.Stat(filepath.Join(target, "traffic.json")); err == nil {
+		return
+	}
+	entries, err := os.ReadDir(base)
+	if err != nil {
+		return
+	}
+	originSum := sha256.Sum256([]byte(strings.TrimRight(masterURL, "/")))
+	originID := hex.EncodeToString(originSum[:])
+	bestDir := ""
+	var bestSeq uint64
+	var bestPending bool
+	var bestMod time.Time
+	for _, entry := range entries {
+		if !entry.IsDir() {
+			continue
+		}
+		cand := filepath.Join(base, entry.Name())
+		if cand == target {
+			continue
+		}
+		ownerData, err := readLedgerFile(filepath.Join(cand, "traffic.owner.json"), 4096)
+		if err != nil {
+			continue
+		}
+		var owner trafficOwner
+		if json.Unmarshal(ownerData, &owner) != nil || owner.Version != 1 || owner.Node != groupID || owner.Origin != originID {
+			continue
+		}
+		journalPath := filepath.Join(cand, "traffic.json")
+		info, err := os.Lstat(journalPath)
+		if err != nil || !info.Mode().IsRegular() {
+			continue
+		}
+		data, err := readLedgerFile(journalPath, trafficJournalLimit)
+		if err != nil || isMigrationFence(data) {
+			continue
+		}
+		var st trafficJournalState
+		if json.Unmarshal(data, &st) != nil || validateTrafficState(&st) != nil {
+			continue
+		}
+		hasPending := st.Pending != nil
+		if bestDir == "" || st.Sequence > bestSeq ||
+			(st.Sequence == bestSeq && hasPending && !bestPending) ||
+			(st.Sequence == bestSeq && hasPending == bestPending && info.ModTime().After(bestMod)) {
+			bestDir, bestSeq, bestPending, bestMod = cand, st.Sequence, hasPending, info.ModTime()
+		}
+	}
+	if bestDir != "" {
+		_, _ = MigrateTrafficState(bestDir, target)
+	}
 }
 
 func validateTrafficState(state *trafficJournalState) error {

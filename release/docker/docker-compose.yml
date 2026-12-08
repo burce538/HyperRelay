@@ -12,6 +12,6 @@ services:
       - ./data:/app/data
       - ${HYPERRELAY_CONFIG:-./config.example.yml}:/app/config.yml:ro
     environment:
-      - ADMIN=admin
+      - ADMIN=${ADMIN:-admin}
       - ADMIN_PASS=${ADMIN_PASS:-}
       - TZ=Asia/Shanghai

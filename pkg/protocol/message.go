@@ -38,21 +38,22 @@ type Message struct {
 
 // AuthPayload 节点鉴权载荷
 type AuthPayload struct {
-	PlanVersion         int             `json:"plan_version,omitempty"`
-	PlanCapabilities    []string        `json:"plan_capabilities,omitempty"`
-	SecurityVersion     int             `json:"security_version,omitempty"`
-	TargetPolicyVersion int             `json:"target_policy_version,omitempty"`
-	TunnelPublicKey     string          `json:"tunnel_public_key,omitempty"`
-	Token               string          `json:"token"`
-	Version             string          `json:"version"`
-	IsOutbound          bool            `json:"is_outbound"`
-	Hostname            string          `json:"hostname"`
-	BootID              string          `json:"boot_id,omitempty"`
-	PolicyVersion       int             `json:"policy_version,omitempty"`
-	OutboundVersion     int             `json:"outbound_version,omitempty"`
-	OutboundStatus      *OutboundStatus `json:"outbound_status,omitempty"`
-	TrafficVersion      int             `json:"traffic_version,omitempty"`
-	TrafficStream       string          `json:"traffic_stream,omitempty"`
+	Maintenance         *NodeMaintenance `json:"maintenance,omitempty"`
+	PlanVersion         int              `json:"plan_version,omitempty"`
+	PlanCapabilities    []string         `json:"plan_capabilities,omitempty"`
+	SecurityVersion     int              `json:"security_version,omitempty"`
+	TargetPolicyVersion int              `json:"target_policy_version,omitempty"`
+	TunnelPublicKey     string           `json:"tunnel_public_key,omitempty"`
+	Token               string           `json:"token"`
+	Version             string           `json:"version"`
+	IsOutbound          bool             `json:"is_outbound"`
+	Hostname            string           `json:"hostname"`
+	BootID              string           `json:"boot_id,omitempty"`
+	PolicyVersion       int              `json:"policy_version,omitempty"`
+	OutboundVersion     int              `json:"outbound_version,omitempty"`
+	OutboundStatus      *OutboundStatus  `json:"outbound_status,omitempty"`
+	TrafficVersion      int              `json:"traffic_version,omitempty"`
+	TrafficStream       string           `json:"traffic_stream,omitempty"`
 }
 
 // AuthRespPayload 鉴权响应
@@ -97,6 +98,8 @@ type ProbeHostMetrics struct {
 	Load5           *float64 `json:"load5,omitempty"`
 	Load15          *float64 `json:"load15,omitempty"`
 	ProcessCount    *int     `json:"process_count,omitempty"`
+	TCPConnCount    *uint64  `json:"tcp_conn_count,omitempty"`
+	UDPConnCount    *uint64  `json:"udp_conn_count,omitempty"`
 	Platform        string   `json:"platform,omitempty"`
 	PlatformVersion string   `json:"platform_version,omitempty"`
 	Arch            string   `json:"arch,omitempty"`
@@ -136,6 +139,7 @@ type RuleItem struct {
 	DestPolicy          string       `json:"dest_policy,omitempty"`           // 负载均衡策略: "random", "round", "least_load", "ip_hash", "failover"
 	AcceptProxyProtocol int          `json:"accept_proxy_protocol,omitempty"` // 0=关闭, 1=开启 (TCP)
 	ProxyProtocol       int          `json:"proxy_protocol,omitempty"`        // 0=关闭, 1=v1, 2=v2(tcp+udp), 3=v2(tcp)
+	UDPSourceBind       bool         `json:"udp_source_bind,omitempty"`
 	Paused              bool         `json:"paused"`
 	TunnelType          string       `json:"tunnel_type,omitempty"` // "quic", "smux", "direct"
 	TunnelEpoch         string       `json:"tunnel_epoch,omitempty"`

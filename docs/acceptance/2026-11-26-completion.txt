@@ -1,0 +1,316 @@
+HyperRelay 余项续验（2026-11-26）
+Linux Master .194，Chromium 与 Node .247，标签回显 .107。
+ARM64 测试使用经校验的 Debian 12 GenericCloud aarch64 来宾，节点启动及拨测经过真实 Master。
+
+=== closure-rules1.log ===
+PASS 02-02 核对 12 条规则双向分页和刷新，非零今日 3072、昨日 8192、用量额度、规则上限及到期秒与 API 对齐
+PASS 02-08、M02-04 同端口双入口和同入口不同端口对照，浏览器按端口更新仅命中所选入口与端口
+
+=== closure-rules2.log ===
+PASS 02-04、M02-01 手填和自动端口，副本改端口后 TCP/UDP 双通，取消和冲突保持，单改协议、目标/顺序、监听迁移和删除均实测
+
+=== closure-arm1.log ===
+PASS 03-04 ARM64 online 真实签名安装，aarch64 用户态与 ELF 183，系统服务上线，控制台与 Ping 回读，设备 #212
+PASS 03-04 ARM64 offline 真实签名安装，aarch64 用户态与 ELF 183，系统服务上线，控制台与 Ping 回读，设备 #213
+
+=== closure-plans.log ===
+PASS 06-01 06-01、06-03、14-01 四类型由管理页实际创建。字段、条件倍率、商城卡片与预览、真实扣款权益、取消/余额不足、隐藏和删除均逐项核对
+PASS M14-02 套餐 #44 日付、月付、流量包再切回日付，非法倍率拦截，取消不写入，新购买者权益正确，历史持有者权益及流水保持
+
+Master 补验构建 89ad3be78ebb22295e0cf3750c96639c4d4abcbdaad2e7e5fc266df8a90a4738
+控制台入口 index-B_AKjMW5.js
+
+=== closure-plans-v2.log ===
+PASS 03-01 站点与个人四种组合逐角色逐次创建或拒绝，管理员专属字段未出现在自助表单，破损 JSON 被拒且设备只对所有者可见
+PASS M06-02 取消首个套餐和首个卡密预览保持余额权益，改选对象后分别扣 8.00 和 3.00，只有最终卡密次数减少
+
+=== closure-accounts.log ===
+PASS 08-01 08-01、16-01 真实购买、记账与划转产生三类流水。两侧逐字段和三状态筛选，按说明及金额组合、刷新、归属隔离均核对
+PASS 09-01 普通及管理账号分别逐项与 /user/info 对照，实点充值跳转，续费预览核对全部字段，取消保持钱包、权益及订单
+
+=== closure-form-matrix.log ===
+PASS 06-01 06-01、06-03、14-01 四类型由管理页实际创建。字段、条件倍率、商城卡片与预览、真实扣款权益、取消/余额不足、隐藏和删除均逐项核对
+PASS A-02 游客真实注册覆盖可选、禁止和必需邀请码，手填和邀请链接实际落库，校验缺项、两项显隐、密码不一致、用户名重复及错误邀请码，读回默认组
+
+=== closure-queue-off-v2.log ===
+PASS 10-02 管理概览队列关闭时逐项对照真实 API，实际点击跳转探针
+
+=== closure-queue-proof.log ===
+PASS 10-02 管理概览队列启用时逐项对照真实 API，实际点击跳转探针
+
+=== closure-diagnose-baseline.log ===
+PASS 05-01、05-02 两账号权限清单与 API 一致，单组展开及节点停启读回，空目标拦截、越权拒绝、合法 Ping 无丢包
+
+=== closure-diagnose-repro.log ===
+PASS 02-07 真实监听端口冲突，Node 回报失败，规则表失败状态和连接结果一致
+PASS 02-07 解除冲突并恢复后，Node 报告运行，TCP/UDP 均恢复实际回显
+
+=== closure-diagnose-final.log ===
+PASS 02-07 真实监听端口冲突，Node 回报失败，规则表失败状态和连接结果一致
+PASS 02-07 解除冲突并恢复后，Node 报告运行，TCP/UDP 均恢复实际回显
+PASS 02-11 浏览器用两角色逐一诊断离线、未同步、端口冲突及恢复，状态和地址遮蔽与 API 一致
+
+=== closure-income-v2.log ===
+PASS 10-01 数据库构造日/月边界及排除项，新注册和真实受控充值 4.13；四个收入窗口、用户数和日流量与界面核对
+
+=== closure-devices.log ===
+PASS 03-03 真实使用设备 #240 转发，取消删除保持，确认后旧凭据失效、TCP/UDP 停转，原规则修正为直连后恢复
+PASS 13-05 管理员取消后已上线设备保持，确认删除后设备 #241 下线，旧令牌及用户列表同步
+PASS 03-02、M03-03 普通角色按原值/新值排序、取消、刷新，单选与双选流量清零及第三组对照，另一账号无可见设备
+PASS M13-06 管理员三组非零用量，单条、双条取消与确认并与账户和日用量原值核对
+PASS M13-05 既有设备单移与批量移动取消及确认，两个文件夹和全局的排序分别生效，未选组、刷新与 API 一致
+
+=== closure-rule-wire.log ===
+PASS 02-06、M02-03 实包核对 Proxy Protocol v1/v2 TCP/UDP、接收与关闭、双目标轮询、连接数及双源 IP、64 KiB 限速 2.00 秒与清零 0.00 秒，JSON 读回
+
+=== closure-paths.log ===
+PASS 单条和双条批量迁移：入口 #260、出口 #261 确认计划并实际回显 TCP/UDP
+PASS 单条和双条批量迁移：入口 #260、出口 #262 确认计划并实际回显 TCP/UDP
+PASS 单条和双条批量迁移：入口 #259、出口 #261 确认计划并实际回显 TCP/UDP
+PASS 02-09、M02-02、M02-04 取消，单换入口/出口及双换，批量高级字段保留、暂停/恢复、清零和删除，实流量与未选规则核对
+
+=== closure-captcha-v2.log ===
+    captcha_registration_test.go:110: Chromium tested reset, refresh, cancellation, failed point order and successful registration with invite
+--- PASS: TestCaptchaCheckAndInviteRegistration (5.10s)
+PASS
+
+=== service-closure-v3.log ===
+--- PASS: TestAffiliateRateZeroAndInvalidStoredValuePayNothing (0.03s)
+--- PASS: TestAffiliateService_Config_And_Commission (0.03s)
+--- PASS: TestAffiliateService_TransferCommissionToBalance (0.03s)
+--- PASS: TestBillingExactRatiosCarryAcrossReports (0.00s)
+--- PASS: TestBillingFractionAndUsageCommitTogetherAcrossRestart (0.02s)
+--- PASS: TestChainRoutingTargetsAndAuthorization (0.14s)
+--- PASS: TestConfigService_GetAndPutKV (0.03s)
+--- PASS: TestConfigService_ReadFailureDoesNotReturnOrCacheDefaults (0.02s)
+--- PASS: TestDisconnectDoesNotRemoveReplacement (0.00s)
+--- PASS: TestSecurityTokenRevocationClosesExistingControlConnection (0.00s)
+--- PASS: TestFullRuleQueueClosesConnectionForReconciliation (0.00s)
+--- PASS: TestMissingRuleACKSchedulesLatestReconciliation (0.00s)
+--- PASS: TestDeferredConfigurationRemainsPendingUntilReconciled (0.00s)
+--- PASS: TestDeviceGroupFolderService_CRUD (0.02s)
+--- PASS: TestDeviceGroupService_CreateAndUpdate (0.03s)
+--- PASS: TestDeviceGroupService_SingleTunnelPolicy (0.03s)
+--- PASS: TestDeviceGroupService_ResetTokenAndTraffic (0.03s)
+--- PASS: TestDeviceGroupService_ListDeviceGroups (0.03s)
+--- PASS: TestDiagnosticsPipelineFailureAndBounds (0.02s)
+--- PASS: TestRF08CollectionMetadataIsBoundedAndLegacyOptional (0.00s)
+--- PASS: TestForwardRuleFolderService (0.03s)
+--- PASS: TestDeviceGroupFolderService (0.03s)
+--- PASS: TestForwardRuleService_SingleAndBatchPortHandling (0.03s)
+--- PASS: TestForwardRuleService_BatchOperations (0.03s)
+--- PASS: TestForwardRuleService_BatchUpdateValidations (0.02s)
+--- PASS: TestForwardRuleService_BatchRoutePolicyIsAtomic (0.02s)
+--- PASS: TestForwardRuleService_CheckRuleQuota (0.03s)
+--- PASS: TestForwardRuleService_ValidateSingleTunnelAccess (0.04s)
+--- PASS: TestForwardRuleService_CreateAndUpdateRule (0.04s)
+--- PASS: TestMoneyCents (0.00s)
+--- PASS: TestFormatMoney (0.00s)
+--- PASS: TestParseDecimalString (0.00s)
+--- PASS: TestNotifyService_NotificationSettings (0.03s)
+--- PASS: TestNotifyService_TelegramBinding (0.03s)
+--- PASS: TestRF08MasterCachedReadsDoNotWaitForDatabase (0.03s)
+--- PASS: TestRF08MasterObservationNeverProbesBillingStorage (0.01s)
+--- PASS: TestRF08DiagnosticLabelsAndBytesAreBounded (0.00s)
+--- PASS: TestOrderService_ManualAccounting (0.01s)
+--- PASS: TestOrderService_SettleDeposit (0.01s)
+--- PASS: TestOrderService_CancelUserOrder (0.01s)
+--- PASS: TestOrderService_CancelRejectsOrderSettledAfterRead (0.01s)
+--- PASS: TestOutboundReadinessNetworkAndPrivateStatus (0.00s)
+--- PASS: TestOutboundTunnelAddressIPv6AndInvalid (0.00s)
+--- PASS: TestOutboundLegacyUnsafeRuleRemoved (0.00s)
+--- PASS: TestOutboundACKRequiresMatchingConfiguration (0.00s)
+--- PASS: TestPaymentService_Deposit_And_Notify (0.03s)
+--- PASS: TestPlanSnapshotSeparatesDatabaseFromCompilation (0.02s)
+--- PASS: TestPlanSnapshotUsesOneReadTransaction (0.01s)
+--- PASS: TestPlanReadFailureKeepsDesiredGeneration (0.06s)
+--- PASS: TestPlanSnapshotCountsPausedRulesBeforeAllocation (0.02s)
+--- PASS: TestPlanSnapshotTextBudgetBeforeMaterialization (0.11s)
+--- PASS: TestPlanExpiryAndFallbackUseCompilationClock (0.00s)
+--- PASS: TestPlanCompatibilityCannotMutateOrWeakenDesiredRules (0.00s)
+--- PASS: TestPlanSnapshotIndexesFollowDeletionAndVersionChurn (0.14s)
+--- PASS: TestPlanSnapshotRetainsImplicitUserOutboundType (0.01s)
+--- PASS: TestPlanRevokesExistingRouteAndTunnelGrantOnGroupChange (0.02s)
+--- PASS: TestPlanWeightZeroUsesBackupOrPauses (0.00s)
+--- PASS: TestPlanBackgroundQueueBoundedAndReleasesIndexes (0.02s)
+--- PASS: TestPlanDeletedOrRotatedNodeIndexesPruned (0.00s)
+--- PASS: TestPlanBrokenChainCannotBecomeShortenedAuthorizedPath (0.00s)
+--- PASS: TestPlanAuthenticatedCapabilityNegotiation (0.00s)
+--- PASS: TestPlanReceiptsRequireCurrentSessionDigestAndFinalResults (0.00s)
+--- PASS: TestPlanService_CRUD_And_Push (0.03s)
+--- PASS: TestLegacyNodeDoesNotLoseUserCapsDuringRollingUpgrade (0.00s)
+--- PASS: TestProbeAddressNormalizesFamiliesAndScopes (0.05s)
+--- PASS: TestProbeStatusOnlyExposesCurrentCountsToAdmin (0.02s)
+--- PASS: TestQueryBuilder_PaginationAndOrder (0.02s)
+--- PASS: TestRedeemService_ImportAtomicAcrossBatches (0.01s)
+--- PASS: TestRedeemService_BatchImportAndDelete (0.01s)
+--- PASS: TestRedeemService_ListRedeemCodes (0.01s)
+--- PASS: TestRuleAcknowledgementsMatchDesiredGeneration (0.00s)
+--- PASS: TestSQLiteConcurrentTrafficReceiptsFlushAndAuthReads (0.22s)
+--- PASS: TestStatisticService_GetAdminStatistic (0.03s)
+--- PASS: TestSubscriptionService_InvitedFirstPurchaseRequiresTelegram (0.03s)
+--- PASS: TestSubscriptionService_ApplySubscription_And_Renewal (0.03s)
+--- PASS: TestTelegramPersonalNotificationsAreScoped (0.03s)
+--- PASS: TestTelemetryService_LookingGlassAndSystemInfo (0.02s)
+--- PASS: TestTelemetryService_NodeOperations (0.02s)
+--- PASS: TestDeviceGroupService_ClientDebugConfigAndOrder (0.02s)
+--- PASS: TestRF07MasterReceiptSeparatesDurableReceptionAndApplication (0.01s)
+--- PASS: TestRF07MasterCapacityRejectsNewButAcknowledgesExisting (0.02s)
+--- PASS: TestRF07MasterSpaceFailureStillAllowsDurableReplayAndDrain (0.01s)
+--- PASS: TestRF07HistoryRetainsWatermarkAndBoundsReceiptPayloads (0.19s)
+--- PASS: TestTrafficAggregator_RecordAndCollect (0.00s)
+--- PASS: TestTrafficInboxDuplicateOutOfOrderAndRestart (0.05s)
+--- PASS: TestTrafficInboxQueryAndTransactionFailureRetainData (0.02s)
+--- PASS: TestTrafficInboxOwnershipRejectsAndFreezesAcceptedMetadata (0.02s)
+--- PASS: TestRF07ProducerRegistrationProtectsEmptyReplacementState (0.02s)
+--- PASS: TestSecurityHandshakeRegistersAdvertisedIdentity (0.00s)
+--- PASS: TestSecurityMasterScopesFallbackChainAndRevocation (0.02s)
+--- PASS: TestAdminUserEditRejectsNegativeValuesWithoutWriting (0.02s)
+--- PASS: TestInviteEditsShareDuplicateValidation (0.03s)
+--- PASS: TestAdminBlankResetGeneratesPasswordAndRevokesSessions (0.27s)
+--- PASS: TestRegisterRequiresPersistedPolicyAndConsumesOneVerification (0.07s)
+--- PASS: TestUserService_LoginAndLogout (0.19s)
+--- PASS: TestUserService_RegisterAndInviter (0.07s)
+--- PASS: TestUserService_GetUserInfo (0.03s)
+--- PASS: TestUserService_PasswordManagement (0.23s)
+--- PASS: TestUserService_AdminManagementAndClean (0.07s)
+--- PASS: TestUserService_AdminListAndOrphanedRules (0.03s)
+--- PASS: TestUserGroupService_CRUD (0.03s)
+PASS
+
+Linux 专项续验 · 2026-11-27
+记录仅摘录业务断言和失败位置。设备入口停转缺陷由旧构建实测复现，修复证据见最终构建记录。
+
+--- nov27-matrix-admin_delete_users_runtime.log ---
+PASS 11-02 实际验证默认管理员保护，单删、批删取消与确认，三用户会话与登录失效，真实 Node 的对应 TCP/UDP 停止
+{"passed": 1, "failed": 0}
+--- nov27-retry-admin_delete_binding_runtime.log ---
+PASS 11-02 浏览器签发真实一次性绑定指令，取消删除保留，确认删除后 SQLite 对应记录消失且会话失效
+{"passed": 1, "failed": 0}
+--- nov27-matrix-managed_batch_runtime.log ---
+PASS M11-06 管理员跨三个所有者选中其中两条，真实迁移出口和限制并发，权限不齐整批保持，暂停恢复实包及未选规则对照
+{"passed": 1, "failed": 0}
+--- nov27-retry-device_folder_scope.log ---
+PASS 13-01、M13-05 列表各字段，文件夹创建/改名/删除、既有设备单移与批量移动的取消及确认、两作用域排序和授权均与 API 对照
+{"passed": 1, "failed": 0}
+--- nov27-retry-device_type_and_live_ratio.log ---
+PASS 13-02、M13-01、M13-02 既有组元数据与类型条件、双账号可见性、入口端口范围及取消、UDP 开关，改倍率后仅新增真实字节按 2 倍计算
+{"passed": 1, "failed": 0}
+--- nov27-matrix-outbound_protocol_and_permissions.log ---
+PASS 13-03 浏览器保存协议 quic，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 tls_simple，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 tls，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 ws，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 http，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03、M13-03 出口入口配对、用户组限制、协议、下线阈值和备用读回，真实停启接管，清空后原拒绝用户的新规则实际 TCP/UDP 回显
+{"passed": 6, "failed": 0}
+--- nov27-matrix-chain_editor_runtime.log ---
+FAIL 链式编辑和实际下发 AssertionError at chain_editor_runtime:2978 
+{"passed": 0, "failed": 1}
+--- nov27-matrix-personal_tunnel_fallback_runtime.log ---
+FAIL 个人单端真实备用切换 AssertionError at personal_tunnel_fallback_runtime:3097 
+{"passed": 0, "failed": 1}
+--- nov27-entry-policy.log ---
+FAIL 已有入口配置实时重算 TimeoutException at entry_policy_update_runtime:2503 Message: 
+{"passed": 0, "failed": 1}
+--- nov27-maintenance-batch-v2.log ---
+PASS M04-04 两台真实节点勾选批量更新后取消，未提交任务，在线状态和已安装摘要保持
+PASS 勾选批量逐台核对签名更新、任务完成、回连和已安装文件摘要
+--- nov27-aff-panel.log ---
+PASS 18-04 18-04、M18-05 真实站点返佣逐项取消和保存，循环两次、0%/10%、停用和首购绑定门槛实测，一组个人覆盖独立到账并核对钱包与流水
+--- nov27-bot.log ---
+PASS M19-01 五项旧值、取消、保存后逐项读回，自动填充后手工修正，旧密钥拒绝，新地址和令牌经受控回调与真实轮询，重复绑定只通知一次
+{"passed": 1, "failed": 0}
+--- nov27-stations-v3-final.log ---
+STATION 1  passed=10 failed=0 incomplete=0
+STATION 2  passed=6 failed=0 incomplete=0
+STATION 3  passed=3 failed=0 incomplete=0
+STATION 4  passed=9 failed=0 incomplete=0
+STATION 5  passed=6 failed=0 incomplete=0
+STATION 6  passed=7 failed=0 incomplete=0
+STATION 7  passed=6 failed=0 incomplete=0
+STATION 8  passed=8 failed=0 incomplete=0
+STATION 9  passed=8 failed=0 incomplete=0
+STATION 10  passed=11 failed=0 incomplete=0
+STATION 11  passed=11 failed=0 incomplete=0
+STATION 12  passed=11 failed=0 incomplete=0
+STATION 13  passed=10 failed=0 incomplete=0
+STATION 14  passed=11 failed=0 incomplete=0
+STATION 15  passed=24 failed=0 incomplete=0
+STATION 16  passed=17 failed=0 incomplete=0
+STATION 17  passed=17 failed=0 incomplete=0
+STATION 18  passed=14 failed=0 incomplete=0
+
+最终 Linux 构建复测 · 2026-11-27
+
+43197cd0d0e964d3ca064c05f87da1558641d1808accd13eb8220a02b9b8c201  /opt/hyperrelay/hyperrelay-accept-fixes-20261126/master-closure-v5
+c760bb3529a291bae2519971a33e660370e1906132f4b9d0d21deff8bd2ccbcc  /opt/hyperrelay/hyperrelay-accept-fixes-20261126/stations-build-v5/node
+index-B_AKjMW5.js
+--- nov27-v5-menu.log ---
+PASS / 概览
+PASS /forward_rules 转发规则
+PASS /device_group 设备组与单端隧道
+PASS /nodes 节点探针
+PASS /looking_glass 网络拨测
+PASS /shop 套餐商城
+PASS /orders 我的订单
+PASS /afflog 邀请返佣
+PASS /userinfo 个人资料
+PASS /admin/main 管理概览
+PASS /admin/users 用户管理
+PASS /admin/user_group 用户组
+PASS /admin/device_group 设备组管理
+PASS /admin/plans 套餐管理
+PASS /admin/orders 订单管理
+PASS /admin/afflog 返佣记录
+PASS /admin/redeem 兑换码管理
+PASS /admin/settings 系统设置
+PASS /admin/push_settings 推送设置
+--- nov27-v5-entry.log ---
+PASS 13-02、M13-02 浏览器编辑已有入口三种策略、出口白名单、禁止单端、端口范围和源进源出，校验取消和拒绝，原直出及中继规则按变更停止及恢复 TCP/UDP
+{"passed": 1, "failed": 0}
+--- nov27-tunnel-v4.log ---
+PASS M03-02 个人单端阈值 22 秒，保留 TCP 控制连接并暂停主 Node 后 19.9 秒转离线，备用接管 TCP/UDP，清空备用后实际停转，协议和备注保留
+{"passed": 1, "failed": 0}
+--- nov27-v4-device_type_and_live_ratio.log ---
+PASS 13-02、M13-01、M13-02 既有组元数据与类型条件、双账号可见性、入口端口范围及取消、UDP 开关，改倍率后仅新增真实字节按 2 倍计算
+{"passed": 1, "failed": 0}
+--- nov27-stations-v5.log ---
+STATION 1  passed=10 failed=0 incomplete=0
+STATION 2  passed=6 failed=0 incomplete=0
+STATION 3  passed=3 failed=0 incomplete=0
+STATION 4  passed=9 failed=0 incomplete=0
+STATION 5  passed=6 failed=0 incomplete=0
+STATION 6  passed=7 failed=0 incomplete=0
+STATION 7  passed=6 failed=0 incomplete=0
+STATION 8  passed=8 failed=0 incomplete=0
+STATION 9  passed=8 failed=0 incomplete=0
+STATION 10  passed=11 failed=0 incomplete=0
+STATION 11  passed=11 failed=0 incomplete=0
+STATION 12  passed=11 failed=0 incomplete=0
+STATION 13  passed=10 failed=0 incomplete=0
+STATION 14  passed=11 failed=0 incomplete=0
+STATION 15  passed=24 failed=0 incomplete=0
+STATION 16  passed=17 failed=0 incomplete=0
+STATION 17  passed=17 failed=0 incomplete=0
+STATION 18  passed=14 failed=0 incomplete=0
+--- nov27-api-v5.log ---
+PASS
+--- nov27-service-v5.log ---
+--- PASS: TestPlanAppliesUpdatedDevicePolicyToExistingRules (0.00s)
+PASS
+--- nov27-model-v5.log ---
+PASS
+
+--- nov27-chain-physical-r3.log ---
+PASS 13-04、M13-04 真增删移替换已有链路和 Mux，JSON 修改、重复与破损拒绝，完整路径回显，活跃跳下线后停止并具诊断状态
+{"passed": 1, "failed": 0}
+
+192.168.0.194 acceptance_units_running=0
+192.168.0.247 acceptance_units_running=0
+192.168.0.107 acceptance_units_running=0
+192.168.0.235 acceptance_units_running=0
+192.168.0.206 acceptance_units_running=0
+hyperrelay-coverage-rules-20261127 quick_check=ok default_admin=present duplicate_invite_codes=0
+hyperrelay-coverage-accept-20261126 quick_check=ok default_admin=present duplicate_invite_codes=0
+shared_console_18888_http=200

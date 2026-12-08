@@ -1,0 +1,871 @@
+HyperRelay Linux live acceptance · 2026-11-26 · Asia/Shanghai
+Only assertion and SQLite sample lines. Earlier harness failures may be superseded by the named reruns in the manual.
+
+[192.168.0.247] legacy-accept-20261126/results/stations.log
+STATION 1  passed=10 failed=0 incomplete=0
+STATION 2  passed=6 failed=0 incomplete=0
+STATION 3  passed=3 failed=0 incomplete=0
+STATION 4  passed=9 failed=0 incomplete=0
+STATION 5  passed=6 failed=0 incomplete=0
+STATION 6  passed=7 failed=0 incomplete=0
+STATION 7  passed=6 failed=0 incomplete=0
+STATION 8  passed=8 failed=0 incomplete=0
+STATION 9  passed=8 failed=0 incomplete=0
+STATION 10  passed=11 failed=0 incomplete=0
+STATION 11  passed=11 failed=0 incomplete=0
+STATION 12  passed=11 failed=0 incomplete=0
+STATION 13  passed=10 failed=0 incomplete=0
+STATION 14  passed=11 failed=0 incomplete=0
+STATION 15  passed=24 failed=0 incomplete=0
+STATION 16  passed=17 failed=0 incomplete=0
+STATION 17  passed=17 failed=0 incomplete=0
+STATION 18  passed=14 failed=0 incomplete=0
+
+[192.168.0.247] legacy-accept-20261126/results/browser.log
+PASS 1 登录、注册、深浅主题、刷新恢复会话
+PASS 3/8/18 站点公告保存后用户概览可见
+PASS 2/17 账户资料、邀请码、自动续费与通知
+PASS 7/9 管理概览和推送配置
+PASS 11 创建用户组
+PASS 10 用户编辑、代管规则和普通用户权限
+PASS 5/15 创建设备组、文件夹移动、普通用户按站点开放策略创建单端隧道
+PASS 单端隧道部署命令与剪贴板、配置预览、排序及站点关闭拨测
+PASS 6 批量规则、暂停恢复与高级配置
+PASS 批量导出内容可直接用于批量导入
+PASS 管理员按端口与目标跨用户搜索，并从结果进入代管规则
+PASS 13 创建套餐并同步订阅
+PASS 4/12 手工记账、商城购买、用户订单与管理端订单
+PASS 新建充值与继续支付均返回新版订单页，并保留浏览器登录
+PASS 14 导入兑换码、查询、兑换与批量删除
+PASS 16 管理端返佣记账、用户记录与佣金转余额
+PASS 探针推送与拉取、无在线节点状态、拒绝离线终端
+PASS 昨日流量排行、诊断隐私设置和透明背景主题持久化
+PASS 逐一点击 19 个菜单页并核对标题和导航选中状态
+PASS 375–390px 布局、移动导航及退出使服务端会话失效
+
+[192.168.0.247] legacy-accept-20261126/api.log
+=== RUN   TestCaptchaCheckAndInviteRegistration
+--- PASS: TestCaptchaCheckAndInviteRegistration (2.61s)
+=== RUN   TestHandleUserOrderCancel
+--- PASS: TestHandleUserOrderCancel (0.01s)
+=== RUN   TestPaymentNotificationsAndConcurrentRetries
+--- PASS: TestPaymentNotificationsAndConcurrentRetries (0.01s)
+=== RUN   TestPaymentCreditFailureLeavesOrderPending
+--- PASS: TestPaymentCreditFailureLeavesOrderPending (0.01s)
+=== RUN   TestPaymentConfigVisibility
+--- PASS: TestPaymentConfigVisibility (0.00s)
+=== RUN   TestPlanBatchAdmissionReportsRollback
+--- PASS: TestPlanBatchAdmissionReportsRollback (0.01s)
+=== RUN   TestHandleRedeemCode
+--- PASS: TestHandleRedeemCode (0.01s)
+=== RUN   TestSubscriptionAutomaticRenewalRechecksEligibilityAndPreservesManualPause
+--- PASS: TestSubscriptionAutomaticRenewalRechecksEligibilityAndPreservesManualPause (0.02s)
+=== RUN   TestSubscriptionOrderFailureRollsBackChargeAndExpiry
+--- PASS: TestSubscriptionOrderFailureRollsBackChargeAndExpiry (0.01s)
+=== RUN   TestTelegramChallengeExpiresAndConsumesOnce
+--- PASS: TestTelegramChallengeExpiresAndConsumesOnce (0.01s)
+PASS
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/coverage.log
+PASS 规则自动端口、入口切换、TCP/UDP 和多目标保存后核对
+PASS 多选规则实际复制到剪贴板并导入另一测试账号
+PASS 规则表单真实保存 IPv4、域名和带括号 IPv6；拒绝占用端口、越界端口和缺少括号的 IPv6
+PASS Proxy Protocol 收发各模式和限额读回、JSON 保存与拒绝历史 TLS 入站
+PASS 普通概览规则数、今日昨日与累计流量逐项对账且使用非零数据
+PASS 管理概览今日昨日用户和节点排行逐行对账、昨日流量和上月收入一致
+PASS 跨用户搜索独立名称入口出口、无结果及清除
+PASS 用户组指定 ID、拒绝重复以及规则入口随用户组联动
+PASS 无效用户真实预览和取消，确认后账号、会话、规则及私有设备删除，正常账号保留
+PASS 删除设备产生孤立规则，预览及取消保留记录，确认清理只移除孤立规则并保留合法直连
+PASS 套餐管理四种类型逐项从表单创建并核对后端
+PASS 商城按日、普通流量包和可叠加流量包购买到账与额度
+PASS 四个同步订阅选项分别验证仅更新所选权益
+PASS 额度未用尽 TCP双向实流
+PASS 额度未用尽 UDP双向实流
+PASS 真实流量上报后个人资料与概览统计一致
+PASS 实际用完流量 TCP停止转发
+PASS 实际用完流量 UDP停止转发
+PASS 续费后额度重置且有效期延长
+PASS 续费扣款与唯一完成订单实际记账金额一致
+PASS 续费后恢复 TCP双向实流
+PASS 续费后恢复 UDP双向实流
+PASS 换大流量套餐后权益切换
+PASS 换套餐后概览和个人资料同步
+PASS 换套餐后继续转发 TCP双向实流
+PASS 换套餐后继续转发 UDP双向实流
+PASS 继续支付实际访问收银台结算并同标签回跳，订单金额和登录会话一致
+PASS 订单已完成筛选、最早优先和金额降序逐条与服务端对账
+PASS 订单管理负向扣款、不足拒绝和批量删除核对双方流水与余额
+PASS 管理返佣负向调账生效且余额不足时不产生流水
+PASS 佣金超余额和三位小数错误，个人余额与返佣流水对账
+PASS 新版兑换码重复导入更新原记录与可用次数
+PASS 两次可用兑换码从 2 到 1 到耗尽并拒绝第三次
+PASS 设置独立海外线路后真实复制该线路的安装命令和本组凭据
+PASS 节点online安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+PASS 旋转令牌使老凭据和运行连接失效，新凭据读取配置并使同一设备重新上线
+PASS 节点offline安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+PASS 断开浏览器连接时保留快照，恢复后真实 WebSocket 自动重连并获取新数据
+PASS 实际采集的主机名及两组 IPv4/IPv6 配置地址分别验证升序和降序
+PASS 探针按设备组名称双向排序，手动上下移实际改动行顺序且刷新后保持
+PASS 紧凑拉取和详细推送都读取真实节点，恢复默认清除本地备注和排序
+PASS 模拟浏览器可见性变化，实测拉取 WebSocket 的前台、后台及恢复间隔：[[2200, 2200], [4300, 4300], [2200, 2201]]
+PASS 拨测等待真实节点超时，恢复节点后刷新和重试成功
+PASS 刷新节点移除已离线拨测选项
+PASS 新版设备组表单创建链式出口并保存入口限制
+PASS 改用不在白名单的出口时，真实后端拒绝规则且不保存
+PASS 两跳链式出口真实转发 TCP
+PASS 从不在白名单的入口提交时，真实后端拒绝规则且不保存
+PASS 备用出口和允许入口从新版表单保存，主出口下线后实际转发恢复
+PASS 出口权重在探针界面保存为 0，Master 遥测立即读回
+FAIL 权重为零时的实流量 AssertionError at weight_zero_routing:1039 出口权重为 0 后仍接受新的 TCP 连接
+PASS 实际拒绝浏览器剪贴板权限后仍可手动取得指令并完成绑定
+PASS 个人指定设备实际投递选中节点并过滤未选节点
+PASS 普通用户实际解绑后，余额事件成功入账但停止通知
+PASS 推送范围取消保存后，旧白名单仍实际投递
+PASS 空白名单数据保存且真实节点上下线后没有投递
+PASS 禁用 Bot 时已订阅设备上下线也不投递
+PASS Webhook 留空后真实 Master 轮询 Bot，裸命令提示及一次性绑定成功，重复轮询不重投
+PASS 诊断 IP 可见性保存后，真实诊断结果隐藏目标 IP
+PASS 横竖屏实际使用并下载各自背景，移动抽屉跳转商城后关闭
+PASS 站点允许切换后透明/经典均生效，深浅主题切换刷新后保留
+PASS 要求绑定 Telegram 时，已绑定的受邀购买者可首次购买并产生佣金
+PASS 未绑定的受邀购买者首购被拒绝，订单、余额、权益和佣金不变（受邀用户首次购买套餐前，请先在个人资料绑定 Telegram，余额 20.00 → 20.00）
+PASS 首购被拒的受邀用户绑定后重试成功，余额、权益、订单及佣金一致
+{"passed": 63, "failed": 1}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/node-edits.log
+PASS 设置独立海外线路后真实复制该线路的安装命令和本组凭据
+PASS 节点online安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+PASS 旋转令牌使老凭据和运行连接失效，新凭据读取配置并使同一设备重新上线
+PASS M03-04 取消令牌重置保持真实连接，重置后部署命令用新令牌
+PASS 节点offline安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+FAIL 探针拉取前后台间隔 TimeoutException at probe_pull_cadence:921 Message: 
+{"passed": 5, "failed": 1}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/cadence-final.log
+PASS 模拟浏览器可见性变化，实测拉取 WebSocket 的前台、后台及恢复间隔：[[2201, 2200], [4300, 4301], [2201, 2200]]
+PASS M04-02 低界、分数和取消保持，保存实际改变 WebSocket 节奏且刷新后读回
+{"passed": 2, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/receipt-scope.log
+PASS M09-05 真实解绑取消保留原会话，确认后换另一受控会话绑定
+PASS 管理员黑名单过滤排除设备，真实允许设备离线和恢复均投递
+PASS M15-02 真实补单先取消再确认，只入账 2.34；双端详情及管理员收款推送去重
+PASS M19-04 管理员搜索设备、勾选取消、白黑名单和不接收保存均核，普通用户本人的设置保持
+{"passed": 4, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/fraction-daily.log
+PASS 真实 TCP/UDP 计量 UID #32 规则 #14：12/18/22 字节，计费 4/6/8；规则与双设备清零不影响用户计费
+{"passed": 1, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/meter-exact.log
+PASS 真实 TCP/UDP UID #39 规则 #16，倍率 1+0.5：原始 12/18/22 字节，计费 18/27/33；清零保留用户计费和日原始量
+{"passed": 1, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/weight-repro.log
+PASS 出口权重在探针界面保存为 0，Master 遥测立即读回
+PASS 取消写零保持原权重；恢复非零后节点值正确且 TCP 可继续转发
+FAIL 权重为零时的实流量 AssertionError at weight_zero_routing:1163 出口权重为 0 后仍接受新的 TCP 连接
+{"passed": 2, "failed": 1}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/permission-revoke.log
+PASS 套餐 #10 UID #61 规则 #18 入口/出口 #107/#108，同步 1795689343，实测 TCP/UDP；另一账号前后端拒绝
+PASS 管理员恢复授权真实回读，改为直连后双协议仍通过
+FAIL 套餐与用户组真实授权数据面 AssertionError at authorized_forwarding:385 移到无出口授权的用户组且新规则被拒 30 秒后，原规则仍转发 TCP/UDP
+{"passed": 2, "failed": 1}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/telegram-expiry.log
+PASS 真实 Webhook 错密钥 403，裸命令提示，有效命令正确绑定，已提交重复命令
+PASS 浏览器生成的指令自然超过 5 分钟后实投无绑定；同指令重放无重复通知，解绑后旧指令不能恢复
+{"passed": 2, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/offline-final.log
+PASS 实际短暂断开在全局宽限内回连，未触发离线或恢复消息
+
+[192.168.0.247] legacy-accept-parity-20261126/audit.log
+PASS 单条直连保存及省略字段兼容
+PASS 兑换价格变化拒绝扣款并二次确认
+PASS 邀请返佣个性设置和站点继承
+PASS 跨用户规则批量操作与事务回滚
+PASS 设备组入口、协议、白名单及链路编排
+PASS 通知范围、显示与拨测摘要
+PASS 套餐有效期字段、总流量口径及 Bot 轮询提示
+PASS 页面加载 / 概览
+PASS 页面加载 /forward_rules 转发规则
+PASS 页面加载 /device_group 设备组与单端隧道
+PASS 页面加载 /looking_glass 网络拨测
+PASS 页面加载 /shop 套餐商城
+PASS 页面加载 /orders 我的订单
+PASS 页面加载 /afflog 邀请返佣
+PASS 页面加载 /userinfo 个人资料
+PASS 页面加载 /nodes 节点探针
+PASS 页面加载 /admin/main 管理概览
+PASS 页面加载 /admin/users 用户管理
+PASS 页面加载 /admin/user_group 用户组
+PASS 页面加载 /admin/device_group 设备组管理
+PASS 页面加载 /admin/plans 套餐管理
+PASS 页面加载 /admin/orders 订单管理
+PASS 页面加载 /admin/afflog 返佣记录
+PASS 页面加载 /admin/redeem 兑换码管理
+PASS 页面加载 /admin/settings 系统设置
+PASS 页面加载 /admin/push_settings 推送设置
+PASS 19 个菜单冒烟
+
+[192.168.0.247] legacy-accept-parity-20261126/edits-browser.log
+FAIL M12-01 TimeoutException at group_rename:81 Message: 
+PASS M12-02 用户组 #10、#11 排序为 5/15，取消、刷新和成员数核对通过
+PASS M14-03 套餐 #14、#15 保存排序 5/15，商城实际以同样顺序展示
+PASS M15-01 由预览 UID #25 改为 UID #26，仅确认记录 #6 扣 1.23，余额 5.00 → 3.77
+PASS M16-01 由预览 UID #27 改为 UID #28，仅确认记录 #4 扣 1.23，余额 5.00 → 3.77
+PASS M17-01 兑换码 #3 单独更换套餐、折扣和次数，ID 保持，商城最新报价 2.00，另一条码保持
+PASS A-01 普通账号 #30 按钮/回车登录，错误凭据、封禁、解封、权限、重载和退出失效均核对
+PASS 09-03 密码取消、旧密码/确认错误、成功、旧会话撤销和生成密码实际登录
+FAIL M09-01 AssertionError at change_password:324 修改密码弹窗未提供字段显隐按钮，三个字段均为固定遮罩
+PASS M09-02 UID #33 的旧码、手填、重复拒绝、取消生成、新链接和历史邀请关系均核对
+PASS M07-01 订单 #7 取消弹窗保持待付，确认后只关闭该单，管理员与本人一致且原余额保留
+PASS M10-01 订单 #8 补单 3.24 后今日入账与仪表盘刷新一致，排行时段切换保持原单
+
+[192.168.0.247] legacy-accept-parity-20261126/edits-remaining.log
+PASS M11-01 UID #41 的名称、备注、套餐、分组和四类开关逐项保存，另一账号保持
+PASS M11-04 单勾五项、多勾和空勾完成，UID #43 的权益和账本逐项读回
+PASS M11-04 账户 #43 的套餐和权益同步含流量清零、到期和未选项，真实读取一致，规则数据面另核
+FAIL M18-02 StopIteration at notice_edit:536 
+PASS M08-01 UID #46 佣金划转 1.25，历史保留，佣金 5.00→3.75，钱包 0→1.25，非法输入和取消无写入
+
+[192.168.0.247] legacy-accept-parity-20261126/rename.log
+PASS M12-01 改名、重新打开及下游成功，用户组 #12 成员和套餐保持
+FAIL M12-01 AssertionError at group_rename:100 用户组提交全空格时弹窗关闭并显示保存结果，未提示输入不合法，名称实际保持
+
+[192.168.0.247] legacy-accept-parity-20261126/notice-retry.log
+PASS M18-02 UID #49 首页核对旧公告、取消、纯文本、富文本预览、发布和清空
+
+[192.168.0.247] legacy-accept-parity-20261126/parity-extra.log
+PASS 套餐独立同步及多项同步均持久化，账户余额未扣款
+PASS 折扣确认显示金额和权益，提交后余额、订单金额和核销次数一致
+PASS 流量包确认说明与实际扣款、额度叠加和已用量一致
+PASS 通知模式和名单切换回填，保存后重新打开一致且其他事件仍保留
+PASS 个人资料显示权益摘要，改密确认不一致可拦截，自动生成密码可实际登录
+PASS 规则组合搜索校验入口、出口、精确监听端口及解析后的目标端口
+PASS 复制生成独立规则且保留原目标、协议及高级参数
+PASS 目标入口端口冲突时两侧均回滚，释放端口后可一次迁移，批量高级参数保留各规则的原目标和限速
+PASS 支付通道新增、编辑、排序、删除及费率在真实 KV 和商城一致
+PASS Webhook 自动填充及真实离线全局设置、覆盖、回填和删除
+
+[192.168.0.247] legacy-accept-parity-20261126/edits-tail.log
+FAIL M05-01 AssertionError at change_ping_target:738 节点拨测失败: destination denied by node network policy
+FAIL M02-05 AssertionError at rule_folders:774 
+PASS M03-01 单端设备 #23 逐项改名/地址/备注/阈值/协议/备用组，清空备注和撤销备用可读回；另一账号 UI 无记录且正常写接口拒绝
+PASS M16-02 UID #57 单条和批量删除分别取消和确认，个人、管理页均只保留未选流水，钱包和佣金余额保持
+
+[192.168.0.247] legacy-accept-parity-20261126/edits-tail2.log
+FAIL M05-01 AssertionError at change_ping_target:743 拨测请求过于频繁，请稍候再试
+PASS M02-05 文件夹 #2 空名被拦截，取消保留原名；单条、批量移动、未分类筛选及删除后规则保留均与 API 对账
+FAIL 14-02 TimeoutException at plan_lifecycle:949 Message: 
+
+[192.168.0.247] legacy-accept-parity-20261126/ping-drafts.log
+PASS M05-01 先选节点 #28 和 192.168.0.107，换为 #29 和 192.168.0.235 后取消。重新选择第二节点，两目标均实际 Ping，无丢包
+PASS M09-04 UID #62 回填三类通知。切换事件保留草稿，只保存当前事件。设备全量→指定 #30→关闭；订单、余额不可选指定列表
+
+[192.168.0.247] legacy-accept-parity-20261126/plan-final.log
+PASS M14-01 同一套餐名称、价格、描述和隐藏逐项读回，卡密按现价半折、续费按新价、旧订单保持
+PASS 14-02 套餐 #26 隐藏后续费扣 3.20 元并延长 30 天，取消隐藏后重新上架，确认删除后保留现有权益且续费和卡密报价均拒绝
+
+[192.168.0.247] legacy-accept-parity-20261126/accounting-boundaries.log
+PASS 15-02 UID #64 预览并实际记账 +3.50/-1.25，净增 2.25；无效 UID、取消和超扣未新增流水或改变钱包
+PASS 15-04 UID #65 单条和批量删除分别取消和确认，个人、管理页均只保留未选流水，钱包和佣金余额保持
+FAIL 17-02 KeyError at redeem_input_boundaries:984 'edits-8595e13c-coupon0'
+
+[192.168.0.247] legacy-accept-parity-20261126/redeem-final.log
+PASS 17-02 兑换码 #16 空行及重复去重，折扣边界与次数 0 拒绝，部分核销后可设 1，最终耗尽，批量删除取消保留
+
+[192.168.0.247] legacy-accept-parity-20261126/renewal-controls.log
+PASS M09-03 UID #67 开关双向取消和保存，实际后台续费与手工均扣 1.25；UID #68 余额不足时后台和手工保持到期、余额与账本
+
+[192.168.0.247] legacy-accept-parity-20261126/finance-closures.log
+PASS M06-01 充值金额与通道换选、取消不创建单、费率 1%→2% 随刷新生效
+PASS 07-02 待付、完成、关闭详情和剪贴板，跨用户与已关闭/完成继续支付拒绝
+PASS 06-02 收银台实付 10.20 元、钱包和今日收入均仅增 10.00；拒绝错签名、金额、商户、已取消回调和停用通道，重试不重复入账
+PASS X-05 UID #75 首购、复购、续费、循环、0%/关闭、15% 个人覆盖及半价卡密均对账。实划转 1.00 元，佣金流水 #16、钱包订单 #49；换码保留原关系
+
+[192.168.0.247] legacy-accept-parity-20261126/notice-formats.log
+PASS M18-02 UID #77 首页核对旧公告、取消、纯文本、富文本预览、发布和清空
+
+[192.168.0.247] legacy-accept-parity-20261126/config-edits.log
+PASS M18-04 调整已存在通道上下移及最低额，取消保留，保存真实商城排序及低额拒绝；JSON 提交后切回表单一致
+PASS M18-03 M18-03 逐项编辑既有通道，应用仅更新草稿，另一普通会话仅在二次确认后读到。重复名称、无效 URL、负费率和非 ePay 启用均拒绝，实际下单应付 10.35
+PASS M19-02 全局两项开关和秒数，0/负数/小数/保留不大于宽限均拦截；取消无更新，合法 JSON 保存后表单一致
+PASS M19-03 A #31、B #32 草稿切换保持；只保存 A，B 原样，关闭一项后继承，移除并读回仅剩 B
+
+[192.168.0.247] legacy-accept-parity-20261126/coupon-quote.log
+PASS X-04 套餐 #31 实测旧价 10.00 失效、现价 20.00 结算；两账号耗尽，余额不足及取消不扣款，单独免费码落一笔零元单。权益在个人与转发页同步
+
+[192.168.0.247] legacy-accept-parity-20261126/admin-edit-bounds.log
+FAIL M11-02 AssertionError at numeric_user_edits:1585 
+FAIL M11-03 AssertionError at account_invite_edits:1654 管理员用户编辑提示保存成功并将邀请码修改为另一个用户已持有的值
+
+[192.168.0.247] legacy-accept-client-20261126/client.log
+PASS 登录空表单必填校验
+PASS 登录密码显示
+PASS 错误登录未创建浏览器会话
+PASS 注册两次密码不一致提示
+PASS 真实浏览器注册普通用户并登录
+PASS 普通用户导航未展示管理员入口
+PASS 前后端管理员权限拦截
+PASS 概览规则计数与后端一致
+PASS 主题切换及刷新记忆
+PASS 修改密码拒绝错误旧密码
+PASS 邀请码长度校验
+PASS 修改邀请码保存刷新生效
+PASS 自动续费取消不生效
+PASS 自动续费开启保存
+PASS 自动续费关闭保存
+FAIL 个人资料 AssertionError at profile:249 Telegram 绑定尚未启用，请联系管理员配置 webhook
+PASS 余额不足购买拒绝且余额不变
+PASS 套餐购买取消未产生权益
+PASS 浏览器购买套餐扣费与权益一致
+PASS 续费取消不延长时间
+PASS 续费扣费延长有效期
+PASS 无效兑换码拒绝
+PASS 兑换码真实消费一次
+PASS 充值负数拒绝
+PASS 余额充值生成付款链接
+PASS 订单待支付筛选
+PASS 取消订单确认框取消不关闭订单
+PASS 取消订单保存与状态筛选
+PASS 订单刷新与购买续费记录显示
+PASS 规则必填校验
+PASS 规则非法目标拒绝
+PASS 创建规则实际保存到指定节点
+PASS 新建规则 TCP双向实流
+PASS 新建规则 UDP双向实流
+PASS 编辑规则保存刷新
+PASS 暂停规则 TCP停止转发
+PASS 暂停规则 UDP停止转发
+PASS 规则暂停筛选
+PASS 恢复规则 TCP双向实流
+PASS 恢复规则 UDP双向实流
+PASS 规则搜索无结果
+PASS 规则搜索命中
+PASS 规则移动文件夹后筛选
+PASS 文件夹重命名持久化
+FAIL 转发规则及真实流量 JSONDecodeError at rules:499 Expecting value: line 1 column 2 (char 1)
+PASS 单端隧道创建归属
+PASS 设备高级 JSON 校验
+PASS 单端隧道编辑刷新生效
+PASS 设备令牌对话框
+PASS 令牌重置取消
+PASS 令牌重置持久化
+PASS 用户自建节点上线并真实 Ping 指定测试目标
+PASS 设备组清零
+PASS 设备删除确认和取消
+PASS 普通用户探针敏感字段隐藏
+PASS 紧凑探针 WSS 连接
+PASS 详细探针 WSS 重连
+PASS 拨测非法输入拒绝
+FAIL 探针拨测及移动端 TimeoutException at probes:825 Message: 
+PASS 邀请链接包含更新后的邀请码
+PASS 邀请注册预填
+PASS 邀请注册上下游用户归属
+PASS 佣金转余额负数拒绝
+PASS 佣金划转双余额对账
+PASS 邀请流水刷新
+FAIL 订单详情及收银台 AssertionError at order_details_and_payment:348 Telegram 绑定尚未启用，请联系管理员配置 webhook
+PASS 批量导入有效行入库且非法行拒绝
+PASS 规则第二页行数与后端一致
+PASS 按端口批量更新持久化
+PASS 批量暂停仅影响勾选规则
+PASS 批量更换为直连出口持久化
+PASS 批量清零规则流量
+PASS 批量移动到未分类更新规则归属
+PASS 取消批量删除未改动规则
+PASS 批量删除只移除勾选规则
+FAIL 流量耗尽及续费换套餐 AssertionError at traffic_quota:654 该入口节点的端口已被占用，请更换端口
+FAIL 自动续费及返佣分页 AssertionError at automatic_renewal_and_affiliate_page:708 该入口节点的端口已被占用，请更换端口
+PASS 改密后旧密码失效
+PASS 退出撤销普通用户会话
+PASS 新密码浏览器重新登录
+PASS 浏览器无未捕获 JavaScript 异常
+{"passed": 75, "failed": 6}
+
+[192.168.0.247] legacy-accept-client-20261126/admin.log
+PASS 管理概览 用户总数 与服务端一致
+PASS 管理概览 节点总数 与服务端一致
+PASS 管理概览 转发规则 与服务端一致
+PASS 实时概览流量排行及任务队列可读
+PASS 管理概览跳转真实节点探针
+PASS 用户组创建取消
+PASS 用户组创建、编辑、排序刷新持久化
+PASS 删除用户组取消
+PASS 用户组单条和批量删除
+PASS 管理员搜索用户无结果和命中
+PASS 创建管理用户后编辑用户组、额度及规则上限
+PASS 用户组人数随用户归属更新
+PASS 管理员密码重置后新密码实际登录
+PASS 禁用用户后拒绝真实登录
+PASS 解禁用户后重新登录
+PASS 代管规则实际落到目标账号
+PASS 管理端代管创建 TCP双向实流
+PASS 管理端代管创建 UDP双向实流
+PASS 管理端代管删除 TCP停止转发
+PASS 管理端代管删除 UDP停止转发
+PASS 预览及取消全局清理无效用户
+PASS 空候选停止清理无效用户
+PASS 预览及取消全局清理无效规则
+PASS 空候选停止清理无效规则
+PASS 管理员批量删除测试用户
+PASS 管理设备组创建、编辑与排序持久化
+PASS 管理端取消重置保留节点令牌
+PASS 管理端重置生成新节点令牌
+PASS 管理设备组清零流量
+PASS 离线设备组下发状态显示后端提示
+PASS 管理设备组文件夹创建、移动、筛选及重命名
+PASS 删除设备组文件夹后设备组保留
+PASS 管理设备组取消删除
+PASS 管理端新建套餐、排序持久化
+PASS 管理套餐上架后客户端购买及权益生效
+PASS 套餐改额和限速同步给现有订阅
+PASS 隐藏套餐后普通用户商城实时移除
+PASS 取消隐藏套餐后保存
+PASS 管理员手工记账与客户端余额及流水对账
+PASS 退出确认收款后订单仍待支付
+PASS 管理员确认收款后用户订单状态更新
+PASS 手工收款仅按订单金额记一次
+PASS 订单删除后用户流水同步移除
+PASS 返佣手工记账后用户佣金余额更新
+PASS 佣金划转到钱包后金额正确
+PASS 管理返佣批量删除同步至客户端
+PASS 管理端批量导入及搜索兑换码
+PASS 用户核销后管理端剩余次数更新
+PASS 批量删除兑换码
+PASS 后台公告保存后普通用户概览展示
+PASS 管理员关闭注册后游客页面即时更新
+PASS 强制邀请码后注册表单必填
+PASS 后台开启点选验证码后实际获取、刷新和清除选点
+PASS 系统设置支持 JSON 表单切换和保存
+PASS 返佣配置保存并同步普通用户页
+PASS 支付配置保存后用户侧最低充值更新
+FAIL 补充分页与删除 TimeoutException at remaining_list_controls:405 Message: 
+PASS 节点权重修改真实同步到 Master 遥测
+PASS 实际断开后 Master 更新节点状态
+PASS 清理离线节点按钮显示确认及取消
+SKIP 全局清理离线设备会影响 3 个已有设备组
+{"passed": 59, "failed": 1}
+
+[192.168.0.247] legacy-accept-client-20261126/rule-retry.log
+PASS 规则必填校验
+PASS 规则非法目标拒绝
+PASS 创建规则实际保存到指定节点
+PASS 新建规则 TCP双向实流
+PASS 新建规则 UDP双向实流
+PASS 编辑规则保存刷新
+PASS 暂停规则 TCP停止转发
+PASS 暂停规则 UDP停止转发
+PASS 规则暂停筛选
+PASS 恢复规则 TCP双向实流
+PASS 恢复规则 UDP双向实流
+PASS 规则搜索无结果
+PASS 规则搜索命中
+PASS 规则移动文件夹后筛选
+PASS 文件夹重命名持久化
+PASS 规则诊断真实后端返回
+PASS 高级配置无效 JSON 拦截
+PASS 高级配置保存 TCP双向实流
+PASS 高级配置保存 UDP双向实流
+PASS 删除文件夹取消
+PASS 删除文件夹后规则保留
+PASS 规则清零保存生效
+PASS 清零后 TCP双向实流
+PASS 清零后 UDP双向实流
+PASS 删除规则取消
+PASS 删除规则后列表与后端同步
+PASS 删除规则 TCP停止转发
+PASS 删除规则 UDP停止转发
+PASS 浏览器无未捕获 JavaScript 异常
+{"passed": 29, "failed": 0}
+
+[192.168.0.247] legacy-accept-client-20261126/client-retry.log
+PASS 修改密码拒绝错误旧密码
+PASS 邀请码长度校验
+PASS 修改邀请码保存刷新生效
+PASS 自动续费取消不生效
+PASS 自动续费开启保存
+PASS 自动续费关闭保存
+PASS Telegram 一次性绑定指令显示并自动写入剪贴板
+PASS Telegram 手动复制可重复写入剪贴板
+PASS 通知保存 order_paid
+PASS 通知保存 balance
+PASS 通知保存 device_offline
+PASS 三类通知刷新持久化
+FAIL 订单详情及收银台 TimeoutException at order_details_and_payment:350 Message: 
+PASS 额度未用尽 TCP双向实流
+PASS 额度未用尽 UDP双向实流
+PASS 真实流量上报后个人资料与概览统计一致
+PASS 实际用完流量 TCP停止转发
+PASS 实际用完流量 UDP停止转发
+PASS 续费后额度重置且有效期延长
+PASS 续费扣款与唯一完成订单实际记账金额一致
+PASS 续费后恢复 TCP双向实流
+PASS 续费后恢复 UDP双向实流
+PASS 换大流量套餐后权益切换
+PASS 换套餐后概览和个人资料同步
+PASS 换套餐后继续转发 TCP双向实流
+PASS 换套餐后继续转发 UDP双向实流
+PASS 浏览器开启自动续费
+PASS 后台自动续费实际扣费和权益对账
+PASS 自动续费解除额度限制并保留手动暂停
+PASS 自动续费后手动暂停 TCP停止转发
+PASS 自动续费后手动暂停 UDP停止转发
+PASS 返佣流水第二页与后端一致
+PASS 返佣流水返回第一页
+PASS 浏览器无未捕获 JavaScript 异常
+{"passed": 33, "failed": 1}
+
+[192.168.0.247] legacy-accept-pending-20261126/pending.log
+PASS 兑换码文本框一次保留全部 21 行
+PASS 一次提交 21 个兑换码，全部落库
+PASS 兑换码单批导入后第二页展示第 21 条
+PASS 单次导入的最后一条兑换码可实际兑换
+FAIL 普通用户 Telegram 通知 KeyError at personal_notices:153 'chat_id'
+PASS 全局清理确实移除无引用的离线用户设备
+PASS 全局离线清理保留在线设备
+PASS 全局清理隐藏已被规则引用的离线设备并保留规则
+PASS 合法组合可批量导入并落库
+PASS 按端口更新和批量更换合法出口后刷新一致
+{"passed": 9, "failed": 1}
+
+[192.168.0.247] legacy-accept-pending-20261126/personal-delivery.log
+PASS 兑换码文本框一次保留全部 21 行
+PASS 一次提交 21 个兑换码，全部落库
+PASS 兑换码单批导入后第二页展示第 21 条
+PASS 单次导入的最后一条兑换码可实际兑换
+PASS 普通用户绑定受控 Bot 107003842
+PASS 普通用户绑定受控 Bot 107003843
+PASS 仅本人收到且去重 DEP_11_1795687881
+PASS 普通用户受控充值重复确认只入账一次
+PASS 仅本人收到且去重 套餐续费: pending-plan-356f61
+PASS 续费通知与钱包扣款一致
+PASS 普通用户单端隧道实际在线
+PASS 仅本人收到且去重 设备组 pending-personal-tunnel-356f61 (#15) 离线
+PASS 仅本人收到且去重 设备组 pending-personal-tunnel-356f61 (#15) 恢复在线
+{"passed": 13, "failed": 0}
+
+[192.168.0.247] legacy-accept-list-20261126/lists.log
+PASS 用户和管理端四套流水的组合筛选、时间/金额排序、每页条数、中文状态及订单号复制均通过
+PASS 余额与佣金预览可返回修改，确认前不入账，确认后实际扣款和流水金额一致
+PASS 用户多条件筛选在服务端组合执行，字段显示开关和流量、套餐值正确
+PASS 套餐时长、限速、排序值，兑换码的套餐名和数值排序，以及用户组说明均正确
+PASS 富文本公告预览和发布、站点与后端信息权限、昨日充值与四组排行、邀请码更新均通过
+PASS 两条真实设备组流量计数通过批量清零归零
+PASS 设备列表与单端备注、协议、阈值和备用组真实保存，批量移动成功，拨测分组与行内 Ping 通过
+PASS 转发规则展示所配置的隧道协议，以及真实流量、规则额度和到期时间
+PASS 9 个普通菜单和 10 个管理菜单在新版构建中逐页打开成功
+PASS 390 px 窄屏筛选和多字段表格无页面横向溢出
+
+[192.168.0.247] legacy-accept-probe-20261126/probe.log
+PASS 实际内网控制连接标记为内网，公网 IPv4 和 IPv6 配置地址查询地区成功
+PASS 旧 Node 字段保持不可用，普通用户 API 只返回基本节点状态
+PASS 节点连接数随真实 IPv4 和 IPv6 套接字增加并与 Linux 内核读数核对：(45, 2) → (69, 23) → (96, 48)
+PASS 套接字关闭后节点计数回落：(96, 48) → (45, 2)
+PASS 浏览器通过实时推送显示地区和连接数，紧凑探针详情可读，权限区分正确
+PASS 跨两台 Linux 节点使用各自真实上报的启动时间，核对探针双向排序
+
+[192.168.0.247] legacy-accept-probe-20261126/probe-guarantees.log
+PASS 实际内网控制连接标记为内网，公网 IPv4 和 IPv6 配置地址查询地区成功
+PASS 旧 Node 字段保持不可用，普通用户 API 只返回基本节点状态
+PASS 节点连接数随真实 IPv4 和 IPv6 套接字增加并与 Linux 内核读数核对：(14, 4) → (64, 25) → (91, 50)
+PASS 套接字关闭后节点计数回落：(91, 50) → (42, 4)
+PASS 浏览器通过实时推送显示地区和连接数，紧凑探针详情可读，权限区分正确
+PASS 跨两台 Linux 节点使用各自真实上报的启动时间，核对探针双向排序
+PASS M04-01 真节点备注旧→新→空、两种标题与卡片/表格、双视图、手动顺序及重置刷新
+PASS 探针按真实设备组过滤，流量统计仅显示该设备组，用户视角隐藏管理细节
+PASS 在线旧 Node 和离线 Node 都不提供终端入口，更新不可用且后台拒绝
+
+[192.168.0.247] legacy-accept-spec-20261126/spec.log
+PASS 10% 与 0% 真实购买及 API 越界拒绝
+PASS 通知名单检索保存及离线时间验证
+PASS 个人资料充值与续费和普通用户两组批量清零
+PASS 订单多选分页记忆及注册密码显隐
+PASS 真实 UDP 双地址回包、探针本地偏好和规则诊断
+PASS 19 个菜单加载
+
+[192.168.0.247] hyperrelay-maintenance-accept-20261126/bad.log
+PASS 真实节点拒绝错误签名，面板显示失败
+
+[192.168.0.247] hyperrelay-maintenance-accept-20261126/good.log
+PASS 面板提交签名更新，真实 Node 重启回连并确认新版摘要
+
+[192.168.0.247] hyperrelay-maintenance-accept-20261126/batch.log
+PASS 勾选批量逐台核对签名更新、任务完成、回连和已安装文件摘要
+
+[192.168.0.247] hyperrelay-maintenance-accept-20261126/all.log
+PASS 更新全部逐台核对签名更新、任务完成、回连和已安装文件摘要
+
+[192.168.0.247] hyperrelay-maintenance-accept-20261126/terminal-reopen.log
+PASS 未登录与普通账号均不能申请终端或更新节点
+PASS 浏览器 xterm 在目标 Linux Node 上执行输入，并返回目标专属标记和 PTY 尺寸
+PASS 浏览器断开后可重新连接同一 Linux Node 并再次收到终端标记
+PASS 终端限制同一登录会话和同源，票据不可重用，注销会关闭已连接的终端
+
+[192.168.0.194] hyperrelay-coverage-accept-20261126/service.log
+=== RUN   TestAffiliateRateZeroAndInvalidStoredValuePayNothing
+--- PASS: TestAffiliateRateZeroAndInvalidStoredValuePayNothing (0.01s)
+=== RUN   TestAffiliateService_Config_And_Commission
+--- PASS: TestAffiliateService_Config_And_Commission (0.01s)
+=== RUN   TestAffiliateService_TransferCommissionToBalance
+--- PASS: TestAffiliateService_TransferCommissionToBalance (0.01s)
+=== RUN   TestBillingExactRatiosCarryAcrossReports
+--- PASS: TestBillingExactRatiosCarryAcrossReports (0.00s)
+=== RUN   TestBillingFractionAndUsageCommitTogetherAcrossRestart
+--- PASS: TestBillingFractionAndUsageCommitTogetherAcrossRestart (0.01s)
+=== RUN   TestChainRoutingTargetsAndAuthorization
+=== RUN   TestChainRoutingTargetsAndAuthorization/single_tcp
+=== RUN   TestChainRoutingTargetsAndAuthorization/single_udp
+=== RUN   TestChainRoutingTargetsAndAuthorization/single_udp_tcp_only_proxy
+=== RUN   TestChainRoutingTargetsAndAuthorization/two_tcp
+=== RUN   TestChainRoutingTargetsAndAuthorization/two_udp
+=== RUN   TestChainRoutingTargetsAndAuthorization/three_tcp
+=== RUN   TestChainRoutingTargetsAndAuthorization/three_udp
+--- PASS: TestChainRoutingTargetsAndAuthorization (0.08s)
+=== RUN   TestConfigService_GetAndPutKV
+--- PASS: TestConfigService_GetAndPutKV (0.01s)
+=== RUN   TestConfigService_ReadFailureDoesNotReturnOrCacheDefaults
+--- PASS: TestConfigService_ReadFailureDoesNotReturnOrCacheDefaults (0.01s)
+=== RUN   TestDisconnectDoesNotRemoveReplacement
+--- PASS: TestDisconnectDoesNotRemoveReplacement (0.00s)
+=== RUN   TestSecurityTokenRevocationClosesExistingControlConnection
+--- PASS: TestSecurityTokenRevocationClosesExistingControlConnection (0.00s)
+=== RUN   TestFullRuleQueueClosesConnectionForReconciliation
+--- PASS: TestFullRuleQueueClosesConnectionForReconciliation (0.00s)
+=== RUN   TestMissingRuleACKSchedulesLatestReconciliation
+--- PASS: TestMissingRuleACKSchedulesLatestReconciliation (0.00s)
+=== RUN   TestDeferredConfigurationRemainsPendingUntilReconciled
+--- PASS: TestDeferredConfigurationRemainsPendingUntilReconciled (0.00s)
+=== RUN   TestDeviceGroupFolderService_CRUD
+--- PASS: TestDeviceGroupFolderService_CRUD (0.01s)
+=== RUN   TestDeviceGroupService_CreateAndUpdate
+--- PASS: TestDeviceGroupService_CreateAndUpdate (0.01s)
+=== RUN   TestDeviceGroupService_SingleTunnelPolicy
+--- PASS: TestDeviceGroupService_SingleTunnelPolicy (0.01s)
+=== RUN   TestDeviceGroupService_ResetTokenAndTraffic
+--- PASS: TestDeviceGroupService_ResetTokenAndTraffic (0.01s)
+=== RUN   TestDeviceGroupService_ListDeviceGroups
+--- PASS: TestDeviceGroupService_ListDeviceGroups (0.01s)
+=== RUN   TestDiagnosticsPipelineFailureAndBounds
+--- PASS: TestDiagnosticsPipelineFailureAndBounds (0.02s)
+=== RUN   TestRF08CollectionMetadataIsBoundedAndLegacyOptional
+--- PASS: TestRF08CollectionMetadataIsBoundedAndLegacyOptional (0.00s)
+=== RUN   TestForwardRuleFolderService
+--- PASS: TestForwardRuleFolderService (0.02s)
+=== RUN   TestDeviceGroupFolderService
+--- PASS: TestDeviceGroupFolderService (0.01s)
+=== RUN   TestForwardRuleService_SingleAndBatchPortHandling
+--- PASS: TestForwardRuleService_SingleAndBatchPortHandling (0.02s)
+=== RUN   TestForwardRuleService_BatchOperations
+--- PASS: TestForwardRuleService_BatchOperations (0.01s)
+=== RUN   TestForwardRuleService_BatchUpdateValidations
+--- PASS: TestForwardRuleService_BatchUpdateValidations (0.01s)
+=== RUN   TestForwardRuleService_BatchRoutePolicyIsAtomic
+--- PASS: TestForwardRuleService_BatchRoutePolicyIsAtomic (0.01s)
+=== RUN   TestForwardRuleService_CheckRuleQuota
+--- PASS: TestForwardRuleService_CheckRuleQuota (0.01s)
+=== RUN   TestForwardRuleService_ValidateSingleTunnelAccess
+--- PASS: TestForwardRuleService_ValidateSingleTunnelAccess (0.01s)
+=== RUN   TestForwardRuleService_CreateAndUpdateRule
+--- PASS: TestForwardRuleService_CreateAndUpdateRule (0.02s)
+=== RUN   TestMoneyCents
+--- PASS: TestMoneyCents (0.00s)
+=== RUN   TestFormatMoney
+--- PASS: TestFormatMoney (0.00s)
+=== RUN   TestParseDecimalString
+--- PASS: TestParseDecimalString (0.00s)
+=== RUN   TestNotifyService_NotificationSettings
+--- PASS: TestNotifyService_NotificationSettings (0.01s)
+=== RUN   TestNotifyService_TelegramBinding
+--- PASS: TestNotifyService_TelegramBinding (0.01s)
+=== RUN   TestRF08MasterCachedReadsDoNotWaitForDatabase
+--- PASS: TestRF08MasterCachedReadsDoNotWaitForDatabase (0.02s)
+=== RUN   TestRF08MasterObservationNeverProbesBillingStorage
+--- PASS: TestRF08MasterObservationNeverProbesBillingStorage (0.01s)
+=== RUN   TestRF08DiagnosticLabelsAndBytesAreBounded
+--- PASS: TestRF08DiagnosticLabelsAndBytesAreBounded (0.00s)
+=== RUN   TestOrderService_ManualAccounting
+--- PASS: TestOrderService_ManualAccounting (0.01s)
+=== RUN   TestOrderService_SettleDeposit
+--- PASS: TestOrderService_SettleDeposit (0.00s)
+=== RUN   TestOrderService_CancelUserOrder
+--- PASS: TestOrderService_CancelUserOrder (0.00s)
+=== RUN   TestOrderService_CancelRejectsOrderSettledAfterRead
+--- PASS: TestOrderService_CancelRejectsOrderSettledAfterRead (0.00s)
+=== RUN   TestOutboundReadinessNetworkAndPrivateStatus
+--- PASS: TestOutboundReadinessNetworkAndPrivateStatus (0.00s)
+=== RUN   TestOutboundTunnelAddressIPv6AndInvalid
+--- PASS: TestOutboundTunnelAddressIPv6AndInvalid (0.00s)
+=== RUN   TestOutboundLegacyUnsafeRuleRemoved
+--- PASS: TestOutboundLegacyUnsafeRuleRemoved (0.00s)
+=== RUN   TestOutboundACKRequiresMatchingConfiguration
+--- PASS: TestOutboundACKRequiresMatchingConfiguration (0.00s)
+=== RUN   TestPaymentService_Deposit_And_Notify
+--- PASS: TestPaymentService_Deposit_And_Notify (0.01s)
+=== RUN   TestPlanSnapshotSeparatesDatabaseFromCompilation
+--- PASS: TestPlanSnapshotSeparatesDatabaseFromCompilation (0.01s)
+=== RUN   TestPlanSnapshotUsesOneReadTransaction
+--- PASS: TestPlanSnapshotUsesOneReadTransaction (0.01s)
+=== RUN   TestPlanReadFailureKeepsDesiredGeneration
+=== RUN   TestPlanReadFailureKeepsDesiredGeneration/forward_rules
+=== RUN   TestPlanReadFailureKeepsDesiredGeneration/users
+=== RUN   TestPlanReadFailureKeepsDesiredGeneration/device_groups
+=== RUN   TestPlanReadFailureKeepsDesiredGeneration/chain_outbounds
+--- PASS: TestPlanReadFailureKeepsDesiredGeneration (0.03s)
+=== RUN   TestPlanSnapshotCountsPausedRulesBeforeAllocation
+--- PASS: TestPlanSnapshotCountsPausedRulesBeforeAllocation (0.02s)
+=== RUN   TestPlanSnapshotTextBudgetBeforeMaterialization
+--- PASS: TestPlanSnapshotTextBudgetBeforeMaterialization (0.11s)
+=== RUN   TestPlanExpiryAndFallbackUseCompilationClock
+--- PASS: TestPlanExpiryAndFallbackUseCompilationClock (0.00s)
+=== RUN   TestPlanCompatibilityCannotMutateOrWeakenDesiredRules
+--- PASS: TestPlanCompatibilityCannotMutateOrWeakenDesiredRules (0.00s)
+=== RUN   TestPlanSnapshotIndexesFollowDeletionAndVersionChurn
+--- PASS: TestPlanSnapshotIndexesFollowDeletionAndVersionChurn (0.05s)
+=== RUN   TestPlanSnapshotRetainsImplicitUserOutboundType
+--- PASS: TestPlanSnapshotRetainsImplicitUserOutboundType (0.01s)
+=== RUN   TestPlanBackgroundQueueBoundedAndReleasesIndexes
+--- PASS: TestPlanBackgroundQueueBoundedAndReleasesIndexes (0.01s)
+=== RUN   TestPlanDeletedOrRotatedNodeIndexesPruned
+--- PASS: TestPlanDeletedOrRotatedNodeIndexesPruned (0.00s)
+=== RUN   TestPlanBrokenChainCannotBecomeShortenedAuthorizedPath
+--- PASS: TestPlanBrokenChainCannotBecomeShortenedAuthorizedPath (0.00s)
+=== RUN   TestPlanAuthenticatedCapabilityNegotiation
+--- PASS: TestPlanAuthenticatedCapabilityNegotiation (0.00s)
+=== RUN   TestPlanReceiptsRequireCurrentSessionDigestAndFinalResults
+--- PASS: TestPlanReceiptsRequireCurrentSessionDigestAndFinalResults (0.00s)
+=== RUN   TestPlanService_CRUD_And_Push
+--- PASS: TestPlanService_CRUD_And_Push (0.02s)
+=== RUN   TestLegacyNodeDoesNotLoseUserCapsDuringRollingUpgrade
+--- PASS: TestLegacyNodeDoesNotLoseUserCapsDuringRollingUpgrade (0.00s)
+=== RUN   TestProbeAddressNormalizesFamiliesAndScopes
+--- PASS: TestProbeAddressNormalizesFamiliesAndScopes (0.08s)
+=== RUN   TestProbeStatusOnlyExposesCurrentCountsToAdmin
+--- PASS: TestProbeStatusOnlyExposesCurrentCountsToAdmin (0.01s)
+=== RUN   TestQueryBuilder_PaginationAndOrder
+--- PASS: TestQueryBuilder_PaginationAndOrder (0.01s)
+=== RUN   TestRedeemService_ImportAtomicAcrossBatches
+--- PASS: TestRedeemService_ImportAtomicAcrossBatches (0.01s)
+=== RUN   TestRedeemService_BatchImportAndDelete
+--- PASS: TestRedeemService_BatchImportAndDelete (0.00s)
+=== RUN   TestRedeemService_ListRedeemCodes
+--- PASS: TestRedeemService_ListRedeemCodes (0.00s)
+=== RUN   TestRuleAcknowledgementsMatchDesiredGeneration
+--- PASS: TestRuleAcknowledgementsMatchDesiredGeneration (0.00s)
+=== RUN   TestSQLiteConcurrentTrafficReceiptsFlushAndAuthReads
+--- PASS: TestSQLiteConcurrentTrafficReceiptsFlushAndAuthReads (0.29s)
+=== RUN   TestStatisticService_GetAdminStatistic
+--- PASS: TestStatisticService_GetAdminStatistic (0.01s)
+=== RUN   TestSubscriptionService_InvitedFirstPurchaseRequiresTelegram
+--- PASS: TestSubscriptionService_InvitedFirstPurchaseRequiresTelegram (0.01s)
+=== RUN   TestSubscriptionService_ApplySubscription_And_Renewal
+--- PASS: TestSubscriptionService_ApplySubscription_And_Renewal (0.01s)
+=== RUN   TestTelegramPersonalNotificationsAreScoped
+--- PASS: TestTelegramPersonalNotificationsAreScoped (0.01s)
+=== RUN   TestTelemetryService_LookingGlassAndSystemInfo
+--- PASS: TestTelemetryService_LookingGlassAndSystemInfo (0.01s)
+=== RUN   TestTelemetryService_NodeOperations
+--- PASS: TestTelemetryService_NodeOperations (0.01s)
+=== RUN   TestDeviceGroupService_ClientDebugConfigAndOrder
+--- PASS: TestDeviceGroupService_ClientDebugConfigAndOrder (0.01s)
+=== RUN   TestRF07MasterReceiptSeparatesDurableReceptionAndApplication
+--- PASS: TestRF07MasterReceiptSeparatesDurableReceptionAndApplication (0.01s)
+=== RUN   TestRF07MasterCapacityRejectsNewButAcknowledgesExisting
+--- PASS: TestRF07MasterCapacityRejectsNewButAcknowledgesExisting (0.01s)
+=== RUN   TestRF07MasterSpaceFailureStillAllowsDurableReplayAndDrain
+--- PASS: TestRF07MasterSpaceFailureStillAllowsDurableReplayAndDrain (0.01s)
+=== RUN   TestRF07HistoryRetainsWatermarkAndBoundsReceiptPayloads
+--- PASS: TestRF07HistoryRetainsWatermarkAndBoundsReceiptPayloads (0.16s)
+=== RUN   TestTrafficAggregator_RecordAndCollect
+--- PASS: TestTrafficAggregator_RecordAndCollect (0.00s)
+=== RUN   TestTrafficInboxDuplicateOutOfOrderAndRestart
+--- PASS: TestTrafficInboxDuplicateOutOfOrderAndRestart (0.02s)
+=== RUN   TestTrafficInboxQueryAndTransactionFailureRetainData
+--- PASS: TestTrafficInboxQueryAndTransactionFailureRetainData (0.01s)
+=== RUN   TestTrafficInboxOwnershipRejectsAndFreezesAcceptedMetadata
+--- PASS: TestTrafficInboxOwnershipRejectsAndFreezesAcceptedMetadata (0.02s)
+=== RUN   TestRF07ProducerRegistrationProtectsEmptyReplacementState
+--- PASS: TestRF07ProducerRegistrationProtectsEmptyReplacementState (0.01s)
+=== RUN   TestSecurityHandshakeRegistersAdvertisedIdentity
+--- PASS: TestSecurityHandshakeRegistersAdvertisedIdentity (0.00s)
+=== RUN   TestSecurityMasterScopesFallbackChainAndRevocation
+--- PASS: TestSecurityMasterScopesFallbackChainAndRevocation (0.01s)
+=== RUN   TestRegisterRequiresPersistedPolicyAndConsumesOneVerification
+--- PASS: TestRegisterRequiresPersistedPolicyAndConsumesOneVerification (0.08s)
+=== RUN   TestUserService_LoginAndLogout
+--- PASS: TestUserService_LoginAndLogout (0.24s)
+=== RUN   TestUserService_RegisterAndInviter
+--- PASS: TestUserService_RegisterAndInviter (0.07s)
+=== RUN   TestUserService_GetUserInfo
+--- PASS: TestUserService_GetUserInfo (0.01s)
+=== RUN   TestUserService_PasswordManagement
+--- PASS: TestUserService_PasswordManagement (0.30s)
+=== RUN   TestUserService_AdminManagementAndClean
+--- PASS: TestUserService_AdminManagementAndClean (0.06s)
+=== RUN   TestUserService_AdminListAndOrphanedRules
+--- PASS: TestUserService_AdminListAndOrphanedRules (0.01s)
+=== RUN   TestUserGroupService_CRUD
+--- PASS: TestUserGroupService_CRUD (0.01s)
+PASS
+
+[192.168.0.194] read-only SQLite sample
+SQLite hyperrelay-coverage-accept-20261126 quick_check=ok
+METRIC uid/rule/current_billed/current_rule/carry/day_raw/day_billed 32 14 8 0 1/4 22.0 8.0
+METRIC uid/rule/current_billed/current_rule/carry/day_raw/day_billed 39 16 33 0 0 22.0 33.0
+SQLite hyperrelay-maintenance-accept-20261126 quick_check=ok
+SQLite legacy-accept-client-20261126 quick_check=ok
+SQLite legacy-accept-list-20261126 quick_check=ok
+SQLite legacy-accept-parity-20261126 quick_check=ok
+PAYMENT order/uid/status/wallet/charged/paid_time 15 50 OrderStatus_Finished 10.00 10.20 yes
+PAYMENT order/uid/status/wallet/charged/paid_time 16 50 OrderStatus_Closed 3.00 3.00 no
+PAYMENT order/uid/status/wallet/charged/paid_time 36 70 OrderStatus_Finished 10.00 10.20 yes
+PAYMENT order/uid/status/wallet/charged/paid_time 37 72 OrderStatus_Finished 10.00 10.20 yes
+PAYMENT order/uid/status/wallet/charged/paid_time 38 72 OrderStatus_Closed 3.00 3.00 no
+ACCOUNT uid/wallet/commission 46 1.25 3.75
+ACCOUNT uid/wallet/commission 57 0.00 4.00
+ACCOUNT uid/wallet/commission 64 2.25 0.00
+ACCOUNT uid/wallet/commission 65 4.00 0.00
+ACCOUNT uid/wallet/commission 67 3.50 0.00
+ACCOUNT uid/wallet/commission 68 0.00 0.00
+SQLite legacy-accept-probe-20261126 quick_check=ok
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/live-overview.log
+PASS 01-01 UID #69 的欢迎、公告、现有套餐到期、实际记账及六项流量/规则指标与 API 对账
+PASS 真实 TCP/UDP UID #69 规则 #19，倍率 1+0.5：原始 12/18/22 字节，计费 18/27/33；清零保留用户计费和日原始量
+{"passed": 2, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/offline-inherit.log
+PASS 实际短暂断开在全局宽限内回连，未触发离线或恢复消息
+PASS 两真 Node 组覆盖/全局回退离线推送 4.6s/12.7s；超过保留后探针历史移除，重连恢复投递
+PASS 管理员与未绑定且已订阅的普通用户对同一真实节点完成 Ping
+PASS 全局宽限和保留均关闭，真实设备回退 Master 的组阈值 20 秒，实际 20.7 秒发出离线，保留未被短配置提前删除
+{"passed": 4, "failed": 0}
+
+[192.168.0.247] hyperrelay-coverage-accept-20261126/theme-controls.log
+PASS M01-01 深浅、经典/透明、刷新、真实退出再登录和独立浏览器的本地偏好均实测
+PASS 仅经典、仅透明和允许切换三种站点策略逐一实测
+{"passed": 2, "failed": 0}
+
+[192.168.0.247] legacy-accept-parity-20261126/numeric-units.log
+PASS UID #89 所有限额正值和 0 保存，个人资料单位与另一账号范围已核
+FAIL M11-02 AssertionError at numeric_user_edits:1615 非法负值已写入字段 ['traffic_enable', 'traffic_used', 'expire', 'max_rules']，未编辑字段变化 []
+
+[192.168.0.247] legacy-accept-client-20261126/admin-paging.log
+PASS 订单管理分页和后端总数一致
+PASS 返佣记录分页和后端总数一致
+PASS 兑换码导入输入框保留完整多行数据 0
+PASS 兑换码导入输入框保留完整多行数据 7
+PASS 兑换码导入输入框保留完整多行数据 14
+PASS 兑换码分页及删除末页最后一条自动回退
+PASS 管理员删除套餐后普通用户商城同步移除
+PASS 用户管理按用户名筛选后分页准确
+PASS 用户管理删除末页记录后回到有效页
+PASS 管理设备组确认删除并同步列表
+{"passed": 10, "failed": 0}
+
+[192.168.0.194] shared console after test teardown
+HTTPS /console/ status 200

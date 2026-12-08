@@ -20,6 +20,7 @@ type UDPForwarder struct {
 	*PacketEngine
 	listenPort int
 	proxyV2    bool
+	sourceBind bool
 	listener   interface {
 		WriteToUDP([]byte, *net.UDPAddr) (int, error)
 		Close() error
@@ -44,6 +45,9 @@ func (f *UDPForwarder) EnableProxyProtocolV2() {
 	f.proxyV2 = true
 }
 
+// EnableSourceAddress binds return datagrams to their corresponding ingress address.
+func (f *UDPForwarder) EnableSourceAddress() { f.sourceBind = true }
+
 func (f *UDPForwarder) Start(onTraffic func(ruleID uint, delta uint64)) error {
 	work, err := resource.AcquireListener()
 	if err != nil {
@@ -56,11 +60,11 @@ func (f *UDPForwarder) Start(onTraffic func(ruleID uint, delta uint64)) error {
 		return err
 	}
 	var destination atomic.Bool
-	if f.proxyV2 {
+	if f.proxyV2 || f.sourceBind {
 		if err := relay.EnableUDPDestination(conn); err != nil {
 			_ = conn.Close()
 			work.Release()
-			return fmt.Errorf("UDP PROXY v2 destination metadata: %w", err)
+			return fmt.Errorf("UDP destination metadata: %w", err)
 		}
 		destination.Store(true)
 	}

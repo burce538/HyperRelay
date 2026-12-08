@@ -7,10 +7,14 @@ import (
 )
 
 func (a *Agent) checkpointTraffic() {
+	j := a.journal()
+	if j == nil {
+		return
+	}
 	reports := a.portMgr.CollectTrafficReports()
-	if err := a.traffic.checkpoint(reports); err != nil {
+	if err := j.checkpoint(reports); err != nil {
 		if diagnostics.Enabled.Load() {
-			a.traffic.observed.checkpointErrors.Add(1)
+			j.observed.checkpointErrors.Add(1)
 		}
 		var committed journalCommitError
 		if !errors.As(err, &committed) {

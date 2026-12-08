@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation10Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation10Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
   if (!authAdmin) throw new Error('Admin login failed');
@@ -367,37 +365,31 @@ async function runStation10Test() {
   // 12. Test Feature: Puppeteer UI E2E Verification
   console.log('\n--- 11. Testing Admin Users UI Rendering via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
   await page.setViewport({ width: 1600, height: 1000 });
 
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username');
-  await page.type('input#username', 'admin');
-  await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]');
+  await page.type('input[name="username"]', 'admin');
+  await page.type('input[name="password"]', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
   // Navigate to users
-  await page.goto(`${BASE_URL}/#/admin/users`, { waitUntil: 'networkidle2' });
+  await page.goto(`${BASE_URL}/console/#/admin/users`, { waitUntil: 'networkidle2' });
   await sleep(2500);
 
-  const currentUrl = page.url();
-  const pageText = await page.evaluate(() => document.body.innerText);
-  console.log('Puppeteer Current URL:', currentUrl);
-  console.log('Puppeteer Page text preview:', pageText.slice(0, 200));
-  if (pageText.includes('用户管理') && pageText.includes('添加用户') && pageText.includes('清理无效用户') && pageText.includes('最大规则数')) {
-    record('Admin Users UI E2E', 'Web UI (/#/admin/users)', 'Toolbar, Table, Action Columns & Modals', 'PASS', 'Admin users management page rendered completely with all action tools');
-  } else {
-    record('Admin Users UI E2E', 'Web UI (/#/admin/users)', 'Toolbar, Table, Action Columns & Modals', 'FAIL', 'Missing expected elements on admin users page');
-    throw new Error('Admin users UI check failed');
+  try {
+    await verifyPage(page, { headings: ['用户管理'], buttons: ['新建用户', '清理无效用户'], columns: ['用户名', '规则上限', '规则', '操作'] });
+    record('Admin Users UI E2E', '/admin/users', 'Visible controls and data', 'PASS', 'New console verified');
+  } finally {
+    await browser.close();
   }
-
-  await browser.close();
 
   console.log('\n>>> STATION 10 ALL TESTS PASSED! <<<');
   return { station: 'Station 10: Admin User Management', passed: true, results };

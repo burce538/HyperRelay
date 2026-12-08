@@ -123,6 +123,7 @@ func (s *orderService) ManualAccounting(ctx context.Context, uid int64, amount f
 	if err != nil {
 		return nil, err
 	}
+	queuePersonalTelegram(uint(uid), fmt.Sprintf("账户记账 %s 元，订单 %s", createdOrder.Amount, createdOrder.OrderNo), "balance")
 	return &createdOrder, nil
 }
 
@@ -183,8 +184,10 @@ func (s *orderService) SettleDeposit(db *gorm.DB, id uint) error {
 			return err
 		}
 		event = telegramEvent{
-			kind: "income",
-			text: fmt.Sprintf("用户 %s 充值 %s 元，订单 %s 已到账", user.Username, FormatMoney(amount), order.OrderNo),
+			kind:          "income",
+			owner:         user.ID,
+			personalKinds: []string{"order_paid", "balance"},
+			text:          fmt.Sprintf("用户 %s 充值 %s 元，订单 %s 已到账", user.Username, FormatMoney(amount), order.OrderNo),
 		}
 		return nil
 	})
@@ -253,24 +256,13 @@ func (s *orderService) ListOrders(ctx context.Context, filter OrderFilter) ([]Or
 		for _, v := range filter.Types {
 			expandedTypes = append(expandedTypes, v)
 			if v == "OrderType_PurchaseByBalance" {
-				expandedTypes = append(expandedTypes, "redeem")
+				expandedTypes = append(expandedTypes, "redeem", "")
 			}
 		}
 		query = query.Where("type IN ?", expandedTypes)
 	}
 	if len(filter.Statuses) > 0 {
-		expandedStatuses := make([]string, 0, len(filter.Statuses)+2)
-		for _, v := range filter.Statuses {
-			expandedStatuses = append(expandedStatuses, v)
-			if v == "OrderStatus_Finished" {
-				expandedStatuses = append(expandedStatuses, "paid")
-			} else if v == "OrderStatus_Open" {
-				expandedStatuses = append(expandedStatuses, "open")
-			} else if v == "OrderStatus_Closed" {
-				expandedStatuses = append(expandedStatuses, "closed")
-			}
-		}
-		query = query.Where("status IN ?", expandedStatuses)
+		query = query.Where("status IN ?", ledgerStatusValues(filter.Statuses))
 	}
 
 	var total int64
@@ -280,13 +272,19 @@ func (s *orderService) ListOrders(ctx context.Context, filter OrderFilter) ([]Or
 
 	allowedCols := map[string]string{
 		"id":        "id",
-		"amount":    "CAST(amount AS DECIMAL)",
+		"amount":    "CAST(amount AS DECIMAL(20,2))",
 		"open_time": "open_time",
 		"paid_time": "paid_time",
 		"type":      "type",
 		"status":    "status",
 		"order_no":  "order_no",
 		"uid":       "uid",
+	}
+	switch query.Dialector.Name() {
+	case "sqlite":
+		allowedCols["open_time"] = "CASE WHEN open_time > 0 THEN open_time ELSE CAST(strftime('%s', created_at) AS INTEGER) END"
+	case "mysql":
+		allowedCols["open_time"] = "CASE WHEN open_time > 0 THEN open_time ELSE UNIX_TIMESTAMP(created_at) END"
 	}
 	query = ApplySafeOrder(query, OrderSpec{Key: filter.OrderKey, Descend: filter.OrderDesc}, allowedCols, "id DESC")
 	query = PaginationSpec{Page: filter.Page, Size: filter.Size}.Apply(query)
@@ -328,4 +326,20 @@ func (s *orderService) ListOrders(ctx context.Context, filter OrderFilter) ([]Or
 	}
 
 	return res, total, nil
+}
+
+func ledgerStatusValues(statuses []string) []string {
+	values := make([]string, 0, len(statuses)+4)
+	for _, status := range statuses {
+		values = append(values, status)
+		switch status {
+		case OrderStatusFinished:
+			values = append(values, "paid", "")
+		case OrderStatusOpen:
+			values = append(values, "open")
+		case OrderStatusClosed:
+			values = append(values, "closed")
+		}
+	}
+	return values
 }

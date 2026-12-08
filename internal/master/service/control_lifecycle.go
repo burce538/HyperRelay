@@ -29,6 +29,8 @@ func (m *NodeManager) DisconnectDeviceGroup(id uint) {
 }
 
 type routeNode struct {
+	Disabled        bool
+	UDPSourceBind   bool
 	SecurityVersion int
 	TunnelPublicKey string
 	Online          bool

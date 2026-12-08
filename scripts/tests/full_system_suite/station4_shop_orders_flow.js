@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation4Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation4Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -165,64 +163,33 @@ async function runStation4Test() {
   // 7. Test Feature: Puppeteer UI Verification of /shop and /orders
   console.log('\n--- 4. Testing Shop & Orders UI Rendering via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username', { timeout: 5000 });
-  await page.type('input#username', buyerUsername);
-  await page.type('input#password', '123456');
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+  await page.type('input[name="username"]', buyerUsername);
+  await page.type('input[name="password"]', '123456');
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
-  // Visit Shop via menu link or direct navigation
-  const shopMenuClicked = await page.evaluate(() => {
-    const links = Array.from(document.querySelectorAll('a, .ant-menu-item'));
-    const link = links.find(el => el.innerText && el.innerText.trim() === '商城');
-    if (link) {
-      link.click();
-      return true;
-    }
-    return false;
-  });
-  if (!shopMenuClicked) {
-    await page.goto(`${BASE_URL}/#/shop`, { waitUntil: 'networkidle2' });
+  try {
+    await page.click('#console-nav a[href="#/shop"]');
+    await verifyPage(page, {
+      headings: ['套餐商城', targetPlan.name], buttons: ['购买套餐', '卡密兑换'], text: ['账户余额'],
+    });
+    record('Shop UI Rendering', '/shop', 'Balance, plan and voucher controls', 'PASS', 'Shop controls verified');
+    await page.click('#console-nav a[href="#/orders"]');
+    await verifyPage(page, {
+      headings: ['我的订单'], columns: ['订单号', '金额', '状态'], text: [targetPlan.name, '已完成'],
+    });
+    record('Orders UI Rendering', '/orders', 'Persisted purchase order', 'PASS', 'Purchase rendered with completed status');
+  } finally {
+    await browser.close();
   }
-  await sleep(2000);
-  const shopText = await page.evaluate(() => document.body.innerText);
-  if (shopText.includes('购买套餐') && shopText.includes('我的钱包') && shopText.includes('兑换套餐')) {
-    record('Shop UI Rendering', 'Web UI (/#/shop)', 'Wallet, Plan Cards, Redeem Forms', 'PASS', 'Shop rendered wallet, plan cards and redeem forms cleanly');
-  } else {
-    record('Shop UI Rendering', 'Web UI (/#/shop)', 'Wallet, Plan Cards, Redeem Forms', 'FAIL', 'Shop UI elements missing');
-    throw new Error('Shop UI check failed');
-  }
-
-  // Visit Orders via menu link or direct navigation
-  const ordersMenuClicked = await page.evaluate(() => {
-    const links = Array.from(document.querySelectorAll('a, .ant-menu-item'));
-    const link = links.find(el => el.innerText && el.innerText.trim() === '我的订单');
-    if (link) {
-      link.click();
-      return true;
-    }
-    return false;
-  });
-  if (!ordersMenuClicked) {
-    await page.goto(`${BASE_URL}/#/orders`, { waitUntil: 'networkidle2' });
-  }
-  await sleep(2000);
-  const ordersText = await page.evaluate(() => document.body.innerText);
-  if (ordersText.includes(targetPlan.name) || ordersText.includes('购买套餐')) {
-    record('Orders UI Rendering', 'Web UI (/#/orders)', 'Orders Table & Status Tags', 'PASS', 'Orders page displayed purchase order records');
-  } else {
-    record('Orders UI Rendering', 'Web UI (/#/orders)', 'Orders Table & Status Tags', 'FAIL', 'Orders table missing expected records');
-    throw new Error('Orders UI check failed');
-  }
-
-  await browser.close();
 
   // Cleanup: Delete test code and buyer user
   await fetch(`${BASE_URL}/api/v1/admin/user`, {

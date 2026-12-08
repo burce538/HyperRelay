@@ -11,7 +11,6 @@ import (
 	"hyperrelay/internal/master/middleware"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/internal/master/service"
-	"hyperrelay/pkg/terminal"
 
 	"github.com/gin-gonic/gin"
 	"github.com/sirupsen/logrus"
@@ -63,7 +62,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		v1.GET("/system/node/status_ws", middleware.StatusWebSocketAuth(), api.HandleStatusWebSocket(false))
 
 		// 网页交互式终端 WebSocket 通道 (terminal.html)
-		v1.GET("/system/node/terminal_ws/:sessionId", middleware.AuthRequired(), middleware.AdminRequired(), terminal.HandleTerminalWS)
+		v1.GET("/system/node/terminal_ws/:sessionId", middleware.WebSocketAuth(service.TerminalWebSocketProtocol), middleware.AdminRequired(), api.HandleNodeTerminalWS)
 		v1.POST("/system/node/terminal", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeTerminalSession)
 		v1.POST("/system/node/terminal/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeTerminalSession)
 
@@ -72,10 +71,11 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		v1.POST("/system/node/kick/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleKickNode)
 		v1.POST("/system/node/kick/offline", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleKickOfflineNodes)
 		v1.POST("/system/node/update", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleUpdateNodeClient)
+		v1.GET("/system/node/update/:id", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeUpdateStatus)
 
 		// 节点 WebSocket 控制信道与配置接口
 		v1.GET("/client/ws", func(c *gin.Context) {
-			service.GlobalNodeManager.HandleWebSocketConnection(c.Writer, c.Request)
+			service.GlobalNodeManager.HandleWebSocketConnection(c.Writer, c.Request, c.ClientIP())
 		})
 		v1.GET("/client/config_v2", api.HandleClientConfigV2)
 		v1.GET("/client/config", api.HandleClientConfigV2)
@@ -199,6 +199,8 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 			adminAuthed.DELETE("/user/delete_unused", api.HandleAdminUserDeleteUnused)
 			adminAuthed.GET("/user/delete_unused_rules", api.HandleAdminUserDeleteUnusedRules)
 			adminAuthed.DELETE("/user/delete_unused_rules", api.HandleAdminUserDeleteUnusedRules)
+			adminAuthed.POST("/forward/batch_update", api.HandleAdminBatchUpdateForwardRules)
+			adminAuthed.DELETE("/forward", api.HandleDeleteForwardRule)
 			adminAuthed.POST("/user/:id/forward/search_rules", api.HandleSearchForwardRules)
 			adminAuthed.POST("/user/:id/forward/batch_update", api.HandleBatchUpdateForwardRules)
 			adminAuthed.POST("/user/:id/forward/batch_change", api.HandleBatchChangeForwardRules)
@@ -234,10 +236,29 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		r.StaticFile("/terminal.html", filepath.Join(htmlPath, "terminal.html"))
 		r.StaticFile("/favicon.ico", filepath.Join(htmlPath, "favicon.ico"))
 
+		consolePath := filepath.Join(htmlPath, "console")
+		r.GET("/console", func(c *gin.Context) {
+			c.Redirect(http.StatusPermanentRedirect, "/console/")
+		})
+		r.StaticFile("/console/", filepath.Join(consolePath, "index.html"))
+		r.Static("/console/assets", filepath.Join(consolePath, "assets"))
+
+		docsPath := filepath.Join(htmlPath, "docs")
+		if _, err := os.Stat(docsPath); err == nil {
+			r.GET("/docs", func(c *gin.Context) {
+				c.Redirect(http.StatusPermanentRedirect, "/docs/")
+			})
+			r.Static("/docs", docsPath)
+		}
+
 		// 默认入口与 SPA 回退
 		r.NoRoute(func(c *gin.Context) {
 			if strings.HasPrefix(c.Request.URL.Path, "/api/") {
 				c.JSON(http.StatusOK, gin.H{"code": 404, "msg": "API route not found"})
+				return
+			}
+			if strings.HasPrefix(c.Request.URL.Path, "/console/") || strings.HasPrefix(c.Request.URL.Path, "/docs/") {
+				c.Status(http.StatusNotFound)
 				return
 			}
 			c.File(filepath.Join(htmlPath, "index.html"))

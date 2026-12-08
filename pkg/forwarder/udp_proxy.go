@@ -33,19 +33,28 @@ func udpProxyV2Header(buffer *[52]byte, source, destination netip.AddrPort) []by
 }
 
 func (f *UDPForwarder) handleDatagram(data []byte, source *net.UDPAddr, destination netip.AddrPort, onTraffic func(uint, uint64), arrival int64) error {
-	if !f.proxyV2 {
+	var local netip.Addr
+	if f.sourceBind {
+		local = destination.Addr().Unmap()
+		if !local.IsValid() || local.IsUnspecified() || local.IsMulticast() {
+			f.observeInbound(len(data))
+			f.resourceDrops.Add(1)
+			return nil
+		}
+	}
+	if !f.proxyV2 && !f.sourceBind {
 		return f.handleManagedPacketAt(data, source, onTraffic, arrival)
 	}
 	var buffer [52]byte
 	var header []byte
-	if source != nil {
+	if f.proxyV2 && source != nil {
 		header = udpProxyV2Header(&buffer, source.AddrPort(), destination)
 	}
 	const maxUDPPayload = 65507
-	if len(header) == 0 || len(data)+len(header) > maxUDPPayload {
+	if f.proxyV2 && (len(header) == 0 || len(data)+len(header) > maxUDPPayload) {
 		f.observeInbound(len(data))
 		f.resourceDrops.Add(1)
 		return nil
 	}
-	return f.handleManagedPacketWithHeader(data, header, source, onTraffic, arrival)
+	return f.handleManagedDatagram(data, header, source, local, onTraffic, arrival)
 }

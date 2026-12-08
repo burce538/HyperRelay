@@ -39,6 +39,9 @@ scripts/tests/legacy/*.db
 
 # Dependencies
 node_modules/
+/frontend/dist/
+/public/console/
+/buildcheck/
 
 # Local runtime configs & logs
 config.yml
@@ -64,11 +67,3 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
-
-# Local test archives, credentials and generated audit output
-/public.tar.gz
-/scratch_probe.js
-/scripts/tests/full_system_suite/clean_slate_audit_results.json
-.env
-.env.*
-!.env.example

@@ -112,9 +112,10 @@ type DeviceGroup struct {
 	FallbackGroup   int64     `gorm:"column:fallback_group" json:"fallback_group"`
 	AllowedIn       string    `gorm:"column:allowed_in" json:"allowed_in"`
 	Note            string    `gorm:"column:note" json:"note"`
-	ShowOrder       int       `gorm:"column:show_order;default:0" json:"show_order"`
-	HideStatus      int       `gorm:"column:hide_status;default:0" json:"hide_status"`
-	DisplayProtocol string    `gorm:"-" json:"display_protocol,omitempty"`
+	ShowOrder          int       `gorm:"column:show_order;default:0" json:"show_order"`
+	HideStatus         int       `gorm:"column:hide_status;default:0" json:"hide_status"`
+	AllowStreamReplace bool      `gorm:"column:allow_stream_replace;not null;default:false" json:"-"`
+	DisplayProtocol    string    `gorm:"-" json:"display_protocol,omitempty"`
 }
 
 func (DeviceGroup) TableName() string { return "device_groups" }

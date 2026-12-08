@@ -28,13 +28,15 @@ type ChainHopConfig struct {
 
 // DeviceGroupConfig 设备组标准化扩展配置
 type DeviceGroupConfig struct {
-	Protocol       string           `json:"protocol,omitempty"`        // 隧道传输协议: "quic", "smux", "tls_simple"
-	DirectPolicy   int              `json:"direct_policy"`             // 0: 禁止直转(必选出口), 1: 允许直转, 2: 强制直转(禁止出口)
-	OutboundType   string           `json:"outbound_type,omitempty"`   // "direct", "socks5", "shadowsocks", "trojan", "http"
-	OutboundConfig string           `json:"outbound_config,omitempty"` // 出站代理链接 URL
-	Chain          []ChainHopConfig `json:"chain,omitempty"`           // 链式代理跳板列表
-	ServerIPs      []string         `json:"server_ips,omitempty"`      // 节点额外分配 IP 列表
-	Features       []string         `json:"features,omitempty"`        // 节点特性列表
+	UDPSmartBind    bool             `json:"udp_smart_bind,omitempty"`
+	Protocol        string           `json:"protocol,omitempty"`        // 隧道传输协议: "quic", "smux", "tls_simple"
+	DirectPolicy    int              `json:"direct_policy"`             // 0: 禁止直转(必选出口), 1: 允许直转, 2: 强制直转(禁止出口)
+	DirectPolicySet bool             `json:"-"`                         // 区分显式禁止直出和没有该配置的历史设备
+	OutboundType    string           `json:"outbound_type,omitempty"`   // "direct", "socks5", "shadowsocks", "trojan", "http"
+	OutboundConfig  string           `json:"outbound_config,omitempty"` // 出站代理链接 URL
+	Chain           []ChainHopConfig `json:"chain,omitempty"`           // 链式代理跳板列表
+	ServerIPs       []string         `json:"server_ips,omitempty"`      // 节点额外分配 IP 列表
+	Features        []string         `json:"features,omitempty"`        // 节点特性列表
 }
 
 // FullType 获取设备组完整枚举类型字符串 (如 DeviceGroupType_Inbound)
@@ -145,7 +147,9 @@ func ParseDeviceGroupConfig(raw string) *DeviceGroupConfig {
 	}
 	if dp, ok := m["direct_policy"].(float64); ok {
 		cfg.DirectPolicy = int(dp)
+		cfg.DirectPolicySet = true
 	}
+	cfg.UDPSmartBind, _ = m["udp_smart_bind"].(bool)
 	if ot, ok := m["outbound_type"].(string); ok && ot != "" {
 		cfg.OutboundType = ot
 	}

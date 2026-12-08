@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation17Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation17Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -317,8 +314,8 @@ async function runStation17Test() {
       record('Renewal Insufficient Balance Gate', 'POST /api/v1/user/renew with balance=0 & price=50', 'Blocked with 余额不足提示', 'FAIL', `Unexpected response: ${JSON.stringify(renewLowBalRes)}`);
     }
 
-    // Flow 11: Renewal - Successful Execution, Quota Reset & Rule Unpause
-    console.log('\n--- 11. Testing Renewal Successful Execution & Rule Unpause ---');
+    // Flow 11: Renewal releases quota-blocked rules and keeps manual pauses.
+    console.log('\n--- 11. Testing Renewal, Quota Recovery and Manual Pause ---');
     // Top up balance with 100.00 yuan
     await fetch(`${BASE_URL}/api/v1/admin/shop/order/accounting`, {
       method: 'POST',
@@ -326,24 +323,34 @@ async function runStation17Test() {
       body: JSON.stringify({ uid: testUserId, amount: 100.0, message: 'S17 充值续费测试金' })
     });
 
-    // Create a forward rule for test user and pause it
-    const createRuleRes = await (await fetch(`${BASE_URL}/api/v1/user/forward`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'Authorization': authUser },
-      body: JSON.stringify({
-        name: `S17_Rule_${timeSuffix}`,
-        inbound_id: 1,
-        outbound_id: 1,
-        listen_port: 0,
-        target_host: '1.1.1.1',
-        target_port: 443,
-        protocol: 'tcp'
-      })
+    async function createForward(paused) {
+      const reply = await (await fetch(`${BASE_URL}/api/v1/user/forward`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json', 'Authorization': authUser },
+        body: JSON.stringify({
+          name: paused ? 'S17 Manual Pause' : 'S17 Quota Blocked',
+          device_group_in: 1, device_group_out: 2, target_host: 'service.example.com',
+          target_port: 443, protocol: 'tcp', paused,
+        }),
+      })).json();
+      if (reply.code !== 0 || !reply.data?.id) throw new Error('Missing renewal rule fixture: ' + reply.msg);
+      return reply.data.id;
+    }
+    testRuleId = await createForward(false);
+    const manualPauseId = await createForward(true);
+    const previousExpire = Math.floor(Date.now() / 1000) - 60;
+    const expired = await (await fetch(`${BASE_URL}/api/v1/admin/user/${testUserId}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authAdmin },
+      body: JSON.stringify({ expire: previousExpire, traffic_used: 1024 }),
     })).json();
-    testRuleId = createRuleRes.data?.id;
+    if (expired.code !== 0) throw new Error('Failed to expire the fixture subscription');
 
-    // Manually pause rule in DB to simulate quota freeze
-    await execRemote(`python3 -c "import sqlite3; c=sqlite3.connect('/opt/hyperrelay/data/data.db'); c.execute('UPDATE forward_rules SET paused=1 WHERE id=${testRuleId}'); c.commit()"`);
+    const readRule = async id => (await (await fetch(`${BASE_URL}/api/v1/user/forward?id=${id}`, {
+      headers: { Authorization: authUser },
+    })).json()).data?.[0];
+    const blocked = await readRule(testRuleId);
+    if (blocked?.quota_blocked !== true || blocked.paused !== false) {
+      throw new Error('The expired rule was not blocked by quota');
+    }
 
     // Call /renew
     const renewSuccessRes = await (await fetch(`${BASE_URL}/api/v1/user/renew`, {
@@ -351,14 +358,17 @@ async function runStation17Test() {
       headers: { 'Content-Type': 'application/json', 'Authorization': authUser }
     })).json();
 
-    // Verify user balance = 50.00, rule paused = 0, and renewal order created
+    // Check the persisted accounting plus the effective and manual rule states.
     const userDbAfterRenew = JSON.parse((await execRemote(`python3 -c "import sqlite3, json; c=sqlite3.connect('/opt/hyperrelay/data/data.db'); u=c.execute('SELECT balance, traffic_used FROM users WHERE id=${testUserId}').fetchone(); r=c.execute('SELECT paused FROM forward_rules WHERE id=${testRuleId}').fetchone(); o=c.execute('SELECT count(*) FROM orders WHERE uid=${testUserId} AND type=\\'OrderType_PurchaseByBalance\\' AND message LIKE \\'%套餐续费%\\'').fetchone(); print(json.dumps([u, r, o]))"`)).stdout.trim());
     const [[remBal, remTrafficUsed], [rulePaused], [renewOrderCount]] = userDbAfterRenew;
 
-    if (renewSuccessRes.code === 0 && remBal === '50.00' && remTrafficUsed === 0 && rulePaused === 0 && renewOrderCount >= 1) {
-      record('Renewal Execution & Rule Unpause', 'POST /api/v1/user/renew with 100元 balance', 'Deducted 50元, reset traffic, unpaused rule, logged order', 'PASS', `Balance: ${remBal}, traffic_used: ${remTrafficUsed}, rulePaused: ${rulePaused}, renewOrders: ${renewOrderCount}`);
+    const activeRule = await readRule(testRuleId);
+    const manuallyPaused = await readRule(manualPauseId);
+    if (renewSuccessRes.code === 0 && remBal === '50.00' && remTrafficUsed === 0 && rulePaused === 0 &&
+        renewOrderCount >= 1 && activeRule?.paused === false && !activeRule.quota_blocked && manuallyPaused?.paused === true) {
+      record('Renewal Execution & Quota Recovery', 'POST /api/v1/user/renew', 'Reset quota, preserved manual pause, logged order', 'PASS', 'Only the quota restriction was lifted');
     } else {
-      record('Renewal Execution & Rule Unpause', 'POST /api/v1/user/renew with 100元 balance', 'Deducted 50元, reset traffic, unpaused rule, logged order', 'FAIL', `renewRes=${JSON.stringify(renewSuccessRes)}, dbState=${JSON.stringify(userDbAfterRenew)}`);
+      record('Renewal Execution & Quota Recovery', 'POST /api/v1/user/renew', 'Reset quota, preserved manual pause, logged order', 'FAIL', `renewRes=${JSON.stringify(renewSuccessRes)}, dbState=${JSON.stringify(userDbAfterRenew)}`);
     }
 
     // Flow 12: Commission Transfer (Deposit) - Legitimate Transfer
@@ -462,7 +472,7 @@ async function runStation17Test() {
     let uiTestPassed = false;
     let uiDetails = '';
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
@@ -472,40 +482,25 @@ async function runStation17Test() {
       await page.setViewport({ width: 1600, height: 1000 });
 
       // Login as test user
-      await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-      await page.waitForSelector('input#username');
-      await page.type('input#username', testUsername);
-      await page.type('input#password', currentPassword);
+      await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('input[name="username"]');
+      await page.type('input[name="username"]', testUsername);
+      await page.type('input[name="password"]', currentPassword);
       await page.click('button[type="submit"]');
-      await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+      await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
       await sleep(1000);
 
       // Navigate to /#/userinfo
-      await page.goto(`${BASE_URL}/#/userinfo`, { waitUntil: 'networkidle2' });
+      await page.goto(`${BASE_URL}/console/#/userinfo`, { waitUntil: 'networkidle2' });
       await sleep(2000);
 
-      // Verify DOM: all 3 Card titles should exist
-      const pageInfo = await page.evaluate(() => {
-        const cardTitles = Array.from(document.querySelectorAll('.ant-card-head-title')).map(el => el.innerText.trim());
-        const buttons = Array.from(document.querySelectorAll('button')).map(el => el.innerText.trim());
-        const bodyText = document.body.innerText;
-        return { cardTitles, buttons, bodyText };
+      await verifyPage(page, {
+        headings: ['个人资料', '账户设置', '套餐与续费'], buttons: ['续费', '修改密码'], text: ['自动续费'],
       });
-
-      const hasUserInfoCard = pageInfo.cardTitles.some(t => t.includes('用户信息'));
-      const hasAccountCard = pageInfo.cardTitles.some(t => t.includes('账户设置'));
-      const hasAffCard = pageInfo.cardTitles.some(t => t.includes('邀请注册'));
-      const hasRenewBtn = pageInfo.buttons.some(b => b.includes('立即续费'));
-      const hasDepositBtn = pageInfo.buttons.some(b => b.includes('划转余额'));
-      const hasAutoRenew = pageInfo.bodyText.includes('自动续费');
-      const hasResetPass = pageInfo.bodyText.includes('重置密码');
-
-      if (hasUserInfoCard && hasAccountCard && hasAffCard && hasRenewBtn && hasDepositBtn && hasAutoRenew && hasResetPass) {
-        uiTestPassed = true;
-        uiDetails = `All 3 Cards verified: [${pageInfo.cardTitles.join(', ')}]; Buttons verified: 立即续费, 划转余额, 重置密码, 自动续费`;
-      } else {
-        uiDetails = `Missing components: cards=[${pageInfo.cardTitles.join(', ')}], buttons=[${pageInfo.buttons.join(', ')}]`;
-      }
+      await page.click('main a[href="#/afflog"]');
+      await verifyPage(page, { headings: ['邀请返佣', '邀请链接'], buttons: ['转入余额'] });
+      uiTestPassed = true;
+      uiDetails = 'Account, password, renewal and affiliate transfer controls verified';
     } catch (e) {
       uiDetails = `Puppeteer error: ${e.message}`;
     } finally {

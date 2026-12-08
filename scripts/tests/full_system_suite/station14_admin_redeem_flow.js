@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation14Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation14Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -50,6 +47,19 @@ async function runStation14Test() {
   const createdCodes = [];
 
   try {
+    const secondPlan = await (await fetch(`${BASE_URL}/api/v1/admin/shop/plan`, {
+      method: 'PUT', headers: { 'Authorization': authAdmin, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'S14 filter control plan', price: '1.00', group_id: 1, type: 'PlanType_Month' }),
+    })).json();
+    if (secondPlan.code !== 0 || !secondPlan.data?.id) throw new Error('Missing the comparison plan');
+    for (const [plan_id, codes] of [[1, ['S14FILTERA', 'S14FILTERB']], [secondPlan.data.id, ['S14FILTEROTHER']]]) {
+      const seeded = await (await fetch(`${BASE_URL}/api/v1/admin/shop/redeem/import`, {
+        method: 'POST', headers: { 'Authorization': authAdmin, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan_id, discount_ratio: 1, count: 1, codes }),
+      })).json();
+      if (seeded.code !== 0) throw new Error('Missing the voucher filter fixtures');
+      createdCodes.push(...codes);
+    }
     // Flow 1: Redeem Code List Query & DB Consistency
     console.log('\n--- 1. Testing Redeem Code List Query & DB Consistency ---');
     const listRes = await (await fetch(`${BASE_URL}/api/v1/admin/shop/redeem?page=1&size=20`, {
@@ -71,7 +81,8 @@ async function runStation14Test() {
     const filterRes = await (await fetch(`${BASE_URL}/api/v1/admin/shop/redeem?plan_id=1&sort_field=id&sort_type=desc`, {
       headers: { 'Authorization': authAdmin }
     })).json();
-    const allPlan1 = filterRes.data?.length > 0 && filterRes.data.every(c => c.plan_id === 1);
+    const allPlan1 = filterRes.data?.length === 2 && filterRes.data.every(c => c.plan_id === 1) &&
+      filterRes.data[0].id > filterRes.data[1].id;
 
     if (filterRes.code === 0 && allPlan1) {
       record('Redeem Code Filtering & Sorting', 'GET /api/v1/admin/shop/redeem?plan_id=1', 'Filtered record plan_id constraint', 'PASS', `Filtered ${filterRes.data.length} codes, all linked to Plan #1`);
@@ -337,46 +348,38 @@ print(json.dumps(ids))
     // Flow 11: Puppeteer UI E2E Verification & Component Validation
     console.log('\n--- 11. Testing Admin Redeem Codes UI E2E ---');
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1600, height: 1000 });
 
-    await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-    await page.waitForSelector('input#username');
-    await page.type('input#username', 'admin');
-    await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+    await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('input[name="username"]');
+    await page.type('input[name="username"]', 'admin');
+    await page.type('input[name="password"]', ADMIN_PASSWORD);
     await page.click('button[type="submit"]');
 
-    await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+    await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
     await sleep(1000);
 
     // Navigate to /#/admin/redeem
-    await page.goto(`${BASE_URL}/#/admin/redeem`, { waitUntil: 'networkidle2' });
+    await page.goto(`${BASE_URL}/console/#/admin/redeem`, { waitUntil: 'networkidle2' });
     await sleep(2500);
 
-    const pageText = await page.evaluate(() => document.body.innerText);
-    const hasRedeemTitle = pageText.includes('兑换码管理');
-    const hasAddBtn = pageText.includes('批量添加兑换码');
-    const hasDelBtn = pageText.includes('删除选中');
-    const hasColumns = pageText.includes('序号') && pageText.includes('代码') && pageText.includes('套餐') && pageText.includes('折扣比例') && pageText.includes('剩余次数');
-
-    if (hasRedeemTitle && hasAddBtn && hasDelBtn && hasColumns) {
-      record('Admin Redeem UI E2E', 'Web UI (/#/admin/redeem)', 'Toolbar, Table Columns & Action Handlers', 'PASS', 'Admin redeem management page rendered completely with operational toolbar and data table');
-    } else {
-      record('Admin Redeem UI E2E', 'Web UI (/#/admin/redeem)', 'Toolbar, Table Columns & Action Handlers', 'FAIL', 'Missing expected elements on redeem page');
-      throw new Error('Admin redeem UI check failed');
+    try {
+      await verifyPage(page, { headings: ['兑换码管理'], buttons: ['导入兑换码', '删除选中'], columns: ['编号', '兑换码', '套餐', '折扣', '剩余次数'] });
+      record('Admin Redeem UI E2E', '/admin/redeem', 'Visible controls and data', 'PASS', 'New console verified');
+    } finally {
+      await browser.close();
     }
-
-    await browser.close();
 
   } finally {
     // Cleanup any lingering test codes and user
     if (createdCodes.length > 0) {
-      const sqlIn = createdCodes.map(c => `'${c}'`).join(',');
-      await execRemote(`python3 -c "import sqlite3; c=sqlite3.connect('/opt/hyperrelay/data/data.db'); c.execute('DELETE FROM redeem_codes WHERE code IN (${sqlIn})'); c.commit()"`);
+      const placeholders = createdCodes.map(() => '?').join(',');
+      await execRemote(`python3 -c "import sqlite3; c=sqlite3.connect('/opt/hyperrelay/data/data.db'); c.execute('DELETE FROM redeem_codes WHERE code IN (${placeholders})', ${JSON.stringify(createdCodes)}); c.commit()"`);
     }
     console.log(`Cleaning up test user #${testUid}...`);
     await execRemote(`python3 -c "import sqlite3; c=sqlite3.connect('/opt/hyperrelay/data/data.db'); c.execute('DELETE FROM orders WHERE uid=${testUid}'); c.execute('DELETE FROM users WHERE id=${testUid}'); c.commit()"`);

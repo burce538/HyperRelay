@@ -46,7 +46,17 @@ func bindTrafficProducer(group uint, stream string) (owner string, through uint6
 				return e
 			}
 			if count > 0 {
-				return errors.New("unrecognized traffic producer: migrate existing state explicitly")
+				var dg model.DeviceGroup
+				if err := tx.Select("id, allow_stream_replace").First(&dg, group).Error; err != nil || !dg.AllowStreamReplace {
+					return errors.New("unrecognized traffic producer: migrate existing state explicitly")
+				}
+				// Rebind authorized by token reset/replacement: drop previously bound streams without unapplied batches.
+				if err := tx.Where(
+					"device_group_id = ? AND NOT EXISTS (SELECT 1 FROM traffic_inboxes WHERE traffic_inboxes.device_group_id = traffic_streams.device_group_id AND traffic_inboxes.stream = traffic_streams.stream AND traffic_inboxes.applied = ?)",
+					group, false,
+				).Delete(&model.TrafficStream{}).Error; err != nil {
+					return err
+				}
 			}
 			if spaceErr != nil {
 				return spaceErr
@@ -59,6 +69,9 @@ func bindTrafficProducer(group uint, stream string) (owner string, through uint6
 				return e
 			}
 		} else if e != nil {
+			return e
+		}
+		if e := tx.Model(&model.DeviceGroup{}).Where("id = ? AND allow_stream_replace = ?", group, true).Update("allow_stream_replace", false).Error; e != nil {
 			return e
 		}
 		through = state.Through

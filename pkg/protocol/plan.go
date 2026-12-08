@@ -8,14 +8,15 @@ import (
 )
 
 const (
-	PlanSchema         = 1
-	MaxControlBytes    = 2 << 20
-	MaxNodeRules       = 4096
-	MaxPlanGrants      = 16384
-	MaxRuleTargets     = 64
-	MaxPlanTargetRefs  = 65536
-	MaxConfigBytes     = 64 << 10
-	MaxConfigNameBytes = 256
+	PlanSchema              = 1
+	MaxControlBytes         = 2 << 20
+	MaxNodeRules            = 4096
+	MaxPlanGrants           = 16384
+	MaxRuleTargets          = 64
+	MaxPlanTargetRefs       = 65536
+	MaxConfigBytes          = 64 << 10
+	MaxConfigNameBytes      = 256
+	UDPSourceBindCapability = "udp-source-bind-v1"
 )
 
 type PlanMetadata struct {

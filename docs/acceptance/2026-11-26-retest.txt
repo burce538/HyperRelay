@@ -1,0 +1,346 @@
+HyperRelay Linux 修复复测证据（2026-11-26）
+
+部署摘要
+Master 79355565713ebcf50dc144bd54f4358ffae0036288c76492d06613528dfee064
+Node c760bb3529a291bae2519971a33e660370e1906132f4b9d0d21deff8bd2ccbcc（Linux amd64）
+前端 index-Bwa-pU6B.js
+临时 Master 192.168.0.194，浏览器及实验 Node 192.168.0.247，回显 192.168.0.107。
+最新构建逐个点击 19 个菜单。18 组后端场站实测 189 项断言全通过。
+支付及通知沿用约定的受控收银台和 Bot。五台测试主机均为 x86_64。
+
+192.168.0.194 隔离 SQLite 只读核查
+hyperrelay-coverage-accept-20261126 quick_check=ok default_admin=1 invalid_numeric_rows=0 duplicate_invite_codes=0
+legacy-accept-parity-20261126 quick_check=ok default_admin=1 invalid_numeric_rows=1 duplicate_invite_codes=0
+retained_sample uid=82 max_rules=0 traffic_enable=-1 traffic_used=115343360 expire=0 edits_fixture=1
+legacy-accept-client-20261126 quick_check=ok default_admin=1 invalid_numeric_rows=0 duplicate_invite_codes=0
+UID 82 是之前旧构建复现时保留的样本。新提交负值被拒绝。
+
+以下保留 Linux 日志中的断言与结果行，历史失败行注明后续复测。
+
+=== retest-site-original.log ===
+FAIL 01-05 AssertionError at site_route_gates:211 站点关闭注册后仍显示访客注册入口
+PASS M01-02 两独立浏览器标签对照。取消时原站点标题、公告、背景保持，确认后普通账号刷新实际收到新标题、公告以及两套屏幕背景
+
+=== retest-reset-repro.log ===
+FAIL M11-06 AssertionError at admin_password_reset:571 管理员留空重置后未提供可复制的生成密码
+
+=== retest-edit-round.log ===
+PASS 09-03 逐项显隐、密码取消、旧密码/确认错误、成功、旧会话撤销和生成密码实际登录
+PASS M09-01 账户 #98 改密、自动生成、另一个已登录会话失效与显示/隐藏全部验证
+PASS UID #99 所有限额正值和 0 保存，个人资料单位与另一账号范围已核
+PASS M11-02 UID #99 的七类数值回填、正值、归零及非法值均验证
+PASS M11-03 UID #101 独立修改并恢复余额、佣金与邀请设置；取消、重复码和另一个 UID 均经过后端读回
+PASS M12-01 改名、重新打开及下游成功，用户组 #18 成员和套餐保持
+PASS M12-01 用户组 #18 改名后原成员数为 1，个人资料和套餐列表采用新名称
+PASS 12-02 单删与双组选中删除读回，默认组 #1 保留。UID #105 重登回到默认组、新旧入口权限随之切换，另一组和账号保持
+PASS 01-02 管理员和普通用户分别展开、折叠站点与后端信息，管理员文档链接实际打开对应站点
+
+=== retest-release-edits.log ===
+PASS 01-05 关闭/开启政策在游客、普通、个人许可及管理员菜单与直接路由同步。关闭拒绝真实写入，个人许可可创建，退出后原会话 401
+PASS M11-06 管理员重置 UID #116 的取消、指定和随机生成全部真实验证，旧会话失效且另一账号保持
+PASS 09-03 逐项显隐、密码取消、旧密码/确认错误、成功、旧会话撤销和生成密码实际登录
+PASS M09-01 账户 #118 改密、自动生成、另一个已登录会话失效与显示/隐藏全部验证
+PASS M11-03 UID #119 独立修改并恢复余额、佣金与邀请设置；取消、重复码和另一个 UID 均经过后端读回
+PASS M12-01 改名、重新打开及下游成功，用户组 #23 成员和套餐保持
+PASS M12-01 用户组 #23 改名后原成员数为 1，个人资料和套餐列表采用新名称
+PASS 最终构建菜单访问 / 概览
+PASS 最终构建菜单访问 /forward_rules 转发规则
+PASS 最终构建菜单访问 /device_group 设备组与单端隧道
+PASS 最终构建菜单访问 /nodes 节点探针
+PASS 最终构建菜单访问 /looking_glass 网络拨测
+PASS 最终构建菜单访问 /shop 套餐商城
+PASS 最终构建菜单访问 /orders 我的订单
+PASS 最终构建菜单访问 /afflog 邀请返佣
+PASS 最终构建菜单访问 /userinfo 个人资料
+PASS 最终构建菜单访问 /admin/main 管理概览
+PASS 最终构建菜单访问 /admin/users 用户管理
+PASS 最终构建菜单访问 /admin/user_group 用户组
+PASS 最终构建菜单访问 /admin/device_group 设备组管理
+PASS 最终构建菜单访问 /admin/plans 套餐管理
+PASS 最终构建菜单访问 /admin/orders 订单管理
+PASS 最终构建菜单访问 /admin/afflog 返佣记录
+PASS 最终构建菜单访问 /admin/redeem 兑换码管理
+PASS 最终构建菜单访问 /admin/settings 系统设置
+PASS 最终构建菜单访问 /admin/push_settings 推送设置
+PASS SMOKE 最终构建逐一点击 9 个普通菜单与 10 个管理菜单
+
+=== retest-verified-smoke.log ===
+PASS 最终构建菜单访问 / 概览
+PASS 最终构建菜单访问 /forward_rules 转发规则
+PASS 最终构建菜单访问 /device_group 设备组与单端隧道
+PASS 最终构建菜单访问 /nodes 节点探针
+PASS 最终构建菜单访问 /looking_glass 网络拨测
+PASS 最终构建菜单访问 /shop 套餐商城
+PASS 最终构建菜单访问 /orders 我的订单
+PASS 最终构建菜单访问 /afflog 邀请返佣
+PASS 最终构建菜单访问 /userinfo 个人资料
+PASS 最终构建菜单访问 /admin/main 管理概览
+PASS 最终构建菜单访问 /admin/users 用户管理
+PASS 最终构建菜单访问 /admin/user_group 用户组
+PASS 最终构建菜单访问 /admin/device_group 设备组管理
+PASS 最终构建菜单访问 /admin/plans 套餐管理
+PASS 最终构建菜单访问 /admin/orders 订单管理
+PASS 最终构建菜单访问 /admin/afflog 返佣记录
+PASS 最终构建菜单访问 /admin/redeem 兑换码管理
+PASS 最终构建菜单访问 /admin/settings 系统设置
+PASS 最终构建菜单访问 /admin/push_settings 推送设置
+PASS SMOKE 最终构建逐一点击 9 个普通菜单与 10 个管理菜单
+PASS M11-06 管理员重置 UID #138 的取消、指定和随机生成全部真实验证，旧会话失效且另一账号保持
+PASS A-01 普通账号 #140 按钮/回车登录，错误凭据、封禁、解封、权限、重载和退出失效均核对
+
+=== retest-list-query.log ===
+FAIL 02-01 TimeoutException at rule_table_filters:1955 Message: 
+PASS 17-01 23 条码经真实列表核对字段、代码/套餐筛选、数值与代码排序、每页 10 条与往返，删除套餐后原卡密显示回退名称
+
+=== retest-final-rule-filter.log ===
+PASS 02-01 三条隔离规则逐一按名称、入口、出口、精确端口、目标地址或端口、状态及组合筛选，双向排序和清空刷新逐项读回
+
+=== retest-final-config-v2.log ===
+FAIL 18-02 StopIteration at site_config_json:869 
+PASS M18-02 UID #126 首页核对旧公告、取消、纯文本、富文本预览/发布、禁止嵌入和清空
+
+=== retest-final-config-v3.log ===
+PASS 18-02 站点配置 JSON 破损拒绝且服务端原值保持，合法保存后表单和普通用户页面均读回
+
+=== retest-final-order-matrix-v2.log ===
+PASS 07-01 07-01、15-01 分别按单号、说明、金额、UID 查询，三类订单、两组多选交集、逐列查实、清空、翻页和刷新，普通 UID #132 隔离另一账户订单
+
+=== retest-final-user-filter.log ===
+PASS 11-01 UID #134 姓名、UID、套餐、组、邀请人及 Telegram 单项及组合筛选，开关列、刷新和普通账号权限校验
+
+=== retest-route-round.log ===
+PASS 套餐 #13 UID #84 规则 #22 入口/出口 #144/#145，同步 1795690777，实测 TCP/UDP；另一账号前后端拒绝
+PASS 管理员恢复授权真实回读，改为直连后双协议仍通过
+PASS 额度未用尽 TCP双向实流
+PASS 额度未用尽 UDP双向实流
+PASS 真实流量上报后个人资料与概览统计一致
+PASS 实际用完流量 TCP停止转发
+PASS 实际用完流量 UDP停止转发
+PASS 续费后额度重置且有效期延长
+PASS 续费扣款与唯一完成订单实际记账金额一致
+PASS 续费后恢复 TCP双向实流
+PASS 续费后恢复 UDP双向实流
+PASS 换大流量套餐后权益切换
+PASS 换套餐后概览和个人资料同步
+PASS 换套餐后继续转发 TCP双向实流
+PASS 换套餐后继续转发 UDP双向实流
+PASS 新版设备组表单创建链式出口并保存入口限制
+PASS 改用不在白名单的出口时，真实后端拒绝规则且不保存
+PASS 两跳链式出口真实转发 TCP
+PASS 从不在白名单的入口提交时，真实后端拒绝规则且不保存
+PASS 备用出口和允许入口从新版表单保存，主出口下线后实际转发恢复
+PASS 出口权重在探针界面保存为 0，Master 遥测立即读回
+PASS 取消写零保持原权重；恢复非零后节点值正确且 TCP 可继续转发
+PASS 权重为 0 的唯一出口停止接收新转发连接
+FAIL 探针断开和单个离线清理 KeyError at probe_kick_and_remove:1303 156
+{"passed": 23, "failed": 1}
+
+=== retest-live-limits.log ===
+PASS M11-02 UID #90 实测规则上限、连接数、两个源 IP、限速（64 KiB 回显 0.00/2.00 秒）和到期后的连接阻断及恢复
+{"passed": 1, "failed": 0}
+
+=== retest-release-routes.log ===
+PASS 套餐 #16 UID #94 规则 #29 入口/出口 #163/#164，同步 1795691978，实测 TCP/UDP；另一账号前后端拒绝
+PASS 管理员恢复授权真实回读，改为直连后双协议仍通过
+PASS 代管创建 TCP双向实流
+PASS 代管创建 UDP双向实流
+PASS 代管编辑 TCP双向实流
+PASS 代管编辑 UDP双向实流
+PASS 代管暂停 TCP停止转发
+PASS 代管暂停 UDP停止转发
+PASS 代管恢复 TCP双向实流
+PASS 代管恢复 UDP双向实流
+FAIL 管理员代管数据面 AssertionError at managed_rule_dataplane:524 代管删除 TCP停止转发
+PASS 出口权重在探针界面保存为 0，Master 遥测立即读回
+PASS 取消写零保持原权重；恢复非零后节点值正确且 TCP 可继续转发
+PASS 权重为 0 的唯一出口停止接收新转发连接
+PASS 断开在线与删除单个离线分别取消和确认，读回目标已移除或隐藏，另一在线节点保持
+FAIL 逐项个人返佣与真实购买 AssertionError at affiliate_override_edits:2070 
+{"passed": 14, "failed": 2}
+
+=== retest-final-controls.log ===
+PASS 代管创建 TCP双向实流
+PASS 代管创建 UDP双向实流
+PASS 代管编辑 TCP双向实流
+PASS 代管编辑 UDP双向实流
+PASS 代管暂停 TCP停止转发
+PASS 代管暂停 UDP停止转发
+PASS 代管恢复 TCP双向实流
+PASS 代管恢复 UDP双向实流
+PASS 代管删除 TCP停止转发
+PASS 代管删除 UDP停止转发
+PASS 代管删除后真实入口确认空计划 16
+PASS A-03 在 Linux 对 UID #104 的同一规则 #32 验证权限、创建、编辑、暂停、恢复和删除
+PASS M11-05 UID #106 逐项改自定义并回填，未绑定拒绝、绑定后返佣 0.30，恢复继承且对照账号保持
+{"passed": 13, "failed": 0}
+
+=== retest-final-branches.log ===
+PASS 02-05 合法 IPv4、域名、IPv6 真实保存，非法目标端口、占用、越界和缺括号全部拒绝；切直连、刷新、改名后保持
+PASS Proxy Protocol 收发各模式和限额读回、JSON 保存与拒绝历史 TLS 入站
+PASS 11-06 核对非空候选预览、取消、级联删除、正常账号与默认管理员保留及随后空候选反馈
+PASS 删除设备产生孤立规则，预览及取消保留记录，确认清理只移除孤立规则并保留合法直连
+{"passed": 4, "failed": 0}
+
+=== retest-final-policy.log ===
+PASS 02-10 三种直出策略、禁止单端、入口出口双向白名单的选项与真实 API 一致
+{"passed": 1, "failed": 0}
+
+=== retest-final-affiliate-v2.log ===
+PASS M11-05、11-04 UID #128 自定义回填及绑定购买返佣 0.30，恢复继承后实付返佣 0.20，零比率及禁用无返佣，管理页邀请人 ID 对账
+{"passed": 1, "failed": 0}
+
+=== stations-final.log ===
+STATION 1  passed=10 failed=0 incomplete=0
+STATION 2  passed=6 failed=0 incomplete=0
+STATION 3  passed=3 failed=0 incomplete=0
+STATION 4  passed=9 failed=0 incomplete=0
+STATION 5  passed=6 failed=0 incomplete=0
+STATION 6  passed=7 failed=0 incomplete=0
+STATION 7  passed=6 failed=0 incomplete=0
+STATION 8  passed=8 failed=0 incomplete=0
+STATION 9  passed=8 failed=0 incomplete=0
+STATION 10  passed=11 failed=0 incomplete=0
+STATION 11  passed=11 failed=0 incomplete=0
+STATION 12  passed=11 failed=0 incomplete=0
+STATION 13  passed=10 failed=0 incomplete=0
+STATION 14  passed=11 failed=0 incomplete=0
+STATION 15  passed=24 failed=0 incomplete=0
+STATION 16  passed=17 failed=0 incomplete=0
+STATION 17  passed=17 failed=0 incomplete=0
+STATION 18  passed=14 failed=0 incomplete=0
+
+=== service-verified.log ===
+--- PASS: TestAffiliateRateZeroAndInvalidStoredValuePayNothing (0.04s)
+--- PASS: TestAffiliateService_Config_And_Commission (0.03s)
+--- PASS: TestAffiliateService_TransferCommissionToBalance (0.03s)
+--- PASS: TestBillingExactRatiosCarryAcrossReports (0.00s)
+--- PASS: TestBillingFractionAndUsageCommitTogetherAcrossRestart (0.02s)
+--- PASS: TestChainRoutingTargetsAndAuthorization (0.16s)
+--- PASS: TestConfigService_GetAndPutKV (0.03s)
+--- PASS: TestConfigService_ReadFailureDoesNotReturnOrCacheDefaults (0.03s)
+--- PASS: TestDisconnectDoesNotRemoveReplacement (0.00s)
+--- PASS: TestSecurityTokenRevocationClosesExistingControlConnection (0.00s)
+--- PASS: TestFullRuleQueueClosesConnectionForReconciliation (0.00s)
+--- PASS: TestMissingRuleACKSchedulesLatestReconciliation (0.00s)
+--- PASS: TestDeferredConfigurationRemainsPendingUntilReconciled (0.00s)
+--- PASS: TestDeviceGroupFolderService_CRUD (0.03s)
+--- PASS: TestDeviceGroupService_CreateAndUpdate (0.04s)
+--- PASS: TestDeviceGroupService_SingleTunnelPolicy (0.03s)
+--- PASS: TestDeviceGroupService_ResetTokenAndTraffic (0.03s)
+--- PASS: TestDeviceGroupService_ListDeviceGroups (0.04s)
+--- PASS: TestDiagnosticsPipelineFailureAndBounds (0.02s)
+--- PASS: TestRF08CollectionMetadataIsBoundedAndLegacyOptional (0.00s)
+--- PASS: TestForwardRuleFolderService (0.04s)
+--- PASS: TestDeviceGroupFolderService (0.03s)
+--- PASS: TestForwardRuleService_SingleAndBatchPortHandling (0.04s)
+--- PASS: TestForwardRuleService_BatchOperations (0.03s)
+--- PASS: TestForwardRuleService_BatchUpdateValidations (0.03s)
+--- PASS: TestForwardRuleService_BatchRoutePolicyIsAtomic (0.03s)
+--- PASS: TestForwardRuleService_CheckRuleQuota (0.03s)
+--- PASS: TestForwardRuleService_ValidateSingleTunnelAccess (0.03s)
+--- PASS: TestForwardRuleService_CreateAndUpdateRule (0.04s)
+--- PASS: TestMoneyCents (0.00s)
+--- PASS: TestFormatMoney (0.00s)
+--- PASS: TestParseDecimalString (0.00s)
+--- PASS: TestNotifyService_NotificationSettings (0.03s)
+--- PASS: TestNotifyService_TelegramBinding (0.03s)
+--- PASS: TestRF08MasterCachedReadsDoNotWaitForDatabase (0.03s)
+--- PASS: TestRF08MasterObservationNeverProbesBillingStorage (0.02s)
+--- PASS: TestRF08DiagnosticLabelsAndBytesAreBounded (0.00s)
+--- PASS: TestOrderService_ManualAccounting (0.01s)
+--- PASS: TestOrderService_SettleDeposit (0.01s)
+--- PASS: TestOrderService_CancelUserOrder (0.01s)
+--- PASS: TestOrderService_CancelRejectsOrderSettledAfterRead (0.01s)
+--- PASS: TestOutboundReadinessNetworkAndPrivateStatus (0.00s)
+--- PASS: TestOutboundTunnelAddressIPv6AndInvalid (0.00s)
+--- PASS: TestOutboundLegacyUnsafeRuleRemoved (0.00s)
+--- PASS: TestOutboundACKRequiresMatchingConfiguration (0.00s)
+--- PASS: TestPaymentService_Deposit_And_Notify (0.03s)
+--- PASS: TestPlanSnapshotSeparatesDatabaseFromCompilation (0.02s)
+--- PASS: TestPlanSnapshotUsesOneReadTransaction (0.01s)
+--- PASS: TestPlanReadFailureKeepsDesiredGeneration (0.05s)
+--- PASS: TestPlanSnapshotCountsPausedRulesBeforeAllocation (0.02s)
+--- PASS: TestPlanSnapshotTextBudgetBeforeMaterialization (0.10s)
+--- PASS: TestPlanExpiryAndFallbackUseCompilationClock (0.00s)
+--- PASS: TestPlanCompatibilityCannotMutateOrWeakenDesiredRules (0.00s)
+--- PASS: TestPlanSnapshotIndexesFollowDeletionAndVersionChurn (0.14s)
+--- PASS: TestPlanSnapshotRetainsImplicitUserOutboundType (0.01s)
+--- PASS: TestPlanRevokesExistingRouteAndTunnelGrantOnGroupChange (0.02s)
+--- PASS: TestPlanWeightZeroUsesBackupOrPauses (0.00s)
+--- PASS: TestPlanBackgroundQueueBoundedAndReleasesIndexes (0.02s)
+--- PASS: TestPlanDeletedOrRotatedNodeIndexesPruned (0.00s)
+--- PASS: TestPlanBrokenChainCannotBecomeShortenedAuthorizedPath (0.00s)
+--- PASS: TestPlanAuthenticatedCapabilityNegotiation (0.00s)
+--- PASS: TestPlanReceiptsRequireCurrentSessionDigestAndFinalResults (0.00s)
+--- PASS: TestPlanService_CRUD_And_Push (0.03s)
+--- PASS: TestLegacyNodeDoesNotLoseUserCapsDuringRollingUpgrade (0.00s)
+--- PASS: TestProbeAddressNormalizesFamiliesAndScopes (0.05s)
+--- PASS: TestProbeStatusOnlyExposesCurrentCountsToAdmin (0.03s)
+--- PASS: TestQueryBuilder_PaginationAndOrder (0.02s)
+--- PASS: TestRedeemService_ImportAtomicAcrossBatches (0.01s)
+--- PASS: TestRedeemService_BatchImportAndDelete (0.01s)
+--- PASS: TestRedeemService_ListRedeemCodes (0.01s)
+--- PASS: TestRuleAcknowledgementsMatchDesiredGeneration (0.00s)
+--- PASS: TestSQLiteConcurrentTrafficReceiptsFlushAndAuthReads (0.22s)
+--- PASS: TestStatisticService_GetAdminStatistic (0.03s)
+--- PASS: TestSubscriptionService_InvitedFirstPurchaseRequiresTelegram (0.03s)
+--- PASS: TestSubscriptionService_ApplySubscription_And_Renewal (0.03s)
+--- PASS: TestTelegramPersonalNotificationsAreScoped (0.03s)
+--- PASS: TestTelemetryService_LookingGlassAndSystemInfo (0.02s)
+--- PASS: TestTelemetryService_NodeOperations (0.02s)
+--- PASS: TestDeviceGroupService_ClientDebugConfigAndOrder (0.03s)
+--- PASS: TestRF07MasterReceiptSeparatesDurableReceptionAndApplication (0.02s)
+--- PASS: TestRF07MasterCapacityRejectsNewButAcknowledgesExisting (0.02s)
+--- PASS: TestRF07MasterSpaceFailureStillAllowsDurableReplayAndDrain (0.02s)
+--- PASS: TestRF07HistoryRetainsWatermarkAndBoundsReceiptPayloads (0.21s)
+--- PASS: TestTrafficAggregator_RecordAndCollect (0.00s)
+--- PASS: TestTrafficInboxDuplicateOutOfOrderAndRestart (0.02s)
+--- PASS: TestTrafficInboxQueryAndTransactionFailureRetainData (0.02s)
+--- PASS: TestTrafficInboxOwnershipRejectsAndFreezesAcceptedMetadata (0.02s)
+--- PASS: TestRF07ProducerRegistrationProtectsEmptyReplacementState (0.02s)
+--- PASS: TestSecurityHandshakeRegistersAdvertisedIdentity (0.00s)
+--- PASS: TestSecurityMasterScopesFallbackChainAndRevocation (0.02s)
+--- PASS: TestAdminUserEditRejectsNegativeValuesWithoutWriting (0.02s)
+--- PASS: TestInviteEditsShareDuplicateValidation (0.03s)
+--- PASS: TestAdminBlankResetGeneratesPasswordAndRevokesSessions (0.27s)
+--- PASS: TestRegisterRequiresPersistedPolicyAndConsumesOneVerification (0.07s)
+--- PASS: TestUserService_LoginAndLogout (0.19s)
+--- PASS: TestUserService_RegisterAndInviter (0.07s)
+--- PASS: TestUserService_GetUserInfo (0.03s)
+--- PASS: TestUserService_PasswordManagement (0.23s)
+--- PASS: TestUserService_AdminManagementAndClean (0.08s)
+--- PASS: TestUserService_AdminListAndOrphanedRules (0.03s)
+--- PASS: TestUserGroupService_CRUD (0.03s)
+PASS
+
+=== api-release.log ===
+--- PASS: TestCaptchaCheckAndInviteRegistration (0.08s)
+--- PASS: TestHandleUserOrderCancel (0.01s)
+--- PASS: TestPaymentNotificationsAndConcurrentRetries (0.01s)
+--- PASS: TestPaymentCreditFailureLeavesOrderPending (0.01s)
+--- PASS: TestPaymentConfigVisibility (0.01s)
+--- PASS: TestPlanBatchAdmissionReportsRollback (0.01s)
+--- PASS: TestHandleRedeemCode (0.01s)
+--- PASS: TestSubscriptionAutomaticRenewalRechecksEligibilityAndPreservesManualPause (0.02s)
+--- PASS: TestSubscriptionOrderFailureRollsBackChargeAndExpiry (0.01s)
+--- PASS: TestTelegramChallengeExpiresAndConsumesOnce (0.01s)
+PASS
+
+=== model.log ===
+--- PASS: TestBootstrapPreservesExistingAdminPassword (0.14s)
+--- PASS: TestParseForwardRuleConfig_Flat (0.00s)
+--- PASS: TestParseForwardRuleConfig_NestedLegacy (0.00s)
+--- PASS: TestForwardRuleConfig_MergeWithMap (0.00s)
+--- PASS: TestNestedLimitClearPreservesUnmentionedRouting (0.00s)
+--- PASS: TestDeviceGroup_TypeHelpersAndConfig (0.00s)
+--- PASS: TestSecurityDebugSQLDoesNotLogCredentialValues (0.00s)
+--- PASS: TestDatabaseErrorKindsNeverExposeDriverValues (0.00s)
+--- PASS: TestPlanAdmissionSaveAndBulkRollback (0.02s)
+--- PASS: TestPlanAdmissionPausedRowsAndUserCountAreAtomic (0.12s)
+--- PASS: TestPlanAdmissionBillingDoesNotScanConfiguration (0.02s)
+--- PASS: TestPlanAdmissionChainConfigurationAndDerivedRowsCommitTogether (0.02s)
+--- PASS: TestPlanAdmissionGeneratedExpansionBeforeResume (3.07s)
+--- PASS: TestPlanAdmissionDeletedGroupsDropDerivedReferences (0.01s)
+--- PASS: TestSQLiteConcurrentReadModifyWritePreservesBothUpdates (0.11s)
+--- PASS: TestSQLiteQueuedQueryCancellationAndSettings (0.03s)
+PASS

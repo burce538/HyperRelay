@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 1 章：账号登录、概览与个人资料 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="user/01-account-and-overview.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link active" href="01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="../admin/index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="../admin/01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="../admin/02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="../admin/03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="../admin/04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="../admin/05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>普通用户使用手册</span>
+        <span>/</span>
+        <strong>1. 登录注册、概览与个人资料</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-1-章账号登录概览与个人资料">第 1 章：账号登录、概览与个人资料<a class="anchor-link" href="#第-1-章账号登录概览与个人资料" aria-label="本节链接">#</a></h1>
+<p>本章涵盖用户最先接触的三大基础模块：<strong>登录与注册</strong>、<strong>概览（<code>/</code>）</strong>、以及 <strong>个人资料（<code>#/userinfo</code>）</strong>。</p>
+<hr />
+<h2 id="1-登录与注册">1. 登录与注册<a class="anchor-link" href="#1-登录与注册" aria-label="本节链接">#</a></h2>
+<h3 id="11-登录控制台login">1.1 登录控制台（<code>#/login</code>）<a class="anchor-link" href="#11-登录控制台login" aria-label="本节链接">#</a></h3>
+<figure class="doc-figure"><img src="../assets/screenshots/auth-login.png" alt="登录页面" decoding="async" data-zoomable="1" /><figcaption>登录页面</figcaption></figure>
+<ul><li><strong>字段与校验规则</strong>：<div class="li-cont">| 字段 | 约束与说明 |</div><div class="li-cont">|---|---|</div><div class="li-cont">| <strong>用户名</strong> | 必填，自动去除首尾空格，最长 <code>255</code> 字符，支持浏览器自动填充（<code>autocomplete=&quot;username&quot;</code>）。 |</div><div class="li-cont">| <strong>密码</strong> | 必填，支持右侧“眼睛”按钮切换明文查看，最长 <code>1024</code> 字符，保留原始空格不做裁剪。 |</div></li><li><strong>会话机制与密码保存</strong>：<ul><li>登录成功后会话令牌保存在当前浏览器标签页的 <code>sessionStorage</code>（普通用户有效期 <strong>7 天</strong>，账号被封禁会立即失效返回 <code>401</code> 并提示退出）。</li><li>登录/注册成功后前端会调用浏览器标准 <code>PasswordCredential</code> 接口并跳转到 <code>#/</code>，<strong>在受信任的 HTTPS 域名（或本机调试地址）且非无痕模式下</strong>，Chrome、Edge 等浏览器会正常弹出“保存密码”提示。</li></ul></li><li><strong>防爆破限流</strong>：同一来源 IP（IPv6 按 <code>/64</code> 聚合）每分钟最多尝试 <code>30</code> 次，同一账号每分钟最多 <code>8</code> 次；超出后返回 <code>429</code> 限流提示，需等待冷却。</li></ul>
+<h3 id="12-注册账号register">1.2 注册账号（<code>#/register</code>）<a class="anchor-link" href="#12-注册账号register" aria-label="本节链接">#</a></h3>
+<figure class="doc-figure"><img src="../assets/screenshots/auth-register.png" alt="注册页面" decoding="async" data-zoomable="1" /><figcaption>注册页面</figcaption></figure>
+<p>注册页面的可见字段由管理员在 <strong>系统设置（<code>site_info</code>）</strong> 中控制：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">控制项（来自管理员系统设置）</th><th style="text-align:left">对注册页面的影响</th></tr></thead><tbody><tr><td style="text-align:left"><code>allow_register</code>（开放注册）</td><td style="text-align:left">关闭时无法注册，页面提示“当前站点已关闭注册”，登录页也不显示“注册账号”入口。</td></tr><tr><td style="text-align:left"><code>register_policy</code>（邀请码策略）</td><td style="text-align:left"><code>0</code> = 邀请码<strong>选填</strong>；<code>1</code> = <strong>隐藏并禁止</strong>使用邀请码；<code>2</code> = <strong>必填</strong>有效邀请码。若通过推广链接 <code>#/register/&lt;邀请码&gt;</code> 进入，邀请码框会自动预填。</td></tr><tr><td style="text-align:left"><code>register_captcha_policy</code>（人机验证）</td><td style="text-align:left"><code>0</code> = 关闭；<code>1</code> = 开启<strong>点选文字验证码</strong>。</td></tr></tbody></table></div>
+<ul><li><strong>密码长度限制</strong>：注册密码与确认密码上限为 <strong>72 字节</strong>（受 bcrypt 加密算法上限约束），两次输入必须一致。</li><li><strong>点选验证码使用说明</strong>：点击 <strong>获取验证码</strong> 后会加载一张 5 分钟有效的提示图与大图，按上方小图文字顺序依次点击大图对应位置（允许 15 像素误差），点击 <strong>重新点选</strong> 可清空重选；若提交注册失败（如用户名重复），验证码会被一次性消耗，需要点击 <strong>换一张图</strong> 重新验证。</li><li><strong>上游依赖与下游联动</strong>：注册时绑定的 <code>邀请码</code> 会永久记录在账号的 <code>inviter</code> 关系中，决定后续购买套餐时是否触发<strong>必须绑定 Telegram</strong> 的首单限制以及给邀请人发放<strong>返佣</strong>。</li></ul>
+<hr />
+<h2 id="2-概览">2. 概览（<code>/</code>）<a class="anchor-link" href="#2-概览" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/user-dashboard.png" alt="用户概览页面" decoding="async" data-zoomable="1" /><figcaption>用户概览页面</figcaption></figure>
+<p>概览页集中展示当前账号的配额余量、近期转发统计、订阅到期时间及站点公告。</p>
+<h3 id="21-顶部-6-项核心指标">2.1 顶部 6 项核心指标<a class="anchor-link" href="#21-顶部-6-项核心指标" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">指标卡片</th><th style="text-align:left">数据来源与单位</th><th style="text-align:left">口径说明（务必区分“计费”与“实测”）</th></tr></thead><tbody><tr><td style="text-align:left"><strong>转发规则</strong></td><td style="text-align:left"><code>已创建规则数 / 最大规则数</code></td><td style="text-align:left">上限由当前套餐决定；显示 <code>不限</code> 表示 <code>max_rules = 0</code>（无条数限制）。</td></tr><tr><td style="text-align:left"><strong>已用额度</strong></td><td style="text-align:left">二进制字节（<code>B / KiB / MiB / GiB / TiB</code>，<code>1024</code> 进位）</td><td style="text-align:left"><strong>计费流量累计值</strong>：受规则所经入口和出口设备组的 <code>流量倍率 (ratio)</code> 加成。</td></tr><tr><td style="text-align:left"><strong>今日转发量</strong></td><td style="text-align:left">二进制字节（以面板 <code>00:00</code> 为日界）</td><td style="text-align:left">今日实际经过节点的<strong>原始转发字节数</strong>（不含倍率）；仅存在旧版历史汇总记录时可能显示 <code>—</code>。</td></tr><tr><td style="text-align:left"><strong>昨日转发量</strong></td><td style="text-align:left">二进制字节</td><td style="text-align:left">昨日实际<strong>原始转发字节数</strong>。</td></tr><tr><td style="text-align:left"><strong>累计转发量</strong></td><td style="text-align:left">二进制字节</td><td style="text-align:left">名下所有当前未删除规则的 <code>traffic_used</code>（原始字节）之和。</td></tr><tr><td style="text-align:left"><strong>流量额度</strong></td><td style="text-align:left">二进制字节</td><td style="text-align:left">账号当前套餐总可用额度上限；当 <code>已用额度 &gt;= 流量额度</code>（且额度 &gt; 0）时，名下所有转发规则会自动暂停转发并显示 <strong>额度受限</strong>。</td></tr></tbody></table></div>
+<blockquote class="callout callout-info"><p><strong>为什么“已用额度”比“累计转发量”多？</strong></p><p>假设规则入口倍率 <code>1.0</code>、出口倍率 <code>1.5</code>，你实际转发 <code>10 GiB</code> 原始流量，规则层面记为 <code>10 GiB</code>，但账号 <code>已用额度</code> 会按 <code>10 × (1.0 + 1.5) = 25 GiB</code> 扣除。直连规则出口倍率为 <code>0</code>，只按入口倍率计算。</p></blockquote>
+<h3 id="22-下方信息区">2.2 下方信息区<a class="anchor-link" href="#22-下方信息区" aria-label="本节链接">#</a></h3>
+<ul><li><strong>订阅与余额</strong>：展示 <code>当前套餐</code>、<code>到期时间</code>（<code>—</code> 表示无到期限制，如不限时流量包）及 <code>账户余额</code>（人民币元），点击 <strong>查看套餐</strong> 可直达 <a href="04-shop-orders-affiliate.html">套餐商城</a>。</li><li><strong>站点公告</strong>：渲染管理员发布的 HTML 安全子集或 Markdown 公告。</li><li><strong>站点信息 / 后端信息</strong>（折叠面板）：展示站点名称、是否开放注册/单端隧道/网络拨测，以及主控版本号。</li></ul>
+<hr />
+<h2 id="3-个人资料userinfo">3. 个人资料（<code>#/userinfo</code>）<a class="anchor-link" href="#3-个人资料userinfo" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/user-profile.png" alt="个人资料页面" decoding="async" data-zoomable="1" /><figcaption>个人资料页面</figcaption></figure>
+<p>个人资料页分为 <strong>账户设置</strong>、<strong>套餐与续费</strong>、<strong>Telegram 与通知</strong> 三个卡片。</p>
+<h3 id="31-账户设置">3.1 账户设置<a class="anchor-link" href="#31-账户设置" aria-label="本节链接">#</a></h3>
+<ul><li><strong>只读字段</strong>：<code>用户名</code>、<code>账号类型</code>、<code>用户组</code>（决定可使用的公共节点范围）、<code>账户余额</code>、<code>邀请码</code>（若账号首次生成时为空会自动补齐 10 位邀请码）。</li><li><strong>操作说明</strong>：<ul><li><strong>充值</strong>：跳转到 <a href="04-shop-orders-affiliate.html#12-在线余额充值">套餐商城（在线余额充值）</a> 发起在线充值。</li><li><strong>修改密码</strong>：需输入 <code>当前密码</code>；若 <code>新密码</code> 和 <code>确认新密码</code> <strong>两项都留空</strong>，系统会随机生成 12 位高强度密码并在弹窗中提供复制按钮。修改成功后，<strong>除当前登录设备外的其他会话会立即失效下线</strong>。</li><li><strong>修改邀请码 / 生成邀请码</strong>：自定义邀请码需 <code>4–32</code> 位非空字符且全站唯一；点击 <strong>生成邀请码</strong> 会生成 16 位随机码并使旧邀请码和旧邀请链接立即失效（不影响已绑定过的历史下线用户）。</li></ul></li></ul>
+<h3 id="32-套餐与续费">3.2 套餐与续费<a class="anchor-link" href="#32-套餐与续费" aria-label="本节链接">#</a></h3>
+<p>展示当前套餐的精细资源限制（这些上限直接下发给节点执行）：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">含义与生效说明</th></tr></thead><tbody><tr><td style="text-align:left"><strong>当前套餐 / 到期时间</strong></td><td style="text-align:left">显示当前生效套餐及到期时刻；过期后名下规则会被主控标为 <strong>额度受限</strong> 并停止在节点监听。</td></tr><tr><td style="text-align:left"><strong>流量</strong></td><td style="text-align:left"><code>已用额度 / 流量额度</code>（含义同概览页）。</td></tr><tr><td style="text-align:left"><strong>规则上限</strong></td><td style="text-align:left">允许同时拥有的最多规则条数（<code>0</code> 为不限）；仅创建/批量导入时校验，套餐降级不会自动删除已超出的存量规则。</td></tr><tr><td style="text-align:left"><strong>限速</strong></td><td style="text-align:left">单条用户级带宽上限，接口存字节/秒（<code>B/s</code>），界面换算为 <code>Mbps</code> 显示（<code>B/s × 8 ÷ 1,000,000</code>）；<code>0</code> 为不限。</td></tr><tr><td style="text-align:left"><strong>IP 上限</strong></td><td style="text-align:left">单用户允许同时连接到转发节点的客户端来源 IP 上限（<code>0</code> 为不限）。</td></tr><tr><td style="text-align:left"><strong>连接上限</strong></td><td style="text-align:left">单用户允许同时保持的活跃连接数上限（<code>0</code> 为不限）。</td></tr><tr><td style="text-align:left"><strong>续费价格 / 自动续费</strong></td><td style="text-align:left">开启 <strong>自动续费</strong> 后，后台每 <strong>15 秒</strong>巡检一次：只要套餐到期或流量耗尽且余额充足，就会自动按 <code>续费价格</code> 从余额扣费续订并立即恢复已受限规则。</td></tr><tr><td style="text-align:left"><strong>手动续费</strong></td><td style="text-align:left">只要当前绑定过套餐（<code>plan_id &gt; 0</code>），即使管理员后来将该套餐隐藏下架，你仍可点击 <strong>续费</strong>：流量包/日/月付按套餐周期延长（从 <code>max(当前到期时间, 当前时间)</code> 起算），同时清零 <code>已用额度</code> 并立即刷新节点规则限额。</td></tr></tbody></table></div>
+<h3 id="33-telegram-绑定与消息通知">3.3 Telegram 绑定与消息通知<a class="anchor-link" href="#33-telegram-绑定与消息通知" aria-label="本节链接">#</a></h3>
+<ol><li><strong>一次性指令绑定（防伪造机制）</strong>：<ul><li>本面板<strong>不支持直接输入数字 ID</strong> 绑定。点击 <strong>绑定 Telegram</strong> 后，系统会在管理员已开启 Bot 的前提下生成一条 <strong>5 分钟内有效的一次性指令</strong>（格式 <code>/bind &lt;uid&gt;.&lt;48位令牌&gt;</code>）。</li><li>用自己的 Telegram 账号<strong>私聊</strong>站点配置的 Bot 发送该指令，即可完成绑定；点 <strong>解绑 Telegram</strong> 会立刻清除绑定关系。</li><li><strong>上游注意</strong>：若你的邀请人开启了“受邀人首次购买前必须绑定 Telegram”，未绑定前在商城首次下单会被拦截。</li></ul></li><li><strong>消息通知偏好编辑</strong>：<div class="li-cont">点击 <strong>编辑通知</strong> 可分别配置 3 类个人事件（渠道为 <code>Telegram</code>，默认未配置时为关闭）：</div><div class="li-cont">| 事件 (<code>msg_type</code>) | 可选范围 (<code>mode</code>) | 触发来源与条件 |</div><div class="li-cont">|---|---|---|</div><div class="li-cont">| <strong>订单支付 (<code>order_paid</code>)</strong> | <code>关闭 (0)</code> / <code>接收 (1)</code> | 余额购套餐、手动/自动续费、在线充值到账、卡密兑换成功时推送。 |</div><div class="li-cont">| <strong>余额/续费 (<code>balance</code>)</strong> | <code>关闭 (0)</code> / <code>接收 (1)</code> | 包含以上所有订单与续费变动，外加管理员手工调账、返佣佣金转入余额时推送。 |</div><div class="li-cont">| <strong>节点离线 (<code>device_offline</code>)</strong> | <code>关闭 (0)</code> / <code>全部 (1)</code> / <code>指定列表 (2)</code> | 仅针对<strong>你自己创建的单端隧道</strong>在离线或恢复在线时推送；选 <code>指定列表</code> 时需填入逗号分隔的设备组 ID（如 <code>3,5</code>）。 |</div></li></ol>
+<blockquote class="callout callout-warn"><p>注意：每次在“消息通知设置”弹窗点击保存，会提交当前选中的事件设置并保留其他已保存事件；若同时需要通知，必须先完成上方的 Telegram Bot 私聊绑定且 Bot 已由管理员在后台启用。</p></blockquote>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="index.html"><span class="pager-dir">← 上一篇</span><strong>用户手册导读与 3 分钟上手</strong><small>普通用户使用手册</small></a>
+    <a class="pager-card pager-next" href="02-forward-rules.html"><span class="pager-dir">下一篇 →</span><strong>2. 转发规则全指南</strong><small>普通用户使用手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-登录与注册">1. 登录与注册</a></li><li class="toc-l3"><a href="#11-登录控制台login">1.1 登录控制台（#/login）</a></li><li class="toc-l3"><a href="#12-注册账号register">1.2 注册账号（#/register）</a></li><li class="toc-l2"><a href="#2-概览">2. 概览（/）</a></li><li class="toc-l3"><a href="#21-顶部-6-项核心指标">2.1 顶部 6 项核心指标</a></li><li class="toc-l3"><a href="#22-下方信息区">2.2 下方信息区</a></li><li class="toc-l2"><a href="#3-个人资料userinfo">3. 个人资料（#/userinfo）</a></li><li class="toc-l3"><a href="#31-账户设置">3.1 账户设置</a></li><li class="toc-l3"><a href="#32-套餐与续费">3.2 套餐与续费</a></li><li class="toc-l3"><a href="#33-telegram-绑定与消息通知">3.3 Telegram 绑定与消息通知</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

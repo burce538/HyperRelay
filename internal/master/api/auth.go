@@ -170,6 +170,15 @@ func HandleResetPassword(c *gin.Context) {
 			return
 		}
 
+		c.Header("Cache-Control", "no-store")
+		if c.Query("return_to") == "console" {
+			if req.NewPassword == "" {
+				SuccessMsg(c, "密码重置成功", gin.H{"password": newPwd})
+			} else {
+				SuccessMsg(c, "密码重置成功")
+			}
+			return
+		}
 		username := ""
 		if targetUser, err := service.DefaultUserService.GetUserInfo(c.Request.Context(), uint(targetID)); err == nil && targetUser != nil {
 			username = targetUser.Username

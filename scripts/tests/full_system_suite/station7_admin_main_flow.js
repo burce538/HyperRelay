@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation7Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation7Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -107,37 +105,26 @@ async function runStation7Test() {
   // 5. Test Feature: Puppeteer UI Verification of /admin/main
   console.log('\n--- 4. Testing Admin Main Page UI Rendering via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username', { timeout: 5000 });
-  await page.type('input#username', 'admin');
-  await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+  await page.type('input[name="username"]', 'admin');
+  await page.type('input[name="password"]', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1500);
 
-  const adminMainClicked = await page.evaluate(() => {
-    const links = Array.from(document.querySelectorAll('a, .ant-menu-item'));
-    const link = links.find(el => el.innerText && el.innerText.includes('管理后台'));
-    if (link) { link.click(); return true; }
-    return false;
-  });
-  if (!adminMainClicked) {
-    await page.goto(`${BASE_URL}/#/admin/main`, { waitUntil: 'networkidle2' });
+  await page.click('#console-nav a[href="#/admin/main"]');
+  try {
+    await verifyPage(page, { headings: ['管理概览', '任务队列', '节点今日实测流量排行'], text: ['Master', '用户总数'] });
+    record('Admin Main UI E2E', '/admin/main', 'Visible controls and data', 'PASS', 'New console verified');
+  } finally {
+    await browser.close();
   }
-  await sleep(2000);
-  const adminMainText = await page.evaluate(() => document.body.innerText);
-  if (adminMainText.includes('系统信息') || adminMainText.includes('节点状态') || adminMainText.includes('版本')) {
-    record('Admin Main UI E2E', 'Web UI (/#/admin/main)', 'Admin Dashboard Cards & Panels', 'PASS', 'Admin dashboard rendered system info and node telemetry panels');
-  } else {
-    record('Admin Main UI E2E', 'Web UI (/#/admin/main)', 'Admin Dashboard Cards & Panels', 'FAIL', 'Missing expected admin dashboard panels');
-    throw new Error('Admin main UI check failed');
-  }
-  await browser.close();
 
   console.log('\n>>> STATION 7 ALL TESTS PASSED! <<<');
   return { station: 'Station 7: Admin Main', passed: true, results };

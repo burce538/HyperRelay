@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation15Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation15Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -629,42 +626,38 @@ async function runStation15Test() {
     // --- 13. Testing Admin Device Groups UI Rendering via Puppeteer ---
     console.log('\n--- 13. Testing Admin Device Groups UI Rendering via Puppeteer ---');
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1600, height: 1000 });
 
-    await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-    await page.waitForSelector('input#username');
-    await page.type('input#username', 'admin');
-    await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+    await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('input[name="username"]');
+    await page.type('input[name="username"]', 'admin');
+    await page.type('input[name="password"]', ADMIN_PASSWORD);
     await page.click('button[type="submit"]');
-    await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+    await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
     await sleep(1000);
 
     // Navigate to /#/admin/device_group
-    await page.goto(`${BASE_URL}/#/admin/device_group`, { waitUntil: 'networkidle2' });
+    await page.goto(`${BASE_URL}/console/#/admin/device_group`, { waitUntil: 'networkidle2' });
     await sleep(2000);
 
-    const uiCheck = await page.evaluate(() => {
-      const text = document.body.innerText;
-      const hasTitle = text.includes('设备组管理') || text.includes('站点管理员');
-      const hasAddBtn = Array.from(document.querySelectorAll('button')).some(b => b.innerText && b.innerText.includes('添加设备组'));
-      const hasClearBtn = Array.from(document.querySelectorAll('button')).some(b => b.innerText && b.innerText.includes('清空流量'));
-      const hasTable = !!document.querySelector('.ant-table');
-      return { hasTitle, hasAddBtn, hasClearBtn, hasTable };
-    });
-
-    if (uiCheck.hasTitle && uiCheck.hasAddBtn && uiCheck.hasClearBtn && uiCheck.hasTable) {
-      record('Admin Device Group UI E2E', 'Web UI (/#/admin/device_group)', 'Toolbar, Table & Action Modals', 'PASS', 'Admin device groups management page rendered completely with operational toolbar and data table');
-    } else {
-      record('Admin Device Group UI E2E', 'Web UI (/#/admin/device_group)', 'Toolbar, Table & Action Modals', 'FAIL', `UI elements missing: ${JSON.stringify(uiCheck)}`);
-      throw new Error('Admin device group UI check failed');
+    try {
+      await verifyPage(page, { headings: ['设备组管理'], buttons: ['新建设备组', '更多设备组操作'], columns: ['设备组', '类型', '流量'] });
+      await page.waitForSelector('button[aria-label="更多设备组操作"]');
+      await page.click('button[aria-label="更多设备组操作"]');
+      await page.waitForFunction(() => {
+        const dlg = document.querySelector('dialog[open]');
+        return dlg && ['清零流量', '下发状态'].every(lbl => dlg.innerText.includes(lbl));
+      }, { timeout: 10000 });
+      await page.click('dialog[open] button[aria-label="关闭"]');
+      record('Admin Device Group UI E2E', '/admin/device_group', 'Visible controls and data', 'PASS', 'New console verified');
+    } finally {
+      await browser.close();
     }
-
-    await browser.close();
 
   } finally {
     // Cleanup any lingering rules

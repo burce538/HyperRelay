@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation2Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation2Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -168,44 +166,26 @@ async function runStation2Test() {
   // 6. Test Feature: UI Profile Rendering via Puppeteer
   console.log('\n--- 5. Testing Profile Page UI Elements via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username', { timeout: 5000 });
-  await page.type('input#username', userAName);
-  await page.type('input#password', 'NewPassword456!');
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+  await page.type('input[name="username"]', userAName);
+  await page.type('input[name="password"]', 'NewPassword456!');
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
-  // Navigate to 个人中心 by clicking the menu link
-  const menuClicked = await page.evaluate(() => {
-    const links = Array.from(document.querySelectorAll('a, .ant-menu-item'));
-    const link = links.find(el => el.innerText && el.innerText.includes('个人中心'));
-    if (link) {
-      link.click();
-      return true;
-    }
-    return false;
-  });
-
-  if (!menuClicked) {
-    await page.goto(`${BASE_URL}/#/userinfo`, { waitUntil: 'networkidle2' });
+  await page.click('#console-nav a[href="#/userinfo"]');
+  try {
+    await verifyPage(page, { headings: ['个人资料', '账户设置', '套餐与续费'], buttons: ['修改密码'], text: ['邀请码', '自动续费'] });
+    record('Profile UI E2E', '/userinfo', 'Visible controls and data', 'PASS', 'New console verified');
+  } finally {
+    await browser.close();
   }
-  await sleep(2000);
-
-  const profileText = await page.evaluate(() => document.body.innerText);
-  console.log('Profile page innerText:', profileText);
-  if (profileText.includes('邀请注册') && profileText.includes('自动续费') && profileText.includes('重置密码')) {
-    record('Profile UI E2E', 'Web UI (/#/userinfo)', 'DOM Elements & Cards', 'PASS', 'Profile page loaded with all setting cards');
-  } else {
-    record('Profile UI E2E', 'Web UI (/#/userinfo)', 'DOM Elements & Cards', 'FAIL', 'Missing expected elements on profile page');
-    throw new Error('Profile UI check failed');
-  }
-  await browser.close();
 
   // Cleanup: Delete User A and User B
   const userBId = JSON.parse(dbCheckInviter.stdout.trim().replace('(', '[').replace(')', ']'))[0];

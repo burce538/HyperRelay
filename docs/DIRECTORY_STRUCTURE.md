@@ -1,6 +1,6 @@
 # Nyanpass 项目目录结构说明文档
 
-本工程为 **Nyanpass (开源自研复刻版)**。为了保证代码库结构清晰、权责分明、便于长期维护与团队协作，工作区进行了系统性的模块化分门别类，将**复刻主工程源码**、**打包发布套件**、**原项目参考归档**以及**开发测试工具箱**实现了彻底的物理隔离。
+本工程为 **Nyanpass (开源自研复刻版)**。为了保证代码库结构清晰、权责分明、便于长期维护与团队协作，工作区按职责组织了 **Go 后端、独立前端、静态资源、打包发布套件、参考归档和测试工具**。新版控制台源码位于 `frontend/`，发布构建输出到 `public/console/`。
 
 ---
 
@@ -11,7 +11,20 @@ d:\nyanpass\
 ├── cmd/                          # [复刻主工程] Go 可执行程序入口 (master, node)
 ├── internal/                     # [复刻主工程] 核心业务逻辑 (API, 服务, 路由, 鉴权, 模型)
 ├── pkg/                          # [复刻主工程] 底层网络协议栈 (tls_simple, quic, ws, tunnel, crypto)
-├── public/                       # [复刻主工程] Web 前端 SPA 与实时探针页面
+├── frontend/                     # [新版控制台] React + TypeScript + Vite 前端工程
+│   ├── src/                      #   ├── 页面、路由、组件、API 封装与样式
+│   ├── tests/                    #   ├── 浏览器回归、Linux 业务验收与测试编排脚本
+│   ├── package.json              #   ├── npm 脚本与依赖定义
+│   ├── package-lock.json         #   ├── 锁定的前端依赖版本
+│   └── dist/                     #   └── 本地构建输出（Git 忽略，由 build 生成）
+├── public/                       # [Web 资源] 旧版入口、探针、静态文件和控制台发布目录
+│   ├── index.html                #   ├── 根路径入口及旧版静态页面
+│   ├── console/                  #   ├── 新版控制台部署资源（由 frontend/dist 生成）
+│   ├── assets/                   #   ├── 公共脚本、样式和字体资源
+│   ├── download/                 #   ├── Node 安装脚本、安装包和发布元数据
+│   ├── terminal.html             #   ├── 远程终端页面
+│   ├── tz.html                   #   ├── 节点探针页面
+│   └── tz2.html                  #   └── 紧凑版节点探针页面
 ├── docs/                         # [复刻主工程] 架构设计、协议说明与全功能验收测试报告
 ├── config.example.yml            # [复刻主工程] 配置文件模板
 ├── config.yml                    # [复刻主工程] 本地运行配置
@@ -88,14 +101,26 @@ d:\nyanpass\
   - `pkg/pool/packet.go`: 报文buffer及字节预算的代际凭据；UDP/QUIC队列转移、捕获预算归还及元数据复用，原固定buffer与协议载荷长度规格保留。
 - `internal/master/service/plan_snapshot.go` / `plan_compile.go`：有界一致配置快照、请求所有索引和内部路径计划；`tunnel_security.go`从同一快照编译授权，`node_manager.go`短锁登记当前连接状态；`plan_schedule.go`有界按组调度。`model/plan_admission.go`事务写入准入及链式派生提交，`pkg/protocol/plan.go`封装协商计划/摘要/限额，Node `plan_control.go`校验当前连接计划。
 - `internal/node/agent/traffic_storage.go` / `traffic_space_{unix,windows}.go`：journal健康采样与原子准入快照；`traffic_journal.go`保持旧文件格式及可靠批次语义，失败/同步不确定可重试。
-- [`public/`](../public): 客户端 Web 前端资产
-  - `index.html`: 管理控制台单页应用程序 (React 18 + Ant Design 5)。
-  - `tz.html` / `tz2.html`: 服务器探针展示页；管理和操作接口仍按S01鉴权规则执行。
-  - `assets/`: 前端静态脚本、样式及字体文件。
+- [`frontend/`](../frontend): 新版管理控制台的独立前端工程，与 Go 后端分目录维护。
+  - `src/`: React 页面和路由、用户及管理模块、节点页面、通用表单/列表组件、API 客户端和主题样式。
+  - `tests/`: 浏览器回归、逐页业务脚本、Linux 测试编排器和验收结果；使用方式见 [`TESTING_DOCUMENTATION_GUIDE.md`](TESTING_DOCUMENTATION_GUIDE.md)。
+  - `package.json` / `package-lock.json`: npm 构建、类型检查、浏览器回归命令及依赖锁定。
+  - `npm --prefix frontend run dev`: 启动前端开发服务器；开发 API 请求代理到 `127.0.0.1:18888`。
+  - `npm --prefix frontend run build`: 执行 TypeScript 检查并生成 `frontend/dist/`。
+  - `frontend/dist/` 与 `frontend/node_modules/` 是本地生成目录，已由 `.gitignore` 排除。
+- [`public/`](../public): Master 服务的 Web 静态资源目录。
+  - `index.html` 与 `assets/`: 根路径及旧版前端静态资产。
+  - `console/`: 新版控制台发布资源，由 `frontend/dist/` 构建并复制到该目录；不作为前端源码编辑位置。
+  - `tz.html` / `tz2.html`: 两种节点探针视图；管理和操作接口仍按 S01 鉴权规则执行。
+  - `terminal.html`: Web 远程终端页面。
+  - `download/`: Node 安装脚本、签名安装包和更新元数据。
 - [`docs/`](): 项目设计文档、协议对比分析、测试环境基建与自动化测试报告
   - [`docs/DIRECTORY_STRUCTURE.md`](DIRECTORY_STRUCTURE.md): 本工程目录树形结构与分区职责说明。
   - [`docs/FORWARDING_ARCHITECTURE_AND_CODE_LOGIC.md`](FORWARDING_ARCHITECTURE_AND_CODE_LOGIC.md): 流量转发系统架构、依赖插件与核心代码逻辑深度解析。
   - [`docs/TEST_ENVIRONMENT_INFRASTRUCTURE.md`](TEST_ENVIRONMENT_INFRASTRUCTURE.md): 内网测试环境 VPS/虚拟机清单、SSH凭据与链路拓扑文档。
+  - [`docs/TESTING_DOCUMENTATION_GUIDE.md`](TESTING_DOCUMENTATION_GUIDE.md): 功能说明、测试脚本和验收手册的用途、路径、Linux 使用命令及结果判读。
+  - [`docs/PROJECT_HANDOVER.md`](PROJECT_HANDOVER.md): 项目接手、模块边界、构建、测试、部署升级、安全和已知限制的交接手册。
+  - [`docs/LEGACY_FRONTEND_FUNCTIONAL_SPEC.md`](LEGACY_FRONTEND_FUNCTIONAL_SPEC.md)、[`docs/LEGACY_FRONTEND_TEST_COVERAGE.md`](LEGACY_FRONTEND_TEST_COVERAGE.md)、[`docs/LEGACY_FRONTEND_ACCEPTANCE.md`](LEGACY_FRONTEND_ACCEPTANCE.md): 旧功能基线、脚本覆盖映射和逐项验收步骤/状态。
   - [TCP/UDP历史测量](udp_vs_tcp_tunnel_performance_analysis.md)、[Datagram历史分析校正](udp_quic_datagram_and_async_performance_analysis.md)：保留旧数值和阶段范围，不作为当前性能上限。
   - [推进路线](FORWARDING_REVIEW_AND_IMPROVEMENT_ROADMAP.md)、[执行日志](FORWARDING_REVIEW_EXECUTION_LOG.md)：逐项修改、原环境发布、验证和记录。
   - [P01全协议表](P01_BENCHMARK_RESULTS.md)、[P02长稳](P02_SOAK_RESULTS.md)、[P03同槽优化](P03_SMALL_REQUEST_RESULTS.md)：按各自版本/条件读取，最新Node未补作旧版本全量验收。

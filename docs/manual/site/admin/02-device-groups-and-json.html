@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 2 章：设备组管理、路由策略与高级配置 JSON - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="admin/02-device-groups-and-json.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="../user/index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="../user/01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="../user/02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="../user/03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="../user/04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link active" href="02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>管理员运维手册</span>
+        <span>/</span>
+        <strong>2. 设备组管理与高级 JSON</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-2-章设备组管理路由策略与高级配置-json">第 2 章：设备组管理、路由策略与高级配置 JSON<a class="anchor-link" href="#第-2-章设备组管理路由策略与高级配置-json" aria-label="本节链接">#</a></h1>
+<p>设备组是整个转发架构的物理与逻辑骨架。理解 5 种设备类型的分工以及每个字段的<strong>即时生效边界</strong>，是稳定运营的关键。</p>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-device-groups.png" alt="设备组管理列表" decoding="async" data-zoomable="1" /><figcaption>设备组管理列表</figcaption></figure>
+<hr />
+<h2 id="1-五种设备组类型精讲">1. 五种设备组类型精讲<a class="anchor-link" href="#1-五种设备组类型精讲" aria-label="本节链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">界面名称</th><th style="text-align:left">数据库 / API 标识</th><th style="text-align:left">是否需要跑节点程序</th><th style="text-align:left">路由与隔离规则</th></tr></thead><tbody><tr><td style="text-align:left"><strong>站点入口</strong></td><td style="text-align:left"><code>DeviceGroupType_Inbound</code> (<code>in</code>)</td><td style="text-align:left">✅ 是（启动时不加 <code>-o</code>）</td><td style="text-align:left">监听客户入站端口；受 <code>direct_policy</code> 控制可直出或转入隧道；支持 <code>port_range</code> 与 <code>allowed_out</code>。</td></tr><tr><td style="text-align:left"><strong>站点出口</strong></td><td style="text-align:left"><code>DeviceGroupType_OutboundBySite</code> (<code>out</code>)</td><td style="text-align:left">✅ 是（启动加 <strong><code>-o</code></strong>）</td><td style="text-align:left">站点共享落地机，自动开启 <code>QUIC (UDP)</code> + <code>TLS (TCP)</code> 隧道服务端；支持 <code>fallback_group</code>、<code>allowed_in</code>、探针权重与前置代理。</td></tr><tr><td style="text-align:left"><strong>单端隧道</strong></td><td style="text-align:left"><code>DeviceGroupType_OutboundByUser</code> (<code>tunnel</code>)</td><td style="text-align:left">✅ 是（启动加 <strong><code>-o</code></strong>）</td><td style="text-align:left">多租户私有出口：普通用户仅见/用 <code>uid == 自己</code> 的节点，管理员可代管全部；同样支持 <code>fallback_group</code> 与协议配置。</td></tr><tr><td style="text-align:left"><strong>链式出口</strong></td><td style="text-align:left"><code>DeviceGroupType_ChainOutbound</code> (<code>chain</code>)</td><td style="text-align:left">❌ 否（虚拟组，不生成部署按钮）</td><td style="text-align:left">由 <code>2~16</code> 个现有普通出口（<code>out</code>/<code>tunnel</code>）按序拼接而成；系统自动向中间跳下发 <code>127.0.0.1:(29000+ruleID)</code> 合成中继规则。<strong>链式出口自身不支持触发 <code>fallback_group</code>。</strong></td></tr><tr><td style="text-align:left"><strong>仅监控</strong></td><td style="text-align:left"><code>DeviceGroupType_AgentOnly</code> (<code>agent</code>)</td><td style="text-align:left">✅ 是（启动不加 <code>-o</code>）</td><td style="text-align:left">纯探针监控节点，<strong>禁止</strong>被任何规则选作入口或出口，也不参与 <code>--allow-targets</code> 计算。</td></tr></tbody></table></div>
+<hr />
+<h2 id="2-设备组表单全字段与修改后生效时机">2. 设备组表单全字段与“修改后生效时机”<a class="anchor-link" href="#2-设备组表单全字段与修改后生效时机" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-device-edit-outbound.png" alt="编辑出口设备组" decoding="async" data-zoomable="1" /><figcaption>编辑出口设备组</figcaption></figure>
+<blockquote class="callout callout-info"><p>每次保存编辑，后端会同步刷新链式拓扑（<code>SyncChainOutbounds</code>）、推送该设备组规则并触发全量容灾重算（<code>CheckAndPushFailoverRules</code>）。但受节点架构限制，不同字段生效存在以下真实差异：</p></blockquote>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">范围与默认值</th><th style="text-align:left">作用与联动</th><th style="text-align:left">修改后是否立即生效</th></tr></thead><tbody><tr><td style="text-align:left"><strong>名称 (<code>name</code>)</strong></td><td style="text-align:left">必填，≤ 256 字节</td><td style="text-align:left">展示与日志标识</td><td style="text-align:left"><strong>立即生效</strong>（节点内存里的握手名称保持到下次重连）</td></tr><tr><td style="text-align:left"><strong>连接地址 (<code>connect_host</code>)</strong></td><td style="text-align:left">≤ 512 字节，格式 <code>host[:port]</code></td><td style="text-align:left">入口连接该出口时的隧道地址；不写端口默认 <code>:28888</code>，留空则取节点连接主控的来源公网 IP</td><td style="text-align:left"><strong>入口端立即生效</strong>（按新地址拨号）；若修改了自定义隧道端口（如 <code>:29999</code>）且出口节点未通过 <code>-ws-port</code> 固定，需<strong>重启出口节点</strong>才会更换监听端口</td></tr><tr><td style="text-align:left"><strong>允许端口范围 (<code>port_range</code>)</strong></td><td style="text-align:left">逗号分隔端口或区间（如 <code>10000-20000,30000</code>）；空=不限</td><td style="text-align:left">校验与自动分配入口监听端口（全空时自动分配默认用 <code>19020-19080</code>）</td><td style="text-align:left"><strong>立即生效</strong>：新规则拦截，且<strong>落在新范围外的已有规则会立刻停转</strong></td></tr><tr><td style="text-align:left"><strong>流量倍率 (<code>ratio</code>)</strong></td><td style="text-align:left">默认 <code>1.0</code>，非负十进制</td><td style="text-align:left">计费公式 <code>bytes × (入口倍率 + 出口倍率)</code></td><td style="text-align:left"><strong>立即生效</strong>（仅对之后新上报流量有效）</td></tr><tr><td style="text-align:left"><strong>离线阈值 (<code>down_sec</code>)</strong></td><td style="text-align:left">默认 <code>30</code> 秒（<code>&lt;20</code> 按 <code>30</code> 计）</td><td style="text-align:left">控制面超时与掉线切换判断</td><td style="text-align:left"><strong>⚠️ 半即时</strong>：探针状态与每 10 秒规则重编立即读新值；但<strong>已建好的 WebSocket 长连接 <code>SetReadDeadline</code> 需节点重连后才用新阈值</strong></td></tr><tr><td style="text-align:left"><strong>可见性 (<code>hide_status</code>)</strong></td><td style="text-align:left"><code>0</code> 正常 / <code>1</code> 隐藏于探针与拨测 / <code>2</code> 全部隐藏（对普通用户）</td><td style="text-align:left">控制普通用户在探针/拨测/设备列表的可见度</td><td style="text-align:left"><strong>立即生效</strong></td></tr><tr><td style="text-align:left"><strong>备用设备组 (<code>fallback_group</code>)</strong></td><td style="text-align:left">仅在 <code>站点出口</code> / <code>单端隧道</code> 显示；可单级指向另一普通出口</td><td style="text-align:left">主出口离线 / 心跳超时 / 权重设为 <code>0</code> 时自动接管（平时会预先收到主出口规则的白名单授权，实现无缝切换）</td><td style="text-align:left"><strong>立即生效</strong>（若主出口已离线则立刻接管；清空则立刻停止接管）</td></tr><tr><td style="text-align:left"><strong>允许的用户组 (<code>enable_for_gid</code>)</strong></td><td style="text-align:left">多选用户组 ID（含 <code>#0 未分组</code>），空=全部允许</td><td style="text-align:left">控制普通用户可见性与建规则权限</td><td style="text-align:left"><strong>立即生效</strong>（不合新规则白名单的<strong>已有规则会停转</strong>）</td></tr><tr><td style="text-align:left"><strong>允许的出口 (<code>allowed_out</code>)</strong></td><td style="text-align:left">多选出口 ID + 特殊项 <code>禁止单端</code></td><td style="text-align:left">控制入口规则可选出口与是否允许接用户自建单端隧道</td><td style="text-align:left"><strong>立即生效</strong>（不合规的已有规则会被节点停用）</td></tr><tr><td style="text-align:left"><strong>允许的入口 (<code>allowed_in</code>)</strong></td><td style="text-align:left">多选入口 ID</td><td style="text-align:left">限制哪些入口可以把规则送到当前出口</td><td style="text-align:left"><strong>立即生效</strong>（不合规的已有规则会被节点停用）</td></tr><tr><td style="text-align:left"><strong>设备类型 (<code>type</code>)</strong></td><td style="text-align:left"><code>站点入口</code>/<code>站点出口</code>/<code>单端隧道</code>/<code>链式出口</code>/<code>仅监控</code></td><td style="text-align:left">改变设备角色（切换为非出口类型时前端自动清零 <code>fallback_group</code>）</td><td style="text-align:left"><strong>⚠️ 需节点重连/重装</strong>：因服务端是否监听隧道（<code>-o</code>）由节点启动参数决定，跨角色（如入口↔出口）必须换相应命令重装节点</td></tr><tr><td style="text-align:left"><strong>入口直出策略 (<code>direct_policy</code>)</strong></td><td style="text-align:left">仅 <code>站点入口</code> 显示：<code>0</code> 禁止直出 / <code>1</code> 允许直出 / <code>2</code> 强制直出</td><td style="text-align:left">控制规则是否必须选出口或强制直接转发</td><td style="text-align:left"><strong>立即生效</strong>（与新策略冲突的已有规则会停用，恢复后自动重启）</td></tr><tr><td style="text-align:left"><strong>UDP 源进源出 (<code>udp_smart_bind</code>)</strong></td><td style="text-align:left">仅 <code>站点入口</code> 显示（默认关闭）</td><td style="text-align:left">Linux 节点回包时使用收到客户端流量的同一本地网卡 IP 回复 UDP（解决多 IP 入口回包错源 IP 导致 UDP 不通）</td><td style="text-align:left"><strong>立即生效</strong>（要求节点系统为 Linux 且握手支持 <code>udp-source-bind-v1</code>）</td></tr><tr><td style="text-align:left"><strong>出口协议 (<code>protocol</code>)</strong></td><td style="text-align:left">仅 <code>站点出口</code> / <code>单端隧道</code> 显示</td><td style="text-align:left">跨节点隧道传输协议：<code>默认/TLS (tls_simple)</code> 走 <code>28888/TCP</code>、<code>QUIC</code> 走 <code>28888/UDP</code>、<code>TLS（旧配置标识）</code> 归一化为 <code>tls_simple</code>；<code>ws</code>/<code>http</code> 仅限开启 <code>--trust-private-network</code> 的内网测试，公网会被节点拒连</td><td style="text-align:left"><strong>立即生效</strong>（入口立刻重建新协议隧道池；可被单条规则 <code>tunnel_type</code> 覆盖）</td></tr><tr><td style="text-align:left"><strong>链式出口节点 (<code>chain</code>)</strong></td><td style="text-align:left">仅 <code>链式出口</code> 显示，支持 1~16 跳排序与 <code>连接复用 (mux)</code></td><td style="text-align:left">定义多跳中继路径</td><td style="text-align:left"><strong>立即生效</strong></td></tr></tbody></table></div>
+<hr />
+<h2 id="3-高级配置-json-全键字典">3. <code>高级配置 (JSON)</code> 全键字典<a class="anchor-link" href="#3-高级配置-json-全键字典" aria-label="本节链接">#</a></h2>
+<p>设备组的 <strong>高级配置（JSON）</strong> 最长为 <code>64 KiB</code>（必须是合法 JSON 对象，否则保存与节点编译报错）。除界面已有控件映射的键（<code>direct_policy</code>、<code>udp_smart_bind</code>、<code>protocol</code>、<code>chain</code>）外，还有两个只能在 JSON 中配置的高阶代理字段和两个历史保留字段：</p>
+<h3 id="31-出站前置代理outboundtype-outboundconfig">3.1 出站前置代理（<code>outbound_type</code> + <code>outbound_config</code>）<a class="anchor-link" href="#31-出站前置代理outboundtype-outboundconfig" aria-label="本节链接">#</a></h3>
+<p>适用于<strong>出口节点</strong>（或直出入口）对外连接最终目标时，还要再经过一层外部代理协议（SOCKS5 / Shadowsocks / Trojan / TUIC / HTTP）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">JSON</span><button type="button" class="copy-btn" data-copy>复制</button></div><pre><code>{
+  &quot;protocol&quot;: &quot;quic&quot;,
+  &quot;outbound_type&quot;: &quot;socks5&quot;,
+  &quot;outbound_config&quot;: &quot;socks5://user:pass@198.51.100.88:1080&quot;
+}</code></pre></div>
+<ul><li><strong>支持协议族</strong>：<ul><li><code>socks5</code>（别名 <code>socks</code>）：<code>socks5://[user:pass@]host:port</code>（支持 TCP + UDP）</li><li><code>shadowsocks</code>（别名 <code>ss</code>）：标准 <code>ss://...</code> 链接（支持 TCP + UDP）</li><li><code>trojan</code>（别名 <code>trojan-go</code>）：<code>trojan://password@host:port</code>（支持 TCP + UDP）</li><li><code>tuic</code>：<code>tuic://...</code>（支持 TCP + UDP）</li><li><code>http</code> / <code>https</code>：<code>http://[user:pass@]host:port</code>（<strong>仅支持 TCP</strong>，不支持 UDP 规则；路径只能为空或 <code>/</code> 且禁止 query 参数）</li><li><code>direct</code>（或留空）：直连出站</li></ul></li><li><strong>生效与安全性</strong>：<ul><li>写入后<strong>立即热生效</strong>：主控生成新的 <code>OutboundPolicy</code> 随 <code>RuleSync</code> 下发出口节点热替换拨号器，并在收到节点带 <code>Generation</code> 的 ACK 后同步刷新入口 <code>TunnelEpoch</code>；</li><li>节点对 <code>outbound_config</code> 拨号的目标同样受节点网络策略校验，且普通用户无法在列表接口中读出管理员配置的代理账号密码。</li><li><strong>注意区分</strong>：这只是让<strong>出口节点借道外部代理去连规则目标</strong>，并不会把入口监听端口变成免密通用 HTTP/SOCKS5 代理服务端。</li></ul></li></ul>
+<h3 id="32-历史兼容字段serveripsfeatures">3.2 历史兼容字段（<code>server_ips</code>、<code>features</code>）<a class="anchor-link" href="#32-历史兼容字段serveripsfeatures" aria-label="本节链接">#</a></h3>
+<p>在源码 <code>internal/master/model/config_device_group.go#L38-L39</code> 中仍解析保留了 <code>server_ips</code>（字符串数组）与 <code>features</code>（字符串数组）两个字段用于兼容旧版本导入配置；<strong>当前前端与后端转发引擎均不再读取它们，填写后无任何实际控制效果</strong>。</p>
+<hr />
+<h2 id="4-设备组操作栏与文件夹功能">4. 设备组操作栏与文件夹功能<a class="anchor-link" href="#4-设备组操作栏与文件夹功能" aria-label="本节链接">#</a></h2>
+<ul><li><strong>部署（🚀）</strong>：生成在线 / 海外 / 离线安装命令（链式出口无此按钮）。已自动根据关联规则（含 <code>FallbackGroup</code> 与链式最后一跳）计算 <code>--allow-targets</code> 参数（详看第 3 章）。</li><li><strong>重置令牌（🔄）</strong>：生成新 48 位 Token、设置 <code>allow_stream_replace = true</code> 容许新状态目录绑定，并<strong>立刻踢下线旧连接</strong>。</li><li><strong>更多操作（<code>...</code>）</strong>：包含 <strong>查看令牌</strong>、<strong>下发状态</strong>（查看节点最近一次同步状态、每条规则在节点上的实际绑定结果及主控流量对账诊断）、<strong>清零流量</strong>（支持批量，只清设备组累计展示流量，不影响用户配额）、<strong>移动文件夹</strong>、<strong>调整排序</strong>。</li><li><strong>文件夹</strong>：管理员专属，支持新建/重命名/删除文件夹与批量绑定归类；同一文件夹内可独立维护排序次序。</li></ul>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="01-dashboard-users-groups.html"><span class="pager-dir">← 上一篇</span><strong>1. 管理概览、用户与用户组</strong><small>管理员运维手册</small></a>
+    <a class="pager-card pager-next" href="03-node-deployment-and-ops.html"><span class="pager-dir">下一篇 →</span><strong>3. 节点部署、探针与终端升级</strong><small>管理员运维手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-五种设备组类型精讲">1. 五种设备组类型精讲</a></li><li class="toc-l2"><a href="#2-设备组表单全字段与修改后生效时机">2. 设备组表单全字段与“修改后生效时机”</a></li><li class="toc-l2"><a href="#3-高级配置-json-全键字典">3. 高级配置 (JSON) 全键字典</a></li><li class="toc-l3"><a href="#31-出站前置代理outboundtype-outboundconfig">3.1 出站前置代理（outboundtype + outboundconfig）</a></li><li class="toc-l3"><a href="#32-历史兼容字段serveripsfeatures">3.2 历史兼容字段（serverips、features）</a></li><li class="toc-l2"><a href="#4-设备组操作栏与文件夹功能">4. 设备组操作栏与文件夹功能</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

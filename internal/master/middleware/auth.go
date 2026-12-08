@@ -69,9 +69,13 @@ func RequestSessionToken(c *gin.Context) string {
 // Browser WebSocket clients can carry the bearer in a request subprotocol.
 // The server only negotiates StatusWebSocketProtocol, never the bearer itself.
 func StatusWebSocketAuth() gin.HandlerFunc {
+	return WebSocketAuth(StatusWebSocketProtocol)
+}
+
+func WebSocketAuth(protocol string) gin.HandlerFunc {
 	return authenticate(func(c *gin.Context) string {
 		offered := strings.Split(c.GetHeader("Sec-WebSocket-Protocol"), ",")
-		if len(offered) != 2 || strings.TrimSpace(offered[0]) != StatusWebSocketProtocol {
+		if len(offered) != 2 || strings.TrimSpace(offered[0]) != protocol {
 			return ""
 		}
 		if token, ok := strings.CutPrefix(strings.TrimSpace(offered[1]), "session."); ok {

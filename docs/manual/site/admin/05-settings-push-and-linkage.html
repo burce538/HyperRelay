@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 5 章：系统设置、Telegram 推送与全站联动总表 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="admin/05-settings-push-and-linkage.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="../user/index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="../user/01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="../user/02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="../user/03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="../user/04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link active" href="05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>管理员运维手册</span>
+        <span>/</span>
+        <strong>5. 系统设置、推送与联动表</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-5-章系统设置telegram-推送与全站联动总表">第 5 章：系统设置、Telegram 推送与全站联动总表<a class="anchor-link" href="#第-5-章系统设置telegram-推送与全站联动总表" aria-label="本节链接">#</a></h1>
+<hr />
+<h2 id="1-系统设置adminsettings">1. 系统设置（<code>#/admin/settings</code>）<a class="anchor-link" href="#1-系统设置adminsettings" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-settings.png" alt="系统设置页面" decoding="async" data-zoomable="1" /><figcaption>系统设置页面</figcaption></figure>
+<p>系统设置将全站配置分 4 张卡片持久化在数据库 <code>kvs</code> 表中（每张卡片均提供“编辑 JSON”切换）：</p>
+<h3 id="11-站点与注册siteinfo">1.1 站点与注册（<code>site_info</code>）<a class="anchor-link" href="#11-站点与注册siteinfo" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">键名</th><th style="text-align:left">默认值</th><th style="text-align:left">作用与上下游影响</th></tr></thead><tbody><tr><td style="text-align:left"><code>title</code></td><td style="text-align:left"><code>&quot;HyperRelay&quot;</code></td><td style="text-align:left">控制台登录页、侧边栏、概览页展示的站点标题。</td></tr><tr><td style="text-align:left"><code>allow_register</code></td><td style="text-align:left"><code>true</code>（引导种子）</td><td style="text-align:left">控制是否开放用户注册及登录页是否显示“注册账号”链接。</td></tr><tr><td style="text-align:left"><code>allow_single_tunnel</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">全站是否允许普通用户自建单端隧道（关闭后仅管理员与单独开过 <code>allow_device</code> 的用户可建）。</td></tr><tr><td style="text-align:left"><code>allow_looking_glass</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">控制普通用户与界面是否开放 <code>#/looking_glass</code> 网络拨测模块。</td></tr><tr><td style="text-align:left"><code>register_policy</code></td><td style="text-align:left"><code>0</code></td><td style="text-align:left">注册邀请码策略：<code>0</code> 可选邀请码、<code>1</code> 禁止使用邀请码、<code>2</code> 必须使用有效邀请码。</td></tr><tr><td style="text-align:left"><code>register_captcha_policy</code></td><td style="text-align:left"><code>0</code></td><td style="text-align:left">注册人机验证：<code>0</code> 关闭、<code>1</code> 开启点选文字验证码（需缓存支持，5 分钟过期，15 像素点击容差）。</td></tr><tr><td style="text-align:left"><code>diagnose_hide_ip</code></td><td style="text-align:left"><code>0</code></td><td style="text-align:left"><strong>规则诊断</strong>中是否脱敏真实 IP：<code>0</code> 不隐藏、<code>1</code> 对非管理员隐藏、<code>2</code> 对所有用户隐藏。（<em>注：仅作用于“规则诊断”，不影响“网络拨测”返回的原始 ping 输出。</em>）</td></tr><tr><td style="text-align:left"><code>theme_policy</code></td><td style="text-align:left"><code>0</code></td><td style="text-align:left">控制台背景主题：<code>0</code> 仅经典主题、<code>1</code> 强制透明主题、<code>2</code> 可切换且默认经典、<code>3</code> 可切换且默认透明（<code>2</code>/<code>3</code> 在顶部栏显示背景切换按钮）。</td></tr><tr><td style="text-align:left"><code>transparent_theme_bg_desktop</code> / <code>_mobile</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">透明主题下桌面端与移动端竖屏使用的背景图 URL（仅接受 <code>http://</code> 或 <code>https://</code> 无凭据 URL）。</td></tr></tbody></table></div>
+<p><em>(注：节点安装包下载地址配置 <code>/download/hyperrelay_config.json</code> 为磁盘静态文件，不存储在 <code>kvs</code> 中，如需修改需直接编辑服务器 <code>/opt/hyperrelay/public/download/hyperrelay_config.json</code>。)</em></p>
+<h3 id="12-站点公告sitenotice">1.2 站点公告（<code>site_notice</code>）<a class="anchor-link" href="#12-站点公告sitenotice" aria-label="本节链接">#</a></h3>
+<p>支持 Markdown 简易语法（<code># 标题</code>、<code>- 列表</code>）及安全 HTML 标签子集（自动过滤 <code>script</code>/<code>iframe</code>/<code>svg</code> 等危险标签）；保存弹窗带实时预览，保存后立刻展示在所有用户的概览页。</p>
+<h3 id="13-邀请返佣inviteconfig">1.3 邀请返佣（<code>invite_config</code>）<a class="anchor-link" href="#13-邀请返佣inviteconfig" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">键名</th><th style="text-align:left">默认值</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>enable</code></td><td style="text-align:left"><code>true</code></td><td style="text-align:left">全站返佣总开关。</td></tr><tr><td style="text-align:left"><code>commission_rate</code></td><td style="text-align:left"><code>10%</code> (<code>&quot;0.10&quot;</code>)</td><td style="text-align:left">返佣比例（界面填 <code>0–100%</code>，后端存 <code>0–1</code> 小数）。</td></tr><tr><td style="text-align:left"><code>cycle</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">开启后对被邀请人<strong>每次购买/续费</strong>持续返佣；关闭则仅首单返佣。</td></tr><tr><td style="text-align:left"><code>force_bind_telegram</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">开启后，通过邀请码注册的新用户在<strong>首次余额购买/切换套餐前必须先绑定 Telegram</strong>（续费与卡密兑换不在此限）。</td></tr></tbody></table></div>
+<p><em>(某位推广员在后台“用户管理 → 邀请返佣设置”里配置了独立策略时，优先按个人配置覆盖此全局默认值。)</em></p>
+<h3 id="14-在线支付paymentinfo">1.4 在线支付（<code>payment_info</code>）<a class="anchor-link" href="#14-在线支付paymentinfo" aria-label="本节链接">#</a></h3>
+<ul><li><strong>最低充值金额 (<code>min_deposit</code>)</strong>：默认 <code>10</code> 元。</li><li><strong>支付通道列表 (<code>gateways</code>)</strong>：支持多通道配置与拖拽/按钮调整顺序；字段包括 <code>name</code>（显示名）、<code>type</code>（界面可选 <code>epay</code> / <code>epusdt</code> / <code>cyber</code>）、<code>enable</code>（启用开关）、<code>url</code>（网关根地址，不可 <code>/api/</code> 开头）、<code>pid</code>（商户 ID）、<code>secret</code>（通信密钥）、<code>callback_host</code>（公网可回调域名，用于拼接 <code>/api/v1/payment/epay/notify</code> 异步回调和 <code>/console/#/orders</code> 返回跳转）、<code>fee_ratio</code>（通道手续费率，如 <code>0.02</code> 收取 2% 手续费）。</li><li><strong>重要提示</strong>：当前支付内核（<code>SupportsCheckout()</code>）与前端表单<strong>仅支持实际启用 <code>type = epay</code> 的通道</strong>（默认走支付宝 MD5 签名通道）。本地调试时的旧模拟支付接口已被永久禁用（返回 HTTP <code>410</code>）。</li></ul>
+<hr />
+<h2 id="2-推送设置adminpushsettings">2. 推送设置（<code>#/admin/push_settings</code>）<a class="anchor-link" href="#2-推送设置adminpushsettings" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-push-settings.png" alt="推送设置页面" decoding="async" data-zoomable="1" /><figcaption>推送设置页面</figcaption></figure>
+<h3 id="21-telegram-bot-配置telegram-bot-config">2.1 Telegram Bot 配置（<code>telegram-bot-config</code>）<a class="anchor-link" href="#21-telegram-bot-配置telegram-bot-config" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><strong>启用 (<code>enable</code>)</strong></td><td style="text-align:left">总开关，开启且 <code>token</code> 有效后生效。</td></tr><tr><td style="text-align:left"><strong>Bot Token (<code>token</code>)</strong></td><td style="text-align:left">格式校验 <code>数字:字母数字横线</code>（由 Telegram <code>@BotFather</code> 获取）。</td></tr><tr><td style="text-align:left"><strong>Webhook URL (<code>webhook_url</code>)</strong></td><td style="text-align:left">若填写（可用“自动填充 Webhook”一键填入 <code>/api/v1/guest/telegram/webhook</code>），主控自动调 Telegram <code>setWebhook</code> 接收私聊事件；<strong>若留空，主控自动调 <code>deleteWebhook</code> 并切为每 3 秒一次的长轮询 (<code>getUpdates</code>)</strong>（适合面板在国内无反向代理或不方便暴露回调的场景）。</td></tr><tr><td style="text-align:left"><strong>Webhook Secret (<code>webhook_secret</code>)</strong></td><td style="text-align:left">32–256 位合法字符，留空则由主控根据 Token 自动派生稳定校验密钥。</td></tr><tr><td style="text-align:left"><strong>API Base URL (<code>api_base_url</code>)</strong></td><td style="text-align:left">留空默认 <code>https://api.telegram.org</code>；面板网络无法直连 Telegram 时可填自建反代地址。</td></tr></tbody></table></div>
+<h3 id="22-管理员订阅通知channel-0">2.2 管理员订阅通知（<code>channel = 0</code>）<a class="anchor-link" href="#22-管理员订阅通知channel-0" aria-label="本节链接">#</a></h3>
+<p>管理员个人账号在完成 Telegram <code>/bind</code> 绑定后，可在此设置接收全站管理事件：</p>
+<ul><li><strong>收款信息 (<code>income</code>)</strong>：<code>关闭 (0)</code> / <code>接收 (2)</code> —— 任意用户在线充值到账或管理员手工确认收款时推送。</li><li><strong>设备离线与恢复 (<code>updown</code>)</strong>：<code>关闭 (0)</code> / <code>白名单 (1)</code>（只推列表内设备组 ID）/ <code>黑名单 (2)</code>（推送除列表外全部设备组）。</li></ul>
+<h3 id="23-节点离线通知策略与宽限期优先级device-offline-notify-config">2.3 节点离线通知策略与宽限期优先级（<code>device-offline-notify-config</code>）<a class="anchor-link" href="#23-节点离线通知策略与宽限期优先级device-offline-notify-config" aria-label="本节链接">#</a></h3>
+<p>控制“节点心跳消失多久后判为真正离线并发送掉线告警”，支持配置全局默认规则及针对单个设备组的覆盖规则（<strong>前提：同时启用时 <code>离线保留期</code> 必须严格大于 <code>离线宽限期</code></strong>）：</p>
+<p><strong>优先级从高到低依次覆盖</strong>：</p>
+<ol><li>单个设备组在后台设置的 <code>groups[&lt;gid&gt;]</code> 宽限期 / 保留期（若已启用且 &gt; 0）；</li><li>推送设置里的全站默认 <code>default</code> 宽限期 / 保留期（若已启用且 &gt; 0）；</li><li>主控 <code>config.yml</code> 中的 <code>offline-node-time</code> / <code>offline-node-retention-time</code>；</li><li>兜底：宽限期取设备组自身的 <code>controlTimeout(down_sec)</code>（最小 30 秒），保留期默认 <code>24 小时</code>。</li></ol>
+<p>主控每 2 秒扫描一次节点心跳，超时触发一次掉线通知（并记录 <code>pendingRecovery</code> 防重复刷屏）；节点重新上线后立刻发送恢复通知。</p>
+<hr />
+<h2 id="3-全站核心字段联动速查总表改了它会怎样">3. 全站核心字段联动速查总表（改了它会怎样？）<a class="anchor-link" href="#3-全站核心字段联动速查总表改了它会怎样" aria-label="本节链接">#</a></h2>
+<p>这张反向索引表用于快速排查“改完某个参数后全站哪些模块会联动变化”：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">你修改了哪个配置</th><th style="text-align:left">直接受影响的模块与行为</th><th style="text-align:left">生效方式</th></tr></thead><tbody><tr><td style="text-align:left"><strong>用户 <code>group_id</code></strong> 或 <strong>用户组删除</strong></td><td style="text-align:left">该用户可选的公共设备组范围；不符合新 <code>enable_for_gid</code> 的<strong>已有规则</strong>停转</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>用户 <code>banned</code> / <code>expire</code> / <code>traffic_enable</code> / <code>traffic_used</code></strong></td><td style="text-align:left">用户登录态（封禁立刻 401）、所有名下转发规则启停（<code>额度受限</code> 停转与自动恢复）</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>用户 <code>speed_limit</code> / <code>ip_limit</code> / <code>connection_limit</code></strong></td><td style="text-align:left">节点对该用户下辖所有规则执行的带宽与并发上限</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>套餐内容调整</strong></td><td style="text-align:left"><strong>仅影响之后新购买/续费的用户</strong>；要让存量已购用户生效必须点击套餐行 <strong>同步订阅</strong></td><td style="text-align:left"><strong>需手动点同步</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>port_range</code></strong></td><td style="text-align:left">新规则可用端口检查 + 超出新范围的<strong>已有规则</strong>在节点停用</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>direct_policy</code> / <code>allowed_in</code> / <code>allowed_out</code></strong></td><td style="text-align:left">新规则下拉选项过滤 + 与新策略不符的<strong>已有规则</strong>在节点停用</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>connect_host</code>（含/不含端口）</strong></td><td style="text-align:left">入口连出口的新目标地址立即推送生效；<strong>出口本机若换自定义端口且未加 <code>-ws-port</code>，需重启出口节点</strong></td><td style="text-align:left"><strong>入口即时 / 出口端口需重启</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>ratio</code></strong></td><td style="text-align:left">之后新产生的流量立即按新倍率换算扣费（不重算历史流水）</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>fallback_group</code></strong></td><td style="text-align:left">立即重算并下发主/备出口安全授权与入口容灾目标</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>设备组 <code>down_sec</code></strong></td><td style="text-align:left">规则编排与探针状态即时读新值；已建立的 WS 控制连接 <code>SetReadDeadline</code> 等重连后生效</td><td style="text-align:left"><strong>半即时（WS 需重连）</strong></td></tr><tr><td style="text-align:left"><strong>节点权重设为 <code>0</code></strong>（在探针页）</td><td style="text-align:left">主控将该节点视作禁用，立即触发备用切换或停转关联规则</td><td style="text-align:left"><strong>实时生效</strong></td></tr><tr><td style="text-align:left"><strong>修改/新增“同机 IP”规则目标</strong></td><td style="text-align:left">新规则触发后端对出口重新计算 <code>--allow-targets</code>；<strong>老节点需用新部署命令重跑才能更新启动白名单</strong></td><td style="text-align:left"><strong>需重跑部署命令</strong></td></tr><tr><td style="text-align:left"><strong>系统设置 <code>allow_register</code> / <code>register_policy</code> / <code>captcha</code></strong></td><td style="text-align:left">注册页面入口显示、表单字段与服务端注册拦截校验</td><td style="text-align:left"><strong>实时生效</strong></td></tr></tbody></table></div>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="04-commerce-plans-redeem.html"><span class="pager-dir">← 上一篇</span><strong>4. 套餐、订单、返佣与卡密</strong><small>管理员运维手册</small></a>
+    <span class="pager-spacer"></span>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-系统设置adminsettings">1. 系统设置（#/admin/settings）</a></li><li class="toc-l3"><a href="#11-站点与注册siteinfo">1.1 站点与注册（siteinfo）</a></li><li class="toc-l3"><a href="#12-站点公告sitenotice">1.2 站点公告（sitenotice）</a></li><li class="toc-l3"><a href="#13-邀请返佣inviteconfig">1.3 邀请返佣（inviteconfig）</a></li><li class="toc-l3"><a href="#14-在线支付paymentinfo">1.4 在线支付（paymentinfo）</a></li><li class="toc-l2"><a href="#2-推送设置adminpushsettings">2. 推送设置（#/admin/pushsettings）</a></li><li class="toc-l3"><a href="#21-telegram-bot-配置telegram-bot-config">2.1 Telegram Bot 配置（telegram-bot-config）</a></li><li class="toc-l3"><a href="#22-管理员订阅通知channel-0">2.2 管理员订阅通知（channel = 0）</a></li><li class="toc-l3"><a href="#23-节点离线通知策略与宽限期优先级device-offline-notify-config">2.3 节点离线通知策略与宽限期优先级（device-offline-notify-config）</a></li><li class="toc-l2"><a href="#3-全站核心字段联动速查总表改了它会怎样">3. 全站核心字段联动速查总表（改了它会怎样？）</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

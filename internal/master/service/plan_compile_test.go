@@ -237,3 +237,106 @@ func TestPlanSnapshotRetainsImplicitUserOutboundType(t *testing.T) {
 		t.Fatal("snapshot included unused account metadata")
 	}
 }
+
+func TestPlanRevokesExistingRouteAndTunnelGrantOnGroupChange(t *testing.T) {
+	db := trafficTestDB(t)
+	for _, statement := range []string{
+		`UPDATE device_groups SET type='in' WHERE id=900`,
+		`UPDATE device_groups SET type='out', enable_for_gid='7' WHERE id=901`,
+		`UPDATE forward_rules SET config='{"targets":["127.0.0.1:53533"],"protocol":"all"}' WHERE id=900`,
+	} {
+		if err := db.Exec(statement).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	now, nodes := time.Now(), planTestNodes()
+	for _, gid := range []int{7, 8, 7} {
+		if err := db.Model(&model.User{}).Where("id = ?", 900).Update("group_id", gid).Error; err != nil {
+			t.Fatal(err)
+		}
+		snapshot, err := loadPlanSnapshot(db)
+		if err != nil {
+			t.Fatal(err)
+		}
+		plan, err := compileRulePlan(snapshot, 900, nodes, now.Add(-time.Minute), now)
+		allowed := gid == 7
+		if err != nil || len(plan.rules) != 1 || plan.rules[0].Paused == allowed {
+			t.Fatalf("unexpected route for group %d: %v, %+v", gid, err, plan)
+		}
+		grants := compileTunnelPolicy(snapshot, snapshot.groups[901], nodes, now.Add(-time.Minute), now).Grants
+		if (len(grants) == 1) != allowed {
+			t.Fatalf("unexpected egress grant for group %d: %+v", gid, grants)
+		}
+	}
+}
+
+func TestPlanWeightZeroUsesBackupOrPauses(t *testing.T) {
+	now := time.Now()
+	groups := []model.DeviceGroup{
+		{ID: 10, Type: "in", Token: "traffic-in"},
+		{ID: 20, Type: "out", Token: "traffic-out", FallbackGroup: 30},
+		{ID: 30, Type: "out", Token: "backup"},
+	}
+	rules := []model.ForwardRule{{ID: 1, UID: 1, DeviceGroupIn: 10, DeviceGroupOut: 20, Config: `{"targets":["127.0.0.1:53"],"protocol":"all"}`}}
+	snapshot := indexPlanSnapshot(rules, groups, []model.User{{ID: 1}}, nil)
+	nodes := planTestNodes()
+	primary := nodes["traffic-out"]
+	primary.Disabled = true
+	nodes["traffic-out"] = primary
+	backup := routeNode{Online: true, LastSeen: now, RemoteIP: "127.0.0.1:28889", SecurityVersion: 1,
+		TunnelPublicKey: tunnel.NewIdentity().PublicKey(), BootID: "backup-boot"}
+	nodes["backup"] = backup
+	plan, err := compileRulePlan(snapshot, 10, nodes, now.Add(-time.Minute), now)
+	if err != nil || plan.rules[0].Paused || plan.rules[0].TunnelEpoch != backup.BootID {
+		t.Fatalf("weight-zero primary did not select backup: %v, %+v", err, plan)
+	}
+	if policy := compileTunnelPolicy(snapshot, groups[1], nodes, now.Add(-time.Minute), now); len(policy.Grants) != 0 {
+		t.Fatalf("weight-zero primary retained grants: %+v", policy.Grants)
+	}
+	backup.Disabled = true
+	nodes["backup"] = backup
+	plan, err = compileRulePlan(snapshot, 10, nodes, now.Add(-time.Minute), now)
+	if err != nil || !plan.rules[0].Paused || plan.rules[0].RouteError == "" {
+		t.Fatalf("both weight-zero outlets must pause the route: %v, %+v", err, plan)
+	}
+}
+func TestPlanAppliesUpdatedDevicePolicyToExistingRules(t *testing.T) {
+	direct := model.ForwardRule{ID: 1, UID: 1, DeviceGroupIn: 10, ListenPort: 19436}
+	relayed := model.ForwardRule{ID: 2, UID: 1, DeviceGroupIn: 10, DeviceGroupOut: 20, ListenPort: 19437}
+	inlet := model.DeviceGroup{ID: 10, Type: "in", Token: "ingress", PortRange: "19436-19437"}
+	outlet := model.DeviceGroup{ID: 20, Type: "out", AllowedIn: "10"}
+	now := time.Now()
+	for _, test := range []struct {
+		name, config, allowedOut, allowedIn, ports string
+		direct, relayed                            bool
+	}{
+		{"legacy default", `{}`, "", "", "", true, true},
+		{"prohibit direct", `{"direct_policy":0}`, "", "", "", false, true},
+		{"force direct", `{"direct_policy":2}`, "", "", "", true, false},
+		{"limit outlet", `{"direct_policy":1}`, "21", "", "", true, false},
+		{"limit inlet", `{"direct_policy":1}`, "", "11", "", true, false},
+		{"narrow port range", `{"direct_policy":1}`, "", "", "19437", false, true},
+		{"restore permissions", `{"direct_policy":1}`, "20", "10", "19436-19437", true, true},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			inlet.Config, inlet.AllowedOut, inlet.PortRange = test.config, test.allowedOut, test.ports
+			outlet.AllowedIn = test.allowedIn
+			input := indexPlanSnapshot([]model.ForwardRule{direct, relayed}, []model.DeviceGroup{inlet, outlet}, []model.User{{ID: 1}}, nil)
+			for _, rule := range []struct {
+				model.ForwardRule
+				allowed bool
+			}{{direct, test.direct}, {relayed, test.relayed}} {
+				if allowed := input.activeRule(rule.ForwardRule, now.Unix()); allowed != rule.allowed {
+					t.Errorf("rule %d active = %v, want %v", rule.ID, allowed, rule.allowed)
+				}
+			}
+			plan, err := compileRulePlan(input, inlet.ID, nil, now.Add(-time.Hour), now)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(plan.rules) != 2 || plan.rules[0].Paused == test.direct || plan.rules[1].Paused == test.relayed {
+				t.Fatalf("unexpected published rule states: %+v", plan.rules)
+			}
+		})
+	}
+}

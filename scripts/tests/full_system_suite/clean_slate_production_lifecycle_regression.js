@@ -1,15 +1,3 @@
-const nodeTokens = Object.fromEntries([
-  'NYANPASS_REVIEW_NODE_TOKEN_1',
-  'NYANPASS_REVIEW_NODE_TOKEN_2',
-  'NYANPASS_REVIEW_BACKUP_TOKEN',
-].map(name => {
-  const value = process.env[name];
-  if (!value || !/^[A-Za-z0-9_.-]+$/.test(value)) {
-    throw new Error('Set a valid test node token in ' + name);
-  }
-  return [name, value];
-}));
-
 /**
  * HyperRelay Clean Slate Production Lifecycle & 18-Station Deep Regression Suite
  */
@@ -116,17 +104,17 @@ async function run() {
   console.log('\n--- >>> STEP 1: 管理员登录与系统生产就绪初始化 <<< ---');
 
   // 1.1 管理员登录
-  const adminLogin = await apiRequest('POST', '/api/v1/auth/login', { username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") });
+  const adminLogin = await apiRequest('POST', '/api/v1/auth/login', { username: 'admin', password: 'admin123456' });
   const adminToken = adminLogin.body && adminLogin.body.data;
   logStep('Step 1.1', '管理员登录', !!adminToken, `Admin Token 获取成功: ${adminToken ? adminToken.slice(0, 12) + '...' : 'FAILED'}`);
   if (!adminToken) throw new Error('管理员登录失败，中止流程');
 
   // 1.2 配置设备组 (VM1 入口配置 direct_policy: 1 允许单端直连与专线中转双模式)
   const vm1Config = JSON.stringify({ direct_policy: 1 });
-  await queryDB(`UPDATE device_groups SET token = '${nodeTokens.NYANPASS_REVIEW_NODE_TOKEN_1}', connect_host = '192.168.0.235', port_range = '19001-19030', name = 'VM1-入口中转节点', type = 'in', ratio = '1.0', config = '${vm1Config}' WHERE id = 1`);
-  await queryDB(`UPDATE device_groups SET token = '${nodeTokens.NYANPASS_REVIEW_NODE_TOKEN_2}', connect_host = '192.168.0.206', port_range = '10000-65535', name = 'VM2-出口落地节点', type = 'out', ratio = '1.0' WHERE id = 2`);
-  await queryDB(`UPDATE device_groups SET token = '${nodeTokens.NYANPASS_REVIEW_BACKUP_TOKEN}', connect_host = '192.168.0.107', port_range = '10000-65535', name = 'VM3-目标容灾节点', type = 'tunnel', ratio = '1.0' WHERE id = 3`);
-  logStep('Step 1.2', '配置设备组拓扑与Token', true, 'VM1 (<NYANPASS_REVIEW_NODE_TOKEN_1>, direct_policy=1), VM2 (<NYANPASS_REVIEW_NODE_TOKEN_2>), VM3 (<NYANPASS_REVIEW_BACKUP_TOKEN>) 配置完成');
+  await queryDB(`UPDATE device_groups SET token = 'token-vm1-inbound', connect_host = '192.168.0.235', port_range = '19001-19030', name = 'VM1-入口中转节点', type = 'in', ratio = '1.0', config = '${vm1Config}' WHERE id = 1`);
+  await queryDB(`UPDATE device_groups SET token = 'token-vm2-outbound', connect_host = '192.168.0.206', port_range = '10000-65535', name = 'VM2-出口落地节点', type = 'out', ratio = '1.0' WHERE id = 2`);
+  await queryDB(`UPDATE device_groups SET token = 'token-backup-vm3', connect_host = '192.168.0.107', port_range = '10000-65535', name = 'VM3-目标容灾节点', type = 'tunnel', ratio = '1.0' WHERE id = 3`);
+  logStep('Step 1.2', '配置设备组拓扑与Token', true, 'VM1 (token-vm1-inbound, direct_policy=1), VM2 (token-vm2-outbound), VM3 (token-backup-vm3) 配置完成');
 
   // 1.3 重启 Master 与节点 Agent，建立健全长连接
   console.log('重启 Master 与 VM1/VM2 节点 Agent 以建立长连接信道 ...');
@@ -137,7 +125,7 @@ async function run() {
   await sleep(6000);
 
   // 重新获取 adminToken
-  const adminLogin2 = await apiRequest('POST', '/api/v1/auth/login', { username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") });
+  const adminLogin2 = await apiRequest('POST', '/api/v1/auth/login', { username: 'admin', password: 'admin123456' });
   const freshAdminToken = adminLogin2.body.data;
 
   // 验证节点在线状态

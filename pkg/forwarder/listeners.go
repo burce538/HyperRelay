@@ -53,7 +53,10 @@ func NewListenerManager() *ListenerManager {
 }
 
 func (m *ListenerManager) Prepare(network string, port int, loopback ...bool) (*ListenerLease, error) {
-	host := listenerHost(loopback)
+	return m.prepare(network, port, listenerHost(loopback), false)
+}
+
+func (m *ListenerManager) prepare(network string, port int, host string, destination bool) (*ListenerLease, error) {
 	key := network + net.JoinHostPort(host, strconv.Itoa(port))
 	m.mu.Lock()
 	e := m.ports[key]
@@ -73,6 +76,13 @@ func (m *ListenerManager) Prepare(network string, port int, loopback ...bool) (*
 			e.tcp, err = net.Listen("tcp", net.JoinHostPort(host, strconv.Itoa(port)))
 		} else if network == "udp" {
 			e.udp, err = net.ListenUDP("udp", &net.UDPAddr{IP: net.ParseIP(host), Port: port})
+			if err == nil && destination {
+				if err = relay.EnableUDPDestination(e.udp); err != nil {
+					_ = e.udp.Close()
+				} else {
+					e.destination.Store(true)
+				}
+			}
 			if err == nil {
 				r, w := e.udp.SetReadBuffer(16*1024*1024), e.udp.SetWriteBuffer(16*1024*1024)
 				e.stats = diagnostics.SocketBuffers(e.udp)
@@ -278,6 +288,10 @@ func (l *ListenerLease) SameSocket(other *ListenerLease) bool {
 	return other != nil && l.endpoint == other.endpoint
 }
 func (l *ListenerLease) WriteToUDP(data []byte, addr *net.UDPAddr) (int, error) {
+	return l.writeDatagram(data, addr, netip.Addr{})
+}
+
+func (l *ListenerLease) writeDatagram(data []byte, addr *net.UDPAddr, source netip.Addr) (int, error) {
 	e := l.endpoint
 	e.mu.RLock()
 	valid := !l.closed && e.current == l
@@ -287,6 +301,9 @@ func (l *ListenerLease) WriteToUDP(data []byte, addr *net.UDPAddr) (int, error) 
 	}
 	// Already admitted writes may finish during retirement. The coordinator
 	// waits for the old forwarder's workers before activating a replacement.
+	if source.IsValid() {
+		return relay.WriteUDPFrom(e.udp, data, addr, source)
+	}
 	return e.udp.WriteToUDP(data, addr)
 }
 
@@ -299,18 +316,19 @@ func (f *TCPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, 
 	return l, nil
 }
 func (f *UDPForwarder) PrepareListener(m *ListenerManager, onTraffic func(uint, uint64), loopback ...bool) (*ListenerLease, error) {
-	l, err := m.Prepare("udp", f.listenPort, loopback...)
+	destination := f.proxyV2 || f.sourceBind
+	l, err := m.prepare("udp", f.listenPort, listenerHost(loopback), destination)
 	if err != nil {
 		return nil, err
 	}
-	if f.proxyV2 && !l.endpoint.destination.Load() {
+	if destination && !l.endpoint.destination.Load() {
 		if err := relay.EnableUDPDestination(l.endpoint.udp); err != nil {
 			_ = l.Close()
-			return nil, fmt.Errorf("UDP PROXY v2 destination metadata: %w", err)
+			return nil, fmt.Errorf("UDP destination metadata: %w", err)
 		}
 		l.endpoint.destination.Store(true)
 	}
-	if !f.proxyV2 {
+	if !destination {
 		l.endpoint.destination.Store(false)
 	}
 	if err := f.PacketEngine.attachReturnPath(l, l.Deactivate); err != nil {

@@ -83,19 +83,43 @@ func AlwaysDeniedDestination(ip netip.Addr) bool {
 	return false
 }
 
-func (p DestinationPolicy) permits(ip netip.Addr, port uint16, protected []netip.Addr) bool {
+// ProtectedDestinations separates always-blocked control/master endpoints
+// from local node interface addresses that require an explicit port exception.
+type ProtectedDestinations struct {
+	Master []netip.Addr
+	Local  []netip.Addr
+}
+
+func (p DestinationPolicy) hasExplicitPortException(ip netip.Addr, port uint16) bool {
+	if port == 0 {
+		return false
+	}
+	for _, entry := range p.allowed {
+		if entry.port == port && entry.prefix.Contains(ip) {
+			return true
+		}
+	}
+	return false
+}
+
+func (p DestinationPolicy) permits(ip netip.Addr, port uint16, protected ProtectedDestinations) bool {
 	ip = ip.Unmap()
 	if AlwaysDeniedDestination(ip) {
 		return false
 	}
-	for _, address := range protected {
+	for _, prefix := range p.blocked {
+		if prefix.Contains(ip) {
+			return false
+		}
+	}
+	for _, address := range protected.Master {
 		if address.Unmap() == ip {
 			return false
 		}
 	}
-	for _, prefix := range p.blocked {
-		if prefix.Contains(ip) {
-			return false
+	for _, address := range protected.Local {
+		if address.Unmap() == ip {
+			return p.hasExplicitPortException(ip, port)
 		}
 	}
 	if !ip.IsPrivate() {
@@ -112,6 +136,11 @@ func (p DestinationPolicy) permits(ip netip.Addr, port uint16, protected []netip
 // Resolve returns only approved numeric addresses. Providers and ping receive the
 // checked address, so they cannot resolve the name again to a different network.
 func (p DestinationPolicy) Resolve(ctx context.Context, host string, port uint16, protected []netip.Addr) ([]netip.Addr, error) {
+	return p.ResolveProtected(ctx, host, port, ProtectedDestinations{Master: protected})
+}
+
+// ResolveProtected evaluates host resolution against separate master and local protected address sets.
+func (p DestinationPolicy) ResolveProtected(ctx context.Context, host string, port uint16, protected ProtectedDestinations) ([]netip.Addr, error) {
 	var addresses []netip.Addr
 	if ip, err := netip.ParseAddr(host); err == nil {
 		addresses = []netip.Addr{ip}
@@ -134,6 +163,11 @@ func (p DestinationPolicy) Resolve(ctx context.Context, host string, port uint16
 }
 
 func (p DestinationPolicy) Dial(ctx context.Context, network, address string, protected []netip.Addr, dial DialFunc) (net.Conn, error) {
+	return p.DialProtected(ctx, network, address, ProtectedDestinations{Master: protected}, dial)
+}
+
+// DialProtected validates address against separated master and local protected sets before dialing.
+func (p DestinationPolicy) DialProtected(ctx context.Context, network, address string, protected ProtectedDestinations, dial DialFunc) (net.Conn, error) {
 	host, portText, err := net.SplitHostPort(address)
 	if err != nil {
 		return nil, err
@@ -142,7 +176,7 @@ func (p DestinationPolicy) Dial(ctx context.Context, network, address string, pr
 	if err != nil || port == 0 {
 		return nil, ErrDestinationDenied
 	}
-	addresses, err := p.Resolve(ctx, host, uint16(port), protected)
+	addresses, err := p.ResolveProtected(ctx, host, uint16(port), protected)
 	if err != nil {
 		return nil, err
 	}

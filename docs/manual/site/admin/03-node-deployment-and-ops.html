@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 3 章：节点部署、探针运维与远程终端升级 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="admin/03-node-deployment-and-ops.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="../user/index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="../user/01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="../user/02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="../user/03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="../user/04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link active" href="03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>管理员运维手册</span>
+        <span>/</span>
+        <strong>3. 节点部署、探针与终端升级</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-3-章节点部署探针运维与远程终端升级">第 3 章：节点部署、探针运维与远程终端升级<a class="anchor-link" href="#第-3-章节点部署探针运维与远程终端升级" aria-label="本节链接">#</a></h1>
+<p>本章深入讲解节点二进制程序的部署方式、签名公钥安全模型、全量 CLI 参数、探针调度与权重、远程终端和在线升级。</p>
+<hr />
+<h2 id="1-节点安装部署与签名公钥机制">1. 节点安装部署与签名公钥机制<a class="anchor-link" href="#1-节点安装部署与签名公钥机制" aria-label="本节链接">#</a></h2>
+<h3 id="11-签名公钥前置步骤必看">1.1 签名公钥前置步骤（必看）<a class="anchor-link" href="#11-签名公钥前置步骤必看" aria-label="本节链接">#</a></h3>
+<p>HyperRelay 节点安装脚本与在线升级强制校验 <strong>RSA/ECDSA SHA-256 签名</strong>，且安装脚本<strong>故意不会自动从主控下载公钥</strong>（防止中间人篡改二进制与签名）。</p>
+<ul><li>面板服务器上的公钥文件位于：<code>/etc/hyperrelay/release-signing.pub</code>（以及发布目录下 <code>/opt/hyperrelay/public/download/release-signing.pub</code>）。</li><li>在任何新 Linux 节点上部署前，请先将该公钥安装到目标节点的 <code>/etc/hyperrelay/release-signing.pub</code>（或通过环境变量 <code>HYPERRELAY_RELEASE_PUBLIC_KEY</code> 指定其他路径）：</li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">BASH</span><button type="button" class="copy-btn" data-copy>复制</button></div><pre><code>mkdir -p /etc/hyperrelay
+curl -fLSs 'https://你的面板域名:18888/download/release-signing.pub' -o /etc/hyperrelay/release-signing.pub</code></pre></div>
+<blockquote class="callout callout-info"><p>若面板仍使用未受信任的自签名证书，可给 <code>curl</code> 加 <code>-k</code>（或在节点系统导入面板证书）；推荐直接使用域名并签发 Let's Encrypt 证书。</p></blockquote>
+<h3 id="12-在线安装海外线路与离线安装">1.2 在线安装、海外线路与离线安装<a class="anchor-link" href="#12-在线安装海外线路与离线安装" aria-label="本节链接">#</a></h3>
+<p>在面板 <strong>设备组管理</strong> 点目标设备行的 <strong>部署（🚀）</strong>，弹窗读取 <code>/download/hyperrelay_config.json</code> 后会生成对应命令：</p>
+<ul><li><strong>在线安装</strong>（支持 <code>Linux x86_64</code> 与 <code>Linux aarch64</code>）：<div class="code-block"><div class="code-head"><span class="code-lang">BASH</span><button type="button" class="copy-btn" data-copy>复制</button></div><pre><code>  bash &lt;(curl -fLSs 'https://面板地址/download/hyperrelay-install.sh') rel_nodeclient [-o] -t '&lt;Token&gt;' -u 'https://面板地址' [--allow-targets '&lt;目标白名单&gt;']</code></pre></div>
+<p>脚本会自动完成：架构识别 → 下载二进制与 <code>.sig</code> → <code>openssl</code> 验签 → 安装至 <code>/opt/hyperrelay/node</code> → 交互/参数调优内核 TCP 队列与拥塞控制（<code>-m 1</code> Cubic+fq_codel，<code>-m 2</code> BBR+fq）→ 注册并启动 <code>hyperrelay-node.service</code>。</p></li><li><strong>离线安装</strong>：先在部署弹窗下载对应架构的 <code>.tar.gz</code> 上传并重命名为 <code>offline.tar.gz</code>，再执行面板给出的 <code>tar -xzf ... &amp;&amp; bash &quot;$work_dir/offline.sh&quot; ...</code> 命令（同样支持 <code>--allow-targets</code> 与公钥验签）。</li></ul>
+<h3 id="13-自动---allow-targets-与网络安全策略">1.3 自动 <code>--allow-targets</code> 与网络安全策略<a class="anchor-link" href="#13-自动---allow-targets-与网络安全策略" aria-label="本节链接">#</a></h3>
+<p>节点代理内置三层防 SSRF 目标策略（见 <code>pkg/forwarder/destination.go#L67-L134</code>）：</p>
+<ol><li><strong>永远拒绝（不可覆盖）</strong>：回环（<code>127.0.0.1/::1</code>）、链路本地（<code>169.254.x.x</code>）、<code>0.0.0.0/8</code>、<code>100.64.0.0/10</code> 等非公网保留段，以及<strong>主控面板自身的解析 IP</strong>。</li><li><strong>本机网卡 IP（<code>Local</code>）</strong>：默认拒绝所有连向节点自身公网/内网网卡的流量（防自回环攻击）；<strong>只有在启动参数 <code>--allow-targets</code> 中带有明确端口后缀（如 <code>198.51.100.20/32@1445</code>）时才放行该精确端口</strong>。</li><li><strong>私有内网 IP（RFC 1918）</strong>：默认拒绝；可通过 <code>--allow-targets '10.0.0.0/8'</code> 或 <code>'192.168.1.5/32@3306'</code> 放行。</li></ol>
+<p><strong>面板自动计算规则</strong>（<code>internal/master/service/allow_targets.go</code>）：</p>
+<ul><li>面板在生成部署命令时，会自动扫描指向该设备组（含直出规则、作为备出口接管的规则、以及作为链式出口最后一跳的规则）的目标地址，生成去重排序的 <code>IP/32@port</code>（IPv6 为 <code>IP/128@port</code>）并附加 <code>--allow-targets '...'</code>。</li><li>私有 IP 目标仅在该规则由<strong>管理员创建</strong>或属于<strong>单端隧道所有者本人</strong>时才会写入，防止普通用户通过共享出口试探站长内网。</li><li>如果你<strong>先装完节点、后新建同机目标规则</strong>，回面板再点一次 <strong>部署</strong> 重跑安装命令即可刷新 <code>systemd</code> 服务参数。</li></ul>
+<hr />
+<h2 id="2-节点二进制全量-cli-参数与环境变量">2. 节点二进制全量 CLI 参数与环境变量<a class="anchor-link" href="#2-节点二进制全量-cli-参数与环境变量" aria-label="本节链接">#</a></h2>
+<p>主程序版本 <code>nc20260412-open</code>（源码 <code>cmd/node/main.go</code>）：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">参数 / 子命令</th><th style="text-align:left">环境变量兜底</th><th style="text-align:left">默认值</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><code>-t &lt;Token&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left">必填</td><td style="text-align:left">设备组鉴权令牌</td></tr><tr><td style="text-align:left"><code>-u &lt;MasterURL&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left">必填</td><td style="text-align:left">主控地址（<code>https://</code>；<code>http://</code> 需同时开启 <code>--trust-private-network</code> 且仅限内网）</td></tr><tr><td style="text-align:left"><code>-o</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>false</code></td><td style="text-align:left">启用出口模式（启动本地 <code>QUIC/UDP</code> 与 <code>TLS/TCP</code> 隧道服务端）</td></tr><tr><td style="text-align:left"><code>-ws-port &lt;Port&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>0</code></td><td style="text-align:left">出口隧道监听端口。若 <code>&lt;=0</code> 且设了 <code>--state-dir</code> 直接用 <code>28888</code>；未设 <code>--state-dir</code> 时先尝试从主控拉取 <code>connect_host</code> 中的端口，失败兜底 <code>28888</code></td></tr><tr><td style="text-align:left"><code>-tunnel-type</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>&quot;quic&quot;</code></td><td style="text-align:left">兼容启动标签（实际通道类型由主控规则下发控制）</td></tr><tr><td style="text-align:left"><code>--allow-targets</code></td><td style="text-align:left"><code>HYPERRELAY_ALLOW_TARGETS</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">允许的私有或本机网卡目标例外，逗号分隔 <code>CIDR</code> 或 <code>CIDR@port</code></td></tr><tr><td style="text-align:left"><code>--block-targets</code></td><td style="text-align:left"><code>HYPERRELAY_BLOCK_TARGETS</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">额外强制拦截的目标网段（优先级高于 <code>--allow-targets</code>），逗号分隔 CIDR</td></tr><tr><td style="text-align:left"><code>--trust-private-network</code></td><td style="text-align:left"><code>HYPERRELAY_TRUST_PRIVATE_NETWORK=1</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">允许纯内网测试环境使用 <code>http://</code> 控制端与 <code>http</code>/<code>ws</code> 明文隧道</td></tr><tr><td style="text-align:left"><code>--state-dir</code></td><td style="text-align:left"><code>HYPERRELAY_STATE_DIR</code></td><td style="text-align:left">OS 应用状态目录</td><td style="text-align:left">持久化流量账本绝对路径；Linux root 默认自动分面板和设备组 ID 存于 <code>/var/lib/hyperrelay/state</code></td></tr><tr><td style="text-align:left"><code>--pool-size</code></td><td style="text-align:left"><code>HYPERRELAY_TUNNEL_POOL_SIZE</code></td><td style="text-align:left"><code>4</code></td><td style="text-align:left">入口到同一出口的底层复用隧道连接池槽位数（<code>1..16</code>）</td></tr><tr><td style="text-align:left"><code>--tls-smux-v2</code></td><td style="text-align:left"><code>HYPERRELAY_TLS_SMUX_V2</code></td><td style="text-align:left"><code>true</code> (<code>&quot;1&quot;</code>)</td><td style="text-align:left">启用 TLS SMUX v2 协议协商</td></tr><tr><td style="text-align:left"><code>--quic-udp-mode</code></td><td style="text-align:left"><code>HYPERRELAY_QUIC_UDP_MODE</code></td><td style="text-align:left"><code>&quot;auto&quot;</code></td><td style="text-align:left">QUIC UDP 承载模式：<code>auto</code> 或 <code>stream</code></td></tr><tr><td style="text-align:left"><code>--rust-quic-binary</code></td><td style="text-align:left"><code>NYANPASS_RUST_QUIC_BINARY</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">Linux 下可选挂接的 Rust QUIC Worker 路径</td></tr><tr><td style="text-align:left"><code>--no-prewarm</code></td><td style="text-align:left"><code>HYPERRELAY_NO_PREWARM=1</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">关闭连接池预热</td></tr><tr><td style="text-align:left">并发与缓存准入限制</td><td style="text-align:left"><code>HYPERRELAY_PROCESS_TCP_LIMIT</code> 等</td><td style="text-align:left"><code>16384</code> / <code>1024</code> / <code>128</code> / <code>64 MiB</code> 等</td><td style="text-align:left">涵盖 <code>process-tcp-limit</code>、<code>process-pending-limit</code>、<code>peer-pending-limit</code>、<code>user-udp-buffer-bytes</code>、<code>inbound-transport-limit</code>、<code>inbound-auth-limit</code>、<code>authorized-udp-limit</code>、<code>outbound-slot-limit</code>、<code>peer-outbound-slot-limit</code>、<code>listener-limit</code></td></tr><tr><td style="text-align:left"><code>traffic-migrate</code> 子命令</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left"><code>node traffic-migrate -from &lt;旧目录&gt; -to &lt;新目录&gt;</code>：迁移停机节点本地流量账本</td></tr></tbody></table></div>
+<p><strong>仅通过环境变量开启的高级运维能力</strong>（无 CLI 参数，见 <code>cmd/node/main.go#L159-L161</code>）：</p>
+<ul><li><code>HYPERRELAY_REMOTE_TERMINAL=1</code>：允许管理员从控制台打开该节点远程终端（要求 Linux + HTTPS 控制连接）。</li><li><code>HYPERRELAY_REMOTE_UPDATE=1</code>：允许管理员从控制台远程推送节点二进制热更新。</li><li><code>HYPERRELAY_RELEASE_PUBLIC_KEY</code>：自定义签名公钥路径（默认 <code>/etc/hyperrelay/release-signing.pub</code>）。</li></ul>
+<hr />
+<h2 id="3-节点探针权重调度远程终端与在线升级">3. 节点探针、权重调度、远程终端与在线升级<a class="anchor-link" href="#3-节点探针权重调度远程终端与在线升级" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-nodes-probe.png" alt="管理员节点探针页面" decoding="async" data-zoomable="1" /><figcaption>管理员节点探针页面</figcaption></figure>
+<h3 id="31-节点探针nodes全量指标与运维动作">3.1 节点探针（<code>#/nodes</code>）全量指标与运维动作<a class="anchor-link" href="#31-节点探针nodes全量指标与运维动作" aria-label="本节链接">#</a></h3>
+<ul><li><strong>管理员视角指标</strong>：展示在线状态、地区/IP 作用域（<code>public</code>/<code>private</code>）、CPU %、内存占用、磁盘、实时入站/出站速度、TCP/UDP 连接数、最后心跳时间；点 <strong>详情</strong> 可看公网 IPv4/IPv6、主机名、运行时长、启动时间、最近规则同步时间、系统/架构/版本、CPU 型号、Swap、1/5/15 分钟平均负载、进程数与累计吞吐，并可展开“分组流量汇总”。</li><li><strong>管理员快捷操作</strong>：<ul><li><strong>权重（<code>0–10</code> 整数，仅 <code>站点出口</code> 可调）</strong>：修改并保存权重后立即生效；<strong>将某出口权重设为 <code>0</code> 等效于人工摘除该出口</strong>：主控会视为 <code>Disabled</code> 并立即将流量切换给其 <code>fallback_group</code>（无备用组则相关规则暂停并报 <code>egress disabled by weight</code>）。</li><li><strong>断开 / 删除离线</strong>：主动踢掉在线连接，或一键清理离线节点——注意若某个设备组<strong>没有任何规则引用且是单端隧道（或 <code>uid &gt; 0</code>）</strong>，清理离线会<strong>直接删除该设备组</strong>；否则将其 <code>hide_status</code> 设为 <code>1</code>（从探针隐藏）。</li><li><strong>更新 / 更新全部可升级节点</strong>：向选中节点（单批最多 16 个）下发二进制更新指令，节点核验 SHA256 与签名公钥后备份原文件 <code>.previous</code>、替换执行文件并由 systemd 自动重启（3 分钟超时判定，需节点开启 <code>HYPERRELAY_REMOTE_UPDATE=1</code>）。</li><li><strong>终端（<code>#/terminal/:handle</code>）</strong>：需节点满足 <code>Admin</code> + <code>HTTPS 控制连接</code> + <code>Linux</code> + <code>HYPERRELAY_REMOTE_TERMINAL=1</code>；每次打开生成 <strong>30 秒</strong>一次性的 <code>/terminal.html</code> 终端票据，单节点同一时间仅允许 1 个活跃会话，单次会话最长 <strong>30 分钟</strong>，且服务端每 5 秒复核一次管理员会话有效性。</li></ul></li></ul>
+<hr />
+<h2 id="4-节点常见部署与转发故障速查">4. 节点常见部署与转发故障速查<a class="anchor-link" href="#4-节点常见部署与转发故障速查" aria-label="本节链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">现象 / 报错</th><th style="text-align:left">根本原因</th><th style="text-align:left">解决办法</th></tr></thead><tbody><tr><td style="text-align:left"><code>curl: (60) SSL certificate problem</code></td><td style="text-align:left">面板仍是自签名证书且未绑域名</td><td style="text-align:left">配置面板域名+Let's Encrypt 证书（推荐），或安装命令中把 <code>curl -fLSs</code> 改为 <code>curl -kfLSs</code></td></tr><tr><td style="text-align:left"><code>请先从可信发布渠道安装独立取得的节点签名公钥</code></td><td style="text-align:left">节点上缺少 <code>/etc/hyperrelay/release-signing.pub</code></td><td style="text-align:left">按第 1.1 节命令先把新面板公钥复制到节点 <code>/etc/hyperrelay/release-signing.pub</code></td></tr><tr><td style="text-align:left"><code>Verification failure / RSA_padding_check...</code></td><td style="text-align:left">节点上的公钥是<strong>旧面板</strong>残留的，与新面板私钥不匹配</td><td style="text-align:left">从当前新面板重新下载覆盖 <code>/etc/hyperrelay/release-signing.pub</code></td></tr><tr><td style="text-align:left"><code>鉴权失败: 计量身份确认失败，请保留原账本并检查存储或迁移状态</code></td><td style="text-align:left">该设备组之前跑过节点、重装或迁移后本地账本丢失生成了新 <code>stream</code> ID，而令牌未重置</td><td style="text-align:left">在面板设备组点一次 <strong>重置令牌</strong>（会自动置 <code>allow_stream_replace = true</code>）并用新令牌重跑</td></tr><tr><td style="text-align:left">规则状态 <code>已启用</code> 但实际转发不通，拨测报 <code>destination denied by node network policy</code></td><td style="text-align:left">规则目标地址指向了节点<strong>自身网卡 IP</strong>（如同机部署 Shadowsocks）但未在出口加 <code>--allow-targets</code></td><td style="text-align:left">到面板点开对应节点 <strong>部署</strong>，复制新自动生成带 <code>--allow-targets 'IP/32@端口'</code> 的命令重新执行</td></tr><tr><td style="text-align:left">节点日志显示 <code>context deadline exceeded</code> 或 <code>TLS Tunnel</code> 超时</td><td style="text-align:left">面板 <code>18888/TCP</code> 或出口 <code>28888/TCP+UDP</code> 被服务器防火墙 / 安全组拦截</td><td style="text-align:left">检查云厂商安全组、<code>ufw</code>/<code>iptables</code> 放行对应端口，并核对 <code>connect_host</code> 是否填错成入口或 <code>127.0.0.1</code></td></tr></tbody></table></div>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="02-device-groups-and-json.html"><span class="pager-dir">← 上一篇</span><strong>2. 设备组管理与高级 JSON</strong><small>管理员运维手册</small></a>
+    <a class="pager-card pager-next" href="04-commerce-plans-redeem.html"><span class="pager-dir">下一篇 →</span><strong>4. 套餐、订单、返佣与卡密</strong><small>管理员运维手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-节点安装部署与签名公钥机制">1. 节点安装部署与签名公钥机制</a></li><li class="toc-l3"><a href="#11-签名公钥前置步骤必看">1.1 签名公钥前置步骤（必看）</a></li><li class="toc-l3"><a href="#12-在线安装海外线路与离线安装">1.2 在线安装、海外线路与离线安装</a></li><li class="toc-l3"><a href="#13-自动---allow-targets-与网络安全策略">1.3 自动 --allow-targets 与网络安全策略</a></li><li class="toc-l2"><a href="#2-节点二进制全量-cli-参数与环境变量">2. 节点二进制全量 CLI 参数与环境变量</a></li><li class="toc-l2"><a href="#3-节点探针权重调度远程终端与在线升级">3. 节点探针、权重调度、远程终端与在线升级</a></li><li class="toc-l3"><a href="#31-节点探针nodes全量指标与运维动作">3.1 节点探针（#/nodes）全量指标与运维动作</a></li><li class="toc-l2"><a href="#4-节点常见部署与转发故障速查">4. 节点常见部署与转发故障速查</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+HyperRelay 清库后全量复验 · 2026-11-27
+Linux Chromium 与 Node 192.168.0.247，临时 Master 192.168.0.194，受控回显 192.168.0.107。
+Linux 运行日志目录 /opt/hyperrelay/hyperrelay-reaccept-20261127.OkHEPA。
+
+01-02 PASS 普通与管理账号核对概览展开区、构建及入口权限。 edits.log 2026-11-27T00:12:15+00:00
+01-05 PASS 真实切换退出、注册、单端与拨测可见条件。 edits.log 2026-11-27T00:12:41+00:00
+M01-02 PASS 修改站点概览内容后与公共读取和普通首页对照。 edits.log 2026-11-27T00:13:00+00:00
+02-05 PASS 实际创建 IPv4、域名、IPv6 多目标规则，拒绝非法地址、端口及占用。 coverage-rule_input_variants.log 2026-11-27T00:13:44+00:00
+M07-01 PASS 已存在待付款订单取消和确认，核对两端记录、余额及支付入口。 edits.log 2026-11-27T00:16:00+00:00
+M09-01 PASS 浏览器测试显隐、取消、错误、生成及指定密码和会话撤销。 edits.log 2026-11-27T00:15:30+00:00
+M09-02 PASS 实际验证邀请码取消、覆盖、生成、拒绝旧码和邀请归属。 edits.log 2026-11-27T00:15:50+00:00
+12-02 PASS 实测删除单组与批量用户组，核对成员及关联配置。 edits.log 2026-11-27T00:13:24+00:00
+M12-01 PASS 有成员的用户组改名后核对原 ID、成员和套餐关联。 edits.log 2026-11-27T00:13:38+00:00
+M12-02 PASS 真实修改排序并刷新，核对取消与成员数。 edits.log 2026-11-27T00:13:50+00:00
+M14-03 PASS 套餐取消及确认排序，商城按同序显示。 edits.log 2026-11-27T00:14:04+00:00
+M15-01 PASS 记账预览返回修改后仅最终目标钱包及记录变更。 edits.log 2026-11-27T00:14:14+00:00
+M16-01 PASS 返佣记账改目标、金额及说明，仅最终记录入账。 edits.log 2026-11-27T00:14:29+00:00
+M17-01 PASS 同码覆盖套餐、折扣和次数，核对取消及旧订单。 edits.log 2026-11-27T00:14:47+00:00
+A-01 PASS 浏览器测试登录必填、显隐、失败重试、回车和退出后会话失效。 edits.log 2026-11-27T00:15:13+00:00
+02-02 PASS 核对双向分页、每页数量和账号额度，并与非零原始流量对账。 coverage-rules_page_allowance.log 2026-11-27T00:14:37+00:00 · browser.log 2026-11-27 Linux
+M02-04 PASS 按端口安全隔离及真实批量迁移、取消、暂停、清零、删除。 coverage-rule_batch_update_port_scope.log 2026-11-27T00:15:04+00:00 · coverage-rule_path_migrations.log 2026-11-27T00:18:06+00:00
+M02-05 PASS 同一设备规则文件夹改名、顺序、移动及取消核对。 edits.log 2026-11-27T00:19:18+00:00
+M05-01 PASS 实际切换两个拨测目标、取消和重试，核对参数和业务数据。 edits.log 2026-11-27T00:18:51+00:00
+M08-01 PASS 返佣划转取消及金额校验，核对两账户数值和流水。 edits.log 2026-11-27T00:18:07+00:00
+M10-01 PASS 实际切换流量排行时间，手工补单后刷新及上下游核对。 edits.log 2026-11-27T00:16:11+00:00
+M11-01 PASS 已有用户逐字段编辑并实际验证角色、登录与设备权限。 edits.log 2026-11-27T00:17:00+00:00
+M18-02 PASS 发布前取消、预览、普通首页及公告清空实测。 edits.log 2026-11-27T00:17:54+00:00
+M03-01 PASS 普通已有单端逐项编辑保存、清空与另一账号权限。 edits.log 2026-11-27T00:19:47+00:00
+M09-03 PASS 自动续费两态确认及取消，实际扫描与手工续费对照。 edits.log 2026-11-27T00:23:03+00:00
+13-04 PASS 物理三跳替换、添加删减、上下调序、Mux、SQL、回包和断链诊断。 chain.log 2026-11-27T00:23:09+00:00
+M13-04 PASS 物理三跳替换、添加删减、上下调序、Mux、SQL、回包和断链诊断。 chain.log 2026-11-27T00:23:09+00:00
+14-02 PASS 核对套餐创建、编辑、隐藏、排序和删除对商城的影响。 edits.log 2026-11-27T00:20:49+00:00
+15-02 PASS 手工记账预览、正负、金额边界及最终钱包流水对照。 edits.log 2026-11-27T00:21:22+00:00
+15-04 PASS 订单单删和批删取消及确认，余额与两端流水核对。 edits.log 2026-11-27T00:21:37+00:00
+16-03 PASS 取消和真实删除返佣流水并核对两端余额。 edits.log 2026-11-27T00:20:08+00:00
+M16-02 PASS 两端核对返佣流水取消及单删、批删和余额保持。 edits.log 2026-11-27T00:20:08+00:00
+01-03 PASS 公告编辑、富文本预览取消、发布与普通首页读回。 edits.log 2026-11-27T00:17:54+00:00 · list-seeded.log 2026-11-27 Linux
+10-01 PASS 真实充值、用户及流量跨日跨月、首页与接口对账。 coverage-dashboard_income_boundaries.log 2026-11-27T00:20:47+00:00 · retry-dashboards.log 2026-11-27T00:26:57+00:00
+M11-06 PASS 密码取消、指定和随机，跨账号批量代管及事务、实流量。 edits.log 2026-11-27T00:27:08+00:00 · coverage-managed_batch_runtime.log 2026-11-27T00:19:27+00:00
+A-04 PASS 真实 Linux PTY、尺寸、输入输出、断开、会话约束以及重新连接。 maintenance-terminal.log 2026-11-27 Linux
+02-01 PASS 规则名称、端口、目标、设备与排序组合和清除实际读回。 edits.log 2026-11-27T00:27:41+00:00
+17-01 PASS 兑换码查询组合、排序、分页及末页删除回退。 edits.log 2026-11-27T00:28:02+00:00
+18-02 PASS 公告表单和 JSON 模式、预览及普通首页实际生效。 edits.log 2026-11-27T00:28:10+00:00 · edits.log 2026-11-27T00:17:54+00:00
+M17-02 PASS 已有部分消费的兑换次数更新和陈旧报价拒绝，重新查询核销。 edits.log 2026-11-27T00:22:06+00:00 · edits.log 2026-11-27T00:25:49+00:00 · audit-main.log 2026-11-27 Linux
+12-01 PASS 建立、编辑、排序和过滤用户组，核对成员与授权关联。 edits.log 2026-11-27T00:13:38+00:00 · edits.log 2026-11-27T00:13:50+00:00 · list-seeded.log 2026-11-27 Linux · retry-search_and_group_scope.log 2026-11-27T00:29:24+00:00
+07-01 PASS 按类型、状态、金额、时间、订单号组合，排序分页与 API 核对。 edits.log 2026-11-27T00:29:32+00:00
+02-08 PASS 批量导入、导出重导及入口与端口匹配隔离实测。 coverage-rule_editor_and_export.log 2026-11-27T00:13:00+00:00 · coverage-rule_batch_update_port_scope.log 2026-11-27T00:15:04+00:00 · pending-main.log 2026-11-27T00:31:31+00:00
+03-01 PASS 站点与普通账号授权四种组合真实创建设备，表单和数据权限一致。 edits.log 2026-11-27T00:30:43+00:00 · edits.log 2026-11-27T00:19:47+00:00
+03-02 PASS 有实值的设备按单项与批量清零并验证销账口径、刷新及权限。 branch-device_sort_and_reset.log 2026-11-27T00:32:02+00:00
+M03-03 PASS 有实值的设备按单项与批量清零并验证销账口径、刷新及权限。 branch-device_sort_and_reset.log 2026-11-27T00:32:02+00:00
+06-01 PASS 商城四种套餐与条件字段、余额刷新、隐藏及删除核对。 edits.log 2026-11-27T00:32:13+00:00
+M06-02 PASS 实际取消并换套餐或卡密，陈旧报价拒绝后二次提交。 edits.log 2026-11-27T00:33:01+00:00 · edits.log 2026-11-27T00:25:49+00:00
+11-01 PASS 用户列表组合筛选、排序、分页及数据字段对照。 edits.log 2026-11-27T00:30:00+00:00
+11-02 PASS 创建和编辑账户、密码及封禁，实测删除撤销会话绑定和转发。 admin-retry-two.log 2026-11-27T00:33:13+00:00 · coverage-admin_delete_users_runtime.log 2026-11-27T00:24:24+00:00 · coverage-admin_delete_binding_runtime.log 2026-11-27T00:24:59+00:00 · edits.log 2026-11-27T00:17:00+00:00
+11-05 PASS 管理员多条件代管搜索和真实所选规则修改。 coverage-managed_rule_dataplane.log 2026-11-27T00:32:11+00:00 · coverage-managed_batch_runtime.log 2026-11-27T00:19:27+00:00 · audit-main.log 2026-11-27 Linux
+11-06 PASS 实际清理无效用户和候选取消确认。 coverage-cleanup_candidates.log 2026-11-27T00:22:31+00:00 · admin-retry-two.log 2026-11-27T00:33:13+00:00
+M11-02 PASS 实测用户限额逐字段正值零非法值，真实数据面核对。 edits.log 2026-11-27T00:26:38+00:00 · coverage-enforce_edited_user_limits.log 2026-11-27T00:31:11+00:00
+M11-03 PASS 钱包和佣金、邀请归属、重复邀请码及恢复原值核对。 edits-retry-money.log 2026-11-27T00:33:28+00:00
+13-01 PASS 设备组各列、文件夹及全局排序，所选设备清零和归属。 branch-device_folder_scope.log 2026-11-27T00:30:55+00:00 · branch-device_sort_and_reset.log 2026-11-27T00:32:02+00:00
+M13-05 PASS 创建、更名、移动删除文件夹及两种排序作用域。 branch-device_folder_scope.log 2026-11-27T00:30:55+00:00
+14-01 PASS 四种套餐管理表单、字段条件、价格预览及购买权益。 edits.log 2026-11-27T00:32:13+00:00 · edits.log 2026-11-27T00:33:55+00:00 · admin.log 2026-11-27T00:22:58+00:00
+M14-01 PASS 同一套餐字段回填修改与商城、卡密报价、续费和历史订单对照。 edits.log 2026-11-27T00:20:49+00:00 · edits.log 2026-11-27T00:25:49+00:00 · edits.log 2026-11-27T00:32:13+00:00
+M14-02 PASS 既有日付、月付及流量包来回切换，核对目录、倍率、新旧权益。 edits.log 2026-11-27T00:33:55+00:00
+18-03 PASS 支付配置草稿、启停及顺序、JSON、费率、错值与商城受控订单。 edits.log 2026-11-27T00:24:58+00:00 · edits.log 2026-11-27T00:18:27+00:00 · parity-main.log 2026-11-27 Linux
+M18-03 PASS 支付配置草稿、启停及顺序、JSON、费率、错值与商城受控订单。 edits.log 2026-11-27T00:24:58+00:00 · edits.log 2026-11-27T00:18:27+00:00 · parity-main.log 2026-11-27 Linux
+M18-04 PASS 支付配置草稿、启停及顺序、JSON、费率、错值与商城受控订单。 edits.log 2026-11-27T00:24:58+00:00 · edits.log 2026-11-27T00:18:27+00:00 · parity-main.log 2026-11-27 Linux
+A-03 PASS 管理员代管的规则与另一普通账号，实测变更和访问边界。 audit-main.log 2026-11-27 Linux · coverage-managed_rule_dataplane.log 2026-11-27T00:32:11+00:00
+08-01 PASS 真实产生三类返佣流水并逐字段对照两侧查询。 edits.log 2026-11-27T00:34:41+00:00
+16-01 PASS 管理返佣字段、排序分页筛选及口径对照。 list-seeded.log 2026-11-27 Linux · edits.log 2026-11-27T00:34:41+00:00 · admin.log 2026-11-27T00:23:33+00:00
+01-04 PASS 经典及透明主题、实际下载横竖背景，移动菜单及页面加载。 branch-system_ui.log 2026-11-27T00:33:41+00:00 · branch-theme_separate_sessions.log 2026-11-27T00:34:46+00:00 · browser.log 2026-11-27 Linux
+M01-01 PASS 浏览器两会话验证主题独立、取消、刷新以及站点主题覆盖。 branch-theme_separate_sessions.log 2026-11-27T00:34:46+00:00
+09-01 PASS 普通及管理员资料字段和后端对照，充值跳转与续费预览。 edits.log 2026-11-27T00:35:05+00:00
+11-03 PASS 套餐单项和组合勾选、端口授权、流量清零及实际转发。 edits.log 2026-11-27T00:17:40+00:00 · coverage-subscription_sync_runtime.log 2026-11-27T00:35:24+00:00
+M11-04 PASS 套餐单项和组合勾选、端口授权、流量清零及实际转发。 edits.log 2026-11-27T00:17:40+00:00 · coverage-subscription_sync_runtime.log 2026-11-27T00:35:24+00:00
+X-01 PASS 账户、套餐和设备授权变化后，实际转发停启。 coverage-authorized_forwarding.log 2026-11-27T00:28:37+00:00 · coverage-rule_path_policy_matrix.log 2026-11-27T00:29:47+00:00 · coverage-subscription_sync_runtime.log 2026-11-27T00:35:24+00:00
+10-02 PASS 队列关闭和启用分别与接口逐字段核对，真实打开节点探针。 edits.log 2026-11-27T00:35:28+00:00 · queue-on.log 2026-11-27T00:14:25+00:00
+A-02 PASS 注册表单邀请模式、新会话及独立 Chromium 验证码实际点击提交。 edits.log 2026-11-27T00:35:28+00:00 · captcha.log 2026-11-27 Linux
+02-11 PASS 管理员与普通账号的实际故障、恢复和诊断展示。 coverage-rule_sync_diagnostics.log 2026-11-27T00:15:50+00:00 · branch-system_ui.log 2026-11-27T00:33:41+00:00 · spec-main.log 2026-11-27 Linux
+09-06 PASS 改邀请码后新旧注册链接、个人配置、历史及后续返佣核对。 edits.log 2026-11-27T00:36:28+00:00 · edits.log 2026-11-27T00:15:50+00:00
+18-01 PASS 站点与登录、注册、单端、拨测等开关逐项实际生效。 edits.log 2026-11-27T00:37:12+00:00 · branch-system_ui.log 2026-11-27T00:33:41+00:00
+M18-01 PASS 站点字段逐项修改及取消，真实注册、背景、入口、诊断生效。 edits.log 2026-11-27T00:37:12+00:00 · branch-system_ui.log 2026-11-27T00:33:41+00:00 · branch-theme_separate_sessions.log 2026-11-27T00:34:46+00:00
+M09-04 PASS 三事件回填与草稿、设备名单保存和真实受控投递。 edits.log 2026-11-27T00:21:07+00:00 · branch-push_preferences.log 2026-11-27T00:37:43+00:00
+18-04 PASS 实际购买与返佣账本核对，循环、比例、覆盖、绑定及取消均通过。 edits.log 2026-11-27T00:38:36+00:00
+M18-05 PASS 逐项取消与保存站点返佣配置，实际首购续费及个人覆盖落账。 edits.log 2026-11-27T00:38:36+00:00
+11-07 PASS 预览、取消和确认清理三类孤立规则，正确撤销旧监听。 retry-orphaned_rule_kinds.log 2026-11-27T00:38:44+00:00
+19-01 PASS 真实摘要、Webhook 校验、Bot 命令、实际轮询及一次性。 branch-bot_configuration_changes.log 2026-11-27T00:39:29+00:00 · branch-telegram_polling.log 2026-11-27T00:38:32+00:00 · binding-expiry.log 2026-11-27T00:17:59+00:00
+M19-01 PASS 逐项配置 Bot 和地址，自动填充再修正、取消、新旧密钥及轮询切换。 branch-bot_configuration_changes.log 2026-11-27T00:39:29+00:00
+14-03 PASS 套餐同步已用量、各字段组合、扣费不变和真实转发效果。 retry-subscriptions.log 2026-11-27T00:39:37+00:00 · coverage-subscription_sync_runtime.log 2026-11-27T00:35:24+00:00 · edits.log 2026-11-27T00:17:40+00:00
+M14-04 PASS 套餐同步已用量、各字段组合、扣费不变和真实转发效果。 retry-subscriptions.log 2026-11-27T00:39:37+00:00 · coverage-subscription_sync_runtime.log 2026-11-27T00:35:24+00:00 · edits.log 2026-11-27T00:17:40+00:00
+04-07 PASS 在线终端限制及单台、批量和全量签名更新与回连。 maintenance-terminal.log 2026-11-27 Linux · maintenance-bad.log 2026-11-27 Linux · maintenance-good.log 2026-11-27 Linux · maintenance-batch.log 2026-11-27 Linux · maintenance-all.log 2026-11-27 Linux · probe-verified.log 2026-11-27 Linux
+09-05 PASS 个人三类通知、受控交付、名单与解绑。 branch-profile_notifications.log 2026-11-27T00:36:06+00:00 · branch-push_preferences.log 2026-11-27T00:37:43+00:00 · branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · pending-main.log 2026-11-27T00:30:48+00:00
+M09-05 PASS 实际取消解绑、重新关联到另会话、旧指令无效。 branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · binding-expiry.log 2026-11-27T00:17:59+00:00
+15-03 PASS 已有待付补单取消确认、幂等、到账与收款通知、用户侧真实读回。 branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · admin.log 2026-11-27T00:23:12+00:00 · edits.log 2026-11-27T00:18:27+00:00
+M15-02 PASS 已有待付补单取消确认、幂等、到账与收款通知、用户侧真实读回。 branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · admin.log 2026-11-27T00:23:12+00:00 · edits.log 2026-11-27T00:18:27+00:00
+M15-03 PASS 取消及确认订单单删批删并与钱包和流水读回对照。 edits.log 2026-11-27T00:21:37+00:00 · list-seeded.log 2026-11-27 Linux · branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00
+02-06 PASS Proxy Protocol 收发、目标轮询、TCP/UDP 双源限制和实测限速。 coverage-rule_input_variants.log 2026-11-27T00:13:44+00:00 · branch-rule_tuning_runtime.log 2026-11-27T00:41:02+00:00
+M02-03 PASS Proxy Protocol 收发、目标轮询、TCP/UDP 双源限制和实测限速。 coverage-rule_input_variants.log 2026-11-27T00:13:44+00:00 · branch-rule_tuning_runtime.log 2026-11-27T00:41:02+00:00
+02-04 PASS 实测自动及手填端口、复制、协议和监听修改、取消及实包。 branch-rule_copy_and_edit_data_plane.log 2026-11-27T00:41:27+00:00
+02-09 PASS 在原规则及批次上单换/双换设备并改高级设置，核对 TCP/UDP 和未选规则。 coverage-rule_path_migrations.log 2026-11-27T00:18:06+00:00 · branch-rule_copy_and_edit_data_plane.log 2026-11-27T00:41:27+00:00
+M02-01 PASS 实测自动及手填端口、复制、协议和监听修改、取消及实包。 branch-rule_copy_and_edit_data_plane.log 2026-11-27T00:41:27+00:00
+M02-02 PASS 在原规则及批次上单换/双换设备并改高级设置，核对 TCP/UDP 和未选规则。 coverage-rule_path_migrations.log 2026-11-27T00:18:06+00:00 · branch-rule_copy_and_edit_data_plane.log 2026-11-27T00:41:27+00:00
+01-01 PASS 面板今日昨日流量、配额、余额和真实计量与接口核对。 retry-dashboards.log 2026-11-27T00:26:57+00:00 · coverage-dashboard_after_traffic.log 2026-11-27T00:41:36+00:00
+04-02 PASS 真实 Linux 系统指标及 IP 地区、在线时间、版本和同步展示。 branch-probe_snapshot_observation.log 2026-11-27T00:42:06+00:00 · probe-verified.log 2026-11-27 Linux
+04-03 PASS 真实 TCP/UDP 套接字和 IPv4/IPv6 计数、零值与离线缺测。 branch-probe_snapshot_observation.log 2026-11-27T00:42:06+00:00 · arm64.log 2026-11-27T00:19:13+00:00 · probe-verified.log 2026-11-27 Linux
+06-02 PASS 受控支付下金额和通道变更、费用、继续支付、真实签名回调及入账。 edits.log 2026-11-27T00:18:27+00:00 · coverage-orders_and_checkout.log 2026-11-27T00:42:06+00:00
+M06-01 PASS 受控支付下金额和通道变更、费用、继续支付、真实签名回调及入账。 edits.log 2026-11-27T00:18:27+00:00 · coverage-orders_and_checkout.log 2026-11-27T00:42:06+00:00
+07-02 PASS 订单详情复制、续付原单、受控实付、取消、到账与支付时间。 edits.log 2026-11-27T00:18:27+00:00 · edits.log 2026-11-27T00:16:00+00:00 · coverage-orders_and_checkout.log 2026-11-27T00:42:06+00:00
+M07-02 PASS 按类型状态排序及页大小查看、复制和真实继续支付。 edits.log 2026-11-27T00:29:32+00:00 · edits.log 2026-11-27T00:18:27+00:00 · coverage-orders_and_checkout.log 2026-11-27T00:42:06+00:00 · list-seeded.log 2026-11-27 Linux
+X-03 PASS 通知受控收单签名结算、充值和手工补单、钱包、仪表盘及消息。 edits.log 2026-11-27T00:18:27+00:00 · coverage-orders_and_checkout.log 2026-11-27T00:42:06+00:00 · coverage-dashboard_income_boundaries.log 2026-11-27T00:20:47+00:00 · branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00
+02-03 PASS 新建、重命名、移动、移出和删除文件夹，确认规则归属。 edits.log 2026-11-27T00:19:18+00:00 · client.log 2026-11-27 Linux
+02-07 PASS 实际暂停、恢复、超额停转、续费和监听冲突后恢复。 client.log 2026-11-27 Linux · coverage-traffic_lifecycle.log 2026-11-27T00:36:35+00:00 · coverage-rule_sync_diagnostics.log 2026-11-27T00:15:50+00:00
+03-04 PASS 真实执行 amd64 与 ARM64 签名在线、离线部署并上线拨测。 branch-device_setup.log 2026-11-27T00:41:45+00:00 · arm64.log 2026-11-27T00:18:55+00:00 · client.log 2026-11-27 Linux
+M03-04 PASS 取消和确认重置令牌及真实新旧凭据安装接入。 branch-device_setup.log 2026-11-27T00:41:45+00:00 · client.log 2026-11-27 Linux
+06-03 PASS 四套餐、叠加及多类型权益与钱包购买结算。 edits.log 2026-11-27T00:32:13+00:00 · client.log 2026-11-27 Linux · retry-subscriptions.log 2026-11-27T00:39:37+00:00
+09-02 PASS 账户自动续费、手动续费、流量恢复和套餐状态。 edits.log 2026-11-27T00:23:03+00:00 · coverage-traffic_lifecycle.log 2026-11-27T00:36:35+00:00 · client.log 2026-11-27 Linux
+09-03 PASS 密码更换、原凭据、自动生成及多会话结果。 edits.log 2026-11-27T00:15:30+00:00 · client.log 2026-11-27 Linux
+09-04 PASS 绑定指令复制、一次性、真实自然到期及解绑。 binding-expiry.log 2026-11-27T00:17:59+00:00 · client.log 2026-11-27 Linux · branch-telegram_polling.log 2026-11-27T00:38:32+00:00
+M13-06 PASS 安装令牌变化与清零范围均使用真实设备核对。 client.log 2026-11-27 Linux · branch-device_setup.log 2026-11-27T00:41:45+00:00 · branch-device_sort_and_reset.log 2026-11-27T00:32:02+00:00
+M19-04 PASS 各角色编辑自身收款和设备范围，确认名单和真实消息观测。 branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · branch-push_preferences.log 2026-11-27T00:37:43+00:00 · admin-retry-payment-notify.log 2026-11-27T00:42:19+00:00
+X-02 PASS 真实单双流量计费、倍率、原始字节、耗尽与续费换套餐。 coverage-handbook_traffic_ratios.log 2026-11-27T00:39:57+00:00 · coverage-live_fractional_traffic.log 2026-11-27T00:38:16+00:00 · coverage-traffic_lifecycle.log 2026-11-27T00:36:35+00:00 · client.log 2026-11-27 Linux
+15-01 PASS 管理订单列表查询、分页及真实数据字段对照。 edits.log 2026-11-27T00:29:32+00:00 · list-seeded.log 2026-11-27 Linux · coverage-admin_orders.log 2026-11-27T00:42:36+00:00
+19-02 PASS 全局及组覆盖逐项保存与回退，真实上下线宽限和保留时刻。 edits.log 2026-11-27T00:25:22+00:00 · branch-offline_policy_timing.log 2026-11-27T00:42:36+00:00 · parity-main.log 2026-11-27 Linux
+19-03 PASS 真实设备离线恢复、白黑名单和解绑，真实入账受控投递。 branch-push_preferences.log 2026-11-27T00:37:43+00:00 · branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00 · admin-retry-payment-notify.log 2026-11-27T00:42:19+00:00 · branch-offline_policy_timing.log 2026-11-27T00:42:36+00:00
+M19-02 PASS 全局及组覆盖逐项保存与回退，真实上下线宽限和保留时刻。 edits.log 2026-11-27T00:25:22+00:00 · branch-offline_policy_timing.log 2026-11-27T00:42:36+00:00 · parity-main.log 2026-11-27 Linux
+M19-03 PASS 全局及组覆盖逐项保存与回退，真实上下线宽限和保留时刻。 edits.log 2026-11-27T00:25:22+00:00 · branch-offline_policy_timing.log 2026-11-27T00:42:36+00:00 · parity-main.log 2026-11-27 Linux
+04-01 PASS 实际核对探针两种视图、分组数量及流量，验证视图偏好。 branch-probe_snapshot_observation.log 2026-11-27T00:42:06+00:00 · branch-probe_order_and_reset.log 2026-11-27T00:42:47+00:00 · probe-verified.log 2026-11-27 Linux
+04-04 PASS 管理员和普通视图、各列排序、手动交换及会话偏好读回。 branch-probe_order_and_reset.log 2026-11-27T00:42:47+00:00 · probe-verified.log 2026-11-27 Linux
+M04-01 PASS 首选节点名及备注、排序、视图和恢复默认。 branch-probe_order_and_reset.log 2026-11-27T00:42:47+00:00 · probe-verified.log 2026-11-27 Linux
+08-02 PASS 佣金划转正负及非法值，两账户与收款记录对账。 edits.log 2026-11-27T00:18:07+00:00 · list-seeded.log 2026-11-27 Linux · coverage-affiliate_cases.log 2026-11-27T00:43:07+00:00
+16-02 PASS 记录预览、归属和正负佣金，拒绝非法及钱包独立。 edits.log 2026-11-27T00:14:29+00:00 · coverage-affiliate_cases.log 2026-11-27T00:43:07+00:00 · list-seeded.log 2026-11-27 Linux
+M04-02 PASS 前后台刷新间隔分别编辑，WebSocket 实测。 branch-probe_pull_cadence.log 2026-11-27T00:43:27+00:00
+04-05 PASS 探针切换推送/拉取、连接超时重连、旧 Node 和实际刷新间隔。 branch-probe_reconnect.log 2026-11-27T00:43:42+00:00 · branch-probe_pull_cadence.log 2026-11-27T00:43:27+00:00 · legacy.log 2026-11-27T00:24:13+00:00
+M08-02 PASS 更改邀请码和个人返佣策略后核对历史及后续结算。 edits.log 2026-11-27T00:36:28+00:00 · branch-affiliate_override_edits.log 2026-11-27T00:44:01+00:00
+X-05 PASS 真实邀请关系、首购/续费佣金、流水和转入余额。 edits.log 2026-11-27T00:24:18+00:00 · edits.log 2026-11-27T00:18:07+00:00 · branch-affiliate_override_edits.log 2026-11-27T00:44:01+00:00
+06-04 PASS 卡密查询、免费及折扣、变价拒绝后再确认和次数余额。 edits.log 2026-11-27T00:25:49+00:00 · coverage-redeem_cases.log 2026-11-27T00:44:39+00:00 · audit-main.log 2026-11-27 Linux
+17-02 PASS 码导入、覆盖次数、重复、消费及删除。 edits.log 2026-11-27T00:22:06+00:00 · edits.log 2026-11-27T00:14:47+00:00 · pending-main.log 2026-11-27T00:29:55+00:00 · coverage-redeem_cases.log 2026-11-27T00:44:39+00:00
+X-04 PASS 真实购买兑换及扣款、报价变化、次数、下游权益和订单。 edits.log 2026-11-27T00:25:49+00:00 · edits.log 2026-11-27T00:32:13+00:00 · retry-subscriptions.log 2026-11-27T00:39:37+00:00 · coverage-redeem_cases.log 2026-11-27T00:44:39+00:00
+05-01 PASS 普通角色分组上下游数据、展开折叠、在线数刷新。 branch-looking_glass_permissions.log 2026-11-27T00:44:50+00:00 · list-seeded.log 2026-11-27 Linux · audit-main.log 2026-11-27 Linux
+05-02 PASS 实际 Ping、输入拒绝、超时重试、离线与权限。 client-retry-probes.log 2026-11-27 Linux · branch-looking_glass_timeout.log 2026-11-27T00:44:09+00:00 · branch-looking_glass_permissions.log 2026-11-27T00:44:50+00:00
+X-06 PASS Node 接入到探针和 Ping，到离线恢复及受控通知。 branch-probe_snapshot_observation.log 2026-11-27T00:42:06+00:00 · branch-looking_glass_permissions.log 2026-11-27T00:44:50+00:00 · branch-offline_policy_timing.log 2026-11-27T00:42:36+00:00 · branch-receipt_and_blacklist.log 2026-11-27T00:40:42+00:00
+M04-04 PASS 节点断开取消与确认，两节点批量取消和实际验签结果。 branch-probe_kick_and_remove.log 2026-11-27T00:45:09+00:00 · maintenance-bad.log 2026-11-27 Linux · maintenance-batch.log 2026-11-27 Linux
+04-06 PASS 真实权重、断开与单个及全局离线记录清理。 branch-weight_zero_routing.log 2026-11-27T00:45:28+00:00 · branch-probe_kick_and_remove.log 2026-11-27T00:45:09+00:00 · pending-main.log 2026-11-27T00:31:14+00:00 · admin.log 2026-11-27T00:25:45+00:00
+M04-03 PASS 出口改权重后对照实际调度，取消和两个视图读回。 branch-weight_zero_routing.log 2026-11-27T00:45:28+00:00 · admin.log 2026-11-27T00:25:45+00:00
+11-04 PASS 站点继承、个人覆盖和绑定条件实际购物返佣。 branch-affiliate_override_edits.log 2026-11-27T00:44:01+00:00 · branch-force_bound_affiliate.log 2026-11-27T00:45:55+00:00 · audit-main.log 2026-11-27 Linux
+M11-05 PASS 站点继承、个人覆盖和绑定条件实际购物返佣。 branch-affiliate_override_edits.log 2026-11-27T00:44:01+00:00 · branch-force_bound_affiliate.log 2026-11-27T00:45:55+00:00 · audit-main.log 2026-11-27 Linux
+M03-02 PASS 同一组高级配置读回与拒绝、实测阈值和主备 TCP/UDP 切换。 branch-personal_tunnel_fallback_runtime.log 2026-11-27T00:46:10+00:00 · client.log 2026-11-27 Linux
+03-03 PASS 实际验证组删除、旧令牌、新令牌、调试及停转。 client.log 2026-11-27 Linux · coverage-remove_referenced_tunnel.log 2026-11-27T00:46:14+00:00
+13-05 PASS Linux 签名安装、实测源进源出及管理员删除撤销设备。 coverage-device_setup.log 2026-11-27T00:45:23+00:00 · arm64.log 2026-11-27T00:18:55+00:00 · coverage-remove_referenced_tunnel.log 2026-11-27T00:46:14+00:00 · spec-main.log 2026-11-27 Linux
+13-03 PASS 五协议 TCP/UDP、权限启停、离线与备用恢复。 branch-outbound_protocol_and_permissions.log 2026-11-27T00:46:52+00:00 · branch-device_type_and_live_ratio.log 2026-11-27T00:49:54+00:00
+M13-01 PASS 逐项编辑组字段、双角色可见性和新倍率真实计费。 branch-device_type_and_live_ratio.log 2026-11-27T00:49:54+00:00
+M13-03 PASS 五协议 TCP/UDP、权限启停、离线与备用恢复。 branch-outbound_protocol_and_permissions.log 2026-11-27T00:46:52+00:00 · branch-device_type_and_live_ratio.log 2026-11-27T00:49:54+00:00
+02-10 PASS 三种直出、配对与权限及真正的 TCP/UDP 转发。 coverage-rule_path_policy_matrix.log 2026-11-27T00:29:47+00:00 · coverage-authorized_forwarding.log 2026-11-27T00:28:37+00:00 · branch-entry_policy_update_runtime.log 2026-11-27T00:50:45+00:00
+13-02 PASS 各设备类型、可见性、倍率及入口侧真实转发条件。 branch-device_type_and_live_ratio.log 2026-11-27T00:49:54+00:00 · branch-entry_policy_update_runtime.log 2026-11-27T00:50:45+00:00 · audit-main.log 2026-11-27 Linux
+M13-02 PASS 入口直出、配对、端口和取消，已有规则实际重算并核对双地址 UDP。 branch-entry_policy_update_runtime.log 2026-11-27T00:50:45+00:00 · spec-main.log 2026-11-27 Linux
+
+最终构建、数据库和环境检查
+原 8 套验收库通过 SQLite 备份 API 快照归档。新验收库从应用初始化启动，启动样本为 1 个默认管理员、3 个内置设备组、1 个内置套餐，规则、订单、兑换码为 0。各场景随后按已验收脚本生成样本。
+备份目录 192.168.0.194 /opt/hyperrelay/hyperrelay-reaccept-db-20261127/backups
+本轮 Telegram 和支付沿用受控对端。
+
+PASS 13-02、M13-01、M13-02 既有组元数据与类型条件、双账号可见性、入口端口范围及取消、UDP 开关，改倍率后仅新增真实字节按 2 倍计算
+CASE {"label": "已有设备类型及倍率下发", "function": "device_type_and_live_ratio", "status": "PASS", "count": 1, "finished": "2026-11-27T00:49:54+00:00"}
+PASS 13-02、M13-02 浏览器编辑已有入口三种策略、出口白名单、禁止单端、端口范围和源进源出，校验取消和拒绝，原直出及中继规则按变更停止及恢复 TCP/UDP
+CASE {"label": "已有入口配置实时重算", "function": "entry_policy_update_runtime", "status": "PASS", "count": 1, "finished": "2026-11-27T00:50:45+00:00"}
+PASS 13-03 浏览器保存协议 quic，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 tls_simple，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 tls，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 ws，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03 浏览器保存协议 http，Node 重新接入，TCP/UDP 实包回显
+PASS 13-03、M13-03 出口入口配对、用户组限制、协议、下线阈值和备用读回，真实停启接管，清空后原拒绝用户的新规则实际 TCP/UDP 回显
+CASE {"label": "出口五协议及授权备用", "function": "outbound_protocol_and_permissions", "status": "PASS", "count": 6, "finished": "2026-11-27T00:46:52+00:00"}
+STATION 1  passed=10 failed=0 incomplete=0
+STATION 2  passed=6 failed=0 incomplete=0
+STATION 3  passed=3 failed=0 incomplete=0
+STATION 4  passed=9 failed=0 incomplete=0
+STATION 5  passed=6 failed=0 incomplete=0
+STATION 6  passed=7 failed=0 incomplete=0
+STATION 7  passed=6 failed=0 incomplete=0
+STATION 8  passed=8 failed=0 incomplete=0
+STATION 9  passed=8 failed=0 incomplete=0
+STATION 10  passed=11 failed=0 incomplete=0
+STATION 11  passed=11 failed=0 incomplete=0
+STATION 12  passed=11 failed=0 incomplete=0
+STATION 13  passed=10 failed=0 incomplete=0
+STATION 14  passed=11 failed=0 incomplete=0
+STATION 15  passed=24 failed=0 incomplete=0
+STATION 16  passed=17 failed=0 incomplete=0
+STATION 17  passed=17 failed=0 incomplete=0
+STATION 18  passed=14 failed=0 incomplete=0
+PASS 逐一点击 19 个菜单页并核对标题和导航选中状态
+PASS 375–390px 布局、移动导航及退出使服务端会话失效
+--- PASS: TestCaptchaCheckAndInviteRegistration (4.86s)
+Go api: PASS
+Go model: PASS
+Go service: PASS
+43197cd0d0e964d3ca064c05f87da1558641d1808accd13eb8220a02b9b8c201  /opt/hyperrelay/hyperrelay-accept-fixes-20261126/stations-build-v5/master
+c760bb3529a291bae2519971a33e660370e1906132f4b9d0d21deff8bd2ccbcc  /opt/hyperrelay/hyperrelay-accept-fixes-20261126/stations-build-v5/node
+index-B_AKjMW5.js
+PASS hyperrelay-coverage-clean 清理已复验场景的 2 条隔离失败样本，真实 API 预览后回读无孤立规则
+PASS hyperrelay-coverage-chain 清理已复验场景的 2 条隔离失败样本，真实 API 预览后回读无孤立规则
+
+BACKUP_OK hyperrelay-coverage-accept-20261126.db
+BACKUP_OK hyperrelay-coverage-rules-20261127.db
+BACKUP_OK hyperrelay-maintenance-accept-20261126.db
+BACKUP_OK legacy-accept-client-20261126.db
+BACKUP_OK legacy-accept-list-20261126.db
+BACKUP_OK legacy-accept-parity-20261126.db
+BACKUP_OK legacy-accept-probe-20261126.db
+BACKUP_OK legacy-accept-queue-close-20261126.db
+DB_OK audit duplicate_invites=0 orphan_rules=0
+DB_OK client duplicate_invites=0 orphan_rules=0
+DB_OK edits duplicate_invites=0 orphan_rules=0
+DB_OK hyperrelay-coverage-chain duplicate_invites=0 orphan_rules=0
+DB_OK hyperrelay-coverage-clean duplicate_invites=0 orphan_rules=0
+DB_OK hyperrelay-coverage-orphan-clean duplicate_invites=0 orphan_rules=0
+DB_OK list duplicate_invites=0 orphan_rules=0
+DB_OK maintenance duplicate_invites=0 orphan_rules=0
+DB_OK pending duplicate_invites=0 orphan_rules=0
+DB_OK probe duplicate_invites=0 orphan_rules=0
+DB_OK queue duplicate_invites=0 orphan_rules=0
+DB_OK spec duplicate_invites=0 orphan_rules=0
+DATABASE_SUMMARY 8 12
+shared_console_18888_http=200
+192.168.0.247 acceptance_units_running=0
+192.168.0.235 acceptance_units_running=0
+192.168.0.206 acceptance_units_running=0
+192.168.0.194 acceptance_units_running=0
+192.168.0.107 acceptance_units_running=0

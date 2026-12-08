@@ -38,10 +38,16 @@ type TelegramUpdate struct {
 }
 
 type telegramEvent struct {
-	kind   string
-	group  uint
-	chatID int64
-	text   string
+	kind          string
+	group         uint
+	chatID        int64
+	owner         uint
+	personalKinds []string
+	text          string
+}
+
+func queuePersonalTelegram(owner uint, text string, kinds ...string) {
+	queueTelegramEvent(telegramEvent{owner: owner, personalKinds: kinds, text: text})
 }
 
 var telegramEvents atomic.Pointer[chan telegramEvent]
@@ -90,6 +96,7 @@ func ProcessTelegramUpdate(ctx context.Context, update TelegramUpdate) error {
 	}
 	err := DefaultNotifyService.ConsumeTelegramBinding(ctx, uint(uid), token, message.From.ID)
 	if errors.Is(err, ErrTelegramBindRejected) || errors.Is(err, gorm.ErrRecordNotFound) {
+		logrus.WithField("uid", uid).Warn("Telegram 绑定指令无效、已过期或账号不可绑定，已忽略")
 		return nil
 	}
 	if err == nil {
@@ -157,33 +164,64 @@ func deliverTelegramEvent(ctx context.Context, event telegramEvent) {
 		Mode       int
 		List       string
 	}
-	err = model.DB.WithContext(ctx).Table("user_notification_settings AS settings").
-		Select("users.telegram_id, settings.mode, settings.list").
-		Joins("JOIN users ON users.id = settings.uid").
-		Where("settings.msg_type = ? AND settings.channel = 0 AND users.telegram_id > 0 AND users.admin = ? AND users.banned = ?", event.kind, true, false).
-		Scan(&recipients).Error
-	if err != nil {
-		logrus.Warn("读取 Telegram 通知接收人失败")
-		return
+	db := model.DB.WithContext(ctx)
+	recipientQuery := func() *gorm.DB {
+		return db.Table("user_notification_settings AS settings").
+			Select("users.telegram_id, settings.mode, settings.list").
+			Joins("JOIN users ON users.id = settings.uid").
+			Where("users.telegram_id > 0 AND (users.banned = ? OR users.banned IS NULL)", false)
 	}
-	sent := make(map[int64]bool, len(recipients))
-	for _, recipient := range recipients {
-		if sent[recipient.TelegramID] {
-			continue
+	sent := make(map[int64]bool)
+	if event.kind != "" {
+		if err := recipientQuery().Where("settings.msg_type = ? AND settings.channel = 0 AND users.admin = ?", event.kind, true).Scan(&recipients).Error; err != nil {
+			logrus.Warn("读取 Telegram 管理通知接收人失败")
 		}
-		match := false
-		for _, group := range strings.Split(recipient.List, ",") {
-			if strings.TrimSpace(group) == strconv.FormatUint(uint64(event.group), 10) {
-				match = true
-				break
+		for _, recipient := range recipients {
+			match := telegramGroupInList(recipient.List, event.group)
+			if !sent[recipient.TelegramID] && ((event.kind == "income" && recipient.Mode == 2) ||
+				(event.kind == "updown" && ((recipient.Mode == 1 && match) || (recipient.Mode == 2 && !match)))) {
+				send(recipient.TelegramID)
+				sent[recipient.TelegramID] = true
 			}
 		}
-		if (event.kind == "income" && recipient.Mode == 2) ||
-			(event.kind == "updown" && ((recipient.Mode == 1 && match) || (recipient.Mode == 2 && !match))) {
+	}
+	if event.kind == "updown" {
+		var group model.DeviceGroup
+		if err := db.Select("id", "uid", "type").First(&group, event.group).Error; err == nil && group.IsSingleTunnel() && group.UID > 0 {
+			event.owner = uint(group.UID)
+			event.personalKinds = []string{"device_offline"}
+		}
+	}
+	if event.owner == 0 || len(event.personalKinds) == 0 {
+		return
+	}
+	recipients = nil
+	if err := recipientQuery().Where("users.id = ? AND settings.channel = 1 AND settings.msg_type IN ? AND settings.mode IN (1, 2)",
+		event.owner, event.personalKinds).Scan(&recipients).Error; err != nil {
+		logrus.Warn("读取 Telegram 用户通知接收人失败")
+		return
+	}
+	for _, recipient := range recipients {
+		if !sent[recipient.TelegramID] && (event.kind != "updown" || recipient.Mode == 1 || telegramGroupInList(recipient.List, event.group)) {
 			send(recipient.TelegramID)
 			sent[recipient.TelegramID] = true
 		}
 	}
+}
+
+func telegramGroupInList(list string, group uint) bool {
+	id := strconv.FormatUint(uint64(group), 10)
+	for _, entry := range strings.Split(list, ",") {
+		if strings.TrimSpace(entry) == id {
+			return true
+		}
+	}
+	return false
+}
+
+func sameTelegramTransport(a, b TelegramBotConfig) bool {
+	return a.Enable == b.Enable && a.Token == b.Token && a.WebhookURL == b.WebhookURL &&
+		a.WebhookSecret == b.WebhookSecret && a.APIBaseURL == b.APIBaseURL
 }
 
 func pollTelegram(ctx context.Context) {
@@ -194,7 +232,7 @@ func pollTelegram(ctx context.Context) {
 	for {
 		cfg, err := DefaultConfigService.GetTelegramBotConfig(ctx)
 		if err == nil && cfg.Enable && cfg.Token != "" {
-			if active != *cfg {
+			if !sameTelegramTransport(active, *cfg) {
 				method := "deleteWebhook"
 				params := map[string]any{}
 				if cfg.WebhookURL != "" {
@@ -209,7 +247,7 @@ func pollTelegram(ctx context.Context) {
 					active, offset = *cfg, 0
 				}
 			}
-			if active == *cfg && cfg.WebhookURL == "" {
+			if sameTelegramTransport(active, *cfg) && cfg.WebhookURL == "" {
 				var updates []TelegramUpdate
 				params := map[string]any{"offset": offset, "timeout": 5, "allowed_updates": []string{"message"}}
 				if err := telegramRequest(ctx, *cfg, "getUpdates", params, &updates); err != nil {

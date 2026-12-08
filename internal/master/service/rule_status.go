@@ -3,6 +3,7 @@ package service
 import (
 	"hyperrelay/pkg/diagnostics"
 	"hyperrelay/pkg/protocol"
+	"time"
 )
 
 type RuleSyncStatus struct {
@@ -109,6 +110,7 @@ func (m *NodeManager) acceptRuleAck(node *ConnectedNode, ack protocol.RuleSyncAc
 	}
 	if complete {
 		node.AppliedRuleVersion = ack.Version
+		node.lastRuleSync = time.Now()
 	}
 	return true
 }

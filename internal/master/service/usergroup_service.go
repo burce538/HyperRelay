@@ -13,8 +13,9 @@ import (
 )
 
 var (
-	ErrUserGroupNotFound = errors.New("用户组不存在")
-	ErrUserGroupIDExists = errors.New("用户组 ID 已存在，请使用其他 ID")
+	ErrUserGroupNotFound  = errors.New("用户组不存在")
+	ErrUserGroupIDExists  = errors.New("用户组 ID 已存在，请使用其他 ID")
+	ErrUserGroupNameEmpty = errors.New("用户组名称不能为空")
 )
 
 type UserGroupItem struct {
@@ -116,9 +117,10 @@ func (s *userGroupService) UpdateGroup(ctx context.Context, id int, req UserGrou
 	cleanUpdates := make(map[string]interface{})
 	if req.Name != nil {
 		trimmed := strings.TrimSpace(*req.Name)
-		if trimmed != "" {
-			cleanUpdates["name"] = trimmed
+		if trimmed == "" {
+			return ErrUserGroupNameEmpty
 		}
+		cleanUpdates["name"] = trimmed
 	}
 	if req.ShowOrder != nil {
 		cleanUpdates["show_order"] = *req.ShowOrder
@@ -134,20 +136,27 @@ func (s *userGroupService) UpdateGroup(ctx context.Context, id int, req UserGrou
 
 // DeleteGroups 批量删除用户组 (安全级联：防删默认组 + 存量用户安全回退到默认组)
 func (s *userGroupService) DeleteGroups(ctx context.Context, ids []uint) error {
-	return model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	membersMoved := false
+	err := model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for _, id := range ids {
 			// 系统默认组 (ID <= 1) 严禁删除
 			if id <= 1 {
 				continue
 			}
 			// 将绑定至被删除组的用户平滑迁移至默认组 1，杜绝外键孤立
-			if err := tx.Model(&model.User{}).Where("group_id = ?", id).Update("group_id", 1).Error; err != nil {
-				return err
+			result := tx.Model(&model.User{}).Where("group_id = ?", id).Update("group_id", 1)
+			if result.Error != nil {
+				return result.Error
 			}
+			membersMoved = membersMoved || result.RowsAffected > 0
 			if err := tx.Delete(&model.UserGroup{}, id).Error; err != nil {
 				return err
 			}
 		}
 		return nil
 	})
+	if err == nil && membersMoved {
+		GlobalNodeManager.ScheduleAllRulePlans()
+	}
+	return err
 }

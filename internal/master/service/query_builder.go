@@ -42,7 +42,11 @@ func ApplySafeOrder(query *gorm.DB, spec OrderSpec, allowedCols map[string]strin
 	if spec.Key != "" {
 		key := strings.ToLower(strings.TrimSpace(spec.Key))
 		if colExpr, ok := allowedCols[key]; ok {
-			return query.Order(colExpr + " " + spec.OrderDir())
+			query = query.Order(colExpr + " " + spec.OrderDir())
+			if key != "id" && defaultOrder != "" {
+				query = query.Order(defaultOrder)
+			}
+			return query
 		}
 	}
 	if defaultOrder != "" {

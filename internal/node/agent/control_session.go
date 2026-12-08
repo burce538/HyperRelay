@@ -3,10 +3,16 @@ package agent
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net"
+	"net/http"
 	"net/url"
 	"os"
+	"path/filepath"
+	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -28,6 +34,12 @@ func (a *Agent) connectAndRun() error {
 	}()
 	if err := validateControlTrust(a.cfg.MasterURL, a.cfg.TrustPrivateNetwork); err != nil {
 		return err
+	}
+	if denied, err := a.ensureTrafficJournal(); err != nil {
+		return err
+	} else if denied {
+		time.Sleep(5 * time.Second)
+		return nil
 	}
 
 	a.authenticated = false
@@ -102,9 +114,18 @@ func (a *Agent) dialControl() (*websocket.Conn, error) {
 func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayload, error) {
 	_ = conn.SetReadDeadline(time.Now().Add(10 * time.Second))
 	hostname, _ := os.Hostname()
+	capabilities := protocol.PlanCapabilities()
+	if runtime.GOOS == "linux" {
+		capabilities = append(capabilities, protocol.UDPSourceBindCapability)
+	}
+	var trafficStream string
+	if j := a.journal(); j != nil {
+		trafficStream = j.stream()
+	}
 	payload := protocol.AuthPayload{
+		Maintenance:         a.maintenance,
 		PlanVersion:         protocol.PlanSchema,
-		PlanCapabilities:    protocol.PlanCapabilities(),
+		PlanCapabilities:    capabilities,
 		SecurityVersion:     1,
 		TargetPolicyVersion: 1,
 		TunnelPublicKey:     a.identity.PublicKey(),
@@ -117,7 +138,7 @@ func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayl
 		OutboundVersion:     1,
 		OutboundStatus:      a.outboundSnapshot(),
 		TrafficVersion:      2,
-		TrafficStream:       a.traffic.stream(),
+		TrafficStream:       trafficStream,
 	}
 	var auth protocol.AuthRespPayload
 	if err := a.sendControl(conn, protocol.MsgTypeAuth, payload); err != nil {
@@ -150,7 +171,11 @@ func (a *Agent) prepareControlSession(auth protocol.AuthRespPayload) (*planContr
 	if err != nil {
 		return nil, err
 	}
-	if err := a.traffic.bindOwner(auth, a.cfg.MasterURL); err != nil {
+	j := a.journal()
+	if j == nil {
+		return nil, errors.New("traffic journal is not initialized")
+	}
+	if err := j.bindOwner(auth, a.cfg.MasterURL); err != nil {
 		return nil, err
 	}
 	if a.cfg.IsOutbound {
@@ -210,13 +235,104 @@ func (a *Agent) sendControlReports(conn *websocket.Conn) error {
 	}); err != nil {
 		return err
 	}
-	if batch := a.traffic.pending(); batch != nil {
-		if diagnostics.Enabled.Load() {
-			a.traffic.observed.sendAttempts.Add(1)
+	if j := a.journal(); j != nil {
+		if batch := j.pending(); batch != nil {
+			if diagnostics.Enabled.Load() {
+				j.observed.sendAttempts.Add(1)
+			}
+			return a.sendControl(conn, protocol.MsgTypeRuleReport, *batch)
 		}
-		return a.sendControl(conn, protocol.MsgTypeRuleReport, *batch)
 	}
 	return nil
+}
+
+var errDeviceGroupUnauthorized = errors.New("device group unauthorized")
+
+func (a *Agent) ensureTrafficJournal() (bool, error) {
+	if a.journal() != nil {
+		return false, nil
+	}
+	groupID, connectHost, err := fetchDeviceGroupMeta(a.ctx, a.cfg.MasterURL, a.cfg.Token)
+	if err != nil {
+		if errors.Is(err, errDeviceGroupUnauthorized) {
+			logrus.Errorf("鉴权失败: %v", err)
+			return true, nil
+		}
+		return false, err
+	}
+	if a.cfg.IsOutbound && a.cfg.WSPort <= 0 {
+		a.cfg.WSPort = resolveOutboundListenPort(connectHost)
+	}
+	dir, err := groupTrafficDirectory(a.cfg, groupID)
+	if err != nil {
+		return false, err
+	}
+	adoptLegacyGroupDirectory(filepath.Dir(dir), a.cfg.MasterURL, groupID, dir)
+	j, err := openTrafficJournal(dir)
+	if err != nil {
+		return false, err
+	}
+	a.trafficMu.Lock()
+	if a.traffic != nil || a.ctx.Err() != nil {
+		a.trafficMu.Unlock()
+		_ = j.close()
+		return false, a.ctx.Err()
+	}
+	a.traffic = j
+	a.trafficMu.Unlock()
+	return false, nil
+}
+
+func resolveOutboundListenPort(connectHost string) int {
+	if _, portStr, err := net.SplitHostPort(strings.TrimSpace(connectHost)); err == nil {
+		if port, err := strconv.Atoi(portStr); err == nil && port > 0 && port <= 65535 {
+			return port
+		}
+	}
+	return 28888
+}
+
+func fetchDeviceGroupMeta(ctx context.Context, masterURL, token string) (uint, string, error) {
+	endpoint := strings.TrimRight(masterURL, "/") + "/api/v1/client/config_v2?token=" + url.QueryEscape(token)
+	reqCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, endpoint, nil)
+	if err != nil {
+		return 0, "", err
+	}
+	resp, err := (&http.Client{}).Do(req)
+	if err != nil {
+		return 0, "", err
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	if err != nil {
+		return 0, "", err
+	}
+	if resp.StatusCode != http.StatusOK {
+		return 0, "", fmt.Errorf("config_v2 status %d", resp.StatusCode)
+	}
+	var parsed struct {
+		Code int    `json:"code"`
+		Msg  string `json:"msg"`
+		Data struct {
+			DeviceGroup struct {
+				ID          uint   `json:"id"`
+				ConnectHost string `json:"connect_host"`
+			} `json:"device_group"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(body, &parsed); err != nil {
+		return 0, "", err
+	}
+	if parsed.Code != 0 || parsed.Data.DeviceGroup.ID == 0 {
+		msg := strings.TrimSpace(parsed.Msg)
+		if msg == "" {
+			msg = "Token 无效或设备组不存在"
+		}
+		return 0, "", fmt.Errorf("%w: %s", errDeviceGroupUnauthorized, msg)
+	}
+	return parsed.Data.DeviceGroup.ID, parsed.Data.DeviceGroup.ConnectHost, nil
 }
 
 func (a *Agent) sendControl(conn *websocket.Conn, kind protocol.MsgType, payload any) error {

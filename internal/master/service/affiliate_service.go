@@ -53,6 +53,7 @@ type AffLogItem struct {
 // AffiliateService 返利与分佣领域服务接口 (Station 2, Station 16)
 type AffiliateService interface {
 	GetUserAffConfig(ctx context.Context, user *model.User) AffConfigData
+	ValidateFirstPurchase(ctx context.Context, tx *gorm.DB, buyer *model.User) error
 	AwardCommission(ctx context.Context, tx *gorm.DB, buyer *model.User, price int64, isRenew bool) error
 	TransferCommissionToBalance(ctx context.Context, uid uint, amountCents int64) (balance, affBalance string, err error)
 	ListAffLogs(ctx context.Context, filter AffLogFilter) ([]AffLogItem, int64, error)
@@ -66,10 +67,11 @@ var DefaultAffiliateService AffiliateService = &affiliateService{}
 
 // GetUserAffConfig 获取指定用户生效的邀请返利配置
 func (s *affiliateService) GetUserAffConfig(ctx context.Context, user *model.User) AffConfigData {
-	return s.getUserAffConfigWithDB(ctx, model.DB, user)
+	cfg, _ := s.getUserAffConfigWithDB(ctx, model.DB, user)
+	return cfg
 }
 
-func (s *affiliateService) getUserAffConfigWithDB(ctx context.Context, db *gorm.DB, user *model.User) AffConfigData {
+func (s *affiliateService) getUserAffConfigWithDB(ctx context.Context, db *gorm.DB, user *model.User) (AffConfigData, error) {
 	cfg := AffConfigData{
 		Enable:            true,
 		CommissionRate:    "0.10",
@@ -80,7 +82,7 @@ func (s *affiliateService) getUserAffConfigWithDB(ctx context.Context, db *gorm.
 	// 1. 优先读取用户独立配置
 	if user != nil && user.InviteConfig != "" {
 		if err := json.Unmarshal([]byte(user.InviteConfig), &cfg); err == nil {
-			return cfg
+			return cfg, nil
 		}
 	}
 
@@ -89,11 +91,45 @@ func (s *affiliateService) getUserAffConfigWithDB(ctx context.Context, db *gorm.
 		db = model.DB
 	}
 	var kv model.KV
-	if err := db.WithContext(ctx).Where("`key` = ?", "invite_config").First(&kv).Error; err == nil && kv.Value != "" {
+	err := db.WithContext(ctx).Where("`key` = ?", "invite_config").First(&kv).Error
+	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
+		return cfg, err
+	}
+	if kv.Value != "" {
 		_ = json.Unmarshal([]byte(kv.Value), &cfg)
 	}
 
-	return cfg
+	return cfg, nil
+}
+
+// ValidateFirstPurchase 在扣款前检查受邀买家的绑定要求。
+func (s *affiliateService) ValidateFirstPurchase(ctx context.Context, tx *gorm.DB, buyer *model.User) error {
+	if buyer.TelegramID != 0 || buyer.Inviter <= 0 || buyer.Inviter == int64(buyer.ID) {
+		return nil
+	}
+
+	db := tx.WithContext(ctx)
+	var inviter model.User
+	if err := db.Select("id", "invite_config").First(&inviter, buyer.Inviter).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil
+		}
+		return err
+	}
+	cfg, err := s.getUserAffConfigWithDB(ctx, tx, &inviter)
+	if err != nil || !cfg.ForceBindTelegram {
+		return err
+	}
+
+	// 续费和卡密兑换沿用购买订单类型，按订单号前缀排除。
+	var purchase model.Order
+	result := db.Select("id").Where("uid = ? AND type = ? AND status = ?", buyer.ID, purchaseOrderType, OrderStatusFinished).
+		Where("COALESCE(order_no, '') NOT LIKE ? ESCAPE '!' AND COALESCE(order_no, '') NOT LIKE ? ESCAPE '!'", "RENEW!_%", "REDEEM!_%").
+		Limit(1).Find(&purchase)
+	if result.Error == nil && result.RowsAffected == 0 {
+		return SubscriptionRejection("受邀用户首次购买套餐前，请先在个人资料绑定 Telegram")
+	}
+	return result.Error
 }
 
 // AwardCommission 订单支付完成后的邀请佣金发放结算
@@ -114,7 +150,10 @@ func (s *affiliateService) AwardCommission(ctx context.Context, tx *gorm.DB, buy
 		return err
 	}
 
-	cfg := s.getUserAffConfigWithDB(ctx, tx, &inviter)
+	cfg, err := s.getUserAffConfigWithDB(ctx, tx, &inviter)
+	if err != nil {
+		return err
+	}
 	if !cfg.Enable {
 		return nil
 	}
@@ -133,9 +172,9 @@ func (s *affiliateService) AwardCommission(ctx context.Context, tx *gorm.DB, buy
 		}
 	}
 
-	rate, err := strconv.ParseFloat(cfg.CommissionRate, 64)
-	if err != nil || rate <= 0 || math.IsNaN(rate) || math.IsInf(rate, 0) {
-		rate = 0.10
+	rate, valid := parseCommissionRate(cfg.CommissionRate)
+	if !valid || rate == 0 {
+		return nil
 	}
 
 	commission := math.Round(float64(price) * rate)
@@ -182,7 +221,7 @@ func (s *affiliateService) ListAffLogs(ctx context.Context, filter AffLogFilter)
 		query = query.Where("type IN ?", filter.Types)
 	}
 	if len(filter.Statuses) > 0 {
-		query = query.Where("status IN ?", filter.Statuses)
+		query = query.Where("status IN ?", ledgerStatusValues(filter.Statuses))
 	}
 
 	var total int64
@@ -192,7 +231,7 @@ func (s *affiliateService) ListAffLogs(ctx context.Context, filter AffLogFilter)
 
 	allowedCols := map[string]string{
 		"id":        "id",
-		"amount":    "CAST(amount AS DECIMAL)",
+		"amount":    "CAST(amount AS DECIMAL(20,2))",
 		"open_time": "created_at",
 		"type":      "type",
 		"status":    "status",
@@ -203,9 +242,6 @@ func (s *affiliateService) ListAffLogs(ctx context.Context, filter AffLogFilter)
 		allowedCols["open_time"] = "julianday(created_at)"
 	}
 	query = ApplySafeOrder(query, OrderSpec{Key: filter.OrderKey, Descend: filter.OrderDesc}, allowedCols, "id DESC")
-	if strings.EqualFold(strings.TrimSpace(filter.OrderKey), "open_time") {
-		query = query.Order("id DESC")
-	}
 	query = PaginationSpec{Page: filter.Page, Size: filter.Size}.Apply(query)
 
 	var logs []model.AffiliateLog
@@ -343,5 +379,6 @@ func (s *affiliateService) TransferCommissionToBalance(ctx context.Context, uid 
 	if err != nil {
 		return "", "", err
 	}
+	queuePersonalTelegram(uid, fmt.Sprintf("佣金 %s 元已划转至余额，当前余额 %s 元", FormatMoney(amountCents), finalBalance), "balance")
 	return finalBalance, finalAffBalance, nil
 }

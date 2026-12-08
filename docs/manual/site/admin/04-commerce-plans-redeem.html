@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 4 章：套餐、订单、返佣与卡密管理 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="admin/04-commerce-plans-redeem.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="../user/index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="../user/01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="../user/02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="../user/03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="../user/04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link active" href="04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>管理员运维手册</span>
+        <span>/</span>
+        <strong>4. 套餐、订单、返佣与卡密</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="第-4-章套餐订单返佣与卡密管理">第 4 章：套餐、订单、返佣与卡密管理<a class="anchor-link" href="#第-4-章套餐订单返佣与卡密管理" aria-label="本节链接">#</a></h1>
+<p>本章覆盖站内商业化、账务流水、返佣结算以及流量计费的核心规则。</p>
+<hr />
+<h2 id="1-套餐管理adminplans">1. 套餐管理（<code>#/admin/plans</code>）<a class="anchor-link" href="#1-套餐管理adminplans" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-plans.png" alt="套餐管理页面" decoding="async" data-zoomable="1" /><figcaption>套餐管理页面</figcaption></figure>
+<h3 id="11-字段字典">1.1 字段字典<a class="anchor-link" href="#11-字段字典" aria-label="本节链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">类型与默认值</th><th style="text-align:left">说明</th></tr></thead><tbody><tr><td style="text-align:left"><strong>名称 (<code>name</code>) / 描述 (<code>desc</code>)</strong></td><td style="text-align:left">必填字符串 / 文本</td><td style="text-align:left">商城展示用标题与详细介绍。</td></tr><tr><td style="text-align:left"><strong>类型 (<code>type</code>)</strong></td><td style="text-align:left"><code>PlanType_Month</code>（月付，默认）/ <code>PlanType_Day</code>（天付）/ <code>PlanType_TrafficPack</code>（一次性流量包）/ <code>PlanType_TrafficPack_CanStacked</code>（可叠加流量包）</td><td style="text-align:left"><code>Month</code>/<code>Day</code> 按 <code>multiple × (30 或 1)</code> 天累计到期；两种 <code>TrafficPack</code> 均把用户到期时间设为 <code>0</code>（不限期），区别在于 <code>CanStacked</code> 购买时累加 <code>traffic_enable</code> 而不清零 <code>traffic_used</code>。</td></tr><tr><td style="text-align:left"><strong>价格 (<code>price</code>)</strong></td><td style="text-align:left">字符串金额，默认 <code>0.00</code></td><td style="text-align:left">购买与续费时扣除的用户账户余额面额。</td></tr><tr><td style="text-align:left"><strong>周期倍数 (<code>multiple</code>)</strong></td><td style="text-align:left">整数 <code>&gt;= 1</code>（默认 <code>1</code>）</td><td style="text-align:left">仅对月付/天付生效（如月付+倍数 <code>3</code> = <code>90</code> 天）。</td></tr><tr><td style="text-align:left"><strong>绑定用户组 (<code>group_id</code>)</strong></td><td style="text-align:left">默认 <code>1</code></td><td style="text-align:left">购买或兑换该套餐后，用户账号自动切入该用户组（决定能用哪些公共设备组）。</td></tr><tr><td style="text-align:left"><strong>包含流量 (<code>traffic</code>)</strong></td><td style="text-align:left">字节数（新建默认 <code>500 GiB</code>）</td><td style="text-align:left">同步写入用户 <code>traffic_enable</code>（或叠加）。</td></tr><tr><td style="text-align:left"><strong>最大规则数 (<code>max_rules</code>) / 限速 (<code>speed_limit</code>) / IP 上限 (<code>ip_limit</code>) / 连接上限 (<code>connection_limit</code>)</strong></td><td style="text-align:left">整数 / <code>B/s</code>（<code>0</code> 为不限）</td><td style="text-align:left">随购买、续费或“同步订阅”下发至用户并应用到节点转发规则。</td></tr><tr><td style="text-align:left"><strong>隐藏 (<code>hide</code>) / 排序 (<code>show_order</code>)</strong></td><td style="text-align:left">布尔（默认 <code>false</code>）/ 整数</td><td style="text-align:left">设为隐藏后不再在商城列表展示，<strong>但已持有该套餐的存量用户仍可正常手动或自动续费</strong>。</td></tr></tbody></table></div>
+<h3 id="12-同步订阅push功能详解">1.2 “同步订阅（Push）”功能详解<a class="anchor-link" href="#12-同步订阅push功能详解" aria-label="本节链接">#</a></h3>
+<p>点击套餐行的 <strong>同步订阅</strong> 按钮（<code>POST /admin/shop/plan/:id/push</code>），可选择将当前套餐的最新配置批量推送到<strong>所有 <code>plan_id == 当前套餐ID</code> 的存量用户</strong>：</p>
+<ul><li><strong>勾选 <code>同步流量 (update_traffic)</code></strong>：更新 <code>traffic_enable = 套餐流量</code>（<strong>注意：不会清零用户已用的 <code>traffic_used</code></strong>）。</li><li><strong>勾选 <code>同步用户组 (update_group)</code></strong>：更新 <code>users.group_id = plan.group_id</code>。</li><li><strong>勾选 <code>同步规则数 (update_max_rules)</code></strong>：更新 <code>users.max_rules = plan.max_rules</code>（只影响之后新建规则）。</li><li><strong>勾选 <code>同步速率与连接限制 (update_limits)</code></strong>：更新 <code>speed_limit</code>、<code>ip_limit</code>、<code>connection_limit</code>。</li><li>提交后主控立刻向涉及用户所有运行中规则的节点下发新配额与启停状态。</li></ul>
+<hr />
+<h2 id="2-订单管理adminorders">2. 订单管理（<code>#/admin/orders</code>）<a class="anchor-link" href="#2-订单管理adminorders" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-orders.png" alt="订单管理页面" decoding="async" data-zoomable="1" /><figcaption>订单管理页面</figcaption></figure>
+<ul><li><strong>全站筛选</strong>：除了用户端支持的按 <code>订单号</code>、<code>说明</code>、<code>金额</code>、<code>类型</code>、<code>状态</code> 过滤外，管理员额外支持按 <strong>用户 ID (<code>uid</code>)</strong> 精确筛选。</li><li><strong>手工记账</strong>：直接输入目标 <code>UID</code>、调整金额（正数为加余额、负数为扣余额；扣款后不可为负）与备注说明。前端会自动预览调账后余额，后端生成一条 <code>OrderType_Accounting</code>（<code>MANUAL_</code> 前缀）的已完成订单并发送个人 <code>balance</code> 余额变动通知。</li><li><strong>确认收款（手动回调）</strong>：对于处于 <code>待支付 (OrderStatus_Open)</code> 的在线充值订单（<code>OrderType_DepositToBalance</code>），管理员核实已收款后可直接点击 <strong>确认收款</strong>（<code>POST /admin/shop/order/:id/manual_callback</code>），幂等完成上分、记账并推送 <code>income</code>/<code>order_paid</code>/<code>balance</code> 通知。</li><li><strong>删除订单</strong>：支持单条或批量物理删除记录（<strong>仅删流水，不会回滚已发放余额或套餐</strong>）。</li></ul>
+<hr />
+<h2 id="3-返佣记录adminafflog">3. 返佣记录（<code>#/admin/afflog</code>）<a class="anchor-link" href="#3-返佣记录adminafflog" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-afflog.png" alt="管理员返佣记录页面" decoding="async" data-zoomable="1" /><figcaption>管理员返佣记录页面</figcaption></figure>
+<ul><li>查看全站佣金发放（<code>AffiliateLogType_Commission</code>）、人工调账（<code>AffiliateLogType_Accounting</code>）与佣金转余额（<code>AffiliateLogType_Deposit</code>）流水；支持按 <code>uid</code> 精确过滤。</li><li>支持 <strong>手工记账</strong>：直接增减指定用户的 <code>aff_balance</code>（调整后不可低于 0）并留存日志；以及单条/批量删除记录。</li><li>返佣比例读取优先级：<strong>邀请人个人 <code>user.invite_config</code></strong>（在用户管理行操作配置） <strong>&gt;</strong> <strong>全站默认 <code>invite_config</code></strong>（在系统设置配置）。</li></ul>
+<hr />
+<h2 id="4-兑换码管理adminredeem">4. 兑换码管理（<code>#/admin/redeem</code>）<a class="anchor-link" href="#4-兑换码管理adminredeem" aria-label="本节链接">#</a></h2>
+<figure class="doc-figure"><img src="../assets/screenshots/admin-redeem.png" alt="兑换码管理页面" decoding="async" data-zoomable="1" /><figcaption>兑换码管理页面</figcaption></figure>
+<ul><li><strong>功能定位</strong>：目前系统内的卡密<strong>均为套餐兑换/折扣码</strong>（不存在单纯充值余额的卡密），需绑定一个 <code>套餐ID (plan_id)</code>、设置 <code>折扣比例 (discount_ratio)</code>（<code>0–1</code>，<code>0</code> 表示免费全额兑换，<code>0.5</code> 表示按原价五折从余额扣款，<code>1</code> 表示原价）和 <code>可用次数 (count)</code>（默认 <code>1</code>）。</li><li><strong>批量导入与覆盖机制</strong>：在 <strong>导入卡密</strong> 弹窗中每行填写一个卡密字符串（需自行生成或粘贴好字符列表）；若导入的卡密 <code>code</code> 与库内已有记录冲突，后端会自动执行 <strong><code>UPSERT</code> 覆盖更新</strong>其绑定套餐、折扣与可用次数。</li><li><strong>无过期字段与硬删除机制</strong>：<code>RedeemCode</code> 模型目前<strong>没有过期时间字段</strong>；每次被用户兑换后 <code>count</code> 减 1，当 <strong><code>count &lt;= 0</code> 时该卡密行会被物理硬删除</strong>，且没有单独的独立兑换明细表（可在订单列表搜索前缀 <code>REDEEM_</code> 查看历史兑换消费订单）。</li></ul>
+<hr />
+<h2 id="5-流量计费精确公式与配额停转联动">5. 流量计费精确公式与配额停转联动<a class="anchor-link" href="#5-流量计费精确公式与配额停转联动" aria-label="本节链接">#</a></h2>
+<p>理解这套引擎可以精确回答用户“为什么用量和预期不同”的疑问：</p>
+<ol><li><strong>计费公式</strong>（<code>internal/master/service/traffic_billing.go#L30-L46</code>）：<div class="formula-card" role="math" aria-label="用户本次扣除额度计算公式">
+      <div class="formula-title">计费精度公式</div>
+      <div class="formula-expr">用户本次扣除额度 = ⌊ 节点上报原始字节 × (入口倍率 + 出口倍率) + 历史余数 ⌋</div>
+    </div>
+<ul><li>直连规则（<code>device_group_out = 0</code>）出口倍率为 <code>0</code>；经过出口设备组时为 <code>入口倍率 + 出口倍率</code>（倍率为空或非法时按 <code>1.0</code> 计）。</li><li>不足 1 字节的分数部分会精确保留到 <code>forward_rules.billing_remainder</code> 跨批次结转，小包/重启均不丢精度。</li><li><strong>计数器区分</strong>：<code>forward_rules.traffic_used</code> 与 <code>device_groups.traffic_used</code> 累加的是<strong>原始转发字节</strong>；只有 <code>users.traffic_used</code> 累加的是<strong>乘完倍率后的计费字节</strong>。</li></ul></li><li><strong>即时超限停转</strong>：<ul><li>节点流量上报后，主控每 <strong>5 秒</strong>批量落库一次，随后立即触发 <code>enforceQuotas()</code>：一旦发现用户满足 <code>(expire &gt; 0 &amp;&amp; expire &lt;= now) || (traffic_enable &gt; 0 &amp;&amp; traffic_used &gt;= traffic_enable)</code>，会立刻向对应入口节点重新下发规则（节点侧暂停监听，前端列表显示 <code>额度受限</code>），同时撤销出口节点上该规则的安全授权。</li><li>用户续费、购买叠加流量包或管理员上调额度后，主控立即重新下发并恢复运行。</li></ul></li></ol>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="03-node-deployment-and-ops.html"><span class="pager-dir">← 上一篇</span><strong>3. 节点部署、探针与终端升级</strong><small>管理员运维手册</small></a>
+    <a class="pager-card pager-next" href="05-settings-push-and-linkage.html"><span class="pager-dir">下一篇 →</span><strong>5. 系统设置、推送与联动表</strong><small>管理员运维手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#1-套餐管理adminplans">1. 套餐管理（#/admin/plans）</a></li><li class="toc-l3"><a href="#11-字段字典">1.1 字段字典</a></li><li class="toc-l3"><a href="#12-同步订阅push功能详解">1.2 “同步订阅（Push）”功能详解</a></li><li class="toc-l2"><a href="#2-订单管理adminorders">2. 订单管理（#/admin/orders）</a></li><li class="toc-l2"><a href="#3-返佣记录adminafflog">3. 返佣记录（#/admin/afflog）</a></li><li class="toc-l2"><a href="#4-兑换码管理adminredeem">4. 兑换码管理（#/admin/redeem）</a></li><li class="toc-l2"><a href="#5-流量计费精确公式与配额停转联动">5. 流量计费精确公式与配额停转联动</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

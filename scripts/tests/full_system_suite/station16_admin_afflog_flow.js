@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation16Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation16Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -488,7 +485,7 @@ async function runStation16Test() {
     let uiTestPassed = false;
     let uiDetails = '';
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
@@ -497,38 +494,23 @@ async function runStation16Test() {
       const page = await browser.newPage();
       await page.setViewport({ width: 1600, height: 1000 });
 
-      await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-      await page.waitForSelector('input#username');
-      await page.type('input#username', 'admin');
-      await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+      await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('input[name="username"]');
+      await page.type('input[name="username"]', 'admin');
+      await page.type('input[name="password"]', ADMIN_PASSWORD);
       await page.click('button[type="submit"]');
-      await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+      await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
       await sleep(1000);
 
-      await page.goto(`${BASE_URL}/#/admin/afflog`, { waitUntil: 'networkidle2' });
+      await page.goto(`${BASE_URL}/console/#/admin/afflog`, { waitUntil: 'networkidle2' });
       await sleep(1500);
 
-      // Verify Column headers: should contain '用户', '创建时间', '订单信息', '金额', '类型', '状态', '操作'
-      // Should NOT contain '订单号', '支付时间' (since u=true removes them)
-      const columnInfo = await page.evaluate(() => {
-        const ths = Array.from(document.querySelectorAll('.ant-table-thead th'));
-        const titles = ths.map(th => th.innerText.trim()).filter(Boolean);
-        const buttons = Array.from(document.querySelectorAll('button')).map(b => b.innerText.trim()).filter(Boolean);
-        return { titles, buttons };
+      await verifyPage(page, {
+        headings: ['返佣记录'], buttons: ['手工记账'], columns: ['用户', '创建时间', '说明', '金额', '类型', '状态', '操作'],
       });
-
-      const hasRequiredCols = ['用户', '创建时间', '订单信息', '金额', '类型', '状态', '操作'].every(col =>
-        columnInfo.titles.some(t => t.includes(col))
-      );
-      const omittedCols = !columnInfo.titles.some(t => t.includes('订单号')) && !columnInfo.titles.some(t => t.includes('支付时间'));
-      const hasAccountingBtn = columnInfo.buttons.some(b => b.includes('手动记账'));
-
-      if (hasRequiredCols && omittedCols && hasAccountingBtn) {
-        uiTestPassed = true;
-        uiDetails = `Table verified: ${columnInfo.titles.join(', ')} | Manual Accounting button present`;
-      } else {
-        uiDetails = `Missing cols or buttons: titles=[${columnInfo.titles.join(', ')}], buttons=[${columnInfo.buttons.join(', ')}]`;
-      }
+      uiTestPassed = await page.evaluate(() => ![...document.querySelectorAll('main th')]
+        .some(heading => ['订单号', '支付时间'].includes(heading.innerText.trim())));
+      uiDetails = 'Affiliate columns and accounting control verified';
     } catch (e) {
       uiDetails = `UI error: ${e.message}`;
     } finally {

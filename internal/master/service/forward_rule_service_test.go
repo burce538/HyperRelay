@@ -131,7 +131,7 @@ func TestForwardRuleService_CreateAndUpdateRule(t *testing.T) {
 	req1 := ForwardRuleSaveRequest{
 		Name:           "Rule-1",
 		DeviceGroupIn:  int64(inGroup.ID),
-		DeviceGroupOut: int64(outGroup.ID),
+		DeviceGroupOut: new(int64(outGroup.ID)),
 		TargetHost:     "1.1.1.1",
 		TargetPort:     80,
 	}
@@ -147,7 +147,7 @@ func TestForwardRuleService_CreateAndUpdateRule(t *testing.T) {
 	req2 := ForwardRuleSaveRequest{
 		Name:           "Rule-2",
 		DeviceGroupIn:  int64(inGroup.ID),
-		DeviceGroupOut: int64(outGroup.ID),
+		DeviceGroupOut: new(int64(outGroup.ID)),
 		TargetHost:     "2.2.2.2",
 		TargetPort:     443,
 	}

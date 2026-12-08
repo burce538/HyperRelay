@@ -107,10 +107,9 @@ type PublicPaymentInfo struct {
 type PaymentService interface {
 	GetPaymentConfig(ctx context.Context) (PaymentInfo, error)
 	GetPublicPaymentInfo(ctx context.Context) (PublicPaymentInfo, error)
-	CreateDepositOrder(ctx context.Context, uid uint, gatewayName string, amountText string) (string, error)
-	GetDepositPaymentURL(ctx context.Context, uid uint, orderNo string) (string, error)
+	CreateDepositOrder(ctx context.Context, uid uint, gatewayName string, amountText string, consoleReturn bool) (string, error)
+	GetDepositPaymentURL(ctx context.Context, uid uint, orderNo string, consoleReturn bool) (string, error)
 	AcceptEpayNotify(ctx context.Context, params url.Values) error
-	BuildPaymentURL(gw PaymentGateway, order model.Order) string
 	EpaySignature(params url.Values, secret string) [md5.Size]byte
 }
 
@@ -163,7 +162,7 @@ func (s *paymentService) GetPublicPaymentInfo(ctx context.Context) (PublicPaymen
 }
 
 // CreateDepositOrder 发起在线充值请求并生成支付链接
-func (s *paymentService) CreateDepositOrder(ctx context.Context, uid uint, gatewayName string, amountText string) (string, error) {
+func (s *paymentService) CreateDepositOrder(ctx context.Context, uid uint, gatewayName string, amountText string, consoleReturn bool) (string, error) {
 	amount, err := MoneyCents(amountText)
 	if err != nil || amount <= 0 {
 		return "", ErrInvalidDepositAmount
@@ -205,11 +204,11 @@ func (s *paymentService) CreateDepositOrder(ctx context.Context, uid uint, gatew
 		return "", fmt.Errorf("创建充值订单失败: %w", err)
 	}
 
-	return s.BuildPaymentURL(gw, order), nil
+	return s.buildPaymentURL(gw, order, consoleReturn), nil
 }
 
 // GetDepositPaymentURL 获取未支付充值订单的收银台跳转链接
-func (s *paymentService) GetDepositPaymentURL(ctx context.Context, uid uint, orderNo string) (string, error) {
+func (s *paymentService) GetDepositPaymentURL(ctx context.Context, uid uint, orderNo string, consoleReturn bool) (string, error) {
 	var order model.Order
 	if err := model.DB.WithContext(ctx).Where("order_no = ? AND uid = ?", orderNo, uid).First(&order).Error; err != nil {
 		return "", ErrDepositOrderNotFound
@@ -227,7 +226,7 @@ func (s *paymentService) GetDepositPaymentURL(ctx context.Context, uid uint, ord
 		return "", ErrGatewayUnavailable
 	}
 
-	return s.BuildPaymentURL(gw, order), nil
+	return s.buildPaymentURL(gw, order, consoleReturn), nil
 }
 
 // AcceptEpayNotify 处理易支付异步支付回调通知并原子结算记账
@@ -263,21 +262,25 @@ func (s *paymentService) AcceptEpayNotify(ctx context.Context, params url.Values
 	return DefaultOrderService.SettleDeposit(model.DB.WithContext(ctx), order.ID)
 }
 
-// BuildPaymentURL 组装易支付标准跳转 URL 与签名
-func (s *paymentService) BuildPaymentURL(gw PaymentGateway, order model.Order) string {
+// buildPaymentURL 组装易支付标准跳转 URL 与签名
+func (s *paymentService) buildPaymentURL(gw PaymentGateway, order model.Order, consoleReturn bool) string {
 	base, _ := parsePaymentURL(gw.URL)
 	base.Path = strings.TrimRight(base.Path, "/")
 	if !strings.HasSuffix(base.Path, "/submit.php") {
 		base.Path += "/submit.php"
 	}
 	callback := strings.TrimRight(gw.CallbackHost, "/")
+	returnPath := "/#/orders"
+	if consoleReturn {
+		returnPath = "/console/#/orders"
+	}
 	params := url.Values{
 		"pid":          {order.PaymentPID},
 		"type":         {"alipay"},
 		"out_trade_no": {order.OrderNo},
 		"money":        {order.PaymentAmount},
 		"notify_url":   {callback + "/api/v1/payment/epay/notify"},
-		"return_url":   {callback + "/#/orders"},
+		"return_url":   {callback + returnPath},
 		"name":         {"Balance-" + order.OrderNo},
 	}
 	sign := s.EpaySignature(params, gw.Secret)

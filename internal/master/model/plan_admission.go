@@ -32,7 +32,7 @@ func CheckPlanStorageBudget(tx *gorm.DB) error {
 		text  []string
 	}{
 		{&ForwardRule{}, MaxPlanRules, []string{"name", "config"}},
-		{&DeviceGroup{}, MaxPlanGroups, []string{"type", "token", "connect_host", "config"}},
+		{&DeviceGroup{}, MaxPlanGroups, []string{"type", "token", "connect_host", "config", "enable_for_gid", "allowed_in", "allowed_out", "port_range"}},
 		{&User{}, MaxPlanUsers, nil}, {&ChainOutbound{}, MaxPlanHops, nil},
 	} {
 		var count int64
@@ -94,7 +94,7 @@ func InstallPlanAdmission(db *gorm.DB) error {
 			if changes, ok := tx.Statement.Dest.(map[string]interface{}); ok {
 				for column := range changes {
 					switch strings.ToLower(column) {
-					case "config", "name", "listen_port", "device_group_in", "device_group_out", "uid", "type", "token", "connect_host", "fallback_group":
+					case "config", "name", "listen_port", "device_group_in", "device_group_out", "uid", "type", "token", "connect_host", "fallback_group", "enable_for_gid":
 						return true
 					}
 				}

@@ -45,7 +45,7 @@ func TestForwardRuleService_SingleAndBatchPortHandling(t *testing.T) {
 	}
 	uid := int64(user.ID)
 	req := ForwardRuleSaveRequest{
-		Name: "single", DeviceGroupIn: int64(in.ID), DeviceGroupOut: int64(out.ID),
+		Name: "single", DeviceGroupIn: int64(in.ID), DeviceGroupOut: new(int64(out.ID)),
 		ListenPort: 20000, TargetHost: "192.0.2.1", TargetPort: 8080,
 	}
 	if _, err := svc.CreateRule(ctx, &user, uid, 0, req); err != nil {
@@ -55,7 +55,7 @@ func TestForwardRuleService_SingleAndBatchPortHandling(t *testing.T) {
 		t.Fatalf("single create on an occupied port: %v", err)
 	}
 	batch := BatchCreateRequest{
-		DeviceGroupIn: req.DeviceGroupIn, DeviceGroupOut: req.DeviceGroupOut,
+		DeviceGroupIn: req.DeviceGroupIn, DeviceGroupOut: *req.DeviceGroupOut,
 		JsonSettings: `{"protocol":"tcp"}`,
 		Content:      `{"name":"batch","listen_port":20000,"dest":["192.0.2.1:8081"]}` + "\ninvalid,192.0.2.1:0",
 	}
@@ -129,7 +129,7 @@ func TestForwardRuleService_BatchOperations(t *testing.T) {
 			Value:  true,
 		},
 	}
-	if err := svc.BatchUpdateRules(ctx, user, updateItems); err != nil {
+	if err := svc.BatchUpdateRules(ctx, user, targetUID, updateItems); err != nil {
 		t.Fatalf("BatchUpdateRules pause failed: %v", err)
 	}
 
@@ -181,7 +181,7 @@ func TestForwardRuleService_BatchUpdateValidations(t *testing.T) {
 
 	// 1. 超限测试: items > 128
 	tooManyItems := make([]BatchUpdateItem, 129)
-	if err := svc.BatchUpdateRules(ctx, user, tooManyItems); err == nil || err.Error() != "批量修改最多128项" {
+	if err := svc.BatchUpdateRules(ctx, user, int64(user.ID), tooManyItems); err == nil || err.Error() != "批量修改最多128项" {
 		t.Fatalf("expected '批量修改最多128项' error, got %v", err)
 	}
 
@@ -193,7 +193,33 @@ func TestForwardRuleService_BatchUpdateValidations(t *testing.T) {
 			Value:  "foo",
 		},
 	}
-	if err := svc.BatchUpdateRules(ctx, user, badColItems); err == nil || err.Error() != "批量修改未提交: unsupported batch column" {
+	if err := svc.BatchUpdateRules(ctx, user, int64(user.ID), badColItems); err == nil || err.Error() != "批量修改未提交: unsupported batch column" {
 		t.Fatalf("expected unsupported batch column error, got %v", err)
+	}
+}
+
+func TestForwardRuleService_BatchRoutePolicyIsAtomic(t *testing.T) {
+	db := setupBatchTestDB(t)
+	ctx := context.Background()
+	user := model.User{Username: "route-policy", GroupID: 2}
+	in := model.DeviceGroup{Name: "entry", Type: model.DGTypeInbound}
+	out := model.DeviceGroup{Name: "exit", Type: model.DGTypeOutboundBySite}
+	for _, row := range []any{&user, &in, &out} {
+		if err := db.Create(row).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	rule := model.ForwardRule{UID: int64(user.ID), DeviceGroupIn: int64(in.ID), DeviceGroupOut: int64(out.ID), ListenPort: 19021}
+	if err := db.Create(&rule).Error; err != nil {
+		t.Fatal(err)
+	}
+	ids := []uint{rule.ID}
+	items := []BatchUpdateItem{{IDs: ids, Column: "paused", Value: true}, {IDs: ids, Column: "device_group_out", Value: 0}}
+	if err := DefaultForwardRuleService.BatchUpdateRules(ctx, &user, rule.UID, items); err == nil {
+		t.Fatal("direct forwarding was accepted on an entry that requires an exit")
+	}
+	var saved model.ForwardRule
+	if err := db.First(&saved, rule.ID).Error; err != nil || saved.Paused || saved.DeviceGroupOut != rule.DeviceGroupOut {
+		t.Fatalf("failed batch modified the rule: paused=%v exit=%d err=%v", saved.Paused, saved.DeviceGroupOut, err)
 	}
 }

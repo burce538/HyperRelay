@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperRelay 普通用户使用手册 - HyperRelay 帮助中心</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="user/index.html" data-root-prefix="../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">在线帮助文档</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="角色筛选">
+        <button type="button" class="role-tab is-active" data-role="all">全部</button>
+        <button type="button" class="role-tab" data-role="user">用户手册</button>
+        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      </div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>总览</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">说明书首页与全局架构</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>普通用户使用手册</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link active" href="index.html">用户手册导读与 3 分钟上手</a></li><li><a class="nav-link" href="01-account-and-overview.html">1. 登录注册、概览与个人资料</a></li><li><a class="nav-link" href="02-forward-rules.html">2. 转发规则全指南</a></li><li><a class="nav-link" href="03-single-tunnel-and-tools.html">3. 单端隧道、探针与拨测</a></li><li><a class="nav-link" href="04-shop-orders-affiliate.html">4. 商城、订单与邀请返佣</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>管理员运维手册</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="../admin/index.html">管理手册导读与建站流程</a></li><li><a class="nav-link" href="../admin/01-dashboard-users-groups.html">1. 管理概览、用户与用户组</a></li><li><a class="nav-link" href="../admin/02-device-groups-and-json.html">2. 设备组管理与高级 JSON</a></li><li><a class="nav-link" href="../admin/03-node-deployment-and-ops.html">3. 节点部署、探针与终端升级</a></li><li><a class="nav-link" href="../admin/04-commerce-plans-redeem.html">4. 套餐、订单、返佣与卡密</a></li><li><a class="nav-link" href="../admin/05-settings-push-and-linkage.html">5. 系统设置、推送与联动表</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay 文档中心</a>
+        <span>/</span>
+        <span>普通用户使用手册</span>
+        <span>/</span>
+        <strong>用户手册导读与 3 分钟上手</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="hyperrelay-普通用户使用手册">HyperRelay 普通用户使用手册<a class="anchor-link" href="#hyperrelay-普通用户使用手册" aria-label="本节链接">#</a></h1>
+<p>欢迎使用 HyperRelay 控制台。本手册面向终端用户编写，完整涵盖注册登录、套餐购买、转发规则配置、自建单端隧道、实时流量统计与消息通知。</p>
+<blockquote class="callout callout-info"><p>如果你是站点管理者或服务器运维人员，请移步阅读独立的 <a href="../admin/index.html">《管理员运维手册》</a>。</p></blockquote>
+<hr />
+<h2 id="目录导航">目录导航<a class="anchor-link" href="#目录导航" aria-label="本节链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">章节</th><th style="text-align:left">涵盖功能模块</th><th style="text-align:left">适合何时查看</th></tr></thead><tbody><tr><td style="text-align:left"><a href="01-account-and-overview.html">第 1 章：账号登录、概览与个人资料</a></td><td style="text-align:left">登录/注册、点选验证码、概览指标、改密、邀请码、续费、Telegram <code>/bind</code> 绑定与通知偏好</td><td style="text-align:left">初次使用账号、绑定 Telegram 或调整自动续费时</td></tr><tr><td style="text-align:left"><a href="02-forward-rules.html">第 2 章：转发规则完全指南</a></td><td style="text-align:left">新建/编辑/复制规则、直接转发 vs 出口、负载均衡与限速、批量导入/按端口修改、诊断、文件夹与状态</td><td style="text-align:left">创建转发端口、排查规则异常（如“额度受限”“下发异常”）时</td></tr><tr><td style="text-align:left"><a href="03-single-tunnel-and-tools.html">第 3 章：单端隧道、节点探针与拨测</a></td><td style="text-align:left">自建单端落地节点、一键/离线部署命令、<code>--allow-targets</code>、备用切换、节点探针与网络拨测</td><td style="text-align:left">自备海外 VPS 作为私有出口，或测试节点连通性时</td></tr><tr><td style="text-align:left"><a href="04-shop-orders-affiliate.html">第 4 章：套餐商城、订单充值与返佣</a></td><td style="text-align:left">套餐类型（月付/天付/一次性/可叠加）、余额购买、卡密折扣兑换、在线充值、订单状态与邀请返佣</td><td style="text-align:left">购买/升级套餐、在线充值、使用卡密或提取佣金时</td></tr></tbody></table></div>
+<hr />
+<h2 id="3-分钟快速上手路径">3 分钟快速上手路径<a class="anchor-link" href="#3-分钟快速上手路径" aria-label="本节链接">#</a></h2>
+<div class="mermaid-card"><svg id="mmd-1" width="100%" xmlns="http://www.w3.org/2000/svg" class="flowchart" style="max-width: 1470.765625px;" viewBox="0 0 1470.765625 161" role="graphics-document document" aria-roledescription="flowchart-v2"><style>#mmd-1{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd-1 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd-1 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd-1 .error-icon{fill:#a44141;}#mmd-1 .error-text{fill:#ddd;stroke:#ddd;}#mmd-1 .edge-thickness-normal{stroke-width:1px;}#mmd-1 .edge-thickness-thick{stroke-width:3.5px;}#mmd-1 .edge-pattern-solid{stroke-dasharray:0;}#mmd-1 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd-1 .edge-pattern-dashed{stroke-dasharray:3;}#mmd-1 .edge-pattern-dotted{stroke-dasharray:2;}#mmd-1 .marker{fill:#94a3b8;stroke:#94a3b8;}#mmd-1 .marker.cross{stroke:#94a3b8;}#mmd-1 svg{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;}#mmd-1 p{margin:0;}#mmd-1 .label{font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#ccc;}#mmd-1 .cluster-label text{fill:#F9FFFE;}#mmd-1 .cluster-label span{color:#F9FFFE;}#mmd-1 .cluster-label span p{background-color:transparent;}#mmd-1 .label text,#mmd-1 span{fill:#ccc;color:#ccc;}#mmd-1 .node rect,#mmd-1 .node circle,#mmd-1 .node ellipse,#mmd-1 .node polygon,#mmd-1 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mmd-1 .rough-node .label text,#mmd-1 .node .label text,#mmd-1 .image-shape .label,#mmd-1 .icon-shape .label{text-anchor:middle;}#mmd-1 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd-1 .rough-node .label,#mmd-1 .node .label,#mmd-1 .image-shape .label,#mmd-1 .icon-shape .label{text-align:center;}#mmd-1 .node.clickable{cursor:pointer;}#mmd-1 .root .anchor path{fill:#94a3b8!important;stroke-width:0;stroke:#94a3b8;}#mmd-1 .arrowheadPath{fill:lightgrey;}#mmd-1 .edgePaths .path{stroke:#94a3b8;stroke-width:1px;}#mmd-1 .flowchart-link{stroke:#94a3b8;fill:none;}#mmd-1 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mmd-1 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mmd-1 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mmd-1 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mmd-1 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mmd-1 .cluster text{fill:#F9FFFE;}#mmd-1 .cluster span{color:#F9FFFE;}#mmd-1 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mmd-1 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mmd-1 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:12px;background:#0f172a;border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mmd-1 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mmd-1 rect.text{fill:none;stroke-width:0;}#mmd-1 .icon-shape,#mmd-1 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mmd-1 .icon-shape p,#mmd-1 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mmd-1 .icon-shape .label rect,#mmd-1 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mmd-1 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd-1 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd-1 .node .neo-node{stroke:#ccc;}#mmd-1 [data-look="neo"].node rect,#mmd-1 [data-look="neo"].cluster rect,#mmd-1 [data-look="neo"].node polygon{stroke:url(#mmd-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-1 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd-1 [data-look="neo"].node path{stroke:url(#mmd-1-gradient);stroke-width:1px;}#mmd-1 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-1 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mmd-1 [data-look="neo"].node circle{stroke:url(#mmd-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-1 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd-1 [data-look="neo"].icon-shape .icon{fill:url(#mmd-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-1 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd-1-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-1 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker id="mmd-1_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd-1_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd-1_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd-1_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mmd-1_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd-1_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd-1_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd-1_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mmd-1_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd-1_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mmd-1_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mmd-1_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M222.766,59L226.932,59C231.099,59,239.432,59,247.099,59C254.766,59,261.766,59,265.266,59L268.766,59" id="mmd-1-L_A_B_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_A_B_0" data-points="W3sieCI6MjIyLjc2NTYyNSwieSI6NTl9LHsieCI6MjQ3Ljc2NTYyNSwieSI6NTl9LHsieCI6MjcyLjc2NTYyNSwieSI6NTl9XQ==" data-look="classic" marker-end="url(#mmd-1_flowchart-v2-pointEnd)"></path><path d="M532.766,95.065L536.932,96.22C541.099,97.376,549.432,99.688,557.099,100.844C564.766,102,571.766,102,575.266,102L578.766,102" id="mmd-1-L_B_C_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_C_0" data-points="W3sieCI6NTMyLjc2NTYyNSwieSI6OTUuMDY0NTE2MTI5MDMyMjZ9LHsieCI6NTU3Ljc2NTYyNSwieSI6MTAyfSx7IngiOjU4Mi43NjU2MjUsInkiOjEwMn1d" data-look="classic" marker-end="url(#mmd-1_flowchart-v2-pointEnd)"></path><path d="M532.766,22.935L536.932,21.78C541.099,20.624,549.432,18.312,579.432,17.156C609.432,16,661.099,16,712.766,16C764.432,16,816.099,16,845.457,16.978C874.814,17.955,881.863,19.911,885.387,20.888L888.911,21.866" id="mmd-1-L_B_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_B_D_0" data-points="W3sieCI6NTMyLjc2NTYyNSwieSI6MjIuOTM1NDgzODcwOTY3NzQ0fSx7IngiOjU1Ny43NjU2MjUsInkiOjE2fSx7IngiOjcxMi43NjU2MjUsInkiOjE2fSx7IngiOjg2Ny43NjU2MjUsInkiOjE2fSx7IngiOjg5Mi43NjU2MjUsInkiOjIyLjkzNTQ4Mzg3MDk2Nzc0NH1d" data-look="classic" marker-end="url(#mmd-1_flowchart-v2-pointEnd)"></path><path d="M842.766,102L846.932,102C851.099,102,859.432,102,867.123,101.022C874.814,100.045,881.863,98.089,885.387,97.112L888.911,96.134" id="mmd-1-L_C_D_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_C_D_0" data-points="W3sieCI6ODQyLjc2NTYyNSwieSI6MTAyfSx7IngiOjg2Ny43NjU2MjUsInkiOjEwMn0seyJ4Ijo4OTIuNzY1NjI1LCJ5Ijo5NS4wNjQ1MTYxMjkwMzIyNn1d" data-look="classic" marker-end="url(#mmd-1_flowchart-v2-pointEnd)"></path><path d="M1152.766,59L1156.932,59C1161.099,59,1169.432,59,1177.099,59C1184.766,59,1191.766,59,1195.266,59L1198.766,59" id="mmd-1-L_D_E_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_D_E_0" data-points="W3sieCI6MTE1Mi43NjU2MjUsInkiOjU5fSx7IngiOjExNzcuNzY1NjI1LCJ5Ijo1OX0seyJ4IjoxMjAyLjc2NTYyNSwieSI6NTl9XQ==" data-look="classic" marker-end="url(#mmd-1_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A_B_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_C_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_B_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_C_D_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g><g class="edgeLabel"><g class="label" data-id="L_D_E_0" transform="translate(0, 0)"><foreignObject width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="edgeLabel"></span></div></foreignObject></g></g></g><g class="nodes"><g class="node default" id="mmd-1-flowchart-A-0" data-look="classic" transform="translate(115.3828125, 59)"><rect class="basic label-container" style="" x="-107.3828125" y="-39" width="214.765625" height="78"></rect><g class="label" style="" transform="translate(-77.3828125, -24)"><rect></rect><foreignObject width="154.765625" height="48"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;"><span class="nodeLabel"><p>1. 注册并登录<br>(#/login · #/register)</p></span></div></foreignObject></g></g><g class="node default" id="mmd-1-flowchart-B-1" data-look="classic" transform="translate(402.765625, 59)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>2. 获取可用额度<br>(#/shop 购买套餐或卡密兑换)</p></span></div></foreignObject></g></g><g class="node default" id="mmd-1-flowchart-C-3" data-look="classic" transform="translate(712.765625, 102)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>3. (可选) 自建单端出口<br>(#/device_group 创建并部署)</p></span></div></foreignObject></g></g><g class="node default" id="mmd-1-flowchart-D-5" data-look="classic" transform="translate(1022.765625, 59)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>4. 创建转发规则<br>(#/forward_rules 选入口+出口+目标)</p></span></div></foreignObject></g></g><g class="node default" id="mmd-1-flowchart-E-9" data-look="classic" transform="translate(1332.765625, 59)"><rect class="basic label-container" style="" x="-130" y="-51" width="260" height="102"></rect><g class="label" style="" transform="translate(-100, -36)"><rect></rect><foreignObject width="200" height="72"><div xmlns="http://www.w3.org/1999/xhtml" style="display: table; white-space: break-spaces; line-height: 1.5; max-width: 200px; text-align: center; width: 200px;"><span class="nodeLabel"><p>5. 绑定 Telegram 通知<br>(#/userinfo 接收掉线/到期提醒)</p></span></div></foreignObject></g></g></g></g></g><defs><filter id="mmd-1-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><defs><filter id="mmd-1-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#FFFFFF"></feDropShadow></filter></defs><linearGradient id="mmd-1-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></linearGradient></svg><details class="mermaid-src"><summary>查看架构图源码 (Mermaid)</summary><pre><code>flowchart LR
+    A[&quot;1. 注册并登录&lt;br/&gt;(#/login · #/register)&quot;] --&gt; B[&quot;2. 获取可用额度&lt;br/&gt;(#/shop 购买套餐或卡密兑换)&quot;]
+    B --&gt; C[&quot;3. (可选) 自建单端出口&lt;br/&gt;(#/device_group 创建并部署)&quot;]
+    B --&gt; D[&quot;4. 创建转发规则&lt;br/&gt;(#/forward_rules 选入口+出口+目标)&quot;]
+    C --&gt; D
+    D --&gt; E[&quot;5. 绑定 Telegram 通知&lt;br/&gt;(#/userinfo 接收掉线/到期提醒)&quot;]</code></pre></details></div>
+<ol><li><strong>查看可用权限</strong>：进入 <a href="01-account-and-overview.html#2-概览">概览</a> 确认当前套餐、流量额度与规则数量上限；若尚未开通套餐，先去 <a href="04-shop-orders-affiliate.html#1-套餐商城shop">套餐商城</a> 购买或兑换卡密。</li><li><strong>创建转发规则</strong>：打开 <a href="02-forward-rules.html">转发规则</a> 点击 <strong>新建规则</strong>，先选 <code>入口设备组</code>，再选 <code>出口设备组</code>（或按入口策略选择 <code>直接转发</code>），填好 <code>目标地址</code> 即可生效。</li><li><strong>验证与排查</strong>：规则显示 <strong>已启用</strong> 即可使用连接 <code>入口连接地址:监听端口</code>；若遇到不通或异常，可点击操作栏 <code>更多 → 规则诊断</code> 或使用 <a href="03-single-tunnel-and-tools.html#3-网络拨测lookingglass">网络拨测</a>。</li></ol>
+      </article>
+      <nav class="doc-pager" aria-label="章节翻页">
+    <a class="pager-card pager-prev" href="../index.html"><span class="pager-dir">← 上一篇</span><strong>说明书首页与全局架构</strong><small>文档总览</small></a>
+    <a class="pager-card pager-next" href="01-account-and-overview.html"><span class="pager-dir">下一篇 →</span><strong>1. 登录注册、概览与个人资料</strong><small>普通用户使用手册</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
+        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="本页目录">
+      <div class="toc-inner">
+        <div class="toc-title">本页目录</div>
+        <ul><li class="toc-l2"><a href="#目录导航">目录导航</a></li><li class="toc-l2"><a href="#3-分钟快速上手路径">3 分钟快速上手路径</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+    </figure>
+  </div>
+
+  <script src="../assets/search-data.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

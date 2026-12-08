@@ -1,0 +1,643 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawn } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
+import fs from 'node:fs'
+import net from 'node:net'
+import os from 'node:os'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import puppeteer from 'puppeteer-core'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const repoRoot = path.resolve(__dirname, '..', '..')
+
+function findChromium() {
+  const candidates = [
+    process.env.CONSOLE_TEST_CHROMIUM,
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/usr/bin/google-chrome',
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+  ].filter(Boolean)
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate
+  }
+  throw new Error('Chromium/Chrome executable not found; set CONSOLE_TEST_CHROMIUM')
+}
+
+async function freePort() {
+  return await new Promise((resolve, reject) => {
+    const srv = net.createServer()
+    srv.unref()
+    srv.on('error', reject)
+    srv.listen(0, '127.0.0.1', () => {
+      const addr = srv.address()
+      const port = typeof addr === 'object' && addr ? addr.port : 0
+      srv.close(() => resolve(port))
+    })
+  })
+}
+
+async function waitForHealth(base, proc) {
+  const deadline = Date.now() + 25000
+  while (Date.now() < deadline) {
+    if (proc && proc.exitCode !== null) {
+      throw new Error(`ephemeral master exited early with code ${proc.exitCode}`)
+    }
+    try {
+      const res = await fetch(base + '/api/v1/system/info')
+      if (res.ok) return
+    } catch { /* wait */ }
+    await new Promise(r => setTimeout(r, 200))
+  }
+  throw new Error(`timed out waiting for ${base}/api/v1/system/info`)
+}
+
+async function setupEnvironment() {
+  if (process.env.CONSOLE_TEST_BASE) {
+    const server = new URL(process.env.CONSOLE_TEST_BASE)
+    assert.equal(server.hostname, '127.0.0.1', 'Use an isolated Master on loopback')
+    const password = process.env.CONSOLE_TEST_PASSWORD
+    assert.ok(password, 'CONSOLE_TEST_PASSWORD is required when CONSOLE_TEST_BASE is set')
+    return {
+      base: server.origin,
+      adminUser: process.env.CONSOLE_TEST_ADMIN || 'console-admin',
+      adminPass: password,
+      nodeBin: null,
+      cleanup: async () => {},
+    }
+  }
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hr-manual-parity-'))
+  const ext = process.platform === 'win32' ? '.exe' : ''
+  const masterBin = path.join(tmp, 'master' + ext)
+  const nodeBin = path.join(tmp, 'node' + ext)
+  execFileSync('go', ['build', '-o', masterBin, './cmd/master'], { cwd: repoRoot, stdio: 'pipe' })
+  execFileSync('go', ['build', '-o', nodeBin, './cmd/node'], { cwd: repoRoot, stdio: 'pipe' })
+
+  const htmlDir = path.join(tmp, 'public')
+  fs.cpSync(path.join(repoRoot, 'public'), htmlDir, { recursive: true })
+  const docsSite = path.join(repoRoot, 'docs', 'manual', 'site')
+  if (fs.existsSync(docsSite)) {
+    fs.cpSync(docsSite, path.join(htmlDir, 'docs'), { recursive: true })
+  }
+
+  const port = await freePort()
+  const dbPath = path.join(tmp, 'data.db').replace(/\\/g, '/')
+  const cfgPath = path.join(tmp, 'config.yml')
+  const adminUser = 'admin'
+  const adminPass = 'Ad-' + randomBytes(8).toString('hex')
+  fs.writeFileSync(cfgPath, [
+    `listen: "127.0.0.1:${port}"`,
+    `database-path: "sqlite3://${dbPath}"`,
+    `html-path: "${htmlDir.replace(/\\/g, '/')}"`,
+    'disable-queue: true',
+    'diagnostics: true',
+    'default-rate-limit: 1000',
+    'user-rate-limit: 1000',
+  ].join('\n'))
+
+  const logs = []
+  const masterProc = spawn(masterBin, ['--config', cfgPath, '--admin-pass', adminPass], {
+    cwd: tmp,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  })
+  masterProc.stdout.on('data', d => logs.push(d.toString()))
+  masterProc.stderr.on('data', d => logs.push(d.toString()))
+
+  const base = `http://127.0.0.1:${port}`
+  try {
+    await waitForHealth(base, masterProc)
+  } catch (err) {
+    masterProc.kill()
+    throw new Error(`${err.message}\n${logs.join('')}`)
+  }
+
+  return {
+    base,
+    adminUser,
+    adminPass,
+    nodeBin,
+    tmp,
+    cleanup: async () => {
+      if (masterProc.exitCode === null) masterProc.kill('SIGTERM')
+      await new Promise(r => setTimeout(r, 300))
+      if (masterProc.exitCode === null) masterProc.kill('SIGKILL')
+      try { fs.rmSync(tmp, { recursive: true, force: true }) } catch { /* best effort */ }
+    },
+  }
+}
+
+const env = await setupEnvironment()
+const base = env.base
+const consoleURL = base + '/console/'
+const executablePath = findChromium()
+const childrenToKill = []
+
+async function api(pathSuffix, method = 'GET', body, token) {
+  const res = await fetch(base + '/api/v1' + pathSuffix, {
+    method,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
+    },
+  })
+  const text = await res.text()
+  let parsed = null
+  try { parsed = JSON.parse(text) } catch { /* non-json */ }
+  return { status: res.status, body: parsed, raw: text }
+}
+
+async function ok(pathSuffix, method = 'GET', body, token) {
+  const { status, body: res, raw } = await api(pathSuffix, method, body, token)
+  assert.equal(status, 200, `${pathSuffix} HTTP ${status}: ${raw}`)
+  assert.equal(res?.code, 0, `${pathSuffix} error code ${res?.code}: ${res?.msg}`)
+  return res.data
+}
+
+async function visibleText(page, text, within = 'body') {
+  await page.waitForFunction(
+    (expected, selector) => document.querySelector(selector)?.innerText.includes(expected),
+    {}, text, within,
+  )
+}
+
+async function selectInLabel(page, labelText, value, scope = 'dialog[open]') {
+  const handle = await page.waitForFunction((lbl, sc) => {
+    const label = [...document.querySelectorAll(sc + ' label')].find(l => l.innerText.includes(lbl))
+    return label ? label.querySelector('select') : null
+  }, {}, labelText, scope)
+  await handle.asElement().select(String(value))
+}
+
+async function clickRowAction(page, rowText, actionLabel) {
+  await visibleText(page, rowText, 'tbody')
+  await page.evaluate((text, lbl) => {
+    const row = [...document.querySelectorAll('tbody tr')].find(tr => tr.innerText.includes(text))
+    row.querySelector(`button[aria-label="${lbl}"]`).click()
+  }, rowText, actionLabel)
+}
+
+async function button(page, label, scope = 'body') {
+  await page.waitForFunction((lbl, sel) => [...document.querySelectorAll(sel + ' button, ' + sel + ' a.button')].some(el =>
+    !el.disabled && (el.textContent.trim() === lbl || el.getAttribute('aria-label') === lbl)
+    && (!el.closest('dialog') || el.closest('dialog').open)), {}, label, scope)
+  await page.evaluate((lbl, sel) => {
+    const el = [...document.querySelectorAll(sel + ' button, ' + sel + ' a.button')].find(el =>
+      !el.disabled && (el.textContent.trim() === lbl || el.getAttribute('aria-label') === lbl)
+      && (!el.closest('dialog') || el.closest('dialog').open))
+    el.click()
+  }, label, scope)
+}
+
+async function goto(page, route, title) {
+  await page.goto(consoleURL + '#' + route)
+  await visibleText(page, title, 'main')
+}
+
+async function setInput(page, selector, value) {
+  await page.$eval(selector, (el, val) => {
+    const setter = Object.getOwnPropertyDescriptor(
+      el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype,
+      'value',
+    ).set
+    setter.call(el, val)
+    el.dispatchEvent(new Event('input', { bubbles: true }))
+    el.dispatchEvent(new Event('change', { bubbles: true }))
+  }, String(value))
+}
+
+let browser
+try {
+  const adminToken = await ok('/auth/login', 'POST', { username: env.adminUser, password: env.adminPass })
+
+  // Enable registration and clear notice first
+  await ok('/admin/kv/site_info', 'PUT', {
+    title: 'HyperRelay E2E',
+    allow_register: true,
+    allow_single_tunnel: true,
+    allow_looking_glass: true,
+    register_policy: 0,
+    register_captcha_policy: 0,
+    diagnose_hide_ip: 1,
+    theme_policy: 0,
+    transparent_theme_bg_desktop: '',
+    transparent_theme_bg_mobile: '',
+  }, adminToken)
+
+  browser = await puppeteer.launch({
+    executablePath,
+    args: [
+      ...(process.getuid?.() === 0 || process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
+    ],
+  })
+
+  const pageErrors = []
+  const adminCtx = await browser.createBrowserContext()
+  const userCtx = await browser.createBrowserContext()
+  const adminPage = await adminCtx.newPage()
+  const userPage = await userCtx.newPage()
+  for (const p of [adminPage, userPage]) {
+    p.setDefaultTimeout(15000)
+    p.on('pageerror', err => pageErrors.push(err.message))
+    await p.setViewport({ width: 1366, height: 900 })
+  }
+
+  // Spy navigator.credentials.store on userPage to verify PasswordCredential integration (commit d612232)
+  await userPage.evaluateOnNewDocument(() => {
+    window.__credCalls = []
+    window.PasswordCredential = window.PasswordCredential || function PasswordCredential(init) {
+      this.id = init.id
+      this.password = init.password
+      this.name = init.name
+    }
+    const creds = navigator.credentials || {}
+    Object.defineProperty(navigator, 'credentials', {
+      configurable: true,
+      value: {
+        get: creds.get ? creds.get.bind(creds) : async () => null,
+        store: async cred => {
+          window.__credCalls.push({ id: cred?.id, password: cred?.password })
+        },
+      },
+    })
+  })
+
+  // ---------------------------------------------------------------------------
+  // 1. Online Help Center (/docs/) Routing, Subpages & Images
+  // ---------------------------------------------------------------------------
+  const docsSiteExists = fs.existsSync(path.join(repoRoot, 'docs', 'manual', 'site', 'index.html'))
+  if (docsSiteExists) {
+    const resRedir = await fetch(base + '/docs', { redirect: 'manual' })
+    assert.ok([301, 308].includes(resRedir.status), `GET /docs expected redirect, got ${resRedir.status}`)
+    await userPage.goto(base + '/docs/')
+    await visibleText(userPage, 'HyperRelay')
+    await userPage.goto(base + '/docs/user/')
+    await visibleText(userPage, '用户')
+    await userPage.goto(base + '/docs/admin/')
+    await visibleText(userPage, '管理')
+    console.log('[PASS] 1. /docs/ online manual routes & sub-sites verified')
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. Register, Invite Prefill, Eye Toggle, PasswordCredential, 72B/Spaces Password
+  // ---------------------------------------------------------------------------
+  const fix = 'mp-' + randomBytes(3).toString('hex')
+  const regUser = fix + '-u1'
+  const regPass = '  Pass ' + randomBytes(6).toString('hex') + '  ' // preserves leading/trailing spaces!
+
+  // Invite prefill on #/register/<invite_code>
+  await userPage.goto(consoleURL + '#/register/TESTINVITE88')
+  await userPage.waitForSelector('input[name="username"][autocomplete="username"]')
+  const prefilled = await userPage.$eval('input[name="invite_code"]', el => el.value)
+  assert.equal(prefilled, 'TESTINVITE88', 'Expected #/register/<code > to prefill invite_code')
+
+  // Password eye toggle on #/register
+  const typeBefore = await userPage.$eval('input[name="password"]', el => el.type)
+  assert.equal(typeBefore, 'password')
+  await button(userPage, '显示密码')
+  assert.equal(await userPage.$eval('input[name="password"]', el => el.type), 'text')
+  await button(userPage, '隐藏密码')
+  assert.equal(await userPage.$eval('input[name="password"]', el => el.type), 'password')
+
+  // 73-byte password rejection via API & clean registration via UI (validating PasswordCredential spy)
+  const bad73 = await api('/auth/register', 'POST', { username: fix + '-73b', password: 'a'.repeat(73) })
+  assert.notEqual(bad73.body?.code, 0, '73-byte password must be rejected by bcrypt limit')
+
+  await setInput(userPage, 'input[name="username"]', regUser)
+  await setInput(userPage, 'input[name="password"]', regPass)
+  await setInput(userPage, 'input[name="confirmation"]', regPass)
+  await setInput(userPage, 'input[name="invite_code"]', '')
+  await button(userPage, '注册')
+  await visibleText(userPage, '概览', 'main')
+
+  const regCreds = await userPage.evaluate(() => window.__credCalls)
+  assert.ok(regCreds.some(c => c.id === regUser && c.password === regPass), 'Register must invoke PasswordCredential store')
+
+  // Logout & verify login form autocomplete + eye toggle + PasswordCredential
+  await button(userPage, '退出登录')
+  await userPage.waitForSelector('input[name="username"][autocomplete="username"]')
+  assert.equal(await userPage.$eval('input[name="password"]', el => el.type), 'password')
+  await button(userPage, '显示密码')
+  assert.equal(await userPage.$eval('input[name="password"]', el => el.type), 'text')
+  await userPage.evaluate(() => { window.__credCalls = [] })
+  await setInput(userPage, 'input[name="username"]', regUser)
+  await setInput(userPage, 'input[name="password"]', regPass)
+  await button(userPage, '登录')
+  await visibleText(userPage, '概览', 'main')
+  const loginCreds = await userPage.evaluate(() => window.__credCalls)
+  assert.ok(loginCreds.some(c => c.id === regUser && c.password === regPass), 'Login must invoke PasswordCredential store')
+  console.log('[PASS] 2. Register/Login PasswordCredential, invite prefill, eye toggle, spaces & 72B check')
+
+  // ---------------------------------------------------------------------------
+  // 3. Profile (#/userinfo): Top-up link, Password Regen & Session Revocation, Invite Regen
+  // ---------------------------------------------------------------------------
+  await goto(userPage, '/userinfo', '个人资料')
+  await userPage.waitForSelector('a.button[href="#/shop"]')
+  const topupHref = await userPage.$eval('a.button[href="#/shop"]', el => ({ href: el.getAttribute('href'), text: el.textContent.trim() }))
+  assert.equal(topupHref.text, '充值')
+
+  // Create a 2nd session via API, then change password with empty new_password -> 12-char gen & 2nd session revoked
+  const secondToken = await ok('/auth/login', 'POST', { username: regUser, password: regPass })
+  const oldInviteCode = (await ok('/user/info', 'GET', undefined, secondToken)).invite_code
+  assert.equal(oldInviteCode.length, 10, 'Initial invite code length must be 10')
+
+  await button(userPage, '修改密码')
+  await visibleText(userPage, '修改密码', 'dialog[open]')
+  await setInput(userPage, 'dialog[open] input[name="old_password"]', regPass)
+  await button(userPage, '确认', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await userPage.waitForSelector('.panel-block input[readonly]')
+  const generatedPw = await userPage.$eval('.panel-block input[readonly]', el => el.value.trim())
+  assert.equal(generatedPw.length, 12, `Expected 12-char auto-generated password, got ${generatedPw}`)
+
+  const secondCheck = await api('/user/info', 'GET', undefined, secondToken)
+  assert.notEqual(secondCheck.body?.code, 0, '2nd session must be revoked after password change')
+
+  // Regen 16-char invite code and verify old code no longer resolves
+  await button(userPage, '生成邀请码')
+  await visibleText(userPage, '生成新邀请码', 'dialog[open]')
+  await button(userPage, '确认', 'dialog[open]')
+  await userPage.waitForFunction(oldCode => !document.body.innerText.includes(oldCode), {}, oldInviteCode)
+  const updatedUser = await ok('/auth/login', 'POST', { username: regUser, password: generatedPw })
+  const newInvite = (await ok('/user/info', 'GET', undefined, updatedUser)).invite_code
+  assert.equal(newInvite.length, 16, `Regenerated invite code expected 16 chars, got ${newInvite}`)
+  console.log('[PASS] 3. Profile shop link, 12-char password regen + session revocation, 16-char invite regen')
+
+  // ---------------------------------------------------------------------------
+  // 4. Admin Auth, Settings (theme_policy, site_notice XSS safety), Retired Gateway Check
+  // ---------------------------------------------------------------------------
+  await adminPage.goto(consoleURL)
+  await adminPage.waitForSelector('input[name="username"]')
+  await setInput(adminPage, 'input[name="username"]', env.adminUser)
+  await setInput(adminPage, 'input[name="password"]', env.adminPass)
+  await button(adminPage, '登录')
+  await visibleText(adminPage, '管理', 'aside')
+
+  await goto(adminPage, '/admin/settings', '系统设置')
+  // Save site_notice with <script> tag and verify Dashboard renders safely without script execution
+  const xssPayload = '<script>window.__hrXssFired=true</script>安全公告-' + fix
+  await ok('/admin/kv/site_notice', 'PUT', { value: xssPayload }, adminToken)
+  await goto(userPage, '/', '概览')
+  await visibleText(userPage, '安全公告-' + fix)
+  assert.equal(await userPage.evaluate(() => window.__hrXssFired), undefined, 'site_notice XSS script must not execute')
+
+  // Update theme_policy=3 & bg URLs in admin UI settings
+  await adminPage.select('select[name="theme_policy"]', '3')
+  await setInput(adminPage, 'input[name="transparent_theme_bg_desktop"]', 'https://example.invalid/desktop.webp')
+  await adminPage.evaluate(() => {
+    const sec = [...document.querySelectorAll('section.panel-block')].find(s => s.innerText.includes('站点与注册'))
+    sec.querySelector('button.primary').click()
+  })
+  await visibleText(adminPage, '保存站点与注册', 'dialog[open]')
+  await button(adminPage, '确认', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const siteAfter = JSON.parse(await ok('/guest/kv/site_info'))
+  assert.equal(siteAfter.theme_policy, 3)
+  assert.equal(siteAfter.transparent_theme_bg_desktop, 'https://example.invalid/desktop.webp')
+
+  // Retired gateway URL (/api/) check: save legacy /api/ gateway, verify deposit checkout rejects it!
+  await ok('/admin/kv/payment_info', 'PUT', {
+    min_deposit: 1,
+    gateways: [{ name: 'legacy-cyber', type: 'epay', url: 'https://pay.example.com/api/create', pid: '1', key: 'k', enable: true }],
+  }, adminToken)
+  const retDeposit = await api('/user/shop/deposit', 'POST', { gateway_name: 'legacy-cyber', amount: 10 }, updatedUser)
+  assert.notEqual(retDeposit.body?.code, 0, 'Deposit checkout against legacy /api/ gateway must be rejected')
+  console.log('[PASS] 4. Admin theme_policy, site_notice XSS safety & retired payment guard')
+
+  // ---------------------------------------------------------------------------
+  // 5. Device Groups: fallback_group outbound-only + auto-clear, --allow-targets,
+  //    outbound_config redaction, server_ips/features, HTTP rejects UDP
+  // ---------------------------------------------------------------------------
+  const outA = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-out-A', type: 'DeviceGroupType_OutboundBySite', connect_host: '203.0.113.10',
+    config: { protocol: 'tls_simple', server_ips: ['192.0.2.10'], features: { keep: 1 }, outbound_type: 'socks5', outbound_config: 'socks5://alice:pw-secret@203.0.113.20:1080' },
+  }, adminToken)
+  const outB = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-out-B', type: 'DeviceGroupType_OutboundBySite', connect_host: '203.0.113.11', config: { protocol: 'tls_simple' },
+  }, adminToken)
+  const outHttp = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-out-HTTP', type: 'DeviceGroupType_OutboundBySite', connect_host: '203.0.113.12',
+    config: { protocol: 'tls_simple', outbound_type: 'http', outbound_config: 'http://203.0.113.21:8080' },
+  }, adminToken)
+  const inA = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-in-A', type: 'DeviceGroupType_Inbound', connect_host: '203.0.113.13', port_range: '31000-31100',
+    config: { direct_policy: 1, udp_smart_bind: true },
+  }, adminToken)
+  const inDir0 = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-in-NoDir', type: 'DeviceGroupType_Inbound', port_range: '31101-31150', config: { direct_policy: 0 },
+  }, adminToken)
+  const inDir2 = await ok('/admin/devicegroup', 'PUT', {
+    name: fix + '-in-ForceDir', type: 'DeviceGroupType_Inbound', port_range: '31151-31200', config: { direct_policy: 2 },
+  }, adminToken)
+
+  // Verify outbound_config secret redaction & historical field preservation on outA
+  const userGroups = await ok('/user/devicegroup', 'GET', undefined, updatedUser)
+  const userOutA = userGroups.find(g => g.id === outA.id)
+  assert.ok(!JSON.stringify(userOutA).includes('pw-secret'), 'Normal user /user/devicegroup must redact outbound_config secrets')
+  assert.ok(outA.config.includes('server_ips') && outA.config.includes('features'), 'Historical server_ips/features must round-trip cleanly')
+  assert.ok(outHttp.config.includes('http://203.0.113.21:8080'), 'HTTP outbound config must persist')
+
+  // Verify UI fallback_group visibility & auto-clear when changing away from Outbound (commit 11f50e1)
+  await goto(adminPage, '/admin/device_group', '设备组管理')
+  await clickRowAction(adminPage, fix + '-out-A', '编辑')
+  await visibleText(adminPage, '编辑设备组', 'dialog[open]')
+  await adminPage.waitForSelector('dialog[open] select[name="fallback_group"]')
+  await adminPage.select('dialog[open] select[name="fallback_group"]', String(outB.id))
+  // Switch type to Inbound -> fallback_group must vanish cleanly!
+  await adminPage.select('dialog[open] select[name="type"]', 'DeviceGroupType_Inbound')
+  const fallbackGone = await adminPage.$('dialog[open] select[name="fallback_group"]')
+  assert.equal(fallbackGone, null, 'fallback_group must disappear when switching type away from Outbound')
+  // Submit as Inbound temporarily -> API clears fallback_group to 0, then restore Outbound
+  await button(adminPage, '确认', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  let allDGs = await ok('/admin/devicegroup', 'GET', undefined, adminToken)
+  let checkedOutA = allDGs.find(g => g.id === outA.id)
+  assert.equal(checkedOutA.fallback_group, 0, 'Changing type away from Outbound must clear fallback_group=0')
+  // Restore outA back to OutboundBySite (with server_ips/features intact)
+  await ok(`/admin/devicegroup/${outA.id}`, 'POST', {
+    name: fix + '-out-A', type: 'DeviceGroupType_OutboundBySite', connect_host: '203.0.113.10', fallback_group: outB.id,
+    config: { protocol: 'tls_simple', server_ips: ['192.0.2.10'], features: { keep: 1 }, outbound_type: 'socks5', outbound_config: 'socks5://alice:pw-secret@203.0.113.20:1080' },
+  }, adminToken)
+
+  // Check Deploy modal BEFORE any rule targets outA -> NO --allow-targets
+  await goto(adminPage, '/admin/device_group', '设备组管理')
+  await clickRowAction(adminPage, fix + '-out-A', '部署')
+  await visibleText(adminPage, '节点部署', 'dialog[open]')
+  const cleanDeployText = await adminPage.$eval('dialog[open]', el =>
+    el.innerText + '\n' + [...el.querySelectorAll('textarea, input')].map(n => n.value).join('\n'))
+  assert.ok(!cleanDeployText.includes('--allow-targets'), 'Deploy command before targeting rules must NOT have --allow-targets')
+  await button(adminPage, '关闭', 'dialog[open]')
+  console.log('[PASS] 5. Device group fallback_group auto-clear, clean deploy & outbound secret redaction')
+
+  // ---------------------------------------------------------------------------
+  // 6. Forward Rules (#/forward_rules): direct_policy 0/1/2, SSRF, Copy, Batch 128-limit,
+  //    Target-only Batch Create, Space/Colon Batch Update, Reset Rule Traffic & --allow-targets
+  // ---------------------------------------------------------------------------
+  // Give user Month plan with large quota + admin create rule pointing to outA so we check --allow-targets too
+  const monthPlan = await ok('/admin/shop/plan', 'PUT', {
+    name: fix + '-Month', type: 'PlanType_Month', price: '10.00', traffic: 1000000000, max_rules: 50, group_id: 1, enable: true,
+  }, adminToken)
+  const stackPlan = await ok('/admin/shop/plan', 'PUT', {
+    name: fix + '-StackPack', type: 'PlanType_TrafficPack_CanStacked', price: '5.00', traffic: 500000000, max_rules: 50, group_id: 1, enable: true,
+  }, adminToken)
+  const userList = await ok('/admin/user', 'GET', undefined, adminToken)
+  const targetUser = (userList.items || userList).find(u => u.username === regUser)
+  assert.ok(targetUser, 'Must locate newly registered test user')
+  await ok(`/admin/user/${targetUser.id}`, 'POST', { balance: '100.00' }, adminToken)
+  await ok('/user/shop/purchase', 'POST', { plan_id: monthPlan.id }, updatedUser)
+
+  await goto(userPage, '/forward_rules', '转发规则')
+  await button(userPage, '新建规则')
+  await visibleText(userPage, '新建规则', 'dialog[open]')
+
+  // Before selecting inbound -> egress select MUST be disabled
+  assert.equal(await userPage.$eval('dialog[open] select[aria-label="出口设备组"]', el => el.disabled), true)
+  // direct_policy=0 -> "直接转发" absent
+  await selectInLabel(userPage, '入口设备组', String(inDir0.id))
+  const hasDir0 = await userPage.$$eval('dialog[open] select[aria-label="出口设备组"] option', opts => opts.some(o => o.value === '0'))
+  assert.equal(hasDir0, false, 'direct_policy=0 must hide 直接转发')
+  // direct_policy=2 -> "直接转发" forced & disabled
+  await selectInLabel(userPage, '入口设备组', String(inDir2.id))
+  assert.equal(await userPage.$eval('dialog[open] select[aria-label="出口设备组"]', el => el.disabled && el.value === '0'), true)
+  // direct_policy=1 -> choose outA and test SSRF target denial
+  await selectInLabel(userPage, '入口设备组', String(inA.id))
+  await userPage.select('dialog[open] select[aria-label="出口设备组"]', String(outA.id))
+  await setInput(userPage, 'dialog[open] input[name="name"]', fix + '-ssrf')
+  await setInput(userPage, 'dialog[open] textarea[name="targets"]', '127.0.0.1:80')
+  await button(userPage, '创建规则', 'dialog[open]')
+  await userPage.waitForSelector('dialog[open] [role="alert"]')
+
+  // Now create valid rule targeting 203.0.113.44:443
+  await setInput(userPage, 'dialog[open] input[name="name"]', fix + '-r1')
+  await setInput(userPage, 'dialog[open] textarea[name="targets"]', '203.0.113.44:443')
+  await button(userPage, '创建规则', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await visibleText(userPage, fix + '-r1')
+
+  // Verify Deploy dialog on outA NOW shows --allow-targets with 203.0.113.44/32@443 (commit 26fc237)
+  await goto(adminPage, '/admin/main', '管理概览')
+  await goto(adminPage, '/admin/device_group', '设备组管理')
+  await clickRowAction(adminPage, fix + '-out-A', '部署')
+  await visibleText(adminPage, '203.0.113.44/32@443', 'dialog[open]')
+  const updatedDeployText = await adminPage.$eval('dialog[open]', el =>
+    el.innerText + '\n' + [...el.querySelectorAll('textarea, input')].map(n => n.value).join('\n'))
+  assert.ok(updatedDeployText.includes("--allow-targets '203.0.113.44/32@443'"), 'Deploy command must include --allow-targets CIDR@port')
+  await button(adminPage, '关闭', 'dialog[open]')
+
+  // Copy rule UI workflow ("复制为新规则")
+  await clickRowAction(userPage, fix + '-r1', '更多规则操作')
+  await visibleText(userPage, '规则操作', 'dialog[open]')
+  await button(userPage, '复制为新规则', 'dialog[open]')
+  await visibleText(userPage, '复制规则', 'dialog[open]')
+  await setInput(userPage, 'dialog[open] input[name="name"]', fix + '-r1-copy')
+  await button(userPage, '创建规则', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await visibleText(userPage, fix + '-r1-copy')
+
+  // Batch import >128 lines error & 2 target-only lines
+  await button(userPage, '批量导入')
+  await visibleText(userPage, '批量导入规则', 'dialog[open]')
+  await userPage.select('dialog[open] select[name="device_group_in"]', String(inA.id))
+  await userPage.select('dialog[open] select[name="device_group_out"]', String(outA.id))
+  const lines129 = Array.from({ length: 129 }, (_, i) => `203.0.113.80:${9000 + i}`).join('\n')
+  await setInput(userPage, 'dialog[open] textarea[name="content"]', lines129)
+  await button(userPage, '确认', 'dialog[open]')
+  await visibleText(userPage, '128', 'dialog[open]')
+  await setInput(userPage, 'dialog[open] textarea[name="content"]', '203.0.113.50:8080\n203.0.113.51:8443')
+  await button(userPage, '确认', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await visibleText(userPage, '拒绝 0 条', 'main')
+
+  // Empty rule name on single create defaults to 规则-<port>
+  const autoNamed = await ok('/user/forward', 'PUT', {
+    device_group_in: inA.id, device_group_out: outA.id, protocol: 'tcp', dest: ['198.51.100.77:443'],
+  }, updatedUser)
+  assert.equal(autoNamed.name, `规则-${autoNamed.listen_port}`, 'Empty single-rule name must default to 规则-<port>')
+
+  //按端口更新 space & colon separators (target-only batch rules default to target string as name)
+  const rulesPageData = await ok('/user/forward?page=1&size=20', 'GET', undefined, updatedUser)
+  const rulesArr = Array.isArray(rulesPageData) ? rulesPageData : (rulesPageData.items || [])
+  const imported = rulesArr.filter(r => JSON.stringify(r).includes('203.0.113.5'))
+  assert.equal(imported.length, 2, 'Two target-only batch rules expected')
+  assert.ok(imported.some(r => r.name === '203.0.113.50:8080') && imported.some(r => r.name === '203.0.113.51:8443'), 'Target-only batch rules default to target host:port')
+  await button(userPage, '按端口更新')
+  await visibleText(userPage, '按端口批量更新', 'dialog[open]')
+  await userPage.select('dialog[open] select[name="device_group_in"]', String(inA.id))
+  await setInput(userPage, 'dialog[open] textarea[name="content"]', `${imported[0].listen_port} 198.51.100.10:8080\n${imported[1].listen_port}:198.51.100.11:9090`)
+  await button(userPage, '确认', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await visibleText(userPage, '拒绝 0 条', 'main')
+  console.log('[PASS] 6. Forward rules direct_policy 0/1/2, SSRF, copy, batch 128-limit/import/update, --allow-targets')
+
+  // ---------------------------------------------------------------------------
+  // 7. Shop Stackable TrafficPack vs Manual Renew & Probe/Weight=0/LookingGlass/Ban/429
+  // ---------------------------------------------------------------------------
+  // Purchase PlanType_TrafficPack_CanStacked on #/shop and verify quota stacks!
+  const beforeStack = await ok('/user/info', 'GET', undefined, updatedUser)
+  assert.equal(beforeStack.traffic_enable, 1000000000)
+  await goto(userPage, '/shop', '套餐商城')
+  await visibleText(userPage, fix + '-StackPack', 'main')
+  await userPage.evaluate(planName => {
+    const sec = [...document.querySelectorAll('section')].find(s => s.innerText.includes(planName))
+    sec.querySelector('button.primary').click()
+  }, fix + '-StackPack')
+  await visibleText(userPage, '购买套餐', 'dialog[open]')
+  await button(userPage, '确认', 'dialog[open]')
+  await userPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const afterStack = await ok('/user/info', 'GET', undefined, updatedUser)
+  assert.equal(afterStack.traffic_enable, 1500000000, 'CanStacked traffic pack must add quota onto existing quota')
+
+  // Connect live ephemeral node if built, verify weight=0 + probe IP redaction + live ban eviction + 429 rate-limit
+  let nodeProc = null
+  if (env.nodeBin) {
+    const stateDir = path.join(env.tmp, 'node-state')
+    fs.mkdirSync(stateDir, { recursive: true })
+    nodeProc = spawn(env.nodeBin, ['-t', inA.token, '-u', base, '--trust-private-network', '--state-dir', stateDir], {
+      cwd: env.tmp, stdio: 'ignore',
+    })
+    childrenToKill.push(nodeProc)
+    const waitDeadline = Date.now() + 15000
+    let onlineGroup = null
+    while (Date.now() < waitDeadline) {
+      const nodes = await ok('/system/node/status', 'GET', undefined, adminToken)
+      onlineGroup = (nodes.items || nodes).find(n => (n.gid === inA.id || n.id === inA.id) && n.servers?.[0]?.online)
+      if (onlineGroup) break
+      await new Promise(r => setTimeout(r, 250))
+    }
+    assert.ok(onlineGroup, 'Ephemeral node binary must connect to local master')
+    const srv = onlineGroup.servers[0]
+    // Set weight=0 + verify weight persisted in admin probe and non-admin probe redacts ip4
+    await ok(`/system/node/weight/${inA.id}/${encodeURIComponent(srv.handle)}`, 'PUT', { value: 0 }, adminToken)
+    const adminNodes = await ok('/system/node/status', 'GET', undefined, adminToken)
+    const adminGrp = (adminNodes.items || adminNodes).find(n => n.gid === inA.id || n.id === inA.id)
+    assert.equal(adminGrp.servers[0].weight, 0, 'Weight=0 must persist in node probe telemetry')
+    const userProbeNodes = await ok('/system/node/status', 'GET', undefined, updatedUser)
+    assert.ok(!JSON.stringify(userProbeNodes).includes(srv.ip4 || '203.0.113.13'), 'Probe node API must redact ip4/connect_host for non-admin')
+  }
+
+  // Ban user while holding active JWT -> immediate rejection on next UI/API call!
+  await ok(`/admin/user/${targetUser.id}`, 'POST', { banned: true }, adminToken)
+  const afterBan = await api('/user/info', 'GET', undefined, updatedUser)
+  assert.ok(afterBan.status === 401 || afterBan.body?.code !== 0, 'Banned user JWT must be rejected immediately')
+
+  // Auth rate-limit HTTP 429 burst check at the very end
+  let hit429 = false
+  for (let i = 0; i < 30; i++) {
+    const r = await api('/auth/login', 'POST', { username: regUser, password: 'wrong-password-' + i })
+    if (r.status === 429) { hit429 = true; break }
+  }
+  assert.equal(hit429, true, 'Rapid login failures must trigger HTTP 429 rate limit')
+  console.log('[PASS] 7. CanStacked shop pack, live ephemeral node, instant ban kick & 429 rate-limit')
+
+  assert.deepEqual(pageErrors, [], `Unexpected pageerror(s): ${pageErrors.join(' | ')}`)
+  console.log('ALL MANUAL PARITY E2E CHECKS PASSED')
+} finally {
+  for (const p of childrenToKill) {
+    try { p.kill('SIGKILL') } catch { /* ignore */ }
+  }
+  await browser?.close()
+  await env.cleanup()
+}

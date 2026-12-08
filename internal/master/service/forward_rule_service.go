@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"math"
 	"net"
 	"net/netip"
 	"strconv"
@@ -135,7 +136,7 @@ type ForwardRuleSaveRequest struct {
 	Name           string      `json:"name"`
 	ListenPort     int         `json:"listen_port"`
 	DeviceGroupIn  int64       `json:"device_group_in"`
-	DeviceGroupOut int64       `json:"device_group_out"`
+	DeviceGroupOut *int64      `json:"device_group_out"`
 	Paused         *bool       `json:"paused"`
 	Config         interface{} `json:"config"`
 	Protocol       string      `json:"protocol"`
@@ -162,8 +163,8 @@ func (r *ForwardRuleSaveRequest) ToMap() map[string]interface{} {
 	if r.DeviceGroupIn > 0 {
 		m["device_group_in"] = float64(r.DeviceGroupIn)
 	}
-	if r.DeviceGroupOut > 0 {
-		m["device_group_out"] = float64(r.DeviceGroupOut)
+	if r.DeviceGroupOut != nil {
+		m["device_group_out"] = float64(*r.DeviceGroupOut)
 	}
 	if r.Paused != nil {
 		m["paused"] = *r.Paused
@@ -216,7 +217,7 @@ type ForwardRuleService interface {
 	ResetTraffic(ctx context.Context, user *model.User, targetUID int64, ruleIDs []uint) error
 	DiagnoseRule(ctx context.Context, user *model.User, ruleID uint64) (map[string]interface{}, error)
 	BatchCreateRules(ctx context.Context, user *model.User, targetUID int64, folderID uint, req BatchCreateRequest) (int, int, error)
-	BatchUpdateRules(ctx context.Context, user *model.User, items []BatchUpdateItem) error
+	BatchUpdateRules(ctx context.Context, user *model.User, targetUID int64, items []BatchUpdateItem) error
 	BatchChangeRules(ctx context.Context, user *model.User, targetUID int64, req BatchChangeRequest) (int, int, error)
 	ListRuleFolders(ctx context.Context, targetUID int64) ([]RuleFolderItem, int64, error)
 	SaveRuleFolder(ctx context.Context, user *model.User, targetUID int64, id uint, name string) error
@@ -298,7 +299,13 @@ func (s *forwardRuleService) CreateRule(ctx context.Context, user *model.User, t
 	name := req.Name
 	listenPort := req.ListenPort
 	deviceGroupIn := req.DeviceGroupIn
-	deviceGroupOut := req.DeviceGroupOut
+	var deviceGroupOut int64
+	if req.DeviceGroupOut != nil {
+		deviceGroupOut = *req.DeviceGroupOut
+	}
+	if deviceGroupOut < 0 {
+		return nil, errors.New("出口设备组无效")
+	}
 
 	// 1. 安全隔离校验：普通用户绝对不能跨租户借用其他用户的单端节点
 	if err := s.ValidateSingleTunnelAccess(ctx, user, targetUID, deviceGroupIn, deviceGroupOut); err != nil {
@@ -421,8 +428,11 @@ func (s *forwardRuleService) UpdateRule(ctx context.Context, user *model.User, r
 	}
 
 	newDGO := rule.DeviceGroupOut
-	if req.DeviceGroupOut > 0 {
-		newDGO = req.DeviceGroupOut
+	if req.DeviceGroupOut != nil {
+		newDGO = *req.DeviceGroupOut
+		if newDGO < 0 {
+			return nil, errors.New("出口设备组无效")
+		}
 		if err := s.ValidateSingleTunnelAccess(ctx, user, rule.UID, 0, newDGO); err != nil {
 			return nil, err
 		}
@@ -488,7 +498,7 @@ func (s *forwardRuleService) DeleteRules(ctx context.Context, user *model.User, 
 		return errors.New("请先选择要删除的规则")
 	}
 
-	var deleted []uint
+	var removed []model.ForwardRule
 	err := model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		query := tx.Model(&model.ForwardRule{}).Where("id IN ?", ruleIDs)
 		if user != nil && !user.Admin {
@@ -496,8 +506,12 @@ func (s *forwardRuleService) DeleteRules(ctx context.Context, user *model.User, 
 		} else if ownerID != 0 {
 			query = query.Where("uid = ?", ownerID)
 		}
-		if err := query.Pluck("id", &deleted).Error; err != nil || len(deleted) == 0 {
+		if err := query.Select("id", "device_group_in", "device_group_out").Find(&removed).Error; err != nil || len(removed) == 0 {
 			return err
+		}
+		deleted := make([]uint, 0, len(removed))
+		for _, rule := range removed {
+			deleted = append(deleted, rule.ID)
 		}
 		if err := tx.Where("rule_id IN ?", deleted).Delete(&model.ForwardRuleFolderRel{}).Error; err != nil {
 			return err
@@ -507,7 +521,22 @@ func (s *forwardRuleService) DeleteRules(ctx context.Context, user *model.User, 
 	if err != nil {
 		return err
 	}
-	if len(deleted) != 0 {
+	ingress := make(map[uint]struct{})
+	refreshEgress := false
+	for _, rule := range removed {
+		if rule.DeviceGroupIn > 0 {
+			ingress[uint(rule.DeviceGroupIn)] = struct{}{}
+		}
+		refreshEgress = refreshEgress || rule.DeviceGroupOut > 0
+	}
+	for group := range ingress {
+		if len(ingress) == 1 {
+			GlobalNodeManager.PushRulesForDeviceGroup(group)
+		} else {
+			GlobalNodeManager.ScheduleRulePush(group)
+		}
+	}
+	if refreshEgress {
 		GlobalNodeManager.ScheduleAllRulePlans()
 	}
 	return nil
@@ -557,13 +586,9 @@ func (s *forwardRuleService) DiagnoseRule(ctx context.Context, user *model.User,
 	}
 
 	backendLogs := []string{
-		fmt.Sprintf("[Master] 规则 #%d (%s) 查询成功，当前状态: %s", rule.ID, rule.Name, rule.Status),
+		fmt.Sprintf("[Master] 规则 #%d (%s) 查询成功", rule.ID, rule.Name),
 		fmt.Sprintf("[Master] 监听端口: %d, 累计流量: %.2f MB", rule.ListenPort, float64(rule.TrafficUsed)/(1024*1024)),
-	}
-	if rule.Paused {
-		backendLogs = append(backendLogs, "[Master] 提示: 该规则当前处于已暂停状态")
-	} else {
-		backendLogs = append(backendLogs, "[Master] 状态: 正常运行中")
+		fmt.Sprintf("[Master] 状态: %s", diagnoseForwardRuleState(rule)),
 	}
 
 	// 1. 入口节点诊断
@@ -653,6 +678,39 @@ func (s *forwardRuleService) DiagnoseRule(ctx context.Context, user *model.User,
 	}, nil
 }
 
+func diagnoseForwardRuleState(rule model.ForwardRule) string {
+	if rule.Paused {
+		return "已手动暂停"
+	}
+	if rule.DeviceGroupIn <= 0 {
+		return "规则未同步：没有入口设备组"
+	}
+	sync, online := GlobalNodeManager.GetRuleSyncStatus(uint(rule.DeviceGroupIn))
+	if !online {
+		return "规则未同步：入口节点离线"
+	}
+	if sync.DesiredVersion == 0 || sync.ReportedVersion != sync.DesiredVersion {
+		return "规则未同步：等待节点确认"
+	}
+	if sync.PlanPhase == "rejected" {
+		return "下发异常：节点拒绝规则计划"
+	}
+	for _, result := range sync.Results {
+		if result.RuleID != rule.ID {
+			continue
+		}
+		switch result.State {
+		case "running":
+			return "正常运行中"
+		case "paused":
+			return "节点已暂停该规则"
+		case "failed":
+			return "下发异常：节点未能应用该规则"
+		}
+	}
+	return "规则未同步：当前计划无此规则"
+}
+
 // ListRules 获取转发规则列表 (带状态关联、排序、分页与标签统计)
 func (s *forwardRuleService) ListRules(ctx context.Context, user *model.User, targetUID int64, folderIDStr, idQuery string, filters map[string][]string, orderCol, descend string, page, size int) ([]RuleDTO, int64, error) {
 	query := model.DB.WithContext(ctx).Model(&model.ForwardRule{}).Where("uid = ?", targetUID)
@@ -670,6 +728,29 @@ func (s *forwardRuleService) ListRules(ctx context.Context, user *model.User, ta
 	if idQuery != "" {
 		if rID, err := strconv.ParseUint(idQuery, 10, 64); err == nil && rID > 0 {
 			query = query.Where("id = ?", rID)
+		}
+	}
+
+	if names := filters["name"]; len(names) > 0 {
+		if name := strings.TrimSpace(names[0]); name != "" {
+			literal := strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(name)
+			query = query.Where("name LIKE ? ESCAPE '!'", "%"+literal+"%")
+		}
+	}
+	for _, field := range []struct {
+		key, condition   string
+		minimum, maximum int64
+	}{
+		{"gid_in", "device_group_in = ?", 1, math.MaxInt64},
+		{"gid_out", "device_group_out = ?", 0, math.MaxInt64},
+		{"listen_port", "listen_port = ?", 1, 65535},
+	} {
+		if values := filters[field.key]; len(values) > 0 {
+			value, err := strconv.ParseInt(values[0], 10, 64)
+			if err != nil || value < field.minimum || value > field.maximum {
+				return nil, 0, fmt.Errorf("无效筛选条件: %s", field.key)
+			}
+			query = query.Where(field.condition, value)
 		}
 	}
 
@@ -703,17 +784,13 @@ func (s *forwardRuleService) ListRules(ctx context.Context, user *model.User, ta
 		query = query.Where("("+strings.Join(statusConditions, " OR ")+")", statusArgs...)
 	}
 
-	var total int64
-	if err := query.Count(&total).Error; err != nil {
-		return nil, 0, err
-	}
-
 	allowedCols := map[string]string{
 		"name":             "name",
 		"device_group_in":  "device_group_in",
 		"device_group_out": "device_group_out",
 		"traffic_used":     "traffic_used",
 		"status":           "status",
+		"listen_port":      "listen_port",
 		"id":               "id",
 	}
 	query = ApplySafeOrder(query, OrderSpec{Key: orderCol, Descend: ParseSortDescend(descend)}, allowedCols, "id DESC")
@@ -722,11 +799,25 @@ func (s *forwardRuleService) ListRules(ctx context.Context, user *model.User, ta
 	if page > 0 && pageSize <= 0 {
 		pageSize = 20
 	}
-	query = PaginationSpec{Page: page, Size: pageSize}.Apply(query)
-
+	var total int64
 	var rules []model.ForwardRule
-	if err := query.Find(&rules).Error; err != nil {
-		return nil, 0, err
+	dest := ""
+	if values := filters["dest"]; len(values) > 0 {
+		dest = strings.TrimSpace(values[0])
+	}
+	if dest == "" {
+		if err := query.Count(&total).Error; err != nil {
+			return nil, 0, err
+		}
+		if err := (PaginationSpec{Page: page, Size: pageSize}).Apply(query).Find(&rules).Error; err != nil {
+			return nil, 0, err
+		}
+	} else {
+		var err error
+		rules, total, err = listRulesMatchingDestination(query, dest, page, pageSize)
+		if err != nil {
+			return nil, 0, err
+		}
 	}
 
 	dueOwners, err := quotaBlockedOwners(ctx, rules)
@@ -748,6 +839,34 @@ func (s *forwardRuleService) ListRules(ctx context.Context, user *model.User, ta
 	}
 
 	return dtoList, total, nil
+}
+
+// Legacy rules can store targets as an array, a string or separate host and port fields.
+func listRulesMatchingDestination(query *gorm.DB, dest string, page, size int) ([]model.ForwardRule, int64, error) {
+	rows, err := query.Rows()
+	if err != nil {
+		return nil, 0, err
+	}
+	defer rows.Close()
+	var rules []model.ForwardRule
+	var total int64
+	var offset int64
+	if page > 0 {
+		offset = int64(page-1) * int64(size)
+	}
+	for rows.Next() {
+		var rule model.ForwardRule
+		if err := query.ScanRows(rows, &rule); err != nil {
+			return nil, 0, err
+		}
+		if matchesRuleDestination(rule, dest) {
+			if page <= 0 || (total >= offset && len(rules) < size) {
+				rules = append(rules, rule)
+			}
+			total++
+		}
+	}
+	return rules, total, rows.Err()
 }
 
 func quotaBlockedOwners(ctx context.Context, rules []model.ForwardRule) (map[int64]bool, error) {
@@ -801,11 +920,11 @@ func (s *forwardRuleService) AdminCleanOrphanedRules(ctx context.Context) (int64
 		return 0, err
 	}
 
-	var ids []uint
+	ids := make([]int, 0, len(orphaned))
 	for _, r := range orphaned {
-		ids = append(ids, r.ID)
+		ids = append(ids, int(r.ID))
 	}
-	if err := model.DB.WithContext(ctx).Where("id IN ?", ids).Delete(&model.ForwardRule{}).Error; err != nil {
+	if err := s.DeleteRules(ctx, nil, 0, ids); err != nil {
 		return 0, err
 	}
 	return int64(len(ids)), nil

@@ -95,8 +95,7 @@ func (lb *LoadBalancer) SelectTarget(clientRemoteAddr net.Addr) (string, int) {
 	case "random":
 		fallthrough
 	default:
-		r := rand.New(rand.NewSource(time.Now().UnixNano()))
-		idx := r.Intn(len(lb.targets))
+		idx := rand.Intn(len(lb.targets))
 		return lb.targets[idx], idx
 	}
 }

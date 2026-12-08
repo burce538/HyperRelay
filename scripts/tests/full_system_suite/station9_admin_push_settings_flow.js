@@ -1,10 +1,10 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const crypto = require('crypto');
-const { execRemote } = require('../../remote.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, ARTIFACT_DIR, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation9Test() {
   console.log('================================================================');
@@ -21,14 +21,15 @@ async function runStation9Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
   // 2. Test Feature: Telegram Bot Config Upstream Setting & Downstream Binding Challenge
   console.log('\n--- 1. Testing Telegram Bot Config & User Binding Challenge Generation ---');
   const testBotToken = `987654321:AAFnk_${Date.now().toString().slice(-8)}`;
-  const testWebhookUrl = 'https://tg.hyperrelay.internal/webhook';
+  const testWebhookUrl = BASE_URL + '/api/v1/guest/telegram/webhook';
+  const secret = crypto.randomBytes(32).toString('hex');
 
   await fetch(`${BASE_URL}/api/v1/admin/kv/telegram-bot-config`, {
     method: 'PUT',
@@ -37,7 +38,9 @@ async function runStation9Test() {
       value: JSON.stringify({
         enable: true,
         token: testBotToken,
-        webhook_url: testWebhookUrl
+        webhook_url: testWebhookUrl,
+        webhook_secret: secret,
+        api_base_url: process.env.CONSOLE_TEST_GATEWAY
       })
     })
   });
@@ -50,7 +53,7 @@ async function runStation9Test() {
   });
   const bindData = await bindRes.json();
   if (bindData.code === 0 && bindData.msg.includes('/bind')) {
-    record('Telegram Bot Config', 'Station 9 Telegram Form', 'User Telegram Bind Challenge (/user/telegram/bind)', 'PASS', `Issued one-time bind token: ${bindData.msg.trim()}`);
+    record('Telegram Bot Config', 'Station 9 Telegram Form', 'User Telegram Bind Challenge (/user/telegram/bind)', 'PASS', 'Issued a one-time binding challenge');
   } else {
     record('Telegram Bot Config', 'Station 9 Telegram Form', 'User Telegram Bind Challenge (/user/telegram/bind)', 'FAIL', `Failed to issue bind token: ${JSON.stringify(bindData)}`);
     throw new Error('Telegram bind challenge failed');
@@ -79,8 +82,7 @@ async function runStation9Test() {
     throw new Error('Telegram webhook security check failed');
   }
 
-  // 3b. Legitimate webhook with calculated SHA256 secret token
-  const secret = crypto.createHash('sha256').update('hyperrelay_telegram_secret_' + testBotToken).digest('hex');
+  // 3b. Use the explicitly configured webhook secret.
   const testTgId = 888999111;
 
   const webhookRes = await fetch(`${BASE_URL}/api/v1/guest/telegram/webhook`, {
@@ -113,6 +115,20 @@ async function runStation9Test() {
     record('Telegram DB Integrity', 'Webhook Binding Processor', 'DB users.telegram_id', 'FAIL', `Expected ${testTgId}, got ${dbCheck.stdout}`);
     throw new Error('DB telegram_id verification failed');
   }
+
+  const deliveryFile = path.join(ARTIFACT_DIR, 'telegram-delivery.jsonl');
+  let delivered = false;
+  for (let attempt = 0; attempt < 30 && !delivered; attempt++) {
+    if (fs.existsSync(deliveryFile)) {
+      delivered = fs.readFileSync(deliveryFile, 'utf8').trim().split('\n').some(line => {
+        const delivery = JSON.parse(line);
+        return delivery.chat_id === testTgId && delivery.text.includes('关联成功');
+      });
+    }
+    if (!delivered) await sleep(100);
+  }
+  if (!delivered) throw new Error('The Telegram API fixture did not receive the binding confirmation');
+  record('Telegram Outbound Delivery', 'Master notification queue', 'Isolated Bot API', 'PASS', 'Binding confirmation received');
 
   // Unbind
   await fetch(`${BASE_URL}/api/v1/user/telegram/bind?unbind=1`, {
@@ -153,29 +169,27 @@ async function runStation9Test() {
   // 5. Test Feature: Puppeteer UI Verification of /admin/push_settings
   console.log('\n--- 4. Testing Push Settings UI Rendering via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username', { timeout: 5000 });
-  await page.type('input#username', 'admin');
-  await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+  await page.type('input[name="username"]', 'admin');
+  await page.type('input[name="password"]', ADMIN_PASSWORD);
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
-  await page.goto(`${BASE_URL}/#/admin/push_settings`, { waitUntil: 'networkidle2' });
+  await page.goto(`${BASE_URL}/console/#/admin/push_settings`, { waitUntil: 'networkidle2' });
   await sleep(2500);
-  const pushText = await page.evaluate(() => document.body.innerText);
-  if (pushText.includes('Telegram') && (pushText.includes('离线') || pushText.includes('通知'))) {
-    record('Push Settings UI E2E', 'Web UI (/#/admin/push_settings)', 'Push Notification Panels', 'PASS', 'Rendered Telegram Bot and offline notification cards');
-  } else {
-    record('Push Settings UI E2E', 'Web UI (/#/admin/push_settings)', 'Push Notification Panels', 'FAIL', 'Missing expected push notification cards');
-    throw new Error('Push settings UI check failed');
+  try {
+    await verifyPage(page, { headings: ['推送设置', 'Telegram Bot', '节点离线通知'], fields: ['webhook_secret', 'api_base_url'] });
+    record('Push Settings UI E2E', '/admin/push_settings', 'Visible controls and data', 'PASS', 'New console verified');
+  } finally {
+    await browser.close();
   }
-  await browser.close();
 
   // Cleanup: Reset Telegram bot config to baseline
   await fetch(`${BASE_URL}/api/v1/admin/kv/telegram-bot-config`, {

@@ -35,12 +35,18 @@ func HandleRedeemCode(c *gin.Context) {
 	user := uVal.(*model.User)
 
 	code := c.Query("code")
-	if code == "" {
-		var req struct {
-			Code string `json:"code"`
+	var req struct {
+		Code          string  `json:"code"`
+		ExpectedPrice *string `json:"expected_price"`
+	}
+	if c.Request.Method == http.MethodPost && (code == "" || c.Request.ContentLength != 0) {
+		if err := c.ShouldBindJSON(&req); err != nil {
+			Fail(c, "卡密请求格式错误")
+			return
 		}
-		_ = c.ShouldBindJSON(&req)
-		code = req.Code
+		if code == "" {
+			code = req.Code
+		}
 	}
 
 	if code == "" {
@@ -58,8 +64,12 @@ func HandleRedeemCode(c *gin.Context) {
 		return
 	}
 
-	planName, err := service.DefaultRedeemService.Redeem(user.ID, code)
+	planName, err := service.DefaultRedeemService.Redeem(user.ID, code, req.ExpectedPrice)
 	if err != nil {
+		if errors.Is(err, service.ErrRedeemPriceChanged) {
+			FailStatus(c, http.StatusConflict, 409, err.Error())
+			return
+		}
 		errMsg := "卡密无效、已过期或已被兑换"
 		if strings.Contains(err.Error(), "余额不足") {
 			errMsg = err.Error()
@@ -109,7 +119,7 @@ func HandleUserShopDeposit(c *gin.Context) {
 		amountText = v
 	}
 
-	payURL, err := service.DefaultPaymentService.CreateDepositOrder(c.Request.Context(), user.ID, req.GatewayName, amountText)
+	payURL, err := service.DefaultPaymentService.CreateDepositOrder(c.Request.Context(), user.ID, req.GatewayName, amountText, c.Query("return_to") == "console")
 	if err != nil {
 		if errors.Is(err, service.ErrPaymentConfigUnavailable) {
 			FailStatus(c, http.StatusServiceUnavailable, 503, "支付配置不可用")
@@ -133,7 +143,7 @@ func HandleUserShopGetDeposit(c *gin.Context) {
 	}
 
 	orderNo := c.Param("order_no")
-	payURL, err := service.DefaultPaymentService.GetDepositPaymentURL(c.Request.Context(), user.ID, orderNo)
+	payURL, err := service.DefaultPaymentService.GetDepositPaymentURL(c.Request.Context(), user.ID, orderNo, c.Query("return_to") == "console")
 	if err != nil {
 		if errors.Is(err, service.ErrDepositOrderNotFound) {
 			Fail(c, "订单不存在")

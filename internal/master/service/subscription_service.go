@@ -22,8 +22,9 @@ type SubscriptionRejection string
 func (e SubscriptionRejection) Error() string { return string(e) }
 
 const (
-	ErrNotDue     SubscriptionRejection = "无需自动续费"
-	renewalDueSQL                       = "((expire > 0 AND expire <= ?) OR (traffic_enable > 0 AND traffic_used >= traffic_enable))"
+	ErrNotDue         SubscriptionRejection = "无需自动续费"
+	purchaseOrderType                       = "OrderType_PurchaseByBalance"
+	renewalDueSQL                           = "((expire > 0 AND expire <= ?) OR (traffic_enable > 0 AND traffic_used >= traffic_enable))"
 )
 
 // SubscriptionService 套餐订购、履约与自动续费领域服务 (Station 4)
@@ -85,6 +86,7 @@ func (s *subscriptionService) ApplySubscription(db *gorm.DB, uid uint, planID in
 		db = model.DB
 	}
 	var user model.User
+	var order model.Order
 	err := db.Transaction(func(tx *gorm.DB) error {
 		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&user, uid).Error; err != nil {
 			return err
@@ -105,6 +107,11 @@ func (s *subscriptionService) ApplySubscription(db *gorm.DB, uid uint, planID in
 				return SubscriptionRejection("套餐不存在或已删除")
 			}
 			return err
+		}
+		if !renewing {
+			if err := DefaultAffiliateService.ValidateFirstPurchase(tx.Statement.Context, tx, &user); err != nil {
+				return err
+			}
 		}
 		price, priceErr := MoneyCents(plan.Price)
 		balance, balanceErr := MoneyCents(user.Balance)
@@ -141,8 +148,8 @@ func (s *subscriptionService) ApplySubscription(db *gorm.DB, uid uint, planID in
 		if automatic {
 			message = "套餐自动续费: "
 		}
-		order := model.Order{
-			Type: "OrderType_PurchaseByBalance", UID: int64(uid), Amount: FormatMoney(price),
+		order = model.Order{
+			Type: purchaseOrderType, UID: int64(uid), Amount: FormatMoney(price),
 			Message: message + plan.Name, Status: OrderStatusFinished,
 			OrderNo:  fmt.Sprintf("%s_%d_%s", prefix, uid, middleware.GenerateToken()[:16]),
 			OpenTime: now.Unix(), PaidTime: now.Unix(),
@@ -152,6 +159,9 @@ func (s *subscriptionService) ApplySubscription(db *gorm.DB, uid uint, planID in
 		}
 		return DefaultAffiliateService.AwardCommission(tx.Statement.Context, tx, &user, price, renewing)
 	})
+	if err == nil {
+		queuePersonalTelegram(uid, fmt.Sprintf("%s，扣款 %s 元，余额 %s 元", order.Message, order.Amount, user.Balance), "order_paid", "balance")
+	}
 	return user, err
 }
 

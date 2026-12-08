@@ -16,6 +16,8 @@ import (
 )
 
 func (a *Agent) readControlMessages(ctx context.Context, conn *websocket.Conn, plan *planControlSession, refresh func() error) error {
+	var shell *nodeTerminal
+	defer func() { shell.close() }()
 	for {
 		_, data, err := conn.ReadMessage()
 		if err != nil {
@@ -42,6 +44,18 @@ func (a *Agent) readControlMessages(ctx context.Context, conn *websocket.Conn, p
 			if json.Unmarshal(msg.Payload, &request) == nil {
 				go a.replyLookingGlass(conn, request)
 			}
+		case protocol.MsgTypeTerminal:
+			var frame protocol.TerminalFrame
+			if json.Unmarshal(msg.Payload, &frame) == nil {
+				shell = handleTerminal(ctx, shell, a.maintenance != nil && a.maintenance.Terminal, frame, func(frame protocol.TerminalFrame) error {
+					return a.sendControl(conn, protocol.MsgTypeTerminal, frame)
+				})
+			}
+		case protocol.MsgTypeNodeUpdate:
+			var job protocol.NodeUpdateRequest
+			if json.Unmarshal(msg.Payload, &job) == nil && len(job.ID) == 48 {
+				a.startNodeUpdate(ctx, conn, job)
+			}
 		}
 	}
 }
@@ -51,7 +65,11 @@ func (a *Agent) handleTrafficAck(data json.RawMessage) {
 	if err := json.Unmarshal(data, &ack); err != nil {
 		return
 	}
-	if err := a.traffic.acknowledge(ack); err != nil {
+	j := a.journal()
+	if j == nil {
+		return
+	}
+	if err := j.acknowledge(ack); err != nil {
 		logrus.Error("流量批次确认持久化失败，将保留重试状态")
 	}
 	if len(ack.Rejected) > 0 {
@@ -118,11 +136,11 @@ func (a *Agent) executeLookingGlass(method, target string) (string, error) {
 	if method != "ping" || target == "" || strings.HasPrefix(target, "-") {
 		return "", fmt.Errorf("invalid probe request")
 	}
-	protected, err := a.portMgr.protectedDestinations(ctx)
+	protected, err := a.portMgr.protectedDestinationSet(ctx)
 	if err != nil {
 		return "", err
 	}
-	addresses, err := a.portMgr.destinationPolicy.Resolve(ctx, target, 0, protected)
+	addresses, err := a.portMgr.destinationPolicy.ResolveProtected(ctx, target, 0, protected)
 	if err != nil {
 		return "", err
 	}

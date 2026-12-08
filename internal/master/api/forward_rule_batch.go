@@ -13,6 +13,14 @@ import (
 
 // HandleBatchUpdateForwardRules 批量更新转发规则属性 (暂停/启用、设备组变更、配置覆盖)
 func HandleBatchUpdateForwardRules(c *gin.Context) {
+	handleBatchUpdateForwardRules(c, false)
+}
+
+func HandleAdminBatchUpdateForwardRules(c *gin.Context) {
+	handleBatchUpdateForwardRules(c, true)
+}
+
+func handleBatchUpdateForwardRules(c *gin.Context, acrossUsers bool) {
 	uVal, _ := c.Get(middleware.ContextUserKey)
 	user := uVal.(*model.User)
 
@@ -22,7 +30,23 @@ func HandleBatchUpdateForwardRules(c *gin.Context) {
 		return
 	}
 
-	if err := service.DefaultForwardRuleService.BatchUpdateRules(c.Request.Context(), user, items); err != nil {
+	targetUID := int64(user.ID)
+	if acrossUsers {
+		if !user.Admin {
+			FailStatus(c, 403, 403, "需要管理员权限")
+			return
+		}
+		targetUID = 0
+	}
+	if user.Admin && c.Param("id") != "" {
+		id, err := strconv.ParseInt(c.Param("id"), 10, 64)
+		if err != nil || id <= 0 {
+			Fail(c, "无效用户 ID")
+			return
+		}
+		targetUID = id
+	}
+	if err := service.DefaultForwardRuleService.BatchUpdateRules(c.Request.Context(), user, targetUID, items); err != nil {
 		Fail(c, err.Error())
 		return
 	}

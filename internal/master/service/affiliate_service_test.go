@@ -29,6 +29,32 @@ func setupAffiliateTestDB(t *testing.T) *gorm.DB {
 	return db
 }
 
+func TestAffiliateRateZeroAndInvalidStoredValuePayNothing(t *testing.T) {
+	db := setupAffiliateTestDB(t)
+	ctx := context.Background()
+	inviter := model.User{Username: "bounded_inviter", AffBalance: "0.00"}
+	if err := db.Create(&inviter).Error; err != nil {
+		t.Fatal(err)
+	}
+	buyer := model.User{Username: "bounded_buyer", Inviter: int64(inviter.ID)}
+	for _, rate := range []string{"0", "10", "-0.1", "NaN"} {
+		value := `{"enable":true,"commission_rate":"` + rate + `"}`
+		if err := db.Model(&inviter).Update("invite_config", value).Error; err != nil {
+			t.Fatal(err)
+		}
+		if err := DefaultAffiliateService.AwardCommission(ctx, db, &buyer, 200, false); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := db.First(&inviter, inviter.ID).Error; err != nil || inviter.AffBalance != "0.00" {
+		t.Fatalf("invalid or zero rate changed commission balance: %s (%v)", inviter.AffBalance, err)
+	}
+	var count int64
+	if err := db.Model(&model.AffiliateLog{}).Where("uid = ?", inviter.ID).Count(&count).Error; err != nil || count != 0 {
+		t.Fatalf("invalid or zero rate created %d commission entries (%v)", count, err)
+	}
+}
+
 func TestAffiliateService_Config_And_Commission(t *testing.T) {
 	db := setupAffiliateTestDB(t)
 	ctx := context.Background()

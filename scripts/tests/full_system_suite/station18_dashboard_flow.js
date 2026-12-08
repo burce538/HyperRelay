@@ -1,11 +1,8 @@
 const puppeteer = require('puppeteer-core');
 const path = require('path');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
-const ARTIFACT_DIR = 'C:\\Users\\jacken\\.gemini\\antigravity\\brain\\7d981e2f-f01e-4dcd-83fb-5004df2ce5d0';
 
 async function runStation18Test() {
   console.log('================================================================');
@@ -22,7 +19,7 @@ async function runStation18Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
 
@@ -242,9 +239,13 @@ async function runStation18Test() {
 
     // Flow 10: System Distributed Queue Telemetry
     console.log('\n--- 10. Testing System Distributed Queue Telemetry ---');
-    const queueInfoRes = await (await fetch(`${BASE_URL}/api/v1/system/info/queue`)).json();
+    const queuePath = `${BASE_URL}/api/v1/system/info/queue`;
+    const queueInfoRes = await (await fetch(queuePath, { headers: { Authorization: authAdmin } })).json();
+    const queueGuest = await (await fetch(queuePath)).json();
+    const queueNormal = await (await fetch(queuePath, { headers: { Authorization: authNormal } })).json();
 
-    if (queueInfoRes.code === 0 && queueInfoRes.data) {
+    if (queueInfoRes.code === 0 && queueInfoRes.data?.disabled === false && queueInfoRes.data.traffic >= 0 &&
+        queueInfoRes.data.forward_status >= 0 && queueGuest.code === 401 && queueNormal.code === 403) {
       record('Queue Telemetry', 'GET /api/v1/system/info/queue', 'Queue metrics or disabled status', 'PASS', `Queue response: ${JSON.stringify(queueInfoRes.data)}`);
     } else {
       record('Queue Telemetry', 'GET /api/v1/system/info/queue', 'Queue metrics or disabled status', 'FAIL', `Unexpected queueInfo: ${JSON.stringify(queueInfoRes)}`);
@@ -252,12 +253,25 @@ async function runStation18Test() {
 
     // Flow 11: System Node Live Status Telemetry
     console.log('\n--- 11. Testing System Node Live Status Telemetry ---');
-    const nodeStatusRes = await (await fetch(`${BASE_URL}/api/v1/system/node/status`)).json();
+    const nodePath = `${BASE_URL}/api/v1/system/node/status`;
+    let nodeStatusRes;
+    let online;
+    for (let attempt = 0; attempt < 60; attempt++) {
+      nodeStatusRes = await (await fetch(nodePath, { headers: { Authorization: authAdmin } })).json();
+      online = nodeStatusRes.data?.find(node => node.online && node.servers?.some(server =>
+        server.last_seen > 0 && server.system_info?.version && Number.isFinite(server.system_state?.cpu)));
+      if (online) break;
+      await sleep(250);
+    }
+    const statusGuest = await (await fetch(nodePath)).json();
+    const publicNodes = await (await fetch(nodePath, { headers: { Authorization: authNormal } })).json();
+    const publicNode = publicNodes.data?.find(node => node.id === online?.id);
 
-    if (nodeStatusRes.code === 0 && Array.isArray(nodeStatusRes.data)) {
-      record('Node Status Telemetry', 'GET /api/v1/system/node/status', 'Node metrics & telemetry array', 'PASS', `Returned ${nodeStatusRes.data.length} node status entries`);
+    if (nodeStatusRes.code === 0 && online && statusGuest.code === 401 && publicNode?.online === true &&
+        publicNode.servers?.every(server => !('system_state' in server) && !('ip4' in server))) {
+      record('Node Status Telemetry', 'Running Linux Node and authenticated status API', 'Online telemetry and role-scoped fields', 'PASS', 'Live node metrics verified for administrator and redacted for user');
     } else {
-      record('Node Status Telemetry', 'GET /api/v1/system/node/status', 'Node metrics & telemetry array', 'FAIL', `Unexpected nodeStatus: ${JSON.stringify(nodeStatusRes)}`);
+      record('Node Status Telemetry', 'Running Linux Node and authenticated status API', 'Online telemetry and role-scoped fields', 'FAIL', 'Missing online metrics or incorrect role visibility');
     }
 
     // Flow 12: Role-Based Dashboard Privilege Separation
@@ -276,7 +290,7 @@ async function runStation18Test() {
     let normalUiPassed = false;
     let normalUiDetails = '';
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
@@ -286,36 +300,25 @@ async function runStation18Test() {
       await page.setViewport({ width: 1600, height: 1000 });
 
       // Login as normal user
-      await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-      await page.waitForSelector('input#username');
-      await page.type('input#username', normalUsername);
-      await page.type('input#password', testPassword);
+      await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('input[name="username"]');
+      await page.type('input[name="username"]', normalUsername);
+      await page.type('input[name="password"]', testPassword);
       await page.click('button[type="submit"]');
-      await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+      await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
       await sleep(1000);
 
       // Go to Dashboard
-      await page.goto(`${BASE_URL}/#/`, { waitUntil: 'networkidle2' });
+      await page.goto(`${BASE_URL}/console/#/`, { waitUntil: 'networkidle2' });
       await sleep(1500);
 
-      const pageState = await page.evaluate(() => {
-        const bodyText = document.body.innerText;
-        const menuItems = Array.from(document.querySelectorAll('.ant-menu-item, .ant-menu-submenu-title')).map(el => el.innerText.trim());
-        const hasLicense = bodyText.includes('面板授权到期时间');
-        const hasDocsLink = bodyText.includes('官方文档');
-        const hasWelcome = bodyText.includes('欢迎使用');
-        const hasVersion = bodyText.includes('hyperrelay 面板版本: 20261022-open');
-        const hasNotice = bodyText.includes('重要版本升级公告');
-        const hasAdminMenu = menuItems.some(m => m.includes('管理'));
-        return { hasLicense, hasDocsLink, hasWelcome, hasVersion, hasNotice, hasAdminMenu, menuItems };
-      });
-
-      if (pageState.hasWelcome && pageState.hasVersion && pageState.hasNotice && !pageState.hasLicense && !pageState.hasDocsLink && !pageState.hasAdminMenu) {
-        normalUiPassed = true;
-        normalUiDetails = `Normal user dashboard verified: Welcome, Version, HTML Notice present; License, Docs Link & Admin Menu correctly hidden`;
-      } else {
-        normalUiDetails = `Verification failed: welcome=${pageState.hasWelcome}, version=${pageState.hasVersion}, notice=${pageState.hasNotice}, licenseHidden=${!pageState.hasLicense}, adminMenuHidden=${!pageState.hasAdminMenu}`;
-      }
+      await page.locator('main details.site-details:last-of-type > summary').click();
+      await verifyPage(page, { headings: ['概览', '站点公告'], text: ['欢迎', 'Master 版本', '重要版本升级公告'] });
+      const noAdminNav = await page.$('#console-nav a[href^="#/admin/"]') === null;
+      await page.goto(`${BASE_URL}/console/#/admin/main`);
+      await verifyPage(page, { headings: ['访问受限'] });
+      normalUiPassed = noAdminNav;
+      normalUiDetails = 'Notice and version present; administration hidden and direct navigation refused';
     } catch (e) {
       normalUiDetails = `UI Error: ${e.message}`;
     } finally {
@@ -333,7 +336,7 @@ async function runStation18Test() {
     let adminUiPassed = false;
     let adminUiDetails = '';
     const adminBrowser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
@@ -343,37 +346,33 @@ async function runStation18Test() {
       await page.setViewport({ width: 1600, height: 1000 });
 
       // Login as admin
-      await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-      await page.waitForSelector('input#username');
-      await page.type('input#username', 'admin');
-      await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+      await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+      await page.waitForSelector('input[name="username"]');
+      await page.type('input[name="username"]', 'admin');
+      await page.type('input[name="password"]', ADMIN_PASSWORD);
       await page.click('button[type="submit"]');
-      await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+      await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
       await sleep(1000);
 
       // Go to Dashboard
-      await page.goto(`${BASE_URL}/#/`, { waitUntil: 'networkidle2' });
+      await page.goto(`${BASE_URL}/console/#/`, { waitUntil: 'networkidle2' });
       await sleep(1500);
 
-      const pageState = await page.evaluate(() => {
-        const bodyText = document.body.innerText;
-        const menuItems = Array.from(document.querySelectorAll('.ant-menu-item, .ant-menu-submenu-title')).map(el => el.innerText.trim());
-        const hasLicense = bodyText.includes('面板授权到期时间');
-        const hasDocsLink = bodyText.includes('官方文档');
-        const hasWelcome = bodyText.includes('欢迎使用');
-        const hasVersion = bodyText.includes('hyperrelay 面板版本: 20261022-open');
-        const hasNotice = bodyText.includes('重要版本升级公告');
-        const hasAdminMenu = menuItems.some(m => m.includes('管理'));
-        const collapseTitles = Array.from(document.querySelectorAll('.ant-collapse-header')).map(el => el.innerText.trim());
-        return { hasLicense, hasDocsLink, hasWelcome, hasVersion, hasNotice, hasAdminMenu, collapseTitles };
+      await page.locator('main details.site-details:last-of-type > summary').click();
+      await verifyPage(page, { headings: ['概览', '站点公告'], text: ['欢迎', 'Master 版本'] });
+      await page.click('#console-nav a[href="#/admin/main"]');
+      await verifyPage(page, {
+        headings: ['管理概览', '任务队列'], text: ['用户总数', '节点总数', 'Master'],
       });
-
-      if (pageState.hasWelcome && pageState.hasVersion && pageState.hasLicense && pageState.hasDocsLink && pageState.hasAdminMenu && pageState.collapseTitles.some(t => t.includes('站点信息'))) {
-        adminUiPassed = true;
-        adminUiDetails = `Admin dashboard verified: License expire visible, Docs link present, Admin Menu present, Collapses present`;
-      } else {
-        adminUiDetails = `Admin check failed: welcome=${pageState.hasWelcome}, license=${pageState.hasLicense}, docs=${pageState.hasDocsLink}, adminMenu=${pageState.hasAdminMenu}, collapses=[${pageState.collapseTitles.join(', ')}]`;
+      for (const view of ['/nodes', '/nodes/compact']) {
+        await page.goto(`${BASE_URL}/console/#${view}`);
+        await verifyPage(page, { headings: ['节点探针'], text: ['实时更新已连接'] });
+        await page.waitForFunction(name => [...document.querySelectorAll('main tbody tr')]
+          .some(row => row.innerText.includes(name) && row.innerText.includes('在线')),
+        { timeout: 10000 }, online?.name);
       }
+      adminUiPassed = true;
+      adminUiDetails = 'Admin metadata, queue telemetry and the online Linux node appeared in both probe views';
     } catch (e) {
       adminUiDetails = `UI Error: ${e.message}`;
     } finally {
@@ -381,9 +380,9 @@ async function runStation18Test() {
     }
 
     if (adminUiPassed) {
-      record('Puppeteer UI Administrator Dashboard', 'Load /#/ in Chrome as admin user', 'Full admin telemetry, license expire, docs link & admin navigation', 'PASS', adminUiDetails);
+      record('Puppeteer UI Administrator Dashboard', 'Load /#/ in Chrome as admin user', 'Admin-only system metadata, queue telemetry and navigation', 'PASS', adminUiDetails);
     } else {
-      record('Puppeteer UI Administrator Dashboard', 'Load /#/ in Chrome as admin user', 'Full admin telemetry, license expire, docs link & admin navigation', 'FAIL', adminUiDetails);
+      record('Puppeteer UI Administrator Dashboard', 'Load /#/ in Chrome as admin user', 'Admin-only system metadata, queue telemetry and navigation', 'FAIL', adminUiDetails);
     }
 
   } finally {

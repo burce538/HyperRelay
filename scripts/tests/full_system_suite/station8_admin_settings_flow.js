@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { execRemote, BASE_URL, CHROME_PATH, ADMIN_PASSWORD, verifyPage } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation8Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation8Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const authAdmin = (await adminLoginRes.json()).data;
   if (!authAdmin) throw new Error('Admin login failed');
@@ -292,29 +290,27 @@ async function runStation8Test() {
     // -------------------------------------------------------------
     console.log('\n--- 7. Testing Admin Settings Page UI Rendering via Puppeteer ---');
     const browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       executablePath: CHROME_PATH,
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
     });
     const page = await browser.newPage();
-    await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-    await page.waitForSelector('input#username', { timeout: 5000 });
-    await page.type('input#username', 'admin');
-    await page.type('input#password', (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || ""));
+    await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+    await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+    await page.type('input[name="username"]', 'admin');
+    await page.type('input[name="password"]', ADMIN_PASSWORD);
     await page.click('button[type="submit"]');
-    await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+    await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
     await sleep(1000);
 
-    await page.goto(`${BASE_URL}/#/admin/settings`, { waitUntil: 'networkidle2' });
+    await page.goto(`${BASE_URL}/console/#/admin/settings`, { waitUntil: 'networkidle2' });
     await sleep(2500);
-    const settingsText = await page.evaluate(() => document.body.innerText);
-    if (settingsText.includes('站点名称') && settingsText.includes('允许注册') && settingsText.includes('支付设置')) {
-      record('Admin Settings UI E2E', 'Web UI (/#/admin/settings)', '4 Configuration Cards & Save Buttons', 'PASS', 'Rendered all setting cards with form inputs');
-    } else {
-      record('Admin Settings UI E2E', 'Web UI (/#/admin/settings)', '4 Configuration Cards & Save Buttons', 'FAIL', 'Missing expected cards on settings page');
-      throw new Error('Settings UI elements check failed');
+    try {
+      await verifyPage(page, { headings: ['站点与注册', '站点公告', '邀请返佣', '在线支付'], fields: ['title', 'allow_register', 'min_deposit'], buttons: ['保存'] });
+      record('Admin Settings UI E2E', '/admin/settings', 'Visible controls and data', 'PASS', 'New console verified');
+    } finally {
+      await browser.close();
     }
-    await browser.close();
 
   } finally {
     // -------------------------------------------------------------

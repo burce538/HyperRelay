@@ -72,6 +72,21 @@ func TestConfigService_GetAndPutKV(t *testing.T) {
 		t.Fatalf("unexpected updated siteInfo: %+v", updated)
 	}
 
+	// 4.1 校验 site_info ui_style
+	for _, style := range []string{"obsidian", "infra", "emerald", "swiss"} {
+		payload := `{"title":"Custom Title","ui_style":` + strconv.Quote(style) + `}`
+		if err := svc.PutKV(ctx, "site_info", []byte(`{"value":`+strconv.Quote(payload)+`}`)); err != nil {
+			t.Fatalf("expected PutKV with ui_style=%s to succeed, got: %v", style, err)
+		}
+		got, err := svc.GetSiteInfo(ctx)
+		if err != nil || got.UIStyle != style {
+			t.Fatalf("expected GetSiteInfo UIStyle=%q, got %q (%v)", style, got.UIStyle, err)
+		}
+	}
+	if err := svc.PutKV(ctx, "site_info", []byte(`{"value":"{\"title\":\"Custom Title\",\"ui_style\":\"neon\"}"}`)); err == nil {
+		t.Fatalf("expected invalid ui_style to be rejected")
+	}
+
 	// 5. 校验其它核心配置的防御性拦截 (invite_config, payment_info, telegram-bot-config, device-offline-notify-config)
 	coreKeys := []string{"invite_config", "payment_info", "telegram-bot-config", "device-offline-notify-config"}
 	for _, key := range coreKeys {

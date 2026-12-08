@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"hyperrelay/internal/master/middleware"
@@ -15,6 +16,8 @@ import (
 
 	"gorm.io/gorm"
 )
+
+var inviteCodeWriteMu sync.Mutex
 
 var (
 	ErrAuthUnavailable              = errors.New("认证服务暂不可用，请稍后重试")
@@ -321,17 +324,37 @@ func (s *userService) UpdateUserColumn(ctx context.Context, uid uint, column str
 
 	if column == "invite_code" {
 		valStr, ok := value.(string)
-		if !ok || len(valStr) < 4 || len(valStr) > 32 {
+		if !ok || len(valStr) < 4 || len(valStr) > 32 || strings.TrimSpace(valStr) == "" {
 			return ErrInvalidInviteCodeFormat
 		}
-		var existsCount int64
-		model.DB.WithContext(ctx).Model(&model.User{}).Where("invite_code = ? AND id != ?", valStr, uid).Count(&existsCount)
-		if existsCount > 0 {
-			return ErrInviteCodeTaken
+	}
+	return updateUserFields(ctx, uid, map[string]interface{}{column: value})
+}
+
+func updateUserFields(ctx context.Context, uid uint, updates map[string]interface{}) error {
+	db := model.DB.WithContext(ctx)
+	if code, changesInviteCode := updates["invite_code"].(string); changesInviteCode && code != "" {
+		inviteCodeWriteMu.Lock()
+		defer inviteCodeWriteMu.Unlock()
+		var owner model.User
+		if err := db.Select("invite_code").First(&owner, uid).Error; err != nil {
+			return err
+		}
+		// Leave historical codes usable when the admin edits another field.
+		if owner.InviteCode != code {
+			if strings.TrimSpace(code) == "" || len(code) < 4 || len(code) > 32 {
+				return ErrInvalidInviteCodeFormat
+			}
+			var existsCount int64
+			if err := db.Model(&model.User{}).Where("invite_code = ? AND id != ?", code, uid).Count(&existsCount).Error; err != nil {
+				return err
+			}
+			if existsCount > 0 {
+				return ErrInviteCodeTaken
+			}
 		}
 	}
-
-	return model.DB.WithContext(ctx).Model(&model.User{}).Where("id = ?", uid).Update(column, value).Error
+	return db.Model(&model.User{}).Where("id = ?", uid).Updates(updates).Error
 }
 
 // ChangePassword 普通用户修改密码
@@ -384,7 +407,7 @@ func (s *userService) AdminResetPassword(ctx context.Context, adminUser *model.U
 	}
 
 	if newPassword == "" {
-		newPassword = "123456"
+		newPassword = middleware.GenerateToken()[:20]
 	}
 
 	hashed, err := middleware.HashPassword(newPassword)
@@ -392,10 +415,19 @@ func (s *userService) AdminResetPassword(ctx context.Context, adminUser *model.U
 		return "", errors.New("密码加密失败")
 	}
 
-	if err := model.DB.WithContext(ctx).Model(&model.User{}).Where("id = ?", targetUser.ID).Update("password", hashed).Error; err != nil {
+	err = model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		updated := tx.Model(&model.User{}).Where("id = ?", targetUser.ID).Update("password", hashed)
+		if updated.Error != nil {
+			return updated.Error
+		}
+		if updated.RowsAffected != 1 {
+			return ErrTargetUserNotFound
+		}
+		return tx.Where("uid = ?", targetUser.ID).Delete(&model.UserSession{}).Error
+	})
+	if err != nil {
 		return "", err
 	}
-	_ = model.DB.WithContext(ctx).Where("uid = ?", targetUser.ID).Delete(&model.UserSession{}).Error
 
 	return newPassword, nil
 }
@@ -436,6 +468,13 @@ func (s *userService) AdminUpdateUser(ctx context.Context, id int, req AdminUser
 	var user model.User
 	if err := model.DB.WithContext(ctx).First(&user, id).Error; err != nil {
 		return nil, ErrUserNotFound
+	}
+	if (req.MaxRules != nil && *req.MaxRules < 0) ||
+		(req.TrafficEnable != nil && *req.TrafficEnable < 0) ||
+		(req.Traffic != nil && *req.Traffic < 0) ||
+		(req.TrafficUsed != nil && *req.TrafficUsed < 0) ||
+		(req.Expire != nil && *req.Expire < 0) {
+		return nil, ErrLimitsOutOfRange
 	}
 
 	cleanUpdates := make(map[string]interface{})
@@ -483,6 +522,11 @@ func (s *userService) AdminUpdateUser(ctx context.Context, id int, req AdminUser
 		cleanUpdates["inviter"] = *req.Inviter
 	}
 	if req.InviteConfig != nil {
+		if *req.InviteConfig != "" {
+			if err := validateInviteConfiguration(*req.InviteConfig); err != nil {
+				return nil, err
+			}
+		}
 		cleanUpdates["invite_config"] = *req.InviteConfig
 	}
 	if req.InviteCode != nil {
@@ -543,7 +587,7 @@ func (s *userService) AdminUpdateUser(ctx context.Context, id int, req AdminUser
 	}
 
 	if len(cleanUpdates) > 0 {
-		if err := model.DB.WithContext(ctx).Model(&model.User{}).Where("id = ?", id).Updates(cleanUpdates).Error; err != nil {
+		if err := updateUserFields(ctx, user.ID, cleanUpdates); err != nil {
 			return nil, fmt.Errorf("更新失败: %w", err)
 		}
 	}

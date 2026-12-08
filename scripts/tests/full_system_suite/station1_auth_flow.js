@@ -1,9 +1,7 @@
 const puppeteer = require('puppeteer-core');
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const { execRemote } = require('../../remote.js');
+const { BASE_URL, CHROME_PATH, ADMIN_PASSWORD } = require('./linux-fixture.js');
 
-const BASE_URL = 'http://192.168.0.194:18888';
 
 async function runStation1Test() {
   console.log('================================================================');
@@ -20,7 +18,7 @@ async function runStation1Test() {
   const adminLoginRes = await fetch(`${BASE_URL}/api/v1/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'admin', password: (process.env.NYANPASS_REVIEW_ADMIN_PASSWORD || "") })
+    body: JSON.stringify({ username: 'admin', password: ADMIN_PASSWORD })
   });
   const adminLogin = await adminLoginRes.json();
   const authAdmin = adminLogin.data;
@@ -202,20 +200,20 @@ async function runStation1Test() {
   // 6. Test Feature: UI Login E2E via Puppeteer
   console.log('\n--- 5. Testing UI Login Form via Puppeteer ---');
   const browser = await puppeteer.launch({
-    headless: 'new',
+    headless: true,
     executablePath: CHROME_PATH,
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--window-size=1600,1000']
   });
   const page = await browser.newPage();
-  await page.goto(`${BASE_URL}/#/login`, { waitUntil: 'networkidle2' });
-  await page.waitForSelector('input#username', { timeout: 5000 });
-  await page.type('input#username', testUserA);
-  await page.type('input#password', 'Password123!');
+  await page.goto(`${BASE_URL}/console/#/login`, { waitUntil: 'networkidle2' });
+  await page.waitForSelector('input[name="username"]', { timeout: 5000 });
+  await page.type('input[name="username"]', testUserA);
+  await page.type('input[name="password"]', 'Password123!');
   await page.click('button[type="submit"]');
-  await page.waitForFunction(() => !!localStorage.getItem('Authorization'), { timeout: 10000 });
+  await page.waitForFunction(() => !!sessionStorage.getItem('hyperrelay.console.session'), { timeout: 10000 });
   await sleep(1000);
 
-  const storedToken = await page.evaluate(() => localStorage.getItem('Authorization'));
+  const storedToken = await page.evaluate(() => sessionStorage.getItem('hyperrelay.console.session'));
   if (storedToken) {
     record('UI Login Form E2E', 'Web UI (/#/login)', 'Browser LocalStorage & Navigation', 'PASS', 'UI form submitted, stored token and transitioned state');
   } else {

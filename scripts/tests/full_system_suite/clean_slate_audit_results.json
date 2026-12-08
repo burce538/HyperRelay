@@ -1,0 +1,385 @@
+{
+  "auditLog": [
+    {
+      "step": "Step 1.1",
+      "title": "管理员登录",
+      "success": true,
+      "detail": "Admin Token 获取成功: f6b99399f8b0...",
+      "time": "2026-11-10T06:31:02.705Z"
+    },
+    {
+      "step": "Step 1.2",
+      "title": "配置设备组拓扑与Token",
+      "success": true,
+      "detail": "VM1 (token-vm1-inbound, direct_policy=1), VM2 (token-vm2-outbound), VM3 (token-backup-vm3) 配置完成",
+      "time": "2026-11-10T06:31:03.423Z"
+    },
+    {
+      "step": "Step 1.3",
+      "title": "节点 WebSocket 长连接与探针状态",
+      "success": true,
+      "detail": "VM1 在线: true, VM2 在线: true",
+      "time": "2026-11-10T06:31:22.119Z"
+    },
+    {
+      "step": "Step 1.4",
+      "title": "配置生产商业套餐",
+      "success": true,
+      "detail": "3 档套餐配置就绪: 畅享月付 500G (￥10.00), 旗舰季付 2000G (￥28.00), 体验按天 50G (￥1.00)",
+      "time": "2026-11-10T06:31:24.294Z"
+    },
+    {
+      "step": "Step 1.5",
+      "title": "配置系统全局参数与字典中心",
+      "success": true,
+      "detail": "site_info, invite_config, payment_info 写入并生效",
+      "time": "2026-11-10T06:31:24.298Z"
+    },
+    {
+      "step": "Step 1.6",
+      "title": "导入商业卡密",
+      "success": true,
+      "detail": "导入卡密成功: HYPER-PROMO-FREE-001(余量1), HYPER-PROMO-FREE-002(余量1), HYPER-DISCOUNT-50PCT(余量5)",
+      "time": "2026-11-10T06:31:27.656Z"
+    },
+    {
+      "step": "Step 2.1",
+      "title": "注册用户 1 (Alpha)",
+      "success": true,
+      "detail": "UID: 47, 邀请码: 7cf0a94ffd",
+      "time": "2026-11-10T06:31:39.280Z"
+    },
+    {
+      "step": "Step 2.2",
+      "title": "注册用户 2 (Beta) 并绑定邀请下线",
+      "success": true,
+      "detail": "UID: 48, 上级邀请人: 47",
+      "time": "2026-11-10T06:31:41.587Z"
+    },
+    {
+      "step": "Step 2.3.3",
+      "title": "注册用户 3 (user3_gamma)",
+      "success": true,
+      "detail": "UID: 49",
+      "time": "2026-11-10T06:31:43.746Z"
+    },
+    {
+      "step": "Step 2.3.4",
+      "title": "注册用户 4 (user4_delta)",
+      "success": true,
+      "detail": "UID: 50",
+      "time": "2026-11-10T06:31:46.147Z"
+    },
+    {
+      "step": "Step 2.3.5",
+      "title": "注册用户 5 (user5_epsilon)",
+      "success": true,
+      "detail": "UID: 51",
+      "time": "2026-11-10T06:31:49.691Z"
+    },
+    {
+      "step": "Step 2.4",
+      "title": "User 1 购买畅享月付 500G 套餐",
+      "success": true,
+      "detail": "购买后余额: ￥90.00, 流量额度: 500.0GB",
+      "time": "2026-11-10T06:31:51.124Z"
+    },
+    {
+      "step": "Step 2.5a",
+      "title": "User 1 创建双端 Web 加速规则 (19001)",
+      "success": true,
+      "detail": "Rule ID: 57",
+      "time": "2026-11-10T06:31:51.778Z"
+    },
+    {
+      "step": "Step 2.5b",
+      "title": "User 1 创建双端 iperf3 测速规则 (19002)",
+      "success": true,
+      "detail": "Rule ID: 58",
+      "time": "2026-11-10T06:31:53.802Z"
+    },
+    {
+      "step": "Step 2.5c",
+      "title": "User 1 创建单端直通规则 (19003)",
+      "success": true,
+      "detail": "Rule ID: 59",
+      "time": "2026-11-10T06:31:54.518Z"
+    },
+    {
+      "step": "Step 2.6",
+      "title": "VM1 入口节点端口监听核查",
+      "success": false,
+      "detail": "端口状态:\ntcp   LISTEN 0      65535              *:19003            *:*    users:((\"node\",pid=286683,fd=7))",
+      "time": "2026-11-10T06:31:58.925Z"
+    },
+    {
+      "step": "Step 2.7a",
+      "title": "VM4 -> VM1:19001 -> VM2 -> VM3:80 HTTP 数据链路贯通",
+      "success": false,
+      "detail": "返回内容: ",
+      "time": "2026-11-10T06:31:59.093Z"
+    },
+    {
+      "step": "Step 2.7b",
+      "title": "VM4 -> VM1:19002 -> VM2 -> VM3:5201 TCP 双向数据传输",
+      "success": false,
+      "detail": "压测输出摘要: ",
+      "time": "2026-11-10T06:31:59.248Z"
+    },
+    {
+      "step": "Step 2.8",
+      "title": "User 1 实时流量核算与上报",
+      "success": false,
+      "detail": "已核算流量消耗: 0.00 MB",
+      "time": "2026-11-10T06:32:06.266Z"
+    },
+    {
+      "step": "Step 2.9",
+      "title": "User 2 购买旗舰季付套餐 (28.00元)",
+      "success": true,
+      "detail": "购买状态码: 200",
+      "time": "2026-11-10T06:32:09.875Z"
+    },
+    {
+      "step": "Step 2.10",
+      "title": "User 1 邀请返利自动结算入账",
+      "success": true,
+      "detail": "User 1 待提现佣金: ￥2.80, 返利记录数: 1",
+      "time": "2026-11-10T06:32:10.391Z"
+    },
+    {
+      "step": "Step 2.11",
+      "title": "User 1 佣金一键转入账户余额",
+      "success": true,
+      "detail": "转入后余额: ￥92.80, 剩余佣金: ￥0.00",
+      "time": "2026-11-10T06:32:11.354Z"
+    },
+    {
+      "step": "Step 2.12",
+      "title": "User 2 转发规则动态暂停与恢复",
+      "success": true,
+      "detail": "暂停标志与恢复标志数据库断言通过",
+      "time": "2026-11-10T06:32:14.117Z"
+    },
+    {
+      "step": "Step 2.13",
+      "title": "User 3 使用卡密免费兑换套餐",
+      "success": true,
+      "detail": "兑换结果: 兑换成功: 畅享月付 500G, 当前套餐ID: 1",
+      "time": "2026-11-10T06:32:15.003Z"
+    },
+    {
+      "step": "Step 2.14",
+      "title": "User 3 规则在线全链路拨测诊断",
+      "success": true,
+      "detail": "诊断输出: {\"backend\":[\"[Master] 规则 #61 (U3-诊断测试链路) 查询成功，当前状态: normal\",\"[Master] 监听端口: 19005, 累计流量: 0.00 MB\",\"[Master] 状态: 正常运行中\",\"[Inbound] 设备组 #1 (VM1-入口中转节点) 在线: 192.168.0.235:21128\",\"[Outbound] 设备组 #2 (VM2-出口落地节点) 在线: 192.168.0.206:38984\"],\"inbound\":{\"gid\":1,\"gn\":\"VM1-入口中转节点\",\"result\":[{\"name\":\"VM1-入口中转节点 (192.168.0.235:21128)\",\"result\":\"节点在线 (CPU: 0.3%, 内存: 9.8%, 版本: nc20260412-open)\"}]},\"outbounds\":[{\"gid\":2,\"gn\":\"VM2-出口落地节点\",\"result\":[{\"name\":\"VM2-出口落地节点 (192.168.0.206:38984)\",\"result\":\"出口节点在线 (CPU: 0.1%, 内存: 9.6%, 版本: nc20260412-open)\"},{\"name\":\"192.168.0.107:80\",\"result\":\"目标后端 (策略: random)\"}]}]}",
+      "time": "2026-11-10T06:32:15.948Z"
+    },
+    {
+      "step": "Step 2.15",
+      "title": "User 4 创建转发分类目录",
+      "success": true,
+      "detail": "目录列表: 核心服务组, 备用通道组",
+      "time": "2026-11-10T06:32:19.258Z"
+    },
+    {
+      "step": "Step 2.16",
+      "title": "User 4 批量解析导入规则",
+      "success": true,
+      "detail": "批量导入响应: 成功批量导入 2 条规则",
+      "time": "2026-11-10T06:32:20.662Z"
+    },
+    {
+      "step": "Step 2.17",
+      "title": "User 4 批量更新规则状态 (批量暂停)",
+      "success": true,
+      "detail": "更新规则数: 2",
+      "time": "2026-11-10T06:32:21.770Z"
+    },
+    {
+      "step": "Step 2.17b",
+      "title": "User 4 规则归类绑定到目录",
+      "success": true,
+      "detail": "成功将规则 62,63 绑定至 Folder 17",
+      "time": "2026-11-10T06:32:22.645Z"
+    },
+    {
+      "step": "Step 2.18",
+      "title": "User 4 多维检索转发规则",
+      "success": true,
+      "detail": "命中规则数: 2",
+      "time": "2026-11-10T06:32:22.651Z"
+    },
+    {
+      "step": "Step 2.19",
+      "title": "User 5 LookingGlass 实时网络拨测",
+      "success": true,
+      "detail": "拨测返回: --- [目标节点未响应或离线，由 Master 主控节点代测输出] ---\nPING 192.168.0.107 (192.168.0.107): 56 da...",
+      "time": "2026-11-10T06:32:25.661Z"
+    },
+    {
+      "step": "Step 2.20",
+      "title": "User 5 修改个人自定义资料",
+      "success": true,
+      "detail": "个人备注: 企业 VIP 测试席位",
+      "time": "2026-11-10T06:32:26.668Z"
+    },
+    {
+      "step": "Step 2.21",
+      "title": "User 5 自主重置密码与新密码重登",
+      "success": true,
+      "detail": "新会话 Token 换发成功",
+      "time": "2026-11-10T06:32:28.375Z"
+    },
+    {
+      "step": "Step 2.22",
+      "title": "水平越权拦截防护 (IDOR Prevention)",
+      "success": true,
+      "detail": "尝试删除他人规则被有效防御，目标规则完整保留",
+      "time": "2026-11-10T06:32:28.590Z"
+    },
+    {
+      "step": "Step 3.1",
+      "title": "财务订单总流水核对",
+      "success": true,
+      "detail": "已完成订单数: 5, 金额累计: ￥41.80",
+      "time": "2026-11-10T06:32:28.783Z"
+    },
+    {
+      "step": "Step 3.2",
+      "title": "规则流量非零消耗与计量落库",
+      "success": false,
+      "detail": "计费规则清单: ",
+      "time": "2026-11-10T06:32:28.988Z"
+    },
+    {
+      "step": "Step 3.3",
+      "title": "邀请分佣记账审计",
+      "success": true,
+      "detail": "佣金产生(￥2.80)与划转提现(￥2.80)流水完整且精确",
+      "time": "2026-11-10T06:32:29.175Z"
+    },
+    {
+      "step": "Step 3.4",
+      "title": "卡密核销余量扣减审计",
+      "success": true,
+      "detail": "已核销卡密已被安全扣减核销 (余量归零或已销账)",
+      "time": "2026-11-10T06:32:29.455Z"
+    }
+  ],
+  "stationReports": [
+    {
+      "station": 1,
+      "name": "用户认证与安全",
+      "passed": true,
+      "details": "活跃会话数: 127, 密码加盐存储，登出与换发正常"
+    },
+    {
+      "station": 2,
+      "name": "用户信息与个人中心",
+      "passed": true,
+      "details": "用户: user1_alpha, 余额: ￥92.80, 组ID: 1"
+    },
+    {
+      "station": 3,
+      "name": "商店套餐与规格",
+      "passed": true,
+      "details": "上架套餐数: 3"
+    },
+    {
+      "station": 4,
+      "name": "支付网关与交易流水",
+      "passed": true,
+      "details": "已挂接支付通道: 生产收银网关"
+    },
+    {
+      "station": 5,
+      "name": "订单生命周期管理",
+      "passed": true,
+      "details": "User 1 订单流水数: 2"
+    },
+    {
+      "station": 6,
+      "name": "转发规则核心引擎",
+      "passed": true,
+      "details": "User 1 生效规则数: 3, 端口已正确下发节点"
+    },
+    {
+      "station": 7,
+      "name": "规则批量操作中心",
+      "passed": true,
+      "details": "系统总规则条目: 7, 支持批量导入与批量更新"
+    },
+    {
+      "station": 8,
+      "name": "规则目录与分类组织",
+      "passed": true,
+      "details": "规则组织目录数: 2"
+    },
+    {
+      "station": 9,
+      "name": "节点设备组与拓扑",
+      "passed": true,
+      "details": "已注册拓扑: VM1-入口中转节点(in), VM2-出口落地节点(out), VM3-目标容灾节点(tunnel)"
+    },
+    {
+      "station": 10,
+      "name": "兑换券与促销体系",
+      "passed": true,
+      "details": "剩余卡密库存数: 2, 支持全额/折扣核销"
+    },
+    {
+      "station": 11,
+      "name": "邀请分销与返利体系",
+      "passed": true,
+      "details": "返利结算流水数: 2, 比例 10% 精确记账与提现"
+    },
+    {
+      "station": 12,
+      "name": "通知中心与消息推送",
+      "passed": true,
+      "details": "用户通知配置状态可用"
+    },
+    {
+      "station": 13,
+      "name": "系统配置与字典中心",
+      "passed": true,
+      "details": "配置平台标头: HyperRelay 专线加速平台"
+    },
+    {
+      "station": 14,
+      "name": "用户组与RBAC权限",
+      "passed": true,
+      "details": "用户组数: 1, 默认用户组分配用户数: 6"
+    },
+    {
+      "station": 15,
+      "name": "节点连接与实时探针",
+      "passed": true,
+      "details": "WebSocket 探针已保持 2 台中转物理/虚拟机健康在线"
+    },
+    {
+      "station": 16,
+      "name": "订阅格式转换与导出",
+      "passed": true,
+      "details": "续费与订阅引擎运转正常"
+    },
+    {
+      "station": 17,
+      "name": "审计日志与安全追踪",
+      "passed": true,
+      "details": "全链路追踪与诊断正常，越权防护严格有效"
+    },
+    {
+      "station": 18,
+      "name": "大盘统计与监控图表",
+      "passed": true,
+      "details": "全景用户数: 6, 今日充值/营收: ￥41.8, 今日总流量: 6250.28MB"
+    }
+  ],
+  "summary": {
+    "passCount": 33,
+    "failCount": 5,
+    "timestamp": "2026-11-10T06:32:30.627Z"
+  }
+}

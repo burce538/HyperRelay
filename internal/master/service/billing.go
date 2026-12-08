@@ -66,8 +66,9 @@ func ProcessTrafficBilling(ruleID uint, deltaBytes uint64) {
 }
 
 // RedeemCode 核销卡密 (严格事务与行级互斥锁，杜绝并发超兑与状态撕裂)
-func RedeemCode(uid uint, codeStr string) (string, error) {
+func RedeemCode(uid uint, codeStr string, expectedPrice *string) (string, error) {
 	var planName string
+	var amount string
 	err := model.DB.Transaction(func(tx *gorm.DB) error {
 		var code model.RedeemCode
 		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("code = ?", codeStr).First(&code).Error; err != nil {
@@ -80,8 +81,18 @@ func RedeemCode(uid uint, codeStr string) (string, error) {
 
 		// 读取关联套餐
 		var plan model.Plan
-		if err := tx.First(&plan, code.PlanID).Error; err != nil {
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&plan, code.PlanID).Error; err != nil {
 			return err
+		}
+		price, err := redeemPrice(plan.Price, code.DiscountRatio)
+		if err != nil {
+			return err
+		}
+		if expectedPrice != nil {
+			expected, err := MoneyCents(*expectedPrice)
+			if err != nil || expected != price {
+				return ErrRedeemPriceChanged
+			}
 		}
 
 		// 更新用户套餐与流量时长 (加锁)
@@ -100,25 +111,12 @@ func RedeemCode(uid uint, codeStr string) (string, error) {
 			return err
 		}
 
-		// 计算折后扣费金额（若卡密有折扣比率）
-		discount := 0.0
-		if code.DiscountRatio != "" {
-			if d, err := strconv.ParseFloat(code.DiscountRatio, 64); err == nil {
-				discount = d
+		if price > 0 {
+			userBal, _ := MoneyCents(user.Balance)
+			if userBal < price {
+				return fmt.Errorf("余额不足以支付折后金额 (需: ￥%s, 当前: ￥%s)", FormatMoney(price), FormatMoney(userBal))
 			}
-		}
-		actualPrice := 0.0
-		if discount > 0 {
-			if origPrice, err := strconv.ParseFloat(plan.Price, 64); err == nil {
-				actualPrice = origPrice * discount
-			}
-		}
-		if actualPrice > 0 {
-			userBal, _ := strconv.ParseFloat(user.Balance, 64)
-			if userBal < actualPrice {
-				return fmt.Errorf("余额不足以支付折后金额 (需: ￥%.2f, 当前: ￥%.2f)", actualPrice, userBal)
-			}
-			user.Balance = fmt.Sprintf("%.2f", userBal-actualPrice)
+			user.Balance = FormatMoney(userBal - price)
 		}
 
 		user.PlanID = int64(plan.ID)
@@ -153,7 +151,7 @@ func RedeemCode(uid uint, codeStr string) (string, error) {
 			UpdatedAt: time.Now(),
 			Type:      "OrderType_PurchaseByBalance",
 			UID:       int64(uid),
-			Amount:    fmt.Sprintf("%.2f", actualPrice),
+			Amount:    FormatMoney(price),
 			Message:   "卡密兑换: " + plan.Name,
 			Status:    "OrderStatus_Finished",
 			OrderNo:   orderNo,
@@ -165,11 +163,13 @@ func RedeemCode(uid uint, codeStr string) (string, error) {
 		}
 
 		planName = plan.Name
+		amount = order.Amount
 		return nil
 	})
 
 	if err == nil {
 		DefaultSubscriptionService.PushSubscriptionRules(model.DB, uid)
+		queuePersonalTelegram(uid, fmt.Sprintf("卡密兑换: %s，扣款 %s 元", planName, amount), "order_paid", "balance")
 	}
 
 	return planName, err

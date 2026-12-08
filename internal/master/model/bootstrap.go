@@ -84,7 +84,7 @@ func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) error {
 	}
 	var siteNoticeKV KV
 	if db.Where("`key` = ?", "site_notice").First(&siteNoticeKV).Error != nil {
-		defaultNotice := `## 🎉 欢迎使用 HyperRelay 专线转发系统\n- 系统已就绪，节点与网络状态正常\n- 支持多端专线、单端隧道与智能流量监控`
+		defaultNotice := "## 🎉 欢迎使用 HyperRelay 专线转发系统\n- 系统已就绪，节点与网络状态正常\n- 支持多端专线、单端隧道与智能流量监控"
 		db.Create(&KV{Key: "site_notice", Value: defaultNotice})
 	}
 	return nil

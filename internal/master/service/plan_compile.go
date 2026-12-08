@@ -30,6 +30,7 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 	selfPolicy := serverOutboundPolicy(self)
 	tunnelPolicy := compileTunnelPolicy(input, self, nodes, startedAt, now)
 	rules, users := input.ingress[dgID], input.users
+	udpSourceBind := self.IsInbound() && self.GetParsedConfig().UDPSmartBind && nodes[self.Token].UDPSourceBind
 	var items []protocol.RuleItem
 	for _, r := range rules {
 		ruleCfg := r.GetParsedConfig()
@@ -47,7 +48,8 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 		tunnelType := ruleCfg.TunnelType
 
 		limits := protocol.PolicyLimits{}
-		paused := r.Paused
+		deviceError := input.ruleDeviceError(r)
+		paused := r.Paused || deviceError != ""
 		if r.UID > 0 {
 			if u, exists := users[r.UID]; exists {
 				limits = protocol.PolicyLimits{SpeedLimit: u.SpeedLimit, IPLimit: int(u.IPLimit), ConnectionLimit: u.ConnectionLimit}
@@ -72,7 +74,9 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 		if !validDeviceConfig(self.Config) {
 			routeError = "invalid ingress configuration"
 		}
-		if r.DeviceGroupOut > 0 {
+		if deviceError != "" {
+			routeError = deviceError
+		} else if r.DeviceGroupOut > 0 {
 			var outDG model.DeviceGroup
 			if value, exists := input.groups[uint(r.DeviceGroupOut)]; !exists {
 				routeError = "egress group is unavailable"
@@ -82,7 +86,7 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 				if !outDG.IsChain() && !known && now.Sub(startedAt) < controlTimeout(outDG.DownSec) {
 					return nil, errPlanPeerPending
 				}
-				if !outDG.IsChain() && (!peer.Online || now.Sub(peer.LastSeen) >= controlTimeout(outDG.DownSec)) && outDG.FallbackGroup > 0 {
+				if !outDG.IsChain() && (peer.Disabled || !peer.Online || now.Sub(peer.LastSeen) >= controlTimeout(outDG.DownSec)) && outDG.FallbackGroup > 0 {
 					var fallback model.DeviceGroup
 					if value, exists := input.groups[uint(outDG.FallbackGroup)]; exists {
 						fallback = value
@@ -143,6 +147,10 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 				if peerError != "" {
 					routeError = peerError
 				}
+				if peer.Disabled {
+					paused = true
+					routeError = "egress disabled by weight"
+				}
 				// Proxy credentials go only to the node performing the proxy dial.
 				outboundType = config.OutboundType
 			}
@@ -170,6 +178,7 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 			DestPolicy:          destPolicy,
 			AcceptProxyProtocol: acceptProxy,
 			ProxyProtocol:       sendProxy,
+			UDPSourceBind:       udpSourceBind && (protocolType == "udp" || protocolType == "all"),
 			Protocol:            protocolType,
 			Paused:              paused,
 			SpeedLimit:          speedLimit,
@@ -186,12 +195,12 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 	// 2. 检查当前 dgID 是否为链式出口 (ChainOutbound) 的中间跳板节点，若是则下发对应的中继中转规则
 	chainHopsForThisNode := input.relays[dgID]
 	for _, hop := range chainHopsForThisNode {
-		if input.invalidChains[hop.GroupID] {
+		if input.invalidChains[hop.GroupID] || nodes[self.Token].Disabled {
 			continue
 		}
 		chainRules := input.egress[hop.GroupID]
 		for _, cr := range chainRules {
-			if cr.Paused {
+			if !input.activeRule(cr, now.Unix()) {
 				continue
 			}
 			var nextDG model.DeviceGroup
@@ -203,6 +212,9 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 
 				nextCfg := nextDG.GetParsedConfig()
 				peer := nodes[nextDG.Token]
+				if peer.Disabled {
+					continue
+				}
 				routeError := ""
 				if address, err := tunnelAddress(nextDG.ConnectHost, peer.RemoteIP); err != nil {
 					routeError = err.Error()

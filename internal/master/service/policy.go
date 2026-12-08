@@ -1,11 +1,14 @@
 package service
 
 import (
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
 
 	"hyperrelay/internal/master/model"
+
+	"gorm.io/gorm"
 )
 
 // CheckUserGroupPermission 校验用户组是否有权限使用指定设备组
@@ -14,51 +17,88 @@ func CheckUserGroupPermission(user *model.User, dgID int64, nodeType string) err
 		return nil
 	}
 	var dg model.DeviceGroup
-	if err := model.DB.First(&dg, dgID).Error; err == nil && dg.EnableForGID != "" {
-		allowed := false
-		for _, gidStr := range strings.Split(dg.EnableForGID, ",") {
-			gidStr = strings.TrimSpace(gidStr)
-			if gidStr == strconv.FormatInt(user.GroupID, 10) {
-				allowed = true
-				break
-			}
-			if gidStr == "0" && user.GroupID == 0 {
-				allowed = true
-				break
-			}
-		}
-		if !allowed {
-			return fmt.Errorf("您的用户组等级 (GroupID: %d) 无权使用%s节点 [%s]", user.GroupID, nodeType, dg.Name)
-		}
+	if err := model.DB.First(&dg, dgID).Error; err == nil {
+		return checkDeviceGroupPermission(user, dg, nodeType)
 	}
 	return nil
+}
+
+func checkDeviceGroupPermission(user *model.User, group model.DeviceGroup, position string) error {
+	if user == nil || user.Admin || group.EnableForGID == "" {
+		return nil
+	}
+	id := strconv.FormatInt(user.GroupID, 10)
+	for _, allowed := range strings.Split(group.EnableForGID, ",") {
+		if strings.TrimSpace(allowed) == id {
+			return nil
+		}
+	}
+	return fmt.Errorf("您的用户组等级 (GroupID: %d) 无权使用%s节点 [%s]", user.GroupID, position, group.Name)
+}
+
+func loadForwardDeviceGroup(db *gorm.DB, user *model.User, owner, id int64, position string) (model.DeviceGroup, error) {
+	var group model.DeviceGroup
+	if err := db.First(&group, id).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return group, fmt.Errorf("%s设备组不存在", position)
+		}
+		return group, err
+	}
+	return group, checkForwardDeviceAccess(user, owner, group, position)
+}
+
+func checkForwardDeviceAccess(user *model.User, owner int64, group model.DeviceGroup, position string) error {
+	if user != nil && !user.Admin && group.IsSingleTunnel() && group.UID != owner {
+		return fmt.Errorf("无权使用其他用户的单端%s节点", position)
+	}
+	return checkDeviceGroupPermission(user, group, position)
+}
+
+func validateForwardDeviceGroups(db *gorm.DB, user *model.User, owner, inID, outID int64) error {
+	if inID <= 0 {
+		return errors.New("请先选择入口设备组")
+	}
+	in, err := loadForwardDeviceGroup(db, user, owner, inID, "入口")
+	if err != nil {
+		return err
+	}
+	var out model.DeviceGroup
+	if outID > 0 {
+		out, err = loadForwardDeviceGroup(db, user, owner, outID, "出口")
+		if err != nil {
+			return err
+		}
+	}
+	return checkDeviceGroupPolicy(in, out, inID, outID, false)
 }
 
 // ValidateDeviceGroupPolicy 验证入口与出口节点策略，包括：仅监控节点禁止转发、直接转发策略(direct_policy)、限制出口(allowed_out)、限制入口(allowed_in)
 func ValidateDeviceGroupPolicy(user *model.User, dgInID, dgOutID int64) error {
 	var inDG, outDG model.DeviceGroup
 	if dgInID > 0 {
-		if err := model.DB.First(&inDG, dgInID).Error; err == nil {
-			if inDG.IsAgentOnly() {
-				return fmt.Errorf("仅监控节点 [%s] 不可作为流量转发的入口节点", inDG.Name)
-			}
-			// direct_policy: 0: 禁止直接转发(必须选出口), 1: 允许, 2: 强制直接转发(不能选出口)
-			inCfg := inDG.GetParsedConfig()
-			if inCfg.DirectPolicy == 0 && dgOutID <= 0 {
-				return fmt.Errorf("入口节点 [%s] 禁止直接转发，必须选择出口节点", inDG.Name)
-			}
-			if inCfg.DirectPolicy == 2 && dgOutID > 0 {
-				return fmt.Errorf("入口节点 [%s] 已配置为强制直接转发，无需且不能指定出口节点", inDG.Name)
-			}
+		_ = model.DB.First(&inDG, dgInID).Error
+	}
+	if dgOutID > 0 {
+		_ = model.DB.First(&outDG, dgOutID).Error
+	}
+	return checkDeviceGroupPolicy(inDG, outDG, dgInID, dgOutID, false)
+}
+
+func checkDeviceGroupPolicy(inDG, outDG model.DeviceGroup, dgInID, dgOutID int64, existingRule bool) error {
+	if inDG.ID != 0 {
+		if inDG.IsAgentOnly() {
+			return fmt.Errorf("仅监控节点 [%s] 不可作为流量转发的入口节点", inDG.Name)
+		}
+		config := inDG.GetParsedConfig()
+		if config.DirectPolicy == 0 && dgOutID <= 0 && (!existingRule || config.DirectPolicySet) {
+			return fmt.Errorf("入口节点 [%s] 禁止直接转发，必须选择出口节点", inDG.Name)
+		}
+		if config.DirectPolicy == 2 && dgOutID > 0 {
+			return fmt.Errorf("入口节点 [%s] 已配置为强制直接转发，无需且不能指定出口节点", inDG.Name)
 		}
 	}
-
-	if dgOutID > 0 {
-		if err := model.DB.First(&outDG, dgOutID).Error; err == nil {
-			if outDG.IsAgentOnly() {
-				return fmt.Errorf("仅监控节点 [%s] 不可作为流量转发的出口节点", outDG.Name)
-			}
-		}
+	if outDG.ID != 0 && outDG.IsAgentOnly() {
+		return fmt.Errorf("仅监控节点 [%s] 不可作为流量转发的出口节点", outDG.Name)
 	}
 
 	// 限制出口 (allowed_out)

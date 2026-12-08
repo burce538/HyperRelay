@@ -160,7 +160,7 @@ func NewOutboundDialer(kind, link string) (*OutboundDialer, error) {
 		}, Close: func() error { return nil }}, nil
 	}
 	owner := newProviderOwner(resource.ProcessProviderPhysical(), resource.DefaultSingleProviderPhysicalLimit)
-	provider, _, err := dialer.NewNetproxyDialerFromLink(guardedProxyBase{base: defaultOutboundManager.directDialer, owner: owner}, &dialer.ExtraOption{}, link)
+	provider, _, err := dialer.NewNetproxyDialerFromLink(guardedProxyBase{base: defaultOutboundManager.directDialer, owner: owner}, &dialer.ExtraOption{TlsImplementation: "tls"}, link)
 	if err != nil {
 		owner.Close()
 		return nil, ErrInvalidOutbound
@@ -176,9 +176,11 @@ func NewOutboundDialer(kind, link string) (*OutboundDialer, error) {
 		attempt := &proxyAttempt{}
 		ctx = context.WithValue(ctx, proxyAttemptKey{}, attempt)
 		conn, err := provider.DialContext(ctx, network, addr)
+		clearDeadline := false
 		if err == nil && network == "tcp" {
 			if deadline, ok := ctx.Deadline(); ok {
 				_ = conn.SetDeadline(deadline)
+				clearDeadline = true
 			}
 			_, err = conn.Write(nil) // Complete deferred TCP protocol headers within dial lifetime.
 		}
@@ -194,9 +196,11 @@ func NewOutboundDialer(kind, link string) (*OutboundDialer, error) {
 			}
 			return nil, outboundError{err}
 		}
-		if err = conn.SetDeadline(time.Time{}); err != nil {
-			conn.Close()
-			return nil, outboundError{err}
+		if clearDeadline {
+			if err = conn.SetDeadline(time.Time{}); err != nil {
+				conn.Close()
+				return nil, outboundError{err}
+			}
 		}
 		if complete, ok := conn.(net.Conn); ok {
 			return complete, nil

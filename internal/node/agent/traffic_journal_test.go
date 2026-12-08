@@ -1,10 +1,14 @@
 package agent
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"hyperrelay/pkg/protocol"
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 )
 
@@ -121,5 +125,79 @@ func TestTrafficJournalRejectsCorruptionAndGracefulStopCheckpoints(t *testing.T)
 	defer j.close()
 	if j.pending() == nil || j.pending().Stats[0].Bytes != 300 {
 		t.Fatal("graceful stop lost final counter")
+	}
+}
+
+func TestGroupTrafficDirectoryIndependentOfTokenAndAdoptsLegacyDir(t *testing.T) {
+	base := t.TempDir()
+	t.Setenv("XDG_STATE_HOME", base)
+	origin := "https://panel.example.com:18888"
+
+	dir1, err := groupTrafficDirectory(NodeConfig{MasterURL: origin, Token: "old-token-111"}, 7)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir2, err := groupTrafficDirectory(NodeConfig{MasterURL: origin + "/", Token: "new-token-222"}, 7)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dir1 != dir2 {
+		t.Fatalf("group traffic dir changed across token rotation: %q vs %q", dir1, dir2)
+	}
+	dirOther, err := groupTrafficDirectory(NodeConfig{MasterURL: origin, Token: "new-token-222"}, 8)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dirOther == dir1 {
+		t.Fatal("distinct device groups shared one directory")
+	}
+
+	// Seed a legacy token-hashed directory under the same base and verify automatic adoption.
+	parent := filepath.Dir(dir1)
+	legacyDir := filepath.Join(parent, strings.Repeat("a", 32))
+	j, err := openTrafficJournal(legacyDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := j.checkpoint([]protocol.TrafficStatItem{{RuleID: 5, Bytes: 4096}}); err != nil {
+		t.Fatal(err)
+	}
+	expectedStream := j.stream()
+	_ = j.close()
+
+	originSum := sha256.Sum256([]byte(origin))
+	ownerBytes, _ := json.Marshal(trafficOwner{
+		Version: 1,
+		Master:  strings.Repeat("b", 32),
+		Node:    7,
+		Origin:  hex.EncodeToString(originSum[:]),
+	})
+	if err := writeLedgerFile(filepath.Join(legacyDir, "traffic.owner.json"), ownerBytes); err != nil {
+		t.Fatal(err)
+	}
+
+	adoptLegacyGroupDirectory(parent, origin, 7, dir1)
+	adopted, err := openTrafficJournal(dir1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer adopted.close()
+	if adopted.stream() != expectedStream || adopted.pending() == nil || adopted.pending().Stats[0].Bytes != 4096 {
+		t.Fatalf("adopted journal lost stream or pending state: stream=%q pending=%+v", adopted.stream(), adopted.pending())
+	}
+}
+
+func TestResolveOutboundListenPort(t *testing.T) {
+	cases := map[string]int{
+		"":                28888,
+		"61.15.36.73":     28888,
+		"61.15.36.73:900": 900,
+		"[::1]:29123":     29123,
+		"example.com":     28888,
+	}
+	for host, want := range cases {
+		if got := resolveOutboundListenPort(host); got != want {
+			t.Fatalf("resolveOutboundListenPort(%q) = %d, want %d", host, got, want)
+		}
 	}
 }

@@ -26,6 +26,7 @@ IS_OUTBOUND=""
 TOKEN=""
 URL=""
 TRUST_PRIVATE=""
+ALLOW_TARGETS="\${HYPERRELAY_ALLOW_TARGETS:-}"
 PUBLIC_KEY="\${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
 for ((i=1; i<=$#; i++)); do
     arg="\${!i}"
@@ -35,7 +36,17 @@ for ((i=1; i<=$#; i++)); do
     if [ "$arg" = "-t" ]; then TOKEN="$next_val"; fi
     if [ "$arg" = "-u" ]; then URL="$next_val"; fi
     if [ "$arg" = "--trust-private-network" ]; then TRUST_PRIVATE="-trust-private-network"; fi
+    if [ "$arg" = "--allow-targets" ] || [ "$arg" = "-allow-targets" ]; then ALLOW_TARGETS="$next_val"; fi
 done
+
+ALLOW_TARGETS_FLAG=""
+if [ -n "$ALLOW_TARGETS" ]; then
+    if [[ ! "$ALLOW_TARGETS" =~ ^[0-9a-fA-F.:/@,]+$ ]]; then
+        echo "错误: --allow-targets 格式无效: $ALLOW_TARGETS" >&2
+        exit 1
+    fi
+    ALLOW_TARGETS_FLAG="-allow-targets $ALLOW_TARGETS"
+fi
 
 if [[ ! "$TOKEN" =~ ^[a-zA-Z0-9_-]+$ || ! "$URL" =~ ^https?://[][a-zA-Z0-9._:/-]+$ ]]; then
     echo "用法: bash offline.sh [-o] -t TOKEN -u MASTER_URL [--trust-private-network]" >&2
@@ -59,7 +70,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE
+ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always
 RestartSec=5
 StandardOutput=append:/opt/hyperrelay/node.log

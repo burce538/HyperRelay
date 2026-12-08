@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"time"
 
@@ -19,6 +20,30 @@ type offlinePolicy struct {
 type offlineSettings struct {
 	Default offlinePolicy          `json:"default"`
 	Groups  map[uint]offlinePolicy `json:"groups"`
+}
+
+func validateOfflineSettings(raw string) error {
+	var settings offlineSettings
+	if err := json.Unmarshal([]byte(raw), &settings); err != nil {
+		return errors.New("设备离线设置格式无效")
+	}
+	validate := func(policy offlinePolicy) bool {
+		limit := int64((1<<63 - 1) / time.Second)
+		return (!policy.GraceEnabled || (policy.GraceSeconds > 0 && int64(policy.GraceSeconds) <= limit)) &&
+			(!policy.RetentionEnabled || (policy.RetentionSeconds > 0 && int64(policy.RetentionSeconds) <= limit))
+	}
+	if !validate(settings.Default) {
+		return errors.New("全局离线宽限期和保留期必须是有效的正整数秒数")
+	}
+	if settings.Default.GraceEnabled && settings.Default.RetentionEnabled && settings.Default.RetentionSeconds <= settings.Default.GraceSeconds {
+		return errors.New("全局离线保留期必须大于离线宽限期")
+	}
+	for id, policy := range settings.Groups {
+		if !validate(policy) {
+			return fmt.Errorf("设备组 #%d 的离线设置秒数无效", id)
+		}
+	}
+	return nil
 }
 
 func readOfflineSettings(ctx context.Context) offlineSettings {

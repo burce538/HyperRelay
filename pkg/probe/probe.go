@@ -68,6 +68,7 @@ func (p *Probe) collectHost() *protocol.ProbeHostMetrics {
 		count := len(pids)
 		metrics.ProcessCount = &count
 	}
+	metrics.TCPConnCount, metrics.UDPConnCount = collectSocketCounts()
 	return &metrics
 }
 

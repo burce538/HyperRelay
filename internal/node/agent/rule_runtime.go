@@ -191,6 +191,9 @@ func (pm *PortManager) prepareRuleListeners(rule *RunningRule, targetAddr string
 		if item.ProxyProtocol == 2 {
 			udp.EnableProxyProtocolV2()
 		}
+		if item.UDPSourceBind {
+			udp.EnableSourceAddress()
+		}
 		if err := udp.SetPendingPeer(pendingPeer); err != nil {
 			return err
 		}

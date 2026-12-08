@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"net"
+	"net/netip"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -16,9 +17,10 @@ import (
 )
 
 type clientKey struct {
-	ip   [16]byte
-	port uint16
-	zone string
+	ip    [16]byte
+	port  uint16
+	zone  string
+	local netip.Addr
 }
 
 func getClientKey(addr *net.UDPAddr) clientKey {
@@ -261,7 +263,7 @@ func (f *PacketEngine) forwardPacket(data []byte, clientAddr *net.UDPAddr, onTra
 			f.pendingBudget.ReportRejection(rejected)
 		}
 	}()
-	rejected = f.forwardPacketOwned(data, nil, clientAddr, onTraffic, queuedAt)
+	rejected = f.forwardPacketOwned(data, nil, clientAddr, netip.Addr{}, onTraffic, queuedAt)
 }
 
 // The caller holds its endpoint dispatch read lock; StopAdmission deactivates
@@ -270,20 +272,20 @@ func (e *PacketEngine) handleManagedPacket(data []byte, source *net.UDPAddr, onT
 	return e.handleManagedPacketAt(data, source, onTraffic, packetNow())
 }
 func (e *PacketEngine) handleManagedPacketAt(data []byte, source *net.UDPAddr, onTraffic func(uint, uint64), arrival int64) error {
-	return e.handleManagedPacketWithHeader(data, nil, source, onTraffic, arrival)
+	return e.handleManagedDatagram(data, nil, source, netip.Addr{}, onTraffic, arrival)
 }
 
-func (e *PacketEngine) handleManagedPacketWithHeader(data, header []byte, source *net.UDPAddr, onTraffic func(uint, uint64), arrival int64) error {
+func (e *PacketEngine) handleManagedDatagram(data, header []byte, source *net.UDPAddr, local netip.Addr, onTraffic func(uint, uint64), arrival int64) error {
 	e.observeInbound(len(data))
 	if source == nil || source.IP.To16() == nil || source.Port < 0 || source.Port > 65535 {
 		e.resourceDrops.Add(1)
 		return nil
 	}
-	return e.forwardPacketOwned(data, header, source, onTraffic, arrival)
+	return e.forwardPacketOwned(data, header, source, local, onTraffic, arrival)
 }
 
 // Only a held packetGate or the managed dispatch/join contract may enter here.
-func (f *PacketEngine) forwardPacketOwned(data, header []byte, clientAddr *net.UDPAddr, onTraffic func(uint, uint64), queuedAt int64) (rejected error) {
+func (f *PacketEngine) forwardPacketOwned(data, header []byte, clientAddr *net.UDPAddr, local netip.Addr, onTraffic func(uint, uint64), queuedAt int64) (rejected error) {
 	if f.closed.Load() {
 		return
 	}
@@ -298,6 +300,7 @@ func (f *PacketEngine) forwardPacketOwned(data, header []byte, clientAddr *net.U
 		go func() { defer f.wg.Done(); f.gcLoop() }()
 	})
 	key := getClientKey(clientAddr)
+	key.local = local
 
 	sess := f.sessionTable.lookup(key)
 	if sess == nil {
@@ -600,7 +603,7 @@ func (f *PacketEngine) establishSession(ctx context.Context, key clientKey, sess
 			return
 		}
 		defer releaseReceiver()
-		if f.nativeReturn(receiver, sess, clientAddr, onTraffic) {
+		if !key.local.IsValid() && f.nativeReturn(receiver, sess, clientAddr, onTraffic) {
 			return
 		}
 		buf := pool.GetBuffer()
@@ -628,7 +631,7 @@ func (f *PacketEngine) establishSession(ctx context.Context, key clientKey, sess
 			}
 			sess.packetActivity(checkedAt)
 			if f.returnPath != nil {
-				written, writeErr := f.returnPath.WriteToUDP((*buf)[:n], clientAddr)
+				written, writeErr := f.writeReturn((*buf)[:n], clientAddr, key.local)
 				if writeErr != nil || written != n {
 					if !f.closed.Load() && !sess.isClosed() {
 						f.writeErrors.Add(1)
@@ -656,6 +659,20 @@ func (f *PacketEngine) establishSession(ctx context.Context, key clientKey, sess
 			sess.queueSlots.Release()
 			p.packet.Release()
 		}
+	}
+}
+
+func (f *PacketEngine) writeReturn(data []byte, client *net.UDPAddr, local netip.Addr) (int, error) {
+	if !local.IsValid() {
+		return f.returnPath.WriteToUDP(data, client)
+	}
+	switch path := f.returnPath.(type) {
+	case *ListenerLease:
+		return path.writeDatagram(data, client, local)
+	case *net.UDPConn:
+		return relay.WriteUDPFrom(path, data, client, local)
+	default:
+		return 0, errors.New("UDP return path does not support source binding")
 	}
 }
 
