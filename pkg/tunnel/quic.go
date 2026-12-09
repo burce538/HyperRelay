@@ -134,6 +134,8 @@ type QUICTunnelServer struct {
 	mu              sync.Mutex
 	dialerFunc      func(network, addr string) (net.Conn, error)
 	inbound         *resource.InboundBudget
+	unauth          unauthTransportGate
+	unauthTimeout   time.Duration
 	transport       *quic.Transport
 	udpSocket       net.PacketConn
 	rust            *RustQUIC
@@ -304,6 +306,13 @@ func (s *quicServerConnSession) datagramReceiveLoop() {
 	}
 }
 
+func (qs *QUICTunnelServer) unauthGrace() time.Duration {
+	if qs.unauthTimeout > 0 {
+		return qs.unauthTimeout
+	}
+	return EstablishmentTimeout
+}
+
 func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 	admission, ok := conn.Context().Value(inboundContextKey{}).(*resource.InboundTransport)
 	if !ok {
@@ -324,7 +333,11 @@ func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 		delete(qs.connections, conn)
 		qs.mu.Unlock()
 	}()
-	qs.handleTransport(nativeQUICWire{conn}, admission)
+	peerAuthed := false
+	if peer, valid := verifyPeerLeafCert(conn.ConnectionState().TLS); valid && qs.security.AllowsPeer(peer) {
+		peerAuthed = true
+	}
+	qs.handleTransport(nativeQUICWire{conn}, admission, peerAuthed)
 }
 
 func (qs *QUICTunnelServer) acceptRust(listener *net.UnixConn) {
@@ -363,14 +376,28 @@ func (qs *QUICTunnelServer) acceptRust(listener *net.UnixConn) {
 				delete(qs.rustConnections, conn)
 				qs.mu.Unlock()
 			}()
-			qs.handleTransport(conn, admission)
+			qs.handleTransport(conn, admission, false)
 		}()
 	}
 }
 
-func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.InboundTransport) {
+func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.InboundTransport, peerAuthed bool) {
 	logrus.Infof("[QUIC Server] 收到来自入口节点 %s 的 QUIC 隧道长连接", conn.RemoteAddr())
 	ctx := conn.Context()
+
+	markAuthed := func() {}
+	if !peerAuthed {
+		var releaseUnauth func()
+		var ok bool
+		markAuthed, releaseUnauth, ok = qs.unauth.begin(qs.unauthGrace(), func() {
+			_ = conn.CloseWithError(0, "unauthenticated idle timeout")
+		})
+		if !ok {
+			_ = conn.CloseWithError(0, "unauthenticated transport limit")
+			return
+		}
+		defer releaseUnauth()
+	}
 
 	sess := &quicServerConnSession{
 		conn: conn,
@@ -394,7 +421,7 @@ func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.I
 			_ = stream.Close()
 			continue
 		}
-		go qs.handleStream(sess, stream, authorizing)
+		go qs.handleStream(sess, stream, authorizing, markAuthed)
 	}
 }
 
@@ -511,13 +538,13 @@ func (qs *QUICTunnelServer) handleDatagramStream(sess *quicServerConnSession, st
 	ch.closed.Store(true)
 }
 
-func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream quicWireStream, authorizing *resource.InboundAuthorization) {
+func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream quicWireStream, authorizing *resource.InboundAuthorization, markAuthed func()) {
 	defer authorizing.Release()
 	replied := false
 	reject := func(status byte) { _, err := stream.Write([]byte{status}); replied = err == nil }
 	_ = stream.SetDeadline(time.Now().Add(EstablishmentTimeout))
 	defer func() {
-		if authorizing.Accepted() || replied {
+		if !authorizing.Accepted() && replied {
 			_ = stream.CloseWrite()
 		}
 		_ = stream.Close()
@@ -527,6 +554,9 @@ func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream qui
 	if err != nil {
 		reject(2)
 		return
+	}
+	if markAuthed != nil {
+		markAuthed()
 	}
 	if request.mode == 2 {
 		qs.handleDatagramStream(sess, stream, request, authorizing, reject)

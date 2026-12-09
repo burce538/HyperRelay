@@ -109,6 +109,9 @@ func (s *subscriptionService) ApplySubscription(db *gorm.DB, uid uint, planID in
 			return err
 		}
 		if !renewing {
+			if plan.Hide {
+				return SubscriptionRejection("套餐已下架")
+			}
 			if err := DefaultAffiliateService.ValidateFirstPurchase(tx.Statement.Context, tx, &user); err != nil {
 				return err
 			}

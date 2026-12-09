@@ -84,7 +84,16 @@ EOF
       curl -fsS "$CONSOLE_TEST_GATEWAY/health" -o /dev/null || return 1
       ;;
     station18_*)
-      "$build/node" -u "$CONSOLE_TEST_BASE" -t node-token-inbound --trust-private-network \
+      inbound_token=$(python3 - "$folder/test.db" <<'PY'
+import sqlite3, sys
+with sqlite3.connect(sys.argv[1]) as db:
+    row = db.execute("SELECT token FROM device_groups WHERE type IN ('in', 'DeviceGroupType_Inbound') ORDER BY id LIMIT 1").fetchone()
+    if not row or not row[0]:
+        raise SystemExit("missing inbound device_group token")
+    print(row[0])
+PY
+)
+      "$build/node" -u "$CONSOLE_TEST_BASE" -t "$inbound_token" --trust-private-network \
         --state-dir "$folder/node-state" > "$folder/node.log" 2>&1 &
       node_pid=$!
       ;;

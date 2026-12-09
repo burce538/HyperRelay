@@ -1,6 +1,8 @@
 package model
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"os"
 
@@ -8,6 +10,14 @@ import (
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 )
+
+func randomBootstrapToken() string {
+	b := make([]byte, 24)
+	if _, err := rand.Read(b); err != nil {
+		panic("failed to generate bootstrap node token: " + err.Error())
+	}
+	return hex.EncodeToString(b)
+}
 
 // hashPassword 对密码进行加盐哈希
 func hashPassword(password string) (string, error) {
@@ -40,7 +50,7 @@ func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) error {
 			Name:        "主控入口节点",
 			ConnectHost: "127.0.0.1",
 			Type:        "in",
-			Token:       "node-token-inbound",
+			Token:       randomBootstrapToken(),
 			PortRange:   "10000-65535",
 		})
 		db.Create(&DeviceGroup{
@@ -48,7 +58,7 @@ func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) error {
 			Name:        "专线出口节点",
 			ConnectHost: "127.0.0.1",
 			Type:        "out",
-			Token:       "node-token-outbound",
+			Token:       randomBootstrapToken(),
 			PortRange:   "10000-65535",
 		})
 		db.Create(&DeviceGroup{
@@ -56,7 +66,7 @@ func BootstrapDefaultData(db *gorm.DB, adminPassFlag string) error {
 			Name:        "单端出口节点",
 			ConnectHost: "127.0.0.1",
 			Type:        "tunnel",
-			Token:       "node-token-tunnel",
+			Token:       randomBootstrapToken(),
 			PortRange:   "10000-65535",
 		})
 	}

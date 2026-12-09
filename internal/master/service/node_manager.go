@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"net/http"
 	"net/netip"
 	"strings"
@@ -336,9 +337,10 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 						valid[r.ID] = true
 					}
 					for _, item := range report.Stats {
-						if valid[item.RuleID] {
-							GlobalTrafficAggregator.RecordTraffic(item.RuleID, dg.ID, item.Bytes)
+						if !valid[item.RuleID] || item.Bytes == 0 || item.Bytes > math.MaxInt64 {
+							continue
 						}
+						GlobalTrafficAggregator.RecordTraffic(item.RuleID, dg.ID, item.Bytes)
 					}
 				}
 			}
@@ -503,12 +505,38 @@ func (m *NodeManager) PushRulesForForwardRule(r *model.ForwardRule) {
 	}
 }
 
-// GetNodeByToken 获取指定 Token 的在线节点
+// GetNodeByToken 获取指定 Token 的在线节点快照（避免释放锁后与并发心跳/状态更新产生数据竞争）
 func (m *NodeManager) GetNodeByToken(token string) (*ConnectedNode, bool) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	n, exists := m.nodes[token]
-	return n, exists
+	if !exists || n == nil {
+		return nil, false
+	}
+	return cloneConnectedNodeLocked(n), true
+}
+
+func cloneConnectedNodeLocked(n *ConnectedNode) *ConnectedNode {
+	snap := *n
+	snap.Conn = nil
+	snap.SendChan = nil
+	snap.expectedRuleIDs = nil
+	snap.done = nil
+	if n.Metrics.Host != nil {
+		hostCopy := *n.Metrics.Host
+		if len(hostCopy.CPUModels) > 0 {
+			hostCopy.CPUModels = append([]string(nil), hostCopy.CPUModels...)
+		}
+		snap.Metrics.Host = &hostCopy
+	}
+	if len(n.RuleResults) > 0 {
+		snap.RuleResults = append([]protocol.RuleApplyResult(nil), n.RuleResults...)
+	}
+	if n.Diagnostics != nil {
+		d := *n.Diagnostics
+		snap.Diagnostics = &d
+	}
+	return &snap
 }
 
 // GetNode 为 GetNodeByToken 别名

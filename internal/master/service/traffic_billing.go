@@ -39,7 +39,7 @@ func billableBytes(bytes uint64, inRatio, outRatio, previous string) (uint64, st
 	}
 	whole := new(big.Int).Quo(total.Num(), total.Denom())
 	if !whole.IsInt64() {
-		return 0, "", errors.New("billable byte count exceeds database range")
+		return 0, "", errTrafficCounterOverflow
 	}
 	remaining := new(big.Rat).Sub(total, new(big.Rat).SetInt(whole))
 	return whole.Uint64(), remaining.RatString(), nil

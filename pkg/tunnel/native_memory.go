@@ -9,7 +9,7 @@ import (
 // Conservative per-QUIC-connection metadata admission reserve. This is NOT
 // allocated RSS: it covers bounded ACK/history, control queues, crypto scratch,
 // and fixed stream/accept state. Payload buffers retain separate actual claims.
-const quicMetadataReserve int64 = 8 << 20
+const quicMetadataReserve int64 = 1 << 20
 
 // Detail collection is selected once at process startup; runtime sampling
 // toggles do not reinterpret already live claims.

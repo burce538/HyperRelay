@@ -2,7 +2,9 @@ package service
 
 import (
 	"encoding/json"
+	"errors"
 	"hyperrelay/pkg/meter"
+	"math"
 	"sync"
 	"time"
 
@@ -98,10 +100,23 @@ func (a *TrafficAggregator) Flush() {
 	a.flushMu.Lock()
 	defer a.flushMu.Unlock()
 	ruleBatch, dgBatch := a.ruleDeltas.Drain(), a.dgDeltas.Drain()
+	for id, n := range ruleBatch {
+		if n > math.MaxInt64 {
+			logrus.Errorf("[TrafficAggregator] 丢弃超范围旧协议规则流量增量 rule=%d bytes=%d", id, n)
+			delete(ruleBatch, id)
+		}
+	}
+	for id, n := range dgBatch {
+		if n > math.MaxInt64 {
+			logrus.Errorf("[TrafficAggregator] 丢弃超范围旧协议设备组流量增量 dg=%d bytes=%d", id, n)
+			delete(dgBatch, id)
+		}
+	}
 	committed := false
+	requeueLegacy := true
 	appliedBatches := 0
 	defer func() {
-		if !committed {
+		if !committed && requeueLegacy {
 			for id, n := range ruleBatch {
 				a.ruleDeltas.Add(id, n)
 			}
@@ -154,6 +169,11 @@ func (a *TrafficAggregator) Flush() {
 		return nil
 	})
 	if err != nil {
+		if errors.Is(err, errTrafficCounterOverflow) && len(ruleBatch) > 0 {
+			requeueLegacy = false
+			logrus.Error("[TrafficAggregator] 检测到旧协议流量增量溢出，已丢弃毒化旧批次以保护全站计费队列")
+			return
+		}
 		if diagnostics.Enabled.Load() {
 			masterTrafficObservations.applyErrors.Add(1)
 		}

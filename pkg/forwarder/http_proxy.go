@@ -24,7 +24,7 @@ func (c *bufferedProxyConn) CloseWrite() error          { return relay.CloseWrit
 
 // Establish CONNECT before returning a tunnel ACK. The delegated HTTP dialer
 // performs a lazy first-Write handshake, outside the caller's dial lifetime.
-func dialHTTPProxy(ctx context.Context, proxy *url.URL, target string) (net.Conn, error) {
+func dialHTTPProxy(ctx context.Context, dialBase func(context.Context, string, string) (net.Conn, error), proxy *url.URL, target string) (net.Conn, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	port := proxy.Port()
@@ -34,8 +34,11 @@ func dialHTTPProxy(ctx context.Context, proxy *url.URL, target string) (net.Conn
 			port = "443"
 		}
 	}
-	var d net.Dialer
-	raw, err := d.DialContext(ctx, "tcp", net.JoinHostPort(proxy.Hostname(), port))
+	if dialBase == nil {
+		var d net.Dialer
+		dialBase = d.DialContext
+	}
+	raw, err := dialBase(ctx, "tcp", net.JoinHostPort(proxy.Hostname(), port))
 	if err != nil {
 		return nil, err
 	}

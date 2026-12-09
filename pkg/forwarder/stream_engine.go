@@ -3,6 +3,10 @@ package forwarder
 import (
 	"context"
 	"net"
+	"net/netip"
+	"os"
+	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -13,39 +17,66 @@ import (
 	"hyperrelay/pkg/resource"
 )
 
+const defaultProxyHeaderTimeout = 3 * time.Second
+
 // StreamEngineConfig is immutable once its engine accepts work. The engine owns
 // accepted business connections, while its caller owns listening/dispatch.
 type StreamEngineConfig struct {
-	RuleID        uint
-	TargetAddr    string
-	Dialer        DialFunc
-	Policy        *RulePolicy
-	LoadBalancer  *LoadBalancer
-	ProxyProtocol int
-	PendingPeer   string
+	RuleID              uint
+	TargetAddr          string
+	Dialer              DialFunc
+	Policy              *RulePolicy
+	LoadBalancer        *LoadBalancer
+	AcceptProxyProtocol int
+	TrustedProxyCIDRs   []netip.Prefix
+	ProxyHeaderTimeout  time.Duration
+	ProxyProtocol       int
+	PendingPeer         string
 }
 
 // StreamEngine owns TCP admission, establishment, counted relay and real
 // reclamation. It neither binds a listener nor owns a physical tunnel pool.
 type StreamEngine struct {
-	ruleID        uint
-	targetAddr    string
-	dialerFunc    DialFunc
-	ctx           context.Context
-	cancel        context.CancelFunc
-	closed        atomic.Bool
-	started       atomic.Bool
-	mu            sync.Mutex
-	connections   map[net.Conn]struct{}
-	wg            sync.WaitGroup
-	closeOnce     sync.Once
-	activeClients atomic.Int64
-	processTCP    *resource.TCPWorkBudget
-	pendingBudget *resource.PendingBudget
-	pendingPeer   string
-	policy        *RulePolicy
-	lb            *LoadBalancer
-	proxyProtocol int
+	ruleID              uint
+	targetAddr          string
+	dialerFunc          DialFunc
+	ctx                 context.Context
+	cancel              context.CancelFunc
+	closed              atomic.Bool
+	started             atomic.Bool
+	mu                  sync.Mutex
+	connections         map[net.Conn]struct{}
+	wg                  sync.WaitGroup
+	closeOnce           sync.Once
+	activeClients       atomic.Int64
+	processTCP          *resource.TCPWorkBudget
+	pendingBudget       *resource.PendingBudget
+	pendingPeer         string
+	policy              *RulePolicy
+	lb                  *LoadBalancer
+	acceptProxyProtocol int
+	trustedProxyCIDRs   []netip.Prefix
+	proxyHeaderTimeout  time.Duration
+	proxyProtocol       int
+}
+
+func parseTrustedProxyCIDRs(raw string) []netip.Prefix {
+	var prefixes []netip.Prefix
+	for _, token := range strings.Split(raw, ",") {
+		token = strings.TrimSpace(token)
+		if token == "" {
+			continue
+		}
+		if prefix, err := netip.ParsePrefix(token); err == nil {
+			prefixes = append(prefixes, prefix.Masked())
+			continue
+		}
+		if addr, err := netip.ParseAddr(token); err == nil {
+			addr = addr.Unmap()
+			prefixes = append(prefixes, netip.PrefixFrom(addr, addr.BitLen()))
+		}
+	}
+	return prefixes
 }
 
 func NewStreamEngine(cfg StreamEngineConfig) *StreamEngine {
@@ -57,8 +88,27 @@ func NewStreamEngine(cfg StreamEngineConfig) *StreamEngine {
 	if policy == nil {
 		policy = NewRulePolicy(0, 0, 0, nil)
 	}
+	trusted := append([]netip.Prefix(nil), cfg.TrustedProxyCIDRs...)
+	if len(trusted) == 0 {
+		if env := strings.TrimSpace(os.Getenv("HYPERRELAY_TRUSTED_PROXY_CIDRS")); env != "" {
+			trusted = parseTrustedProxyCIDRs(env)
+		}
+	}
+	headerTimeout := cfg.ProxyHeaderTimeout
+	if headerTimeout <= 0 {
+		headerTimeout = defaultProxyHeaderTimeout
+	}
 	ctx, cancel := context.WithCancel(context.Background())
-	return &StreamEngine{ruleID: cfg.RuleID, targetAddr: cfg.TargetAddr, dialerFunc: cfg.Dialer, ctx: ctx, cancel: cancel, connections: make(map[net.Conn]struct{}), processTCP: resource.ProcessTCP(), pendingBudget: resource.ProcessPending(), pendingPeer: cfg.PendingPeer, policy: policy, lb: lb, proxyProtocol: cfg.ProxyProtocol}
+	return &StreamEngine{
+		ruleID: cfg.RuleID, targetAddr: cfg.TargetAddr, dialerFunc: cfg.Dialer,
+		ctx: ctx, cancel: cancel, connections: make(map[net.Conn]struct{}),
+		processTCP: resource.ProcessTCP(), pendingBudget: resource.ProcessPending(),
+		pendingPeer: cfg.PendingPeer, policy: policy, lb: lb,
+		acceptProxyProtocol: cfg.AcceptProxyProtocol,
+		trustedProxyCIDRs:   trusted,
+		proxyHeaderTimeout:  headerTimeout,
+		proxyProtocol:       cfg.ProxyProtocol,
+	}
 }
 
 // Admit always takes ownership of conn, including rejection. Registration and
@@ -83,7 +133,14 @@ func (e *StreamEngine) Admit(conn net.Conn, onTraffic func(uint, uint64)) bool {
 		e.activeClients.Add(-1)
 		e.wg.Done()
 	}
-	admission, denied := resource.Acquire(resource.Reservation{Acquire: e.processTCP.TryAcquire, Release: e.processTCP.Release}, e.policy.admission(conn.RemoteAddr()))
+	var admission *resource.Lease
+	var denied int
+	policyAcquired := e.acceptProxyProtocol != 1
+	if policyAcquired {
+		admission, denied = resource.Acquire(resource.Reservation{Acquire: e.processTCP.TryAcquire, Release: e.processTCP.Release}, e.policy.admission(conn.RemoteAddr()))
+	} else {
+		admission, denied = resource.Acquire(resource.Reservation{Acquire: e.processTCP.TryAcquire, Release: e.processTCP.Release})
+	}
 	if denied >= 0 {
 		if denied == 0 {
 			e.processTCP.ReportRejection()
@@ -97,7 +154,7 @@ func (e *StreamEngine) Admit(conn net.Conn, onTraffic func(uint, uint64)) bool {
 		reject(admission)
 		return false
 	}
-	go func() { defer e.wg.Done(); e.handleConn(conn, onTraffic, admission, pending) }()
+	go func() { defer e.wg.Done(); e.handleConn(conn, onTraffic, admission, pending, policyAcquired) }()
 	return true
 }
 
@@ -117,29 +174,103 @@ func (e *StreamEngine) untrack(conn net.Conn) {
 	e.mu.Unlock()
 }
 
+func (e *StreamEngine) isTrustedProxySource(addr net.Addr) bool {
+	if addr == nil {
+		return false
+	}
+	var ip netip.Addr
+	if tcp, ok := addr.(*net.TCPAddr); ok && tcp != nil && tcp.IP != nil {
+		ip, _ = netip.AddrFromSlice(tcp.IP)
+	} else if host, _, err := net.SplitHostPort(addr.String()); err == nil {
+		ip, _ = netip.ParseAddr(host)
+	}
+	ip = ip.Unmap()
+	if !ip.IsValid() {
+		return false
+	}
+	if len(e.trustedProxyCIDRs) > 0 {
+		for _, prefix := range e.trustedProxyCIDRs {
+			if prefix.Contains(ip) {
+				return true
+			}
+		}
+		return false
+	}
+	return ip.IsLoopback() || ip.IsPrivate()
+}
+
+func validTCPAddr(addr net.Addr) *net.TCPAddr {
+	tcp, ok := addr.(*net.TCPAddr)
+	if !ok || tcp == nil || tcp.IP == nil || tcp.IP.IsUnspecified() || tcp.Port <= 0 || tcp.Port > 65535 {
+		return nil
+	}
+	return tcp
+}
+
+func parseNumericTCPAddr(raw string) *net.TCPAddr {
+	host, portStr, err := net.SplitHostPort(raw)
+	if err != nil {
+		return nil
+	}
+	ip, err := netip.ParseAddr(host)
+	if err != nil {
+		return nil
+	}
+	ip = ip.Unmap()
+	if !ip.IsValid() || ip.IsUnspecified() {
+		return nil
+	}
+	port, err := strconv.Atoi(portStr)
+	if err != nil || port <= 0 || port > 65535 {
+		return nil
+	}
+	return &net.TCPAddr{IP: ip.AsSlice(), Port: port}
+}
+
 func toTCPAddr(addr net.Addr, fallback string) net.Addr {
-	if tcp, ok := addr.(*net.TCPAddr); ok {
+	if tcp := validTCPAddr(addr); tcp != nil {
 		return tcp
 	}
 	if addr != nil {
-		if parsed, err := net.ResolveTCPAddr("tcp", addr.String()); err == nil {
+		if parsed := parseNumericTCPAddr(addr.String()); parsed != nil {
 			return parsed
 		}
 	}
 	if fallback != "" {
-		if parsed, err := net.ResolveTCPAddr("tcp", fallback); err == nil {
+		if parsed := parseNumericTCPAddr(fallback); parsed != nil {
 			return parsed
 		}
 	}
-	return addr
+	return nil
 }
 
-func (e *StreamEngine) handleConn(clientConn net.Conn, onTraffic func(ruleID uint, delta uint64), admission *resource.Lease, pending *resource.Pending) {
+func (e *StreamEngine) handleConn(clientConn net.Conn, onTraffic func(ruleID uint, delta uint64), admission *resource.Lease, pending *resource.Pending, policyAcquired bool) {
+	rawClient := clientConn
 	defer e.activeClients.Add(-1)
 	defer admission.Release()
 	defer pending.End()
-	defer e.untrack(clientConn)
-	defer clientConn.Close()
+	defer e.untrack(rawClient)
+	defer rawClient.Close()
+
+	if e.acceptProxyProtocol == 1 {
+		if !e.isTrustedProxySource(rawClient.RemoteAddr()) {
+			logrus.Debugf("[TCP] 规则 #%d 拒绝来自非可信源 %v 的 Proxy Protocol 连接", e.ruleID, rawClient.RemoteAddr())
+			return
+		}
+		pconn := proxyproto.NewConn(rawClient, proxyproto.SetReadHeaderTimeout(e.proxyHeaderTimeout))
+		if pconn.ProxyHeader() == nil {
+			logrus.Debugf("[TCP] 规则 #%d Proxy Protocol 头部无效或读取超时: %v", e.ruleID, rawClient.RemoteAddr())
+			return
+		}
+		clientConn = pconn
+	}
+	if !policyAcquired {
+		policyLease, denied := resource.Acquire(e.policy.admission(clientConn.RemoteAddr()))
+		if denied >= 0 {
+			return
+		}
+		defer policyLease.Release()
+	}
 
 	ctx, cancel := context.WithTimeout(e.ctx, 10*time.Second)
 	defer cancel()
@@ -178,8 +309,17 @@ func (e *StreamEngine) handleConn(clientConn net.Conn, onTraffic func(ruleID uin
 		if e.proxyProtocol == 2 || e.proxyProtocol == 3 {
 			version = 2
 		}
-		srcAddr := toTCPAddr(clientConn.RemoteAddr(), "127.0.0.1:0")
+		srcAddr := toTCPAddr(clientConn.RemoteAddr(), "")
+		if srcAddr == nil {
+			srcAddr = &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 0}
+		}
 		dstAddr := toTCPAddr(targetConn.RemoteAddr(), actualTarget)
+		if dstAddr == nil {
+			dstAddr = toTCPAddr(rawClient.LocalAddr(), "")
+		}
+		if dstAddr == nil {
+			dstAddr = &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1), Port: 1}
+		}
 		hdr := proxyproto.HeaderProxyFromAddrs(version, srcAddr, dstAddr)
 		if hdr != nil {
 			if _, wErr := hdr.WriteTo(targetConn); wErr != nil {

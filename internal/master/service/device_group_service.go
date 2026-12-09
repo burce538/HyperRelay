@@ -265,6 +265,10 @@ func (s *deviceGroupService) CreateDeviceGroup(ctx context.Context, currentUser 
 	group.Type = group.NormalizedType()
 	if !group.IsOutbound() {
 		group.FallbackGroup = 0
+	} else if group.FallbackGroup != 0 {
+		if err := validateFallbackGroup(ctx, currentUser, 0, group.FallbackGroup); err != nil {
+			return nil, err
+		}
 	}
 
 	if group.Token == "" {
@@ -330,6 +334,15 @@ func (s *deviceGroupService) UpdateDeviceGroup(ctx context.Context, currentUser 
 	finalDG := model.DeviceGroup{Type: finalType}
 	if !finalDG.IsOutbound() {
 		updates["fallback_group"] = 0
+	} else if fbRaw, exists := updates["fallback_group"]; exists {
+		fbID, ok := parseFallbackGroupID(fbRaw)
+		if !ok {
+			return nil, ErrDeviceGroupUnauthorized
+		}
+		if err := validateFallbackGroup(ctx, currentUser, group.ID, fbID); err != nil {
+			return nil, err
+		}
+		updates["fallback_group"] = fbID
 	}
 
 	if cfgRaw, exists := updates["config"]; exists {
@@ -604,6 +617,9 @@ func (s *deviceGroupService) GetClientDebugConfig(ctx context.Context, token str
 // UpdateGroupOrder 更新设备组拖拽显示次序
 func (s *deviceGroupService) UpdateGroupOrder(ctx context.Context, user *model.User, folderID int, id uint, order int) error {
 	if folderID > 0 {
+		if user != nil && !user.Admin {
+			return ErrDeviceGroupUnauthorized
+		}
 		return model.DB.WithContext(ctx).Model(&model.DeviceGroupFolderRel{}).
 			Where("folder_id = ? AND dg_id = ?", folderID, id).
 			Update("show_order", order).Error
@@ -613,4 +629,44 @@ func (s *deviceGroupService) UpdateGroupOrder(ctx context.Context, user *model.U
 		db = db.Where("uid = ?", user.ID)
 	}
 	return db.Update("show_order", order).Error
+}
+
+func parseFallbackGroupID(raw interface{}) (int64, bool) {
+	switch v := raw.(type) {
+	case int64:
+		return v, true
+	case int:
+		return int64(v), true
+	case uint:
+		return int64(v), true
+	case float64:
+		if v != float64(int64(v)) {
+			return 0, false
+		}
+		return int64(v), true
+	default:
+		return 0, false
+	}
+}
+
+func validateFallbackGroup(ctx context.Context, currentUser *model.User, selfID uint, fallbackID int64) error {
+	if fallbackID == 0 {
+		return nil
+	}
+	if fallbackID < 0 || (selfID > 0 && uint(fallbackID) == selfID) {
+		return ErrDeviceGroupUnauthorized
+	}
+	var fallback model.DeviceGroup
+	if err := model.DB.WithContext(ctx).First(&fallback, fallbackID).Error; err != nil {
+		return ErrDeviceGroupUnauthorized
+	}
+	if !fallback.IsOutbound() {
+		return ErrDeviceGroupUnauthorized
+	}
+	if currentUser != nil && !currentUser.Admin {
+		if err := checkForwardDeviceAccess(currentUser, int64(currentUser.ID), fallback, "出口"); err != nil {
+			return ErrDeviceGroupUnauthorized
+		}
+	}
+	return nil
 }

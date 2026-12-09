@@ -73,7 +73,7 @@ func (s *orderService) ManualAccounting(ctx context.Context, uid int64, amount f
 	if uid <= 0 {
 		return nil, errors.New("无效的用户ID")
 	}
-	if amount == 0 {
+	if math.IsNaN(amount) || math.IsInf(amount, 0) || amount == 0 {
 		return nil, errors.New("记账金额不能为 0")
 	}
 

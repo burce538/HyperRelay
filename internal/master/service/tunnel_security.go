@@ -119,7 +119,7 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 			expires = u.Expire
 		}
 		if !out.IsChain() {
-			if out.ID == self.ID || out.FallbackGroup == int64(self.ID) {
+			if out.ID == self.ID || (out.FallbackGroup == int64(self.ID) && input.fallbackAllowed(r, out, self)) {
 				add(r.ID, uint(r.DeviceGroupIn), targets, cfg.Protocol, expires, false)
 			}
 			continue

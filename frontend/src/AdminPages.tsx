@@ -26,6 +26,19 @@ const orderFields = [
 const nonnegativeInteger = (key: string, label: string): Field => ({ ...number(key, label), min: 0, step: 1 })
 const limits = [nonnegativeInteger('max_rules', '规则上限'), nonnegativeInteger('speed_limit', '限速（B/s）'),
   nonnegativeInteger('ip_limit', 'IP 上限'), nonnegativeInteger('connection_limit', '连接上限')]
+const GIB = 1024 ** 3
+const bytesToGB = (value: unknown) => {
+  const n = numeric(value)
+  return n > 0 ? Number((n / GIB).toFixed(10)) : 0
+}
+function resolveQuotaBytes(input: unknown, originalBytes?: unknown): number {
+  if (input === '' || input === undefined || input === null) return 0
+  if (typeof input !== 'number' || !Number.isFinite(input) || input < 0) throw new Error('流量额度必须是非负数字')
+  if (originalBytes !== undefined && input === bytesToGB(originalBytes)) return Math.max(0, Math.round(numeric(originalBytes)))
+  return Math.round(input * GIB)
+}
+const quotaGB = (key: string, label: string): Field => ({ ...number(key, label), min: 0 })
+
 const commissionPercent: Field = { ...number('rate', '返佣比例（%）', true), min: 0, max: 100 }
 const asCommissionPercent = (value: unknown) => Number((numeric(value) * 100).toFixed(8))
 
@@ -91,6 +104,8 @@ type ListSpec = {
   title: string; path: string; columns: Column[]; fields?: Field[]; createFields?: Field[]; createLabel?: string
   paged?: boolean; query?: ListQuerySpec; delete?: boolean; sort?: boolean; loadingOptions?: boolean
   optionalColumns?: string[]; description?: string; deleteHelp?: string
+  toInitial?: (row?: Row) => Row | undefined
+  toBody?: (data: Row, row?: Row) => Row
   rowActions?: ListAction[]; actions?: ListAction[]
 }
 
@@ -111,8 +126,12 @@ function ManagedList({ context, spec, extraActions }: { context: Context; spec: 
   })
   const submit = (fields: Field[], row?: Row) => operations.open({
     title: row ? `编辑${spec.title}` : spec.createLabel ?? `新建${spec.title}`,
-    fields, initial: row, submit: '保存',
-    run: async data => { await operations.mutate(row ? `${spec.path}/${row.id}` : spec.path, row ? 'POST' : 'PUT', data); resource.refresh() },
+    fields, initial: spec.toInitial ? spec.toInitial(row) : row, submit: '保存',
+    run: async data => {
+      const payload = spec.toBody ? spec.toBody(data, row) : data
+      await operations.mutate(row ? `${spec.path}/${row.id}` : spec.path, row ? 'POST' : 'PUT', payload)
+      resource.refresh()
+    },
   })
   function runAction(action: ListAction, row?: Row) {
     const form = action.form(row)
@@ -222,10 +241,12 @@ export function Users({ context }: { context: Context }) {
       { key: 'invite_config', label: '邀请策略', render: row => string(row.invite_config).trim() ? '自定义' : '跟随站点' },
     ],
     createFields: [{ key: 'username', label: '用户名', required: true }],
+    toInitial: row => row ? { ...row, traffic_enable: bytesToGB(row.traffic_enable) } : undefined,
+    toBody: (data, row) => row ? { ...data, traffic_enable: resolveQuotaBytes(data.traffic_enable, row.traffic_enable) } : data,
     fields: [
       { key: 'username', label: '用户名', required: true }, number('balance', '余额（元）'), number('aff_balance', '佣金（元）'),
       { ...number('group_id', '用户组'), options: availableGroups }, { ...number('plan_id', '套餐'), options: availablePlans },
-      nonnegativeInteger('traffic_enable', '流量额度（字节）'), nonnegativeInteger('traffic_used', '已用流量（字节）'),
+      quotaGB('traffic_enable', '流量额度（GB）'), nonnegativeInteger('traffic_used', '已用流量（字节）'),
       nonnegativeInteger('expire', '到期时间（Unix 秒）'),
       ...limits, number('inviter', '邀请人 ID'), { key: 'invite_code', label: '邀请码' }, { key: 'invite_config', label: '返佣配置', type: 'long' },
       check('allow_device', '允许单端设备'), check('auto_renew', '自动续费'), check('banned', '禁用账号'), check('admin', '管理员'), note,
@@ -385,7 +406,9 @@ export function Plans({ context }: { context: Context }) {
       showWhen: { key: 'type', values: ['PlanType_Month', 'PlanType_Day'] } }, {
       ...number('group_id', '用户组', true), fallback: 1,
       options: (groups.data ?? []).map(row => ({ label: string(row.name), value: numeric(row.id) })),
-    }, number('traffic', '流量额度（字节）'), ...limits, check('hide', '隐藏套餐'), { key: 'desc', label: '套餐描述', type: 'long' }],
+    }, quotaGB('traffic', '流量额度（GB）'), ...limits, check('hide', '隐藏套餐'), { key: 'desc', label: '套餐描述', type: 'long' }],
+    toInitial: row => row ? { ...row, traffic: bytesToGB(row.traffic) } : undefined,
+    toBody: (data, row) => ({ ...data, traffic: resolveQuotaBytes(data.traffic, row?.traffic) }),
     rowActions: [{ label: '同步订阅', icon: <RefreshCw size={16} />, form: row => ({
       path: `/admin/shop/plan/${row?.id}/push`, method: 'POST', description: '将所选配置同步给使用此套餐的用户。',
       fields: [check('update_traffic', '流量额度'), check('update_group', '用户组'), check('update_max_rules', '规则上限'), check('update_limits', '连接与速率限制')],

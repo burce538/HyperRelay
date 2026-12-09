@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	"strconv"
 	"strings"
 	"time"
 
@@ -290,38 +289,57 @@ func (s *affiliateService) ManualAccounting(ctx context.Context, uid int64, amou
 	if uid <= 0 {
 		return errors.New("参数错误")
 	}
-	if amount == 0 {
+	if math.IsNaN(amount) || math.IsInf(amount, 0) || amount == 0 {
+		return ErrInvalidAccounting
+	}
+	deltaCents := int64(math.Round(amount * 100))
+	if deltaCents == 0 {
 		return ErrInvalidAccounting
 	}
 
-	var user model.User
-	if err := model.DB.WithContext(ctx).First(&user, uid).Error; err != nil {
-		return ErrUserNotFound
-	}
+	return model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var user model.User
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&user, uid).Error; err != nil {
+			return ErrUserNotFound
+		}
 
-	currBal, _ := strconv.ParseFloat(user.AffBalance, 64)
-	newBal := currBal + amount
-	if newBal < 0 {
-		return ErrNegativeAffBalance
-	}
-	user.AffBalance = fmt.Sprintf("%.2f", newBal)
-	if err := model.DB.WithContext(ctx).Model(&user).Update("aff_balance", user.AffBalance).Error; err != nil {
-		return err
-	}
+		var currCents int64
+		if strings.TrimSpace(user.AffBalance) != "" {
+			var err error
+			currCents, err = MoneyCents(user.AffBalance)
+			if err != nil {
+				return ErrCommissionOverflow
+			}
+		}
+		if (deltaCents > 0 && currCents > math.MaxInt64-deltaCents) || (deltaCents < 0 && currCents < -deltaCents) {
+			if deltaCents < 0 {
+				return ErrNegativeAffBalance
+			}
+			return ErrCommissionOverflow
+		}
+		newCents := currCents + deltaCents
+		if newCents < 0 {
+			return ErrNegativeAffBalance
+		}
+		user.AffBalance = FormatMoney(newCents)
+		if err := tx.Model(&user).Update("aff_balance", user.AffBalance).Error; err != nil {
+			return err
+		}
 
-	msg := strings.TrimSpace(message)
-	if msg == "" {
-		msg = fmt.Sprintf("管理员手动记账: %.2f 元", amount)
-	}
+		msg := strings.TrimSpace(message)
+		if msg == "" {
+			msg = fmt.Sprintf("管理员手动记账: %s 元", FormatMoney(deltaCents))
+		}
 
-	affLog := model.AffiliateLog{
-		Type:    "AffiliateLogType_Accounting",
-		UID:     uid,
-		Amount:  fmt.Sprintf("%.2f", amount),
-		Message: msg,
-		Status:  "OrderStatus_Finished",
-	}
-	return model.DB.WithContext(ctx).Create(&affLog).Error
+		affLog := model.AffiliateLog{
+			Type:    "AffiliateLogType_Accounting",
+			UID:     uid,
+			Amount:  FormatMoney(deltaCents),
+			Message: msg,
+			Status:  "OrderStatus_Finished",
+		}
+		return tx.Create(&affLog).Error
+	})
 }
 
 // DeleteAffLogs 删除返利记录

@@ -1483,9 +1483,9 @@ def subscriptions():
     plan = plans['stacked']
     visit(None, '/admin/plans', '套餐管理')
     c.row_action(plan['name'], '编辑')
-    dialog({'traffic': 3 * 1024**2, 'group_id': restricted_id, 'max_rules': 37,
+    dialog({'traffic': 3, 'group_id': restricted_id, 'max_rules': 37,
             'speed_limit': 3000, 'ip_limit': 4, 'connection_limit': 6}, '保存')
-    options = [('update_traffic', {'traffic_enable': 3 * 1024**2}), ('update_group', {'group_id': restricted_id}),
+    options = [('update_traffic', {'traffic_enable': 3 * 1024**3}), ('update_group', {'group_id': restricted_id}),
                ('update_max_rules', {'max_rules': 37}),
                ('update_limits', {'speed_limit': 3000, 'ip_limit': 4, 'connection_limit': 6})]
     keys = set().union(*(set(changes) for _, changes in options))

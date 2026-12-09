@@ -57,9 +57,11 @@ func legacyTrafficEntries(tx *gorm.DB, batch map[uint]uint64) ([]trafficEntry, e
 	}
 	return entries, nil
 }
+var errTrafficCounterOverflow = errors.New("traffic counter exceeds database range")
+
 func addUsage(batch map[uint]uint64, id uint, n uint64) error {
 	if n > math.MaxInt64-batch[id] {
-		return errors.New("traffic counter exceeds database range")
+		return errTrafficCounterOverflow
 	}
 	batch[id] += n
 	return nil

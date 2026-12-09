@@ -418,25 +418,49 @@ func (p *MultiSessionPool) OpenPacketStreamContext(parent context.Context, targe
 		}
 	}()
 	if qSess, ok := sess.(datagramSession); ok && !p.options.ForceUDPStream && qSess.SupportsDatagrams() {
-		conn, err := qSess.OpenDatagramPacketConnContext(ctx, targetHost, targetPort)
-		if err == nil {
-			if p.closed.Load() {
-				_ = conn.Close()
-				return nil, net.ErrClosed
+		for attempt := 0; attempt < p.poolSize; attempt++ {
+			conn, err := qSess.OpenDatagramPacketConnContext(ctx, targetHost, targetPort)
+			if err == nil {
+				if p.closed.Load() {
+					_ = conn.Close()
+					return nil, net.ErrClosed
+				}
+				out, err := p.publish(conn, slot)
+				published = err == nil
+				return out, err
 			}
-			out, err := p.publish(conn, slot)
-			published = err == nil
-			return out, err
+			if diagnostics.Enabled.Load() {
+				quicCounters.channelInitFailures.Add(1)
+			}
+			p.observeOpenError(slot, err)
+			if sess.IsClosed() {
+				p.sessionMus[slot].Lock()
+				if p.sessions[slot] == sess {
+					p.sessions[slot] = nil
+				}
+				p.sessionMus[slot].Unlock()
+				_ = sess.Close()
+				if ctx.Err() == nil && !errors.Is(err, ErrTunnelAuthorization) && attempt+1 < p.poolSize {
+					next, nextSlot, selectErr := p.selectSession(ctx)
+					if selectErr != nil {
+						return nil, selectErr
+					}
+					p.logicalSlots[slot].Add(-1)
+					sess, slot = next, nextSlot
+					if nextQ, ok := sess.(datagramSession); ok && nextQ.SupportsDatagrams() {
+						qSess = nextQ
+						continue
+					}
+					break
+				}
+			}
+			var classified *EstablishmentError
+			if ctx.Err() != nil || errors.As(err, &classified) || errors.Is(err, ErrTunnelAuthorization) {
+				return nil, err
+			}
+			logrus.Warnf("[QUIC Client Pool] Datagram initialization failed: %v; falling back to stream", err)
+			break
 		}
-		if diagnostics.Enabled.Load() {
-			quicCounters.channelInitFailures.Add(1)
-		}
-		p.observeOpenError(slot, err)
-		var classified *EstablishmentError
-		if ctx.Err() != nil || errors.As(err, &classified) || errors.Is(err, ErrTunnelAuthorization) {
-			return nil, err
-		}
-		logrus.Warnf("[QUIC Client Pool] Datagram initialization failed: %v; falling back to stream", err)
 	}
 	// Preserve this logical request's selection when falling back to a stream.
 	conn, err := p.openStreamOnSession(ctx, "udp", targetHost, targetPort, sess, &slot)

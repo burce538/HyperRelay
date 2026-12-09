@@ -33,6 +33,7 @@ type ServerSecurity struct {
 	DialRelay      func(string, string) (net.Conn, error)
 	mu             sync.Mutex
 	grants         map[string]securityGrant
+	peers          map[string]bool
 	status         protocol.TunnelStatus
 	connected      bool
 	closed         bool
@@ -159,12 +160,26 @@ func (s *ServerSecurity) Apply(policy protocol.TunnelPolicy) protocol.TunnelStat
 			}
 		}
 	}
+	peers := make(map[string]bool, len(entries))
+	for _, entry := range entries {
+		peers[entry.definition.Peer] = true
+	}
 	s.grants = entries
+	s.peers = peers
 	s.status = protocol.TunnelStatus{Fingerprint: policyFingerprint(grants), LeaseUntil: policy.LeaseUntil, Error: failure}
 	s.connected = failure == ""
 	s.mu.Unlock()
 	s.expire()
 	return s.Status()
+}
+
+func (s *ServerSecurity) AllowsPeer(peer string) bool {
+	if s == nil || peer == "" {
+		return false
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.connected && !s.closed && s.peers[peer]
 }
 func (s *ServerSecurity) Status() protocol.TunnelStatus {
 	s.mu.Lock()

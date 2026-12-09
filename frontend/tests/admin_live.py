@@ -151,9 +151,9 @@ def users():
     created = match_user(name)
     search('搜索用户名', name)
     row_action(name, '编辑')
-    edit({'group_id':group_id,'traffic_enable':1048576,'max_rules':4,'allow_device':True,'note':prefix})
+    edit({'group_id':group_id,'traffic_enable':1,'max_rules':4,'allow_device':True,'note':prefix})
     after = match_user(name)
-    check(after['group_id']==group_id and after['max_rules']==4 and after['traffic_enable']==1048576,
+    check(after['group_id']==group_id and after['max_rules']==4 and after['traffic_enable']==1073741824,
           '创建管理用户后编辑用户组、额度及规则上限')
     navigate('/admin/user_group', '用户组')
     check(named('/usergroup', prefix+'-group-edited')['user_count']>=1, '用户组人数随用户归属更新')
@@ -274,7 +274,7 @@ def plans():
     navigate('/admin/plans','套餐管理')
     n=prefix+'-admin-plan'
     click('新建')
-    edit({'name':n,'price':2.25,'group_id':group_id,'traffic':1048576,'multiple':1,'max_rules':20,'desc':'QA plan'},'保存')
+    edit({'name':n,'price':2.25,'group_id':group_id,'traffic':1,'multiple':1,'max_rules':20,'desc':'QA plan'},'保存')
     plan_id=named('/shop/plan',n)['id']
     row_action(n,'排序')
     edit({'show_order':87},'确认')
@@ -284,15 +284,15 @@ def plans():
         card.find_element(By.TAG_NAME,'button').click()
         confirm()
     info=user('/user/info')['data']
-    check(info['plan_id']==plan_id and info['traffic_enable']==1048576 and info['group_id']==group_id,
+    check(info['plan_id']==plan_id and info['traffic_enable']==1073741824 and info['group_id']==group_id,
           '管理套餐上架后客户端购买及权益生效')
     navigate('/admin/plans','套餐管理')
     row_action(n,'编辑')
-    edit({'traffic':2097152,'max_rules':12,'speed_limit':200,'hide':True})
+    edit({'traffic':2,'max_rules':12,'speed_limit':200,'hide':True})
     row_action(n,'同步订阅')
     edit({'update_traffic':True,'update_group':True,'update_max_rules':True,'update_limits':True},'确认')
     revised=user('/user/info')['data']
-    check(revised['traffic_enable']==2097152 and revised['max_rules']==12 and revised['speed_limit']==200,
+    check(revised['traffic_enable']==2147483648 and revised['max_rules']==12 and revised['speed_limit']==200,
           '套餐改额和限速同步给现有订阅')
     with user_view('/shop','套餐商城'):
         check(all(n not in e.text for e in c.elements('section.panel-block')),'隐藏套餐后普通用户商城实时移除')

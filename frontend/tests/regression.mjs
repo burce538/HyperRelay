@@ -296,7 +296,7 @@ try {
   await goto(admin, '/admin/plans', '套餐管理')
   await button(admin, '新建', 'main')
   await dialog(admin, '新建套餐管理', {
-    name: fixture + '-plan', price: 2, group_id: group.id, traffic: 1048576, max_rules: 20,
+    name: fixture + '-plan', price: 2, group_id: group.id, traffic: 1, max_rules: 20,
   }, '保存')
   await visibleText(admin, fixture + '-plan', 'tbody')
   const plan = (await ok('/admin/shop/plan', 'GET', undefined, adminToken)).find(row => row.name === fixture + '-plan')

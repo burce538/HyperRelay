@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"hyperrelay/internal/master/middleware"
 	"hyperrelay/internal/master/model"
 
 	"gorm.io/gorm"
@@ -193,7 +194,7 @@ func (s *paymentService) CreateDepositOrder(ctx context.Context, uid uint, gatew
 		Amount:         FormatMoney(amount),
 		Message:        fmt.Sprintf("在线充值 ￥%s (通道: %s)", FormatMoney(amount), gw.Name),
 		Status:         OrderStatusOpen,
-		OrderNo:        fmt.Sprintf("DEP_%d_%d", uid, now),
+		OrderNo:        fmt.Sprintf("DEP_%d_%s", uid, middleware.GenerateToken()[:16]),
 		OpenTime:       now,
 		PaymentGateway: gw.Name,
 		PaymentPID:     gw.MerchantID(),

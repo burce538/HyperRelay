@@ -81,8 +81,10 @@ type TLSTunnelServer struct {
 	wsListener   *wsTunnelListener
 	mu           sync.Mutex
 	closed       bool
-	dialerFunc   func(network, addr string) (net.Conn, error)
-	inbound      *resource.InboundBudget
+	dialerFunc    func(network, addr string) (net.Conn, error)
+	inbound       *resource.InboundBudget
+	unauth        unauthTransportGate
+	unauthTimeout time.Duration
 }
 
 func NewTLSTunnelServer(listenPort int, dialerFunc ...func(network, addr string) (net.Conn, error)) *TLSTunnelServer {
@@ -226,13 +228,40 @@ func (ts *TLSTunnelServer) serveIncoming(conn net.Conn, admission *resource.Inbo
 	ts.serveSmux(withTCPVectorWrites(peekConn, conn), admission)
 }
 
+func (ts *TLSTunnelServer) unauthGrace() time.Duration {
+	if ts.unauthTimeout > 0 {
+		return ts.unauthTimeout
+	}
+	return EstablishmentTimeout
+}
+
 func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundTransport) {
 	_ = conn.SetDeadline(time.Time{})
+	tlsConn, isTLS := conn.(*tls.Conn)
+	peerAuthed := !isTLS // Plaintext paths already passed AllowPlaintext && PrivateAddress.
+	if isTLS {
+		if peer, valid := verifyPeerLeafCert(tlsConn.ConnectionState()); valid && ts.security.AllowsPeer(peer) {
+			peerAuthed = true
+		}
+	}
+	markAuthed := func() {}
+	if !peerAuthed {
+		var releaseUnauth func()
+		var ok bool
+		markAuthed, releaseUnauth, ok = ts.unauth.begin(ts.unauthGrace(), func() {
+			_ = conn.Close()
+		})
+		if !ok {
+			_ = conn.Close()
+			return
+		}
+		defer releaseUnauth()
+	}
 	smuxCfg := smux.DefaultConfig()
 	smuxCfg.NativeMemoryBudget = ts.nativeBudget
 	smuxCfg.MaxReceiveBuffer = 4 * 1024 * 1024
 	smuxCfg.MaxStreamBuffer = 2 * 1024 * 1024
-	if tlsConn, ok := conn.(*tls.Conn); ok {
+	if isTLS {
 		configureTLSSmux(smuxCfg, tlsConn)
 	}
 	sess, err := smux.Server(conn, smuxCfg)
@@ -253,7 +282,7 @@ func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundT
 			stream.Close()
 			continue
 		}
-		go ts.handleStream(stream, authorizing)
+		go ts.handleStream(stream, authorizing, markAuthed)
 	}
 }
 
@@ -262,7 +291,7 @@ func NewHTTPTunnelClient(serverAddr string) (Client, error) {
 	return NewClient("http", serverAddr, DefaultPoolSize)
 }
 
-func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resource.InboundAuthorization) {
+func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resource.InboundAuthorization, markAuthed func()) {
 	defer authorizing.Release()
 	_ = stream.SetDeadline(time.Now().Add(EstablishmentTimeout))
 	defer stream.Close()
@@ -271,6 +300,9 @@ func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resour
 	if err != nil || request.mode == 2 {
 		_, _ = stream.Write([]byte{2})
 		return
+	}
+	if markAuthed != nil {
+		markAuthed()
 	}
 	isUDP := request.mode == 1
 

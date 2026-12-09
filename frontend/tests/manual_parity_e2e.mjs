@@ -71,15 +71,21 @@ async function setupEnvironment() {
 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hr-manual-parity-'))
   const ext = process.platform === 'win32' ? '.exe' : ''
-  const masterBin = path.join(tmp, 'master' + ext)
-  const nodeBin = path.join(tmp, 'node' + ext)
-  execFileSync('go', ['build', '-o', masterBin, './cmd/master'], { cwd: repoRoot, stdio: 'pipe' })
-  execFileSync('go', ['build', '-o', nodeBin, './cmd/node'], { cwd: repoRoot, stdio: 'pipe' })
-
+  const buildDir = process.env.CONSOLE_TEST_BUILD_DIR ? path.resolve(process.env.CONSOLE_TEST_BUILD_DIR) : ''
+  let masterBin = path.join(tmp, 'master' + ext)
+  let nodeBin = path.join(tmp, 'node' + ext)
   const htmlDir = path.join(tmp, 'public')
-  fs.cpSync(path.join(repoRoot, 'public'), htmlDir, { recursive: true })
+  if (buildDir) {
+    masterBin = path.join(buildDir, 'master' + ext)
+    nodeBin = path.join(buildDir, 'node' + ext)
+    fs.cpSync(path.join(buildDir, 'public'), htmlDir, { recursive: true })
+  } else {
+    execFileSync('go', ['build', '-o', masterBin, './cmd/master'], { cwd: repoRoot, stdio: 'pipe' })
+    execFileSync('go', ['build', '-o', nodeBin, './cmd/node'], { cwd: repoRoot, stdio: 'pipe' })
+    fs.cpSync(path.join(repoRoot, 'public'), htmlDir, { recursive: true })
+  }
   const docsSite = path.join(repoRoot, 'docs', 'manual', 'site')
-  if (fs.existsSync(docsSite)) {
+  if (!fs.existsSync(path.join(htmlDir, 'docs', 'index.html')) && fs.existsSync(docsSite)) {
     fs.cpSync(docsSite, path.join(htmlDir, 'docs'), { recursive: true })
   }
 

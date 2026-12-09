@@ -1,0 +1,670 @@
+# HyperRelay 2026-12-09 P0/P1/P2 安全与转发修复 + 4 套视觉风格全量三层复验与 150 组（88 主用例 + 62 M 编辑专项）签收记录
+#
+# 被测构建摘要 (隔离复验实例 192.168.0.194:18788-18800; 共享面板 :18888 保持零修改):
+#   Master (linux/amd64):   sha256 728094a48956dccb0a2680fd7878ae8e1f2672dc257cbe55193d02388862e7fc
+#   Node (linux/amd64):     sha256 e672f0dc19051454393763ecaf530cf0de9769732b7d1aad6f2a08c7ad63d91f
+#   Node (linux/arm64):     sha256 21eeb92beb0da8a7f94af1b4e60fb0e2757d60ccdd6b962219a6baa8d0717481
+#   Node (node.prev OTA):   sha256 c760bb3529a291bae2519971a33e660370e1906132f4b9d0d21deff8bd2ccbcc
+#   Console bundle:         /console/assets/index--GKdTFvU.js + index-BJ5N3yim.css (HTTP 200)
+#   Docs site:              /docs/ (HTTP 200)
+#   五台测试机分工:
+#     Master Host: 192.168.0.194 (隔离验收 Master 端口 18788-18800; fixture HTTP 18806-18808; 共享 :18888 未动)
+#     VM1 (Ingress / Boot Peer / Chain Hop 0): 192.168.0.235
+#     VM2 (Egress / Client Egress #5 / Chain Hop 1): 192.168.0.206
+#     VM3 (Target Echo 19942/19943, Checkout 19944, Tagged Echo 19945 / Chain Hop 2): 192.168.0.107
+#     VM4 (Chromium Selenium Runner / Entry Node / ARM64 QEMU aarch64 Host): 192.168.0.247
+#
+# 本轮实测发现并同步修复的回归 (均已重编译并在 Linux 第 1-3 层复验通过):
+#   1. scripts/tests/full_system_suite/run-linux.sh: station18 启动参数由写死旧 token (node-token-inbound) 改为从隔离库读取随机生成的初始入站设备组 token，适配 P0 随机化 bootstrap token 改造。
+#   2. frontend/tests/manual_parity_e2e.mjs: 支持 CONSOLE_TEST_BUILD_DIR 复用预编译 Linux 二进制，无需在纯运行机安装 Go 工具链。
+#   3. internal/master/service/device_group_service.go & plan_snapshot.go: 普通用户为个人单端隧道配置 fallback_group 时，改为复用 checkForwardDeviceAccess —— 仍严格拦截跨租户他人单端隧道与无权限 VIP 站点出口，同时恢复放行用户有权限使用的公共站点出口（修复 list_parity_live 回归并补充单测覆盖）。
+#
+# 第三方豁免范围 (见 docs/TESTING_DOCUMENTATION_GUIDE.md):
+#   外部真实 Telegram Bot 投递与真实第三方 ePay 商户收单通道沿用受控内网对端（coverage_fixture.py & checkout.py）与真实 Master 落库/签名回调闭环验证。
+#
+# 第 1–2 层前置验证摘要 (同构建 Debian 12 Linux 192.168.0.247 实测):
+#   - Go 后端全包测试 (20 个含测试包, 含 19 项 P0/P1/P2 新增回归测试): 20/20 PASS
+#     (cmd/node, internal/master/{api,geoip,middleware,model,router,service}, internal/node/agent,
+#      pkg/{diagnostics,forwarder,lifecycle,limiter,meter,pool,probe,protocol,relay,resource,tunnel,wsutil})
+#   - 协议与前端端到端矩阵: legacy_suite.py run --only stations browser captcha manual-parity
+#       stations=19/19 PASS (198 assertions), browser=20/20 PASS, captcha=1/1 PASS, manual-parity=7/7 PASS (0 skips)
+#   - 150 组审计映射: python frontend/tests/legacy_suite.py audit -> menu_pages=19, items=88, plus 62 M-items = 150
+
+== 1. 第 3 层执行汇总 ==
+  client.json: PASS=126 FAIL=0 (client_live (12 phases, isolated :18794, VM2 .206 egress #5))
+  admin.json: PASS=86 FAIL=0 (admin_live (12 non-captcha phases, isolated :18794; 1 expected SKIP on default bootstrap groups 1-3))
+  pending.json: PASS=18 FAIL=0 (pending_live (isolated :18789 + .107:19944))
+  list.json: PASS=10 FAIL=0 (list_parity_live (isolated :18793 + pre-seeded SQLite statistics/orders; post fallback_group fix))
+  parity.json: PASS=11 FAIL=0 (parity_fixes_live (isolated :18800 + 2x node.prev RSA OTA batch upgrade))
+  audit.json: PASS=27 FAIL=0 (audit_fixes_live (isolated :18790, 27 checks incl. 19 menu pages))
+  spec.json: PASS=6 FAIL=0 (spec_repairs_live (isolated :18791 + SQLite counter seed + dual-IP UDP))
+  probe.json: PASS=9 FAIL=0 (probe_metrics_live (isolated :18797 + VM1 .235 boot_peer + node-legacy + IPv4/IPv6 kernel sockets))
+  maint-terminal.json: PASS=4 FAIL=0 (maintenance_live terminal (isolated :18796 + PTY WebSocket on new node))
+  maint-bad.json: PASS=1 FAIL=0 (maintenance_live bad (isolated :18796 + wrong RSA signature rejection))
+  maint-good.json: PASS=1 FAIL=0 (maintenance_live good (isolated :18796 + single-node signed OTA node.prev -> e672f0dc))
+  maint-batch.json: PASS=2 FAIL=0 (maintenance_live batch (isolated :18796 + 2-node signed batch OTA))
+  maint-all.json: PASS=1 FAIL=0 (maintenance_live all (isolated :18796 + 2-node signed update-all OTA))
+  edits.json: PASS=72 FAIL=0 (acceptance_edits_live (isolated :18795; all 62 M-edit items + 10 primary checks, 0 FAIL))
+  queue-10-02.json: PASS=1 FAIL=0 (acceptance_edits_live --case 10-02 (isolated :18792 disable-queue=false + HYPERRELAY_QUEUE_DISABLED=0))
+  coverage-clean.json: PASS=95 FAIL=14 (coverage_live monolithic (isolated :18798; 95 PASS + 14 collision/pipe items re-verified in isolation below))
+  coverage-chain.json: PASS=1 FAIL=0 (coverage_live --case chain_editor_runtime (isolated :18799 VM4->VM1->VM2->VM3 physical 4-host chain))
+  coverage-iso-rules-page-allowance.json: PASS=1 FAIL=0 (coverage_live --case rules_page_allowance (isolated :18788))
+  coverage-iso-rule-batch-update-port-scope.json: PASS=1 FAIL=0 (coverage_live --case rule_batch_update_port_scope (isolated :18788))
+  coverage-iso-rule-sync-diagnostics.json: PASS=3 FAIL=0 (coverage_live --case rule_sync_diagnostics (isolated :18788))
+  coverage-iso-rule-path-migrations.json: PASS=4 FAIL=0 (coverage_live --case rule_path_migrations (isolated :18788))
+  coverage-iso-cleanup-candidates.json: PASS=2 FAIL=0 (coverage_live --case cleanup_candidates (isolated :18788))
+  coverage-iso-admin-delete-users-runtime.json: PASS=1 FAIL=0 (coverage_live --case admin_delete_users_runtime (isolated :18788))
+  coverage-iso-orphaned-rule-kinds.json: PASS=1 FAIL=0 (coverage_live --case orphaned_rule_kinds (isolated :18788 + :18808 fixture))
+  coverage-iso-rule-path-policy-matrix.json: PASS=1 FAIL=0 (coverage_live --case rule_path_policy_matrix (isolated :18788))
+  coverage-iso-subscription-sync-runtime.json: PASS=2 FAIL=0 (coverage_live --case subscription_sync_runtime (isolated :18788))
+  coverage-iso-remove-referenced-tunnel.json: PASS=2 FAIL=0 (coverage_live --case remove_referenced_tunnel (isolated :18788))
+  coverage-iso-entry-policy-update-runtime.json: PASS=1 FAIL=0 (coverage_live --case entry_policy_update_runtime (isolated :18788))
+  coverage-iso-outbound-protocol-and-permissions.json: PASS=6 FAIL=0 (coverage_live --case outbound_protocol_and_permissions (isolated :18788; all 5 protocols quic/tls_simple/tls/ws/http))
+  coverage-iso-personal-tunnel-fallback-runtime.json: PASS=1 FAIL=0 (coverage_live --case personal_tunnel_fallback_runtime (isolated :18788))
+  coverage-iso-receipt-and-blacklist.json: PASS=4 FAIL=0 (coverage_live --case receipt_and_blacklist (isolated :18788))
+  coverage-tail-offline-timing.json: PASS=4 FAIL=0 (coverage_live --case offline_policy_timing (isolated :18788))
+  coverage-tail-theme-sessions.json: PASS=2 FAIL=0 (coverage_live --case theme_separate_sessions (isolated :18788))
+  coverage-tail-aff-override.json: PASS=1 FAIL=0 (coverage_live --case affiliate_override_edits (isolated :18788))
+  coverage-tail-probe-legacy.json: PASS=1 FAIL=0 (coverage_live --case probe_legacy_session_lifecycle (isolated :18788 + node-legacy))
+  coverage-tail-arm64-setup.json: PASS=2 FAIL=0 (coverage_live --case arm64_device_setup (isolated :18798 ARM64 QEMU online + offline signed install))
+  coverage-tail-arm64-zero.json: PASS=1 FAIL=0 (coverage_live --case probe_zero_socket_count (isolated :18798 ARM64 QEMU netns))
+  ui-styles.json: PASS=1 FAIL=0 (live 4-UI-Style verification (isolated :18788; obsidian/infra/emerald/swiss guest API + DOM data-style))
+  Layer-3 合计 PASS 记录数=513 (去重检查项=498, 未解决 FAIL=0)
+
+== 2. SQLite 完整性与 5 机环境收尾核查 ==
+  - 13 套隔离验收库 (audit, client, edits, hyperrelay-coverage-chain, hyperrelay-coverage-clean, hyperrelay-coverage-orphan,
+    list, maintenance, parity, pending, probe, queue, spec): PRAGMA quick_check=ok, dup_invites=0, orphan_rules=0
+  - 共享测试库 192.168.0.194:/opt/nyanpass/data/data.db: PRAGMA quick_check=ok
+    记录数: users=6, user_groups=2, device_groups=8, forward_rules=8, plans=4 (零污染、保持原貌)
+  - 临时单位、临时目录、ARM64 QEMU VM 与测试进程已全部停止清理; 192.168.0.194 端口 18788-18808 已全部释放 (FREE)。
+  - 共享主控 192.168.0.194:18888 /console/ -> HTTP 200, /docs/ -> HTTP 200。
+
+== 3. 逐项通过明细 ==
+### client.json (client_live (12 phases, isolated :18794, VM2 .206 egress #5)) — PASS=126
+  PASS 登录空表单必填校验
+  PASS 登录密码显示
+  PASS 错误登录未创建浏览器会话
+  PASS 注册两次密码不一致提示
+  PASS 真实浏览器注册普通用户并登录
+  PASS 普通用户导航未展示管理员入口
+  PASS 前后端管理员权限拦截
+  PASS 概览规则计数与后端一致
+  PASS 主题切换及刷新记忆
+  PASS 修改密码拒绝错误旧密码
+  PASS 邀请码长度校验
+  PASS 修改邀请码保存刷新生效
+  PASS 自动续费取消不生效
+  PASS 自动续费开启保存
+  PASS 自动续费关闭保存
+  PASS Telegram 一次性绑定指令显示并自动写入剪贴板
+  PASS Telegram 手动复制可重复写入剪贴板
+  PASS 通知保存 order_paid
+  PASS 通知保存 balance
+  PASS 通知保存 device_offline
+  PASS 三类通知刷新持久化
+  PASS 余额不足购买拒绝且余额不变
+  PASS 套餐购买取消未产生权益
+  PASS 浏览器购买套餐扣费与权益一致
+  PASS 续费取消不延长时间
+  PASS 续费扣费延长有效期
+  PASS 无效兑换码拒绝
+  PASS 兑换码真实消费一次
+  PASS 充值负数拒绝
+  PASS 余额充值生成付款链接
+  PASS 订单待支付筛选
+  PASS 取消订单确认框取消不关闭订单
+  PASS 取消订单保存与状态筛选
+  PASS 订单刷新与购买续费记录显示
+  PASS 规则必填校验
+  PASS 规则非法目标拒绝
+  PASS 创建规则实际保存到指定节点
+  PASS 新建规则 TCP双向实流
+  PASS 新建规则 UDP双向实流
+  PASS 编辑规则保存刷新
+  PASS 暂停规则 TCP停止转发
+  PASS 暂停规则 UDP停止转发
+  PASS 规则暂停筛选
+  PASS 恢复规则 TCP双向实流
+  PASS 恢复规则 UDP双向实流
+  PASS 规则搜索无结果
+  PASS 规则搜索命中
+  PASS 规则移动文件夹后筛选
+  PASS 文件夹重命名持久化
+  PASS 规则诊断真实后端返回
+  PASS 高级配置无效 JSON 拦截
+  PASS 高级配置保存 TCP双向实流
+  PASS 高级配置保存 UDP双向实流
+  PASS 删除文件夹取消
+  PASS 删除文件夹后规则保留
+  PASS 规则清零保存生效
+  PASS 清零后 TCP双向实流
+  PASS 清零后 UDP双向实流
+  PASS 删除规则取消
+  PASS 删除规则后列表与后端同步
+  PASS 删除规则 TCP停止转发
+  PASS 删除规则 UDP停止转发
+  PASS 单端隧道创建归属
+  PASS 设备高级 JSON 校验
+  PASS 单端隧道编辑刷新生效
+  PASS 设备令牌对话框
+  PASS 令牌重置取消
+  PASS 令牌重置持久化
+  PASS 用户自建节点上线并真实 Ping 指定测试目标
+  PASS 设备组清零
+  PASS 设备删除确认和取消
+  PASS 普通用户探针敏感字段隐藏
+  PASS 紧凑探针 WSS 连接
+  PASS 详细探针 WSS 重连
+  PASS 拨测非法输入拒绝
+  PASS 站点节点阻止未授权的私网 Ping
+  PASS 未知路由返回概览
+  PASS 390 像素个人资料布局和导航
+  PASS 邀请链接包含更新后的邀请码
+  PASS 邀请注册预填
+  PASS 邀请注册上下游用户归属
+  PASS 佣金转余额负数拒绝
+  PASS 佣金划转双余额对账
+  PASS 邀请流水刷新
+  PASS 订单详情内容与实际订单一致
+  PASS 订单金额排序与服务端一致
+  PASS 充值跳转打开 Linux 受控收银台
+  PASS 签名回调后的实际充值对账
+  PASS 重复支付回调未重复入账
+  PASS 充值完成后订单页同步
+  PASS 充值完成后概览余额同步
+  PASS 我的订单第二页与后端一致
+  PASS 订单返回第一页
+  PASS 批量导入有效行入库且非法行拒绝
+  PASS 规则第二页行数与后端一致
+  PASS 按端口批量更新持久化
+  PASS 批量暂停仅影响勾选规则
+  PASS 批量更换为直连出口持久化
+  PASS 批量清零规则流量
+  PASS 批量移动到未分类更新规则归属
+  PASS 取消批量删除未改动规则
+  PASS 批量删除只移除勾选规则
+  PASS 额度未用尽 TCP双向实流
+  PASS 额度未用尽 UDP双向实流
+  PASS 真实流量上报后个人资料与概览统计一致
+  PASS 实际用完流量 TCP停止转发
+  PASS 实际用完流量 UDP停止转发
+  PASS 续费后额度重置且有效期延长
+  PASS 续费扣款与唯一完成订单实际记账金额一致
+  PASS 续费后恢复 TCP双向实流
+  PASS 续费后恢复 UDP双向实流
+  PASS 换大流量套餐后权益切换
+  PASS 换套餐后概览和个人资料同步
+  PASS 换套餐后继续转发 TCP双向实流
+  PASS 换套餐后继续转发 UDP双向实流
+  PASS 浏览器开启自动续费
+  PASS 后台自动续费实际扣费和权益对账
+  PASS 自动续费解除额度限制并保留手动暂停
+  PASS 自动续费后手动暂停 TCP停止转发
+  PASS 自动续费后手动暂停 UDP停止转发
+  PASS 返佣流水第二页与后端一致
+  PASS 返佣流水返回第一页
+  PASS 改密后旧密码失效
+  PASS 退出撤销普通用户会话
+  PASS 新密码浏览器重新登录
+  PASS 浏览器无未捕获 JavaScript 异常
+
+### admin.json (admin_live (12 non-captcha phases, isolated :18794; 1 expected SKIP on default bootstrap groups 1-3)) — PASS=86
+  PASS 管理概览 用户总数 与服务端一致
+  PASS 管理概览 节点总数 与服务端一致
+  PASS 管理概览 转发规则 与服务端一致
+  PASS 实时概览流量排行及任务队列可读
+  PASS 管理概览跳转真实节点探针
+  PASS 用户组创建取消
+  PASS 用户组创建、编辑、排序刷新持久化
+  PASS 删除用户组取消
+  PASS 用户组单条和批量删除
+  PASS 管理员搜索用户无结果和命中
+  PASS 创建管理用户后编辑用户组、额度及规则上限
+  PASS 用户组人数随用户归属更新
+  PASS 管理员密码重置后新密码实际登录
+  PASS 禁用用户后拒绝真实登录
+  PASS 解禁用户后重新登录
+  PASS 代管规则实际落到目标账号
+  PASS 管理端代管创建 TCP双向实流
+  PASS 管理端代管创建 UDP双向实流
+  PASS 管理端代管删除 TCP停止转发
+  PASS 管理端代管删除 UDP停止转发
+  PASS 预览及取消全局清理无效用户
+  PASS 空候选停止清理无效用户
+  PASS 预览及取消全局清理无效规则
+  PASS 空候选停止清理无效规则
+  PASS 管理员批量删除测试用户
+  PASS 管理设备组创建、编辑与排序持久化
+  PASS 管理端取消重置保留节点令牌
+  PASS 管理端重置生成新节点令牌
+  PASS 管理设备组清零流量
+  PASS 离线设备组下发状态显示后端提示
+  PASS 管理设备组文件夹创建、移动、筛选及重命名
+  PASS 删除设备组文件夹后设备组保留
+  PASS 管理设备组取消删除
+  PASS 管理端新建套餐、排序持久化
+  PASS 管理套餐上架后客户端购买及权益生效
+  PASS 套餐改额和限速同步给现有订阅
+  PASS 隐藏套餐后普通用户商城实时移除
+  PASS 取消隐藏套餐后保存
+  PASS 管理员手工记账与客户端余额及流水对账
+  PASS 退出确认收款后订单仍待支付
+  PASS 管理员确认收款后用户订单状态更新
+  PASS 手工收款仅按订单金额记一次
+  PASS 订单删除后用户流水同步移除
+  PASS 返佣手工记账后用户佣金余额更新
+  PASS 佣金划转到钱包后金额正确
+  PASS 管理返佣批量删除同步至客户端
+  PASS 管理端批量导入及搜索兑换码
+  PASS 用户核销后管理端剩余次数更新
+  PASS 批量删除兑换码
+  PASS 后台公告保存后普通用户概览展示
+  PASS 管理员关闭注册后游客页面即时更新
+  PASS 强制邀请码后注册表单必填
+  PASS 后台开启点选验证码后实际获取、刷新和清除选点
+  PASS 系统设置支持 JSON 表单切换和保存
+  PASS 返佣配置保存并同步普通用户页
+  PASS 支付配置保存后用户侧最低充值更新
+  PASS 管理员保存 Bot 配置并由 Master 注册受控 Webhook
+  PASS 节点离线阈值实际保存
+  PASS 受控 Webhook 绑定并收到关联确认
+  PASS 推送范围模式 1 与设备选择保存
+  PASS 刷新后设备勾选保留于模式 1
+  PASS 管理设备组的真实节点在探针上线
+  PASS 管理端取消断开节点保持在线
+  PASS 未开启远程终端的在线节点无入口且接口拒绝建立会话
+  PASS 管理设备组真实在线下发状态
+  PASS 白名单设备离线后 Master 实际投递
+  PASS 白名单设备恢复后 Master 实际投递
+  PASS 推送范围模式 2 与设备选择保存
+  PASS 刷新后设备勾选保留于模式 2
+  PASS 黑名单设备离线时受控 Bot 未收到推送
+  PASS 推送范围模式 0 与设备选择保存
+  PASS 收款订阅实际收到受控支付事件
+  PASS Telegram 解绑后数据库解除关联
+  PASS 订单管理分页和后端总数一致
+  PASS 返佣记录分页和后端总数一致
+  PASS 兑换码导入输入框保留完整多行数据 0
+  PASS 兑换码导入输入框保留完整多行数据 7
+  PASS 兑换码导入输入框保留完整多行数据 14
+  PASS 兑换码分页及删除末页最后一条自动回退
+  PASS 管理员删除套餐后普通用户商城同步移除
+  PASS 用户管理按用户名筛选后分页准确
+  PASS 用户管理删除末页记录后回到有效页
+  PASS 管理设备组确认删除并同步列表
+  PASS 节点权重修改真实同步到 Master 遥测
+  PASS 实际断开后 Master 更新节点状态
+  PASS 清理离线节点按钮显示确认及取消
+
+### pending.json (pending_live (isolated :18789 + .107:19944)) — PASS=18
+  PASS 兑换码文本框一次保留全部 21 行
+  PASS 一次提交 21 个兑换码，全部落库
+  PASS 兑换码单批导入后第二页展示第 21 条
+  PASS 单次导入的最后一条兑换码可实际兑换
+  PASS 普通用户绑定受控 Bot 109862528
+  PASS 普通用户绑定受控 Bot 109862529
+  PASS 仅本人收到且去重 DEP_2_3f952538cef28886
+  PASS 普通用户受控充值重复确认只入账一次
+  PASS 仅本人收到且去重 套餐续费: pending-plan-4b3ec0
+  PASS 续费通知与钱包扣款一致
+  PASS 普通用户单端隧道实际在线
+  PASS 仅本人收到且去重 设备组 pending-personal-tunnel-4b3ec0 (#4) 离线
+  PASS 仅本人收到且去重 设备组 pending-personal-tunnel-4b3ec0 (#4) 恢复在线
+  PASS 全局清理确实移除无引用的离线用户设备
+  PASS 全局离线清理保留在线设备
+  PASS 全局清理隐藏已被规则引用的离线设备并保留规则
+  PASS 合法组合可批量导入并落库
+  PASS 按端口更新和批量更换合法出口后刷新一致
+
+### list.json (list_parity_live (isolated :18793 + pre-seeded SQLite statistics/orders; post fallback_group fix)) — PASS=10
+  PASS 用户和管理端四套流水的组合筛选、时间/金额排序、每页条数、中文状态及订单号复制均通过
+  PASS 余额与佣金预览可返回修改，确认前不入账，确认后实际扣款和流水金额一致
+  PASS 用户多条件筛选在服务端组合执行，字段显示开关和流量、套餐值正确
+  PASS 套餐时长、限速、排序值，兑换码的套餐名和数值排序，以及用户组说明均正确
+  PASS 富文本公告预览和发布、站点与后端信息权限、昨日充值与四组排行、邀请码更新均通过
+  PASS 两条真实设备组流量计数通过批量清零归零
+  PASS 设备列表与单端备注、协议、阈值和备用组真实保存，批量移动成功，拨测分组与行内 Ping 通过
+  PASS 转发规则展示所配置的隧道协议，以及真实流量、规则额度和到期时间
+  PASS 9 个普通菜单和 10 个管理菜单在新版构建中逐页打开成功
+  PASS 390 px 窄屏筛选和多字段表格无页面横向溢出
+
+### parity.json (parity_fixes_live (isolated :18800 + 2x node.prev RSA OTA batch upgrade)) — PASS=11
+  PASS 套餐独立同步及多项同步均持久化，账户余额未扣款
+  PASS 折扣确认显示金额和权益，提交后余额、订单金额和核销次数一致
+  PASS 流量包确认说明与实际扣款、额度叠加和已用量一致
+  PASS 通知模式和名单切换回填，保存后重新打开一致且其他事件仍保留
+  PASS 个人资料显示权益摘要，改密确认不一致可拦截，自动生成密码可实际登录
+  PASS 规则组合搜索校验入口、出口、精确监听端口及解析后的目标端口
+  PASS 复制生成独立规则且保留原目标、协议及高级参数
+  PASS 目标入口端口冲突时两侧均回滚，释放端口后可一次迁移，批量高级参数保留各规则的原目标和限速
+  PASS 支付通道新增、编辑、排序、删除及费率在真实 KV 和商城一致
+  PASS Webhook 自动填充及真实离线全局设置、覆盖、回填和删除
+  PASS 两台真实 Linux 节点签名更新并回连，普通用户仍无遥测或批量更新入口
+
+### audit.json (audit_fixes_live (isolated :18790, 27 checks incl. 19 menu pages)) — PASS=27
+  PASS 单条直连保存及省略字段兼容
+  PASS 兑换价格变化拒绝扣款并二次确认
+  PASS 邀请返佣个性设置和站点继承
+  PASS 跨用户规则批量操作与事务回滚
+  PASS 设备组入口、协议、白名单及链路编排
+  PASS 通知范围、显示与拨测摘要
+  PASS 套餐有效期字段、总流量口径及 Bot 轮询提示
+  PASS 页面加载 / 概览
+  PASS 页面加载 /forward_rules 转发规则
+  PASS 页面加载 /device_group 设备组与单端隧道
+  PASS 页面加载 /looking_glass 网络拨测
+  PASS 页面加载 /shop 套餐商城
+  PASS 页面加载 /orders 我的订单
+  PASS 页面加载 /afflog 邀请返佣
+  PASS 页面加载 /userinfo 个人资料
+  PASS 页面加载 /nodes 节点探针
+  PASS 页面加载 /admin/main 管理概览
+  PASS 页面加载 /admin/users 用户管理
+  PASS 页面加载 /admin/user_group 用户组
+  PASS 页面加载 /admin/device_group 设备组管理
+  PASS 页面加载 /admin/plans 套餐管理
+  PASS 页面加载 /admin/orders 订单管理
+  PASS 页面加载 /admin/afflog 返佣记录
+  PASS 页面加载 /admin/redeem 兑换码管理
+  PASS 页面加载 /admin/settings 系统设置
+  PASS 页面加载 /admin/push_settings 推送设置
+  PASS 19 个菜单冒烟
+
+### spec.json (spec_repairs_live (isolated :18791 + SQLite counter seed + dual-IP UDP)) — PASS=6
+  PASS 10% 与 0% 真实购买及 API 越界拒绝
+  PASS 通知名单检索保存及离线时间验证
+  PASS 个人资料充值与续费和普通用户两组批量清零
+  PASS 订单多选分页记忆及注册密码显隐
+  PASS 真实 UDP 双地址回包、探针本地偏好和规则诊断
+  PASS 19 个菜单加载
+
+### probe.json (probe_metrics_live (isolated :18797 + VM1 .235 boot_peer + node-legacy + IPv4/IPv6 kernel sockets)) — PASS=9
+  PASS 实际内网控制连接标记为内网，公网 IPv4 和 IPv6 配置地址查询地区成功
+  PASS 旧 Node 字段保持不可用，普通用户 API 只返回基本节点状态
+  PASS 节点连接数随真实 IPv4 和 IPv6 套接字增加并与 Linux 内核读数核对：(13, 2) → (36, 23) → (63, 48)
+  PASS 套接字关闭后节点计数回落：(63, 48) → (13, 2)
+  PASS 浏览器通过实时推送显示地区和连接数，紧凑探针详情可读，权限区分正确
+  PASS 跨两台 Linux 节点使用各自真实上报的启动时间，核对探针双向排序
+  PASS M04-01 真节点备注旧→新→空、两种标题与卡片/表格、双视图、手动顺序及重置刷新
+  PASS 探针按真实设备组过滤，流量统计仅显示该设备组，用户视角隐藏管理细节
+  PASS 在线旧 Node 和离线 Node 都不提供终端入口，更新不可用且后台拒绝
+
+### maint-terminal.json (maintenance_live terminal (isolated :18796 + PTY WebSocket on new node)) — PASS=4
+  PASS 未登录与普通账号均不能申请终端或更新节点
+  PASS 浏览器 xterm 在目标 Linux Node 上执行输入，并返回目标专属标记和 PTY 尺寸
+  PASS 浏览器断开后可重新连接同一 Linux Node 并再次收到终端标记
+  PASS 终端限制同一登录会话和同源，票据不可重用，注销会关闭已连接的终端
+
+### maint-bad.json (maintenance_live bad (isolated :18796 + wrong RSA signature rejection)) — PASS=1
+  PASS 真实节点拒绝错误签名，面板显示失败
+
+### maint-good.json (maintenance_live good (isolated :18796 + single-node signed OTA node.prev -> e672f0dc)) — PASS=1
+  PASS 面板提交签名更新，真实 Node 重启回连并确认新版摘要
+
+### maint-batch.json (maintenance_live batch (isolated :18796 + 2-node signed batch OTA)) — PASS=2
+  PASS M04-04 两台真实节点勾选批量更新后取消，未提交任务，在线状态和已安装摘要保持
+  PASS 勾选批量逐台核对签名更新、任务完成、回连和已安装文件摘要
+
+### maint-all.json (maintenance_live all (isolated :18796 + 2-node signed update-all OTA)) — PASS=1
+  PASS 更新全部逐台核对签名更新、任务完成、回连和已安装文件摘要
+
+### edits.json (acceptance_edits_live (isolated :18795; all 62 M-edit items + 10 primary checks, 0 FAIL)) — PASS=72
+  PASS 01-02 管理员和普通用户分别展开、折叠站点与后端信息，管理员文档链接实际打开对应站点
+  PASS 01-05 关闭/开启政策在游客、普通、个人许可及管理员菜单与直接路由同步。关闭拒绝真实写入，个人许可可创建，退出后原会话 401
+  PASS M01-02 两独立浏览器标签对照。取消时原站点标题、公告、背景保持，确认后普通账号刷新实际收到新标题、公告以及两套屏幕背景
+  PASS 12-02 单删与双组选中删除读回，默认组 #1 保留。UID #6 重登回到默认组、新旧入口权限随之切换，另一组和账号保持
+  PASS 最终构建菜单访问 / 概览
+  PASS 最终构建菜单访问 /forward_rules 转发规则
+  PASS 最终构建菜单访问 /device_group 设备组与单端隧道
+  PASS 最终构建菜单访问 /nodes 节点探针
+  PASS 最终构建菜单访问 /looking_glass 网络拨测
+  PASS 最终构建菜单访问 /shop 套餐商城
+  PASS 最终构建菜单访问 /orders 我的订单
+  PASS 最终构建菜单访问 /afflog 邀请返佣
+  PASS 最终构建菜单访问 /userinfo 个人资料
+  PASS 最终构建菜单访问 /admin/main 管理概览
+  PASS 最终构建菜单访问 /admin/users 用户管理
+  PASS 最终构建菜单访问 /admin/user_group 用户组
+  PASS 最终构建菜单访问 /admin/device_group 设备组管理
+  PASS 最终构建菜单访问 /admin/plans 套餐管理
+  PASS 最终构建菜单访问 /admin/orders 订单管理
+  PASS 最终构建菜单访问 /admin/afflog 返佣记录
+  PASS 最终构建菜单访问 /admin/redeem 兑换码管理
+  PASS 最终构建菜单访问 /admin/settings 系统设置
+  PASS 最终构建菜单访问 /admin/push_settings 推送设置
+  PASS SMOKE 最终构建逐一点击 9 个普通菜单与 10 个管理菜单
+  PASS M12-01 改名、重新打开及下游成功，用户组 #6 成员和套餐保持
+  PASS M12-01 用户组 #6 改名后原成员数为 1，个人资料和套餐列表采用新名称
+  PASS M12-02 用户组 #7、#8 排序为 5/15，取消、刷新和成员数核对通过
+  PASS M14-03 套餐 #3、#4 保存排序 5/15，商城实际以同样顺序展示
+  PASS M15-01 由预览 UID #12 改为 UID #13，仅确认记录 #2 扣 1.23，余额 5.00 → 3.77
+  PASS M16-01 由预览 UID #14 改为 UID #15，仅确认记录 #2 扣 1.23，余额 5.00 → 3.77
+  PASS M17-01 兑换码 #1 单独更换套餐、折扣和次数，ID 保持，商城最新报价 2.00，另一条码保持
+  PASS A-01 普通账号 #17 按钮/回车登录，错误凭据、封禁、解封、权限、重载和退出失效均核对
+  PASS 09-03 逐项显隐、密码取消、旧密码/确认错误、成功、旧会话撤销和生成密码实际登录
+  PASS M09-01 账户 #18 改密、自动生成、另一个已登录会话失效与显示/隐藏全部验证
+  PASS M09-02 UID #19 的旧码、手填、重复拒绝、取消生成、新链接和历史邀请关系均核对
+  PASS M07-01 订单 #3 取消弹窗保持待付，确认后只关闭该单，管理员与本人一致且原余额保留
+  PASS M10-01 订单 #4 补单 3.24 后今日入账与仪表盘刷新一致，排行时段切换保持原单
+  PASS M11-01 UID #25 的名称、备注、套餐、分组和四类开关逐项保存，另一账号保持
+  PASS M11-04 单勾五项、多勾和空勾完成，UID #27 的权益和账本逐项读回
+  PASS M11-04 账户 #27 的套餐和权益同步含流量清零、到期和未选项，真实读取一致，规则数据面另核
+  PASS M18-02 UID #29 首页核对旧公告、取消、纯文本、富文本预览/发布、禁止嵌入和清空
+  PASS M08-01 UID #30 佣金划转 1.25，历史保留，佣金 5.00→3.75，钱包 0→1.25，非法输入和取消无写入
+  PASS M06-01 充值金额与通道换选、取消不创建单、费率 1%→2% 随刷新生效
+  PASS 07-02 待付、完成、关闭详情和剪贴板，跨用户与已关闭/完成继续支付拒绝
+  PASS 06-02 收银台实付 10.20 元、钱包和今日收入均仅增 10.00；拒绝错签名、金额、商户、已取消回调和停用通道，重试不重复入账
+  PASS M05-01 先选节点 #7 和 192.168.0.107，换为 #8 和 192.168.0.235 后取消。重新选择第二节点，两目标均实际 Ping，无丢包
+  PASS M02-05 文件夹 #1 空名被拦截，取消保留原名；单条、批量移动、未分类筛选及删除后规则保留均与 API 对账
+  PASS M03-01 单端设备 #10 逐项改名/地址/备注/阈值/协议/备用组，清空备注和撤销备用可读回；另一账号 UI 无记录且正常写接口拒绝
+  PASS M16-02 UID #37 单条和批量删除分别取消和确认，个人、管理页均只保留未选流水，钱包和佣金余额保持
+  PASS M14-01 同一套餐名称、价格、描述和隐藏逐项读回，卡密按现价半折、续费按新价、旧订单保持
+  PASS 14-02 套餐 #10 隐藏后续费扣 3.20 元并延长 30 天，取消隐藏后重新上架，确认删除后保留现有权益且续费和卡密报价均拒绝
+  PASS M09-04 UID #39 回填三类通知。切换事件保留草稿，只保存当前事件。设备全量→指定 #12→关闭；订单、余额不可选指定列表
+  PASS 15-02 UID #40 预览并实际记账 +3.50/-1.25，净增 2.25；无效 UID、取消和超扣未新增流水或改变钱包
+  PASS 15-04 UID #41 单条和批量删除分别取消和确认，个人、管理页均只保留未选流水，钱包和佣金余额保持
+  PASS 17-02 兑换码 #7 空行及重复去重，折扣边界与次数 0 拒绝，部分核销后可设 1，最终耗尽，批量删除取消保留
+  PASS M09-03 UID #43 开关双向取消和保存，实际后台续费与手工均扣 1.25；UID #44 余额不足时后台和手工保持到期、余额与账本
+  PASS X-05 UID #46 首购、复购、续费、循环、0%/关闭、15% 个人覆盖及半价卡密均对账。实划转 1.00 元，佣金流水 #13、钱包订单 #32；换码保留原关系
+  PASS M18-04 调整已存在通道上下移及最低额，取消保留，保存真实商城排序及低额拒绝；JSON 提交后切回表单一致
+  PASS M18-03 M18-03 逐项编辑既有通道，应用仅更新草稿，另一普通会话仅在二次确认后读到。重复名称、无效 URL、负费率和非 ePay 启用均拒绝，实际下单应付 10.35
+  PASS M19-02 全局两项开关和秒数，0/负数/小数/保留不大于宽限均拦截；取消无更新，合法 JSON 保存后表单一致
+  PASS M19-03 A #13、B #14 草稿切换保持；只保存 A，B 原样，关闭一项后继承，移除并读回仅剩 B
+  PASS X-04 套餐 #14 实测旧价 10.00 失效、现价 20.00 结算；两账号耗尽，余额不足及取消不扣款，单独免费码落一笔零元单。权益在个人与转发页同步
+  PASS UID #52 所有限额正值和 0 保存，个人资料单位与另一账号范围已核
+  PASS M11-02 UID #52 的七类数值回填、正值、归零及非法值均验证
+  PASS M11-03 UID #54 独立修改并恢复余额、佣金与邀请设置；取消、重复码和另一个 UID 均经过后端读回
+  PASS M11-06 管理员重置 UID #57 的取消、指定和随机生成全部真实验证，旧会话失效且另一账号保持
+  PASS 02-01 三条隔离规则逐一按名称、入口、出口、精确端口、目标地址或端口、状态及组合筛选，双向排序和清空刷新逐项读回
+  PASS 17-01 23 条码经真实列表核对字段、代码/套餐筛选、数值与代码排序、每页 10 条与往返，删除套餐后原卡密显示回退名称
+  PASS 18-02 站点配置 JSON 破损拒绝且服务端原值保持，合法保存后表单和普通用户页面均读回
+  PASS 07-01 07-01、15-01 分别按单号、说明、金额、UID 查询，三类订单、两组多选交集、逐列查实、清空、翻页和刷新，普通 UID #61 隔离另一账户订单
+  PASS 11-01 UID #63 姓名、UID、套餐、组、邀请人及 Telegram 单项及组合筛选，开关列、刷新和普通账号权限校验
+  PASS 03-01 站点与个人四种组合逐角色逐次创建或拒绝，管理员专属字段未出现在自助表单，破损 JSON 被拒且设备只对所有者可见
+
+### queue-10-02.json (acceptance_edits_live --case 10-02 (isolated :18792 disable-queue=false + HYPERRELAY_QUEUE_DISABLED=0)) — PASS=1
+  PASS 10-02 管理概览队列启用时逐项对照真实 API，实际点击跳转探针
+
+### coverage-clean.json (coverage_live monolithic (isolated :18798; 95 PASS + 14 collision/pipe items re-verified in isolation below)) — PASS=95
+  PASS 规则自动端口、入口切换、TCP/UDP 和多目标保存后核对
+  PASS 多选规则实际复制到剪贴板并导入另一测试账号
+  PASS 02-05 合法 IPv4、域名、IPv6 真实保存，非法目标端口、占用、越界和缺括号全部拒绝；切直连、刷新、改名后保持
+  PASS Proxy Protocol 收发各模式和限额读回、JSON 保存与拒绝历史 TLS 入站
+  PASS 单条和双条批量迁移：入口 #10、出口 #11 确认计划并实际回显 TCP/UDP
+  PASS 单条和双条批量迁移：入口 #10、出口 #12 确认计划并实际回显 TCP/UDP
+  PASS 单条和双条批量迁移：入口 #9、出口 #11 确认计划并实际回显 TCP/UDP
+  PASS M11-06 管理员跨三个所有者选中其中两条，真实迁移出口和限制并发，权限不齐整批保持，暂停恢复实包及未选规则对照
+  PASS 普通概览规则数、今日昨日与累计流量逐项对账且使用非零数据
+  PASS 管理概览今日昨日用户和节点排行逐行对账、昨日流量和上月收入一致
+  PASS 10-01 数据库构造日/月边界及排除项，新注册和真实受控充值 4.13；四个收入窗口、用户数和日流量与界面核对
+  PASS 跨用户搜索独立名称入口出口、无结果及清除
+  PASS 用户组指定 ID、拒绝重复以及规则入口随用户组联动
+  PASS 11-02 浏览器签发真实一次性绑定指令，取消删除保留，确认删除后 SQLite 对应记录消失且会话失效
+  PASS 套餐 #2 UID #11 规则 #14 入口/出口 #19/#20，同步 1796781067，实测 TCP/UDP；另一账号前后端拒绝
+  PASS 管理员恢复授权真实回读，改为直连后双协议仍通过
+  PASS M11-02 UID #13 实测规则上限、连接数、两个源 IP、限速（64 KiB 回显 0.00/2.00 秒）和到期后的连接阻断及恢复
+  PASS 代管创建 TCP双向实流
+  PASS 代管创建 UDP双向实流
+  PASS 代管编辑 TCP双向实流
+  PASS 代管编辑 UDP双向实流
+  PASS 代管暂停 TCP停止转发
+  PASS 代管暂停 UDP停止转发
+  PASS 代管恢复 TCP双向实流
+  PASS 代管恢复 UDP双向实流
+  PASS 代管删除 TCP停止转发
+  PASS 代管删除 UDP停止转发
+  PASS 代管删除后真实入口确认空计划 216
+  PASS A-03 在 Linux 对 UID #14 的同一规则 #17 验证权限、创建、编辑、暂停、恢复和删除
+  PASS 套餐管理四种类型逐项从表单创建并核对后端
+  PASS 商城按日、普通流量包和可叠加流量包购买到账与额度
+  PASS 四个同步订阅选项分别验证仅更新所选权益
+  PASS 额度未用尽 TCP双向实流
+  PASS 额度未用尽 UDP双向实流
+  PASS 真实流量上报后个人资料与概览统计一致
+  PASS 实际用完流量 TCP停止转发
+  PASS 实际用完流量 UDP停止转发
+  PASS 续费后额度重置且有效期延长
+  PASS 续费扣款与唯一完成订单实际记账金额一致
+  PASS 续费后恢复 TCP双向实流
+  PASS 续费后恢复 UDP双向实流
+  PASS 换大流量套餐后权益切换
+  PASS 换套餐后概览和个人资料同步
+  PASS 换套餐后继续转发 TCP双向实流
+  PASS 换套餐后继续转发 UDP双向实流
+  PASS 真实 TCP/UDP UID #17 规则 #19，倍率 0.125+0.25：原始 12/18/22 字节，计费 4/6/8；清零保留用户计费和日原始量
+  PASS 真实 TCP/UDP UID #18 规则 #20，倍率 1+0.5：原始 12/18/22 字节，计费 18/27/33；清零保留用户计费和日原始量
+  PASS 01-01 UID #19 的欢迎、公告、现有套餐到期、实际记账及六项流量/规则指标与 API 对账
+  PASS 真实 TCP/UDP UID #19 规则 #21，倍率 1+0.5：原始 12/18/22 字节，计费 18/27/33；清零保留用户计费和日原始量
+  PASS 继续支付实际访问收银台结算并同标签回跳，订单金额和登录会话一致
+  PASS 订单已完成筛选、最早优先和金额降序逐条与服务端对账
+  PASS 订单管理负向扣款、不足拒绝和批量删除核对双方流水与余额
+  PASS 管理返佣负向调账生效且余额不足时不产生流水
+  PASS 佣金超余额和三位小数错误，个人余额与返佣流水对账
+  PASS 新版兑换码重复导入更新原记录与可用次数
+  PASS 两次可用兑换码从 2 到 1 到耗尽并拒绝第三次
+  PASS 规则关联单端隧道后部署命令自动附加 --allow-targets CIDR@port
+  PASS 节点online安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+  PASS 旋转令牌使老凭据和运行连接失效，新凭据读取配置并使同一设备重新上线
+  PASS M03-04 取消令牌重置保持真实连接，重置后部署命令用新令牌
+  PASS 节点offline安装命令实际执行、签名通过、安装文件和服务单元生成、真实上线
+  PASS 03-02、M03-03 普通角色按原值/新值排序、取消、刷新，单选与双选流量清零及第三组对照，另一账号无可见设备
+  PASS M13-06 管理员三组非零用量，单条、双条取消与确认并与账户和日用量原值核对
+  PASS 13-01、M13-05 列表各字段，文件夹创建/改名/删除、既有设备单移与批量移动的取消及确认、两作用域排序和授权均与 API 对照
+  PASS 13-02、M13-01、M13-02 既有组元数据与类型条件、双账号可见性、入口端口范围及取消、UDP 开关，改倍率后仅新增真实字节按 2 倍计算
+  PASS 断开浏览器连接时保留快照，恢复后真实 WebSocket 自动重连并获取新数据
+  PASS 04-01、04-02 Node #49 的真实 Linux /proc、磁盘与 WebSocket 样本对照，组吞吐与在线数、主题、表格卡片、两视图和权限均实点
+  PASS 实际采集的主机名及两组 IPv4/IPv6 配置地址分别验证升序和降序
+  PASS 探针按设备组名称双向排序，手动上下移实际改动行顺序且刷新后保持
+  PASS 紧凑拉取和详细推送都读取真实节点，恢复默认清除本地备注和排序
+  PASS 模拟浏览器可见性变化，实测拉取 WebSocket 的前台、后台及恢复间隔：[[2201, 2201], [4300, 4301], [2201, 2201]]
+  PASS M04-02 低界、分数和取消保持，保存实际改变 WebSocket 节奏且刷新后读回
+  PASS 拨测等待真实节点超时，恢复节点后刷新和重试成功
+  PASS 刷新节点移除已离线拨测选项
+  PASS 05-01、05-02 两账号权限清单与 API 一致，单组展开及节点停启读回，空目标拦截、越权拒绝、合法 Ping 无丢包
+  PASS 新版设备组表单创建链式出口并保存入口限制
+  PASS 改用不在白名单的出口时，真实后端拒绝规则且不保存
+  PASS 两跳链式出口真实转发 TCP
+  PASS 从不在白名单的入口提交时，真实后端拒绝规则且不保存
+  PASS 备用出口和允许入口从新版表单保存，主出口下线后实际转发恢复
+  PASS 出口权重在探针界面保存为 0，Master 遥测立即读回
+  PASS 取消写零保持原权重；恢复非零后节点值正确且 TCP 可继续转发
+  PASS 权重为 0 的唯一出口停止接收新转发连接
+  PASS 断开在线与删除单个离线分别取消和确认，读回目标已移除或隐藏，另一在线节点保持
+  PASS 实际拒绝浏览器剪贴板权限后仍可手动取得指令并完成绑定
+  PASS 个人指定设备实际投递选中节点并过滤未选节点
+  PASS 普通用户实际解绑后，余额事件成功入账但停止通知
+  PASS 推送范围取消保存后，旧白名单仍实际投递
+  PASS 空白名单数据保存且真实节点上下线后没有投递
+  PASS 禁用 Bot 时已订阅设备上下线也不投递
+  PASS Webhook 留空后真实 Master 轮询 Bot，裸命令提示及一次性绑定成功，重复轮询不重投
+  PASS M19-01 五项旧值、取消、保存后逐项读回，自动填充后手工修正，旧密钥拒绝，新地址和令牌经受控回调与真实轮询，重复绑定只通知一次
+  PASS 真实 Webhook 错密钥 403，裸命令提示，有效命令正确绑定，已提交重复命令
+  PASS 浏览器生成的指令自然超过 5 分钟后实投无绑定；同指令重放无重复通知，解绑后旧指令不能恢复
+  PASS M09-05 真实解绑取消保留原会话，确认后换另一受控会话绑定
+
+### coverage-chain.json (coverage_live --case chain_editor_runtime (isolated :18799 VM4->VM1->VM2->VM3 physical 4-host chain)) — PASS=1
+  PASS 13-04、M13-04 真增删移替换已有链路和 Mux，JSON 修改、重复与破损拒绝，完整路径回显，活跃跳下线后停止并具诊断状态
+
+### coverage-iso-rules-page-allowance.json (coverage_live --case rules_page_allowance (isolated :18788)) — PASS=1
+  PASS 02-02 核对 12 条规则双向分页和刷新，非零今日 3072、昨日 8192、用量额度、规则上限及到期秒与 API 对齐
+
+### coverage-iso-rule-batch-update-port-scope.json (coverage_live --case rule_batch_update_port_scope (isolated :18788)) — PASS=1
+  PASS 02-08、M02-04 同端口双入口和同入口不同端口对照，浏览器按端口更新仅命中所选入口与端口
+
+### coverage-iso-rule-sync-diagnostics.json (coverage_live --case rule_sync_diagnostics (isolated :18788)) — PASS=3
+  PASS 02-07 真实监听端口冲突，Node 回报失败，规则表失败状态和连接结果一致
+  PASS 02-07 解除冲突并恢复后，Node 报告运行，TCP/UDP 均恢复实际回显
+  PASS 02-11 浏览器用两角色逐一诊断离线、未同步、端口冲突及恢复，状态和地址遮蔽与 API 一致
+
+### coverage-iso-rule-path-migrations.json (coverage_live --case rule_path_migrations (isolated :18788)) — PASS=4
+  PASS 单条和双条批量迁移：入口 #9、出口 #10 确认计划并实际回显 TCP/UDP
+  PASS 单条和双条批量迁移：入口 #9、出口 #11 确认计划并实际回显 TCP/UDP
+  PASS 单条和双条批量迁移：入口 #8、出口 #10 确认计划并实际回显 TCP/UDP
+  PASS 02-09、M02-02、M02-04 取消，单换入口/出口及双换，批量高级字段保留、暂停/恢复、清零和删除，实流量与未选规则核对
+
+### coverage-iso-cleanup-candidates.json (coverage_live --case cleanup_candidates (isolated :18788)) — PASS=2
+  PASS 11-06 核对非空候选预览、取消、级联删除、正常账号与默认管理员保留及随后空候选反馈
+  PASS 删除设备产生孤立规则，预览及取消保留记录，确认清理只移除孤立规则并保留合法直连
+
+### coverage-iso-admin-delete-users-runtime.json (coverage_live --case admin_delete_users_runtime (isolated :18788)) — PASS=1
+  PASS 11-02 实际验证默认管理员保护，单删、批删取消与确认，三用户会话与登录失效，真实 Node 的对应 TCP/UDP 停止
+
+### coverage-iso-orphaned-rule-kinds.json (coverage_live --case orphaned_rule_kinds (isolated :18788 + :18808 fixture)) — PASS=1
+  PASS 11-07 真实预览三类孤立引用，只清理三条，旧监听关闭，合法直连与中转实际仍双向回显
+
+### coverage-iso-rule-path-policy-matrix.json (coverage_live --case rule_path_policy_matrix (isolated :18788)) — PASS=1
+  PASS 02-10 三种直出策略、禁止单端、入口出口双向白名单的选项与真实 API 一致
+
+### coverage-iso-subscription-sync-runtime.json (coverage_live --case subscription_sync_runtime (isolated :18788)) — PASS=2
+  PASS 管理员套餐单选推送保留已有流量并触发真实配额停转，单人同步清零后仅目标复通
+  PASS 11-03、M11-04、14-03、M14-04 单人和多选订阅推送真实 TCP/UDP、既有规则、授权回收恢复、规则上限、并发和限速 2.18 秒，未持有者、余额及账本保持
+
+### coverage-iso-remove-referenced-tunnel.json (coverage_live --case remove_referenced_tunnel (isolated :18788)) — PASS=2
+  PASS 03-03 真实使用设备 #8 转发，取消删除保持，确认后旧凭据失效、TCP/UDP 停转，原规则修正为直连后恢复
+  PASS 13-05 管理员取消后已上线设备保持，确认删除后设备 #9 下线，旧令牌及用户列表同步
+
+### coverage-iso-entry-policy-update-runtime.json (coverage_live --case entry_policy_update_runtime (isolated :18788)) — PASS=1
+  PASS 13-02、M13-02 浏览器编辑已有入口三种策略、出口白名单、禁止单端、端口范围和源进源出，校验取消和拒绝，原直出及中继规则按变更停止及恢复 TCP/UDP
+
+### coverage-iso-outbound-protocol-and-permissions.json (coverage_live --case outbound_protocol_and_permissions (isolated :18788; all 5 protocols quic/tls_simple/tls/ws/http)) — PASS=6
+  PASS 13-03 浏览器保存协议 quic，Node 重新接入，TCP/UDP 实包回显
+  PASS 13-03 浏览器保存协议 tls_simple，Node 重新接入，TCP/UDP 实包回显
+  PASS 13-03 浏览器保存协议 tls，Node 重新接入，TCP/UDP 实包回显
+  PASS 13-03 浏览器保存协议 ws，Node 重新接入，TCP/UDP 实包回显
+  PASS 13-03 浏览器保存协议 http，Node 重新接入，TCP/UDP 实包回显
+  PASS 13-03、M13-03 出口入口配对、用户组限制、协议、下线阈值和备用读回，真实停启接管，清空后原拒绝用户的新规则实际 TCP/UDP 回显
+
+### coverage-iso-personal-tunnel-fallback-runtime.json (coverage_live --case personal_tunnel_fallback_runtime (isolated :18788)) — PASS=1
+  PASS M03-02 个人单端阈值 22 秒，保留 TCP 控制连接并暂停主 Node 后 20.9 秒转离线，备用接管 TCP/UDP，清空备用后实际停转，协议和备注保留
+
+### coverage-iso-receipt-and-blacklist.json (coverage_live --case receipt_and_blacklist (isolated :18788)) — PASS=4
+  PASS M09-05 真实解绑取消保留原会话，确认后换另一受控会话绑定
+  PASS 管理员黑名单过滤排除设备，真实允许设备离线和恢复均投递
+  PASS M15-02 真实补单先取消再确认，只入账 2.34；双端详情及管理员收款推送去重
+  PASS M19-04 管理员搜索设备、勾选取消、白黑名单和不接收保存均核，普通用户本人的设置保持
+
+### coverage-tail-offline-timing.json (coverage_live --case offline_policy_timing (isolated :18788)) — PASS=4
+  PASS 实际短暂断开在全局宽限内回连，未触发离线或恢复消息
+  PASS 两真 Node 组覆盖/全局回退离线推送 5.1s/13.2s；超过保留后探针历史移除，重连恢复投递
+  PASS 管理员与未绑定且已订阅的普通用户对同一真实节点完成 Ping
+  PASS 全局宽限和保留均关闭，真实设备回退 Master 的组阈值 20 秒，实际 19.7 秒发出离线，保留未被短配置提前删除
+
+### coverage-tail-theme-sessions.json (coverage_live --case theme_separate_sessions (isolated :18788)) — PASS=2
+  PASS M01-01 深浅、经典/透明、刷新、真实退出再登录和独立浏览器的本地偏好均实测
+  PASS 仅经典、仅透明和允许切换三种站点策略逐一实测
+
+### coverage-tail-aff-override.json (coverage_live --case affiliate_override_edits (isolated :18788)) — PASS=1
+  PASS M11-05、11-04 UID #5 自定义回填及绑定购买返佣 0.30，恢复继承后实付返佣 0.20，零比率及禁用无返佣，管理页邀请人 ID 对账
+
+### coverage-tail-probe-legacy.json (coverage_live --case probe_legacy_session_lifecycle (isolated :18788 + node-legacy)) — PASS=1
+  PASS 04-05 真实旧 Node 在详细推送与紧凑拉取均可读，旧字段缺测，切换关闭旧连接，注销两套都关且不重连，旧会话 API 401
+
+### coverage-tail-arm64-setup.json (coverage_live --case arm64_device_setup (isolated :18798 ARM64 QEMU online + offline signed install)) — PASS=2
+  PASS 03-04 ARM64 online 真实签名安装，aarch64 用户态与 ELF 183，系统服务上线，控制台与 Ping 回读，设备 #8
+  PASS 03-04 ARM64 offline 真实签名安装，aarch64 用户态与 ELF 183，系统服务上线，控制台与 Ping 回读，设备 #9
+
+### coverage-tail-arm64-zero.json (coverage_live --case probe_zero_socket_count (isolated :18798 ARM64 QEMU netns)) — PASS=1
+  PASS 04-03 ARM64 Linux 网络命名空间实测 UDP 和 UDP6 都为 0，Master 与探针显示 0，普通用户裁剪，离线后 TCP/UDP 显示缺测
+
+### ui-styles.json (live 4-UI-Style verification (isolated :18788; obsidian/infra/emerald/swiss guest API + DOM data-style)) — PASS=1
+  PASS 4套视觉风格(obsidian/infra/emerald/swiss)实时切换、持久化、guest API及DOM data-style校验全部通过

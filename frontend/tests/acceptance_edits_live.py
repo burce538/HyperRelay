@@ -1888,15 +1888,20 @@ def numeric_user_edits():
     for key, value in fields.items():
         live.visit(None,'/admin/users','用户管理')
         original = profile()
-        open_row(owner['name'],'编辑',key,original[key])
-        live.dialog({key:value},'保存')
+        form_val = (value / 1024**3) if key == 'traffic_enable' else value
+        orig_form_val = (original[key] / 1024**3) if key == 'traffic_enable' else original[key]
+        if key == 'traffic_enable':
+            form_val = int(form_val) if float(form_val).is_integer() else round(form_val, 10)
+            orig_form_val = int(orig_form_val) if float(orig_form_val).is_integer() else round(orig_form_val, 10)
+        open_row(owner['name'],'编辑',key,orig_form_val)
+        live.dialog({key:form_val},'保存')
         updated = profile()
         assert updated[key] == value,(key,updated[key],value)
         differences = {name:(original[name],updated[name]) for name in fields
                        if name != key and updated[name] != original[name]}
         if differences:
             coupled.append((key,differences))
-        open_row(owner['name'],'编辑',key,value)
+        open_row(owner['name'],'编辑',key,form_val)
         ui.field(key,-1)
         ui.click('保存','dialog[open]')
         ui.wait(lambda: not ui.elements('dialog[open]') or
@@ -2440,12 +2445,13 @@ def plan_type_switch():
          'speed_limit': 1500000, 'ip_limit': 4, 'connection_limit': 11},
     )
     for values in options:
+        form_values = {k: (int(v // 1024**3) if k == 'traffic' and v % 1024**3 == 0 else (v / 1024**3 if k == 'traffic' else v)) for k, v in values.items()}
         live.visit(None, '/admin/plans', '套餐管理')
         open_row(name, '编辑', 'type', baseline['type'])
         if 'type' in values:
             ui.field('type', values['type'])
         assert bool(ui.elements('dialog[open] input[name="multiple"]')) is (not values.get('type', baseline['type']).endswith('TrafficPack'))
-        for key, value in values.items():
+        for key, value in form_values.items():
             ui.field(key, value)
         admin_ui.cancel()
         assert item('/shop/plan', product['id']) == baseline
@@ -2455,7 +2461,7 @@ def plan_type_switch():
             ui.field('multiple', -1)
             ui.click('保存', 'dialog[open]')
             assert form_element('multiple').get_attribute('validationMessage')
-        live.dialog(values, '保存')
+        live.dialog(form_values, '保存')
         baseline = item('/shop/plan', product['id'])
         assert all(baseline[key] == value for key, value in values.items())
     assert live.profile(holder) == old_account and live.order_list(holder) == ledger

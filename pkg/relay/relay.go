@@ -7,7 +7,12 @@ import (
 	"io"
 	"net"
 	"sync"
+	"time"
 )
+
+// HalfCloseDrainTimeout bounds how long Streams waits for the reverse direction
+// to finish after one side sends a clean EOF (FIN). Zero disables the bound.
+var HalfCloseDrainTimeout = 30 * time.Second
 
 const streamBufferSize = 32 * 1024
 
@@ -108,7 +113,23 @@ func Streams(left, right net.Conn) {
 	go pump(rightIO, leftIO)
 	if err := <-results; err != nil {
 		closeBoth()
+		<-results
+	} else if HalfCloseDrainTimeout > 0 {
+		timer := time.NewTimer(HalfCloseDrainTimeout)
+		select {
+		case <-results:
+			if !timer.Stop() {
+				select {
+				case <-timer.C:
+				default:
+				}
+			}
+		case <-timer.C:
+			closeBoth()
+			<-results
+		}
+	} else {
+		<-results
 	}
-	<-results
 	closeBoth()
 }

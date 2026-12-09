@@ -16,6 +16,7 @@ import (
 	"hyperrelay/pkg/forwarder"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 )
 
 var (
@@ -233,15 +234,21 @@ var DefaultForwardRuleService ForwardRuleService = &forwardRuleService{}
 
 // CheckRuleQuota 校验用户创建转发规则数量是否超过套餐配额限制
 func (s *forwardRuleService) CheckRuleQuota(ctx context.Context, targetUID int64, additionalCount int) error {
+	return checkRuleQuotaTx(model.DB.WithContext(ctx), targetUID, additionalCount)
+}
+
+func checkRuleQuotaTx(tx *gorm.DB, targetUID int64, additionalCount int) error {
 	var targetUser model.User
-	if err := model.DB.WithContext(ctx).First(&targetUser, targetUID).Error; err != nil {
+	if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&targetUser, targetUID).Error; err != nil {
 		return errors.New("用户不存在")
 	}
 	if targetUser.MaxRules <= 0 {
 		return nil
 	}
 	var currentCount int64
-	model.DB.WithContext(ctx).Model(&model.ForwardRule{}).Where("uid = ?", targetUID).Count(&currentCount)
+	if err := tx.Model(&model.ForwardRule{}).Where("uid = ?", targetUID).Count(&currentCount).Error; err != nil {
+		return err
+	}
 	if currentCount+int64(additionalCount) > targetUser.MaxRules {
 		return fmt.Errorf("已达到最大规则数限制 (%d/%d)，请升级套餐或删除无用规则", currentCount, targetUser.MaxRules)
 	}
@@ -330,28 +337,6 @@ func (s *forwardRuleService) CreateRule(ctx context.Context, user *model.User, t
 		return nil, err
 	}
 
-	var inDG model.DeviceGroup
-	if deviceGroupIn > 0 {
-		_ = model.DB.WithContext(ctx).First(&inDG, deviceGroupIn).Error
-	}
-
-	intervals := ParsePortRanges(inDG.PortRange)
-	if listenPort > 0 {
-		if !IsPortAllowed(listenPort, intervals) {
-			return nil, fmt.Errorf("端口 %d 不在入口节点允许的端口范围 [%s] 内", listenPort, inDG.PortRange)
-		}
-	} else {
-		listenPort = AllocatePort(deviceGroupIn, inDG.PortRange)
-		if listenPort <= 0 {
-			return nil, ErrPortExhausted
-		}
-	}
-
-	// 检查端口冲突
-	if forwardPortInUse(ctx, deviceGroupIn, listenPort) {
-		return nil, ErrPortInUse
-	}
-
 	reqMap := req.ToMap()
 	// 规范化配置模型
 	if err := ValidateForwardInput(reqMap, 0); err != nil {
@@ -362,31 +347,75 @@ func (s *forwardRuleService) CreateRule(ctx context.Context, user *model.User, t
 		return nil, err
 	}
 
-	name = strings.TrimSpace(name)
-	if name == "" {
-		name = fmt.Sprintf("规则-%d", listenPort)
-	}
-
 	paused := false
 	if req.Paused != nil {
 		paused = *req.Paused
 	}
-	rule := model.ForwardRule{
-		Name:           name,
-		UID:            targetUID,
-		Paused:         paused,
-		ListenPort:     listenPort,
-		DeviceGroupIn:  deviceGroupIn,
-		DeviceGroupOut: deviceGroupOut,
-		Config:         ruleCfg.ToJSON(),
-		Status:         "normal",
-		CreatedAt:      time.Now(),
-		UpdatedAt:      time.Now(),
+	var rule model.ForwardRule
+	err := model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := checkRuleQuotaTx(tx, targetUID, 1); err != nil {
+			return err
+		}
+		var inDG model.DeviceGroup
+		if deviceGroupIn > 0 {
+			_ = tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&inDG, deviceGroupIn).Error
+		}
+		intervals := ParsePortRanges(inDG.PortRange)
+		chosenPort := listenPort
+		if chosenPort != 0 {
+			if chosenPort < 1 || chosenPort > 65535 || !IsPortAllowed(chosenPort, intervals) {
+				return fmt.Errorf("端口 %d 不在入口节点允许的端口范围 [%s] 内", chosenPort, inDG.PortRange)
+			}
+		} else {
+			chosenPort = allocatePortTx(tx, deviceGroupIn, inDG.PortRange)
+			if chosenPort <= 0 {
+				return ErrPortExhausted
+			}
+		}
+		var conflictCount int64
+		if err := tx.Model(&model.ForwardRule{}).
+			Where("device_group_in = ? AND listen_port = ?", deviceGroupIn, chosenPort).
+			Count(&conflictCount).Error; err != nil {
+			return err
+		}
+		if conflictCount > 0 {
+			return ErrPortInUse
+		}
+		ruleName := strings.TrimSpace(name)
+		if ruleName == "" {
+			ruleName = fmt.Sprintf("规则-%d", chosenPort)
+		}
+		rule = model.ForwardRule{
+			Name:           ruleName,
+			UID:            targetUID,
+			Paused:         paused,
+			ListenPort:     chosenPort,
+			DeviceGroupIn:  deviceGroupIn,
+			DeviceGroupOut: deviceGroupOut,
+			Config:         ruleCfg.ToJSON(),
+			Status:         "normal",
+			CreatedAt:      time.Now(),
+			UpdatedAt:      time.Now(),
+		}
+		if folderID > 0 {
+			if err := CheckForwardFolder(tx, rule.UID, folderID); err != nil {
+				return err
+			}
+		}
+		if err := tx.Create(&rule).Error; err != nil {
+			return fmt.Errorf("创建规则失败: %w", err)
+		}
+		if folderID > 0 {
+			if err := tx.Create(&model.ForwardRuleFolderRel{FolderID: folderID, RuleID: rule.ID}).Error; err != nil {
+				return fmt.Errorf("创建规则失败: %w", err)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
 	}
-
-	if err := saveAndPushForwardRule(ctx, &rule, folderID); err != nil {
-		return nil, fmt.Errorf("创建规则失败: %w", err)
-	}
+	GlobalNodeManager.PushRulesForForwardRule(&rule)
 	return &rule, nil
 }
 
@@ -450,28 +479,9 @@ func (s *forwardRuleService) UpdateRule(ctx context.Context, user *model.User, r
 
 	checkPort := rule.ListenPort
 	portSpecified := false
-	if req.ListenPort > 0 {
+	if req.ListenPort != 0 {
 		checkPort = req.ListenPort
 		portSpecified = true
-	}
-	if (newDGI != oldRule.DeviceGroupIn) || portSpecified {
-		var conflictCount int64
-		model.DB.WithContext(ctx).Model(&model.ForwardRule{}).
-			Where("device_group_in = ? AND listen_port = ? AND id != ?", rule.DeviceGroupIn, checkPort, rule.ID).
-			Count(&conflictCount)
-		if conflictCount > 0 {
-			return nil, ErrPortInUse
-		}
-
-		var inDG model.DeviceGroup
-		if rule.DeviceGroupIn > 0 {
-			_ = model.DB.WithContext(ctx).First(&inDG, rule.DeviceGroupIn).Error
-		}
-		intervals := ParsePortRanges(inDG.PortRange)
-		if len(intervals) > 0 && !IsPortAllowed(checkPort, intervals) {
-			return nil, fmt.Errorf("端口 %d 不在入口节点允许的端口范围 [%s] 内", checkPort, inDG.PortRange)
-		}
-		rule.ListenPort = checkPort
 	}
 
 	ruleCfg := rule.GetParsedConfig()
@@ -483,8 +493,34 @@ func (s *forwardRuleService) UpdateRule(ctx context.Context, user *model.User, r
 	}
 	rule.Config = ruleCfg.ToJSON()
 
-	if err := model.DB.WithContext(ctx).Save(&rule).Error; err != nil {
-		return nil, fmt.Errorf("规则保存失败: %w", err)
+	err := model.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if (newDGI != oldRule.DeviceGroupIn) || portSpecified {
+			var inDG model.DeviceGroup
+			if rule.DeviceGroupIn > 0 {
+				_ = tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&inDG, rule.DeviceGroupIn).Error
+			}
+			intervals := ParsePortRanges(inDG.PortRange)
+			if checkPort < 1 || checkPort > 65535 || !IsPortAllowed(checkPort, intervals) {
+				return fmt.Errorf("端口 %d 不在入口节点允许的端口范围 [%s] 内", checkPort, inDG.PortRange)
+			}
+			var conflictCount int64
+			if err := tx.Model(&model.ForwardRule{}).
+				Where("device_group_in = ? AND listen_port = ? AND id != ?", rule.DeviceGroupIn, checkPort, rule.ID).
+				Count(&conflictCount).Error; err != nil {
+				return err
+			}
+			if conflictCount > 0 {
+				return ErrPortInUse
+			}
+			rule.ListenPort = checkPort
+		}
+		if err := tx.Save(&rule).Error; err != nil {
+			return fmt.Errorf("规则保存失败: %w", err)
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
 	}
 
 	GlobalNodeManager.PushRulesForForwardRule(&oldRule)

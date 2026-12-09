@@ -14,14 +14,68 @@ import (
 	"net"
 	"strconv"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"time"
 )
 
 var ErrTunnelAuthorization = errors.New("tunnel identity or authorization rejected")
 
+const maxUnauthTransports int64 = 64
+
+type unauthTransportGate struct {
+	active atomic.Int64
+}
+
+func (g *unauthTransportGate) begin(timeout time.Duration, closeConn func()) (markAuthed func(), release func(), ok bool) {
+	for {
+		cur := g.active.Load()
+		if cur >= maxUnauthTransports {
+			return nil, nil, false
+		}
+		if g.active.CompareAndSwap(cur, cur+1) {
+			break
+		}
+	}
+	var mu sync.Mutex
+	released := false
+	var timer *time.Timer
+	finish := func() {
+		mu.Lock()
+		if released {
+			mu.Unlock()
+			return
+		}
+		released = true
+		t := timer
+		mu.Unlock()
+		if t != nil {
+			t.Stop()
+		}
+		g.active.Add(-1)
+	}
+	mu.Lock()
+	timer = time.AfterFunc(timeout, func() {
+		mu.Lock()
+		if released {
+			mu.Unlock()
+			return
+		}
+		released = true
+		mu.Unlock()
+		g.active.Add(-1)
+		closeConn()
+	})
+	mu.Unlock()
+	return finish, finish, true
+}
+
 type Identity struct {
-	private ed25519.PrivateKey
-	public  ed25519.PublicKey
+	private  ed25519.PrivateKey
+	public   ed25519.PublicKey
+	certOnce sync.Once
+	cert     tls.Certificate
+	certErr  error
 }
 
 func NewIdentity() *Identity {
@@ -29,7 +83,7 @@ func NewIdentity() *Identity {
 	if e != nil {
 		panic(e)
 	}
-	return &Identity{private, pub}
+	return &Identity{private: private, public: pub}
 }
 func (i *Identity) PublicKey() string { return base64.RawStdEncoding.EncodeToString(i.public) }
 func ParsePublicKey(value string) (ed25519.PublicKey, error) {
@@ -39,17 +93,55 @@ func ParsePublicKey(value string) (ed25519.PublicKey, error) {
 	}
 	return ed25519.PublicKey(data), nil
 }
+func (i *Identity) certificate() (tls.Certificate, error) {
+	i.certOnce.Do(func() {
+		serial, e := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
+		if e != nil {
+			i.certErr = e
+			return
+		}
+		template := x509.Certificate{
+			SerialNumber: serial,
+			Subject:      pkix.Name{CommonName: "hyperrelay-node"},
+			NotBefore:    time.Now().Add(-time.Minute),
+			NotAfter:     time.Now().Add(365 * 24 * time.Hour),
+			KeyUsage:     x509.KeyUsageDigitalSignature,
+			ExtKeyUsage:  []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth, x509.ExtKeyUsageClientAuth},
+		}
+		der, e := x509.CreateCertificate(rand.Reader, &template, &template, i.public, i.private)
+		if e != nil {
+			i.certErr = e
+			return
+		}
+		i.cert = tls.Certificate{Certificate: [][]byte{der}, PrivateKey: i.private}
+	})
+	return i.cert, i.certErr
+}
 func (i *Identity) TLSConfig() (*tls.Config, error) {
-	serial, e := rand.Int(rand.Reader, new(big.Int).Lsh(big.NewInt(1), 128))
+	cert, e := i.certificate()
 	if e != nil {
 		return nil, e
 	}
-	template := x509.Certificate{SerialNumber: serial, Subject: pkix.Name{CommonName: "hyperrelay-node"}, NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(365 * 24 * time.Hour), KeyUsage: x509.KeyUsageDigitalSignature, ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth}}
-	der, e := x509.CreateCertificate(rand.Reader, &template, &template, i.public, i.private)
-	if e != nil {
-		return nil, e
+	return &tls.Config{
+		MinVersion:   tls.VersionTLS13,
+		ClientAuth:   tls.RequestClientCert,
+		Certificates: []tls.Certificate{cert},
+	}, nil
+}
+func verifyPeerLeafCert(state tls.ConnectionState) (string, bool) {
+	if len(state.PeerCertificates) == 0 {
+		return "", false
 	}
-	return &tls.Config{MinVersion: tls.VersionTLS13, Certificates: []tls.Certificate{{Certificate: [][]byte{der}, PrivateKey: i.private}}}, nil
+	leaf := state.PeerCertificates[0]
+	key, ok := leaf.PublicKey.(ed25519.PublicKey)
+	now := time.Now()
+	if !ok || now.Before(leaf.NotBefore) || !now.Before(leaf.NotAfter) {
+		return "", false
+	}
+	if leaf.CheckSignature(leaf.SignatureAlgorithm, leaf.RawTBSCertificate, leaf.Signature) != nil {
+		return "", false
+	}
+	return base64.RawStdEncoding.EncodeToString(key), true
 }
 
 type ClientSecurity struct {
@@ -78,6 +170,11 @@ func clientTLSConfig(ctx context.Context, alpn string) *tls.Config {
 		return config
 	} // Ordinary PKI verification for unconfigured callers.
 	expected, e := ParsePublicKey(security.Peer)
+	if security.Identity != nil {
+		if cert, certErr := security.Identity.certificate(); certErr == nil {
+			config.Certificates = []tls.Certificate{cert}
+		}
+	}
 	// A custom VerifyConnection replaces DNS/CA verification with the exact node
 	// public key delivered over the trusted control channel; verification is mandatory.
 	config.InsecureSkipVerify = true

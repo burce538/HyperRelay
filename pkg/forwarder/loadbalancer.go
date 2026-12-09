@@ -18,6 +18,7 @@ type LoadBalancer struct {
 	policy         string
 	targets        []string
 	activeConns    []int64
+	tcpFailedUntil []int64
 	udpFailedUntil []int64
 	counter        uint64
 }
@@ -37,6 +38,7 @@ func NewLoadBalancer(policy string, targets []string) *LoadBalancer {
 		policy:         policy,
 		targets:        cleanTargets,
 		activeConns:    make([]int64, len(cleanTargets)),
+		tcpFailedUntil: make([]int64, len(cleanTargets)),
 		udpFailedUntil: make([]int64, len(cleanTargets)),
 	}
 }
@@ -90,7 +92,7 @@ func (lb *LoadBalancer) SelectTarget(clientRemoteAddr net.Addr) (string, int) {
 		}
 		h := fnv.New32a()
 		h.Write([]byte(clientIP))
-		idx := int(h.Sum32()) % len(lb.targets)
+		idx := int(h.Sum32() % uint32(len(lb.targets)))
 		return lb.targets[idx], idx
 	case "random":
 		fallthrough
@@ -139,13 +141,13 @@ func (lb *LoadBalancer) dialNetwork(ctx context.Context, dialer DialFunc, client
 		ctx = context.Background()
 	}
 
-	dialOne := func(addr string, idx int) (net.Conn, error) {
-		conn, err := resource.PendingDial(ctx, addr, func() (net.Conn, error) {
+	dialOne := func(attemptCtx context.Context, addr string, idx int) (net.Conn, error) {
+		conn, err := resource.PendingDial(attemptCtx, addr, func() (net.Conn, error) {
 			if dialer != nil {
-				return dialer(ctx, network, addr)
+				return dialer(attemptCtx, network, addr)
 			}
 			var d net.Dialer
-			return d.DialContext(ctx, network, addr)
+			return d.DialContext(attemptCtx, network, addr)
 		})
 		if err != nil {
 			return nil, err
@@ -177,11 +179,24 @@ func (lb *LoadBalancer) dialNetwork(ctx context.Context, dialer DialFunc, client
 	for pass := 0; pass < 2; pass++ {
 		attempted := false
 		for _, index := range order {
-			if pass == 0 && network == "udp" && time.Now().UnixNano() < atomic.LoadInt64(&lb.udpFailedUntil[index]) {
-				continue
+			if pass == 0 {
+				if network == "udp" && time.Now().UnixNano() < atomic.LoadInt64(&lb.udpFailedUntil[index]) {
+					continue
+				}
+				if network == "tcp" && time.Now().UnixNano() < atomic.LoadInt64(&lb.tcpFailedUntil[index]) {
+					continue
+				}
 			}
 			attempted = true
-			conn, err := dialOne(lb.targets[index], index)
+			attemptCtx := ctx
+			var cancel context.CancelFunc
+			if network == "tcp" && len(order) > 1 {
+				attemptCtx, cancel = context.WithTimeout(ctx, 4*time.Second)
+			}
+			conn, err := dialOne(attemptCtx, lb.targets[index], index)
+			if cancel != nil {
+				cancel()
+			}
 			if err == nil {
 				return conn, lb.targets[index], nil
 			}
@@ -193,6 +208,8 @@ func (lb *LoadBalancer) dialNetwork(ctx context.Context, dialer DialFunc, client
 			}
 			if network == "udp" {
 				lb.UDPFailed(lb.targets[index])
+			} else if network == "tcp" {
+				lb.TCPFailed(lb.targets[index])
 			}
 		}
 		if attempted {
@@ -200,6 +217,18 @@ func (lb *LoadBalancer) dialNetwork(ctx context.Context, dialer DialFunc, client
 		}
 	}
 	return nil, "", fmt.Errorf("all candidate targets failed: %w", lastErr)
+}
+
+func (lb *LoadBalancer) TCPFailed(target string) {
+	if lb == nil {
+		return
+	}
+	for i, addr := range lb.targets {
+		if addr == target {
+			atomic.StoreInt64(&lb.tcpFailedUntil[i], time.Now().Add(5*time.Second).UnixNano())
+			return
+		}
+	}
 }
 
 func (lb *LoadBalancer) UDPFailed(target string) {

@@ -148,16 +148,27 @@ func NewOutboundDialer(kind, link string) (*OutboundDialer, error) {
 			return nil, ErrInvalidOutbound
 		}
 		proxy.Scheme = strings.ToLower(proxy.Scheme)
+		owner := newProviderOwner(resource.ProcessProviderPhysical(), resource.DefaultSingleProviderPhysicalLimit)
+		dialBase := func(ctx context.Context, network, addr string) (net.Conn, error) {
+			raw, err := owner.dial(ctx, defaultOutboundManager.directDialer, network, addr)
+			if err != nil {
+				return nil, err
+			}
+			if complete, ok := raw.(net.Conn); ok {
+				return complete, nil
+			}
+			return &NetproxyConnWrapper{Conn: raw}, nil
+		}
 		return &OutboundDialer{Dial: func(ctx context.Context, network, addr string) (net.Conn, error) {
 			if network != "tcp" {
 				return nil, ErrOutboundNetwork
 			}
-			conn, err := dialHTTPProxy(ctx, proxy, addr)
+			conn, err := dialHTTPProxy(ctx, dialBase, proxy, addr)
 			if err != nil {
 				return nil, outboundError{err}
 			}
 			return conn, nil
-		}, Close: func() error { return nil }}, nil
+		}, Close: owner.Close}, nil
 	}
 	owner := newProviderOwner(resource.ProcessProviderPhysical(), resource.DefaultSingleProviderPhysicalLimit)
 	provider, _, err := dialer.NewNetproxyDialerFromLink(guardedProxyBase{base: defaultOutboundManager.directDialer, owner: owner}, &dialer.ExtraOption{TlsImplementation: "tls"}, link)

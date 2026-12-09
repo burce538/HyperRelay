@@ -89,9 +89,13 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 				if !outDG.IsChain() && (peer.Disabled || !peer.Online || now.Sub(peer.LastSeen) >= controlTimeout(outDG.DownSec)) && outDG.FallbackGroup > 0 {
 					var fallback model.DeviceGroup
 					if value, exists := input.groups[uint(outDG.FallbackGroup)]; exists {
-						fallback = value
-						outDG = fallback
-						peer = nodes[outDG.Token]
+						if !input.fallbackAllowed(r, outDG, value) {
+							routeError = "fallback egress group is unauthorized"
+						} else {
+							fallback = value
+							outDG = fallback
+							peer = nodes[outDG.Token]
+						}
 					} else {
 						routeError = "fallback egress group is unavailable"
 					}

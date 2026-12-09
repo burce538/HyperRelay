@@ -93,6 +93,23 @@ func (s *planSnapshot) ruleDeviceError(r model.ForwardRule) string {
 	return ""
 }
 
+func (s *planSnapshot) fallbackAllowed(r model.ForwardRule, primary, fallback model.DeviceGroup) bool {
+	if !fallback.IsOutbound() || fallback.ID == primary.ID {
+		return false
+	}
+	if primary.IsSingleTunnel() && fallback.IsSingleTunnel() && fallback.UID != primary.UID {
+		return false
+	}
+	in := s.groups[uint(r.DeviceGroupIn)]
+	if r.UID > 0 {
+		user, exists := s.users[r.UID]
+		if !exists || checkForwardDeviceAccess(&user, r.UID, fallback, "出口") != nil {
+			return false
+		}
+	}
+	return checkDeviceGroupPolicy(in, fallback, r.DeviceGroupIn, int64(fallback.ID), true) == nil
+}
+
 func indexPlanSnapshot(rules []model.ForwardRule, groups []model.DeviceGroup, users []model.User, hops []model.ChainOutbound) *planSnapshot {
 	s := &planSnapshot{rules: rules, groups: make(map[uint]model.DeviceGroup, len(groups)), users: make(map[int64]model.User, len(users)), ingress: make(map[uint][]model.ForwardRule), egress: make(map[uint][]model.ForwardRule), chains: make(map[uint][]model.ChainOutbound), relays: make(map[uint][]model.ChainOutbound), invalidChains: make(map[uint]bool)}
 	for _, g := range groups {

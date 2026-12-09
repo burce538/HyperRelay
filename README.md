@@ -60,6 +60,43 @@ flowchart LR
 
 ---
 
+## 性能基准测试
+
+以下数据在 4 台独立 Debian 12 Linux 虚拟机（每台 `4 vCPU Intel Core i5-14600K @ 3.5GHz`、`4 GiB RAM`、`10 Gbps` 虚拟网卡、`cubic + fq_codel`）实测取得；发包端 → 入口节点 → 出口节点 → 目标端（4 进程 `iperf3`）全链路独立隔离。
+
+> 说明：配置中 `tls` / `smux` 与 `tls_simple` 共用 **TLS 1.3 + SMUX v2**；`quic` 默认 UDP 走 **RFC 9221 Datagram**，`quic_stream` 为 `-quic-udp-mode=stream` 对比组。CPU% 为 `node` 进程总核占用（4 核满载 = 400%）。
+
+### TCP 吞吐性能（单流 `-P 1` vs 8 流 `4×-P 2`）
+
+| 转发模式 / 协议 | TCP 单流吞吐 | 单流 RTT / 重传 | TCP 8 流总吞吐 | 8 流 入口/出口 CPU% | 8 流 入口/出口内存 (RSS) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `baseline`（裸直连基线） | **7,373.23 Mbps** | 0.37 ms / 5 | **5,384.97 Mbps** | — | — |
+| `direct`（单跳直出转发） | **2,709.26 Mbps** | 0.48 ms / 0 | **3,001.13 Mbps** | 224.6% / — | 27.9 / — MiB |
+| `http`（双跳明文 + SMUX） | **2,127.31 Mbps** | 0.56 ms / 0 | **2,132.12 Mbps** | 194.0% / 202.3% | 35.1 / 34.7 MiB |
+| `ws`（双跳 WebSocket + SMUX） | **1,982.62 Mbps** | 0.55 ms / 0 | **2,138.93 Mbps** | 197.7% / 203.6% | 37.4 / 35.1 MiB |
+| `tls_simple`（双跳 TLS 1.3 + SMUX v2） | **1,678.63 Mbps** | 0.56 ms / 2 | **2,208.45 Mbps** | 215.1% / 207.2% | 38.4 / 35.8 MiB |
+| `quic`（双跳 QUIC 默认） | **915.50 Mbps** | 0.50 ms / 2 | **1,330.22 Mbps** | 285.1% / 257.0% | 40.3 / 37.9 MiB |
+| `quic_stream`（双跳 QUIC 强制流） | **906.85 Mbps** | 0.62 ms / 0 | **1,382.74 Mbps** | 273.6% / 261.4% | 44.4 / 39.1 MiB |
+
+### UDP 转发性能（1200B 载荷：控速稳态 + 极限打满 `-b 0`）
+
+| 转发模式 / 协议 | 单流稳态 150M（实收 / 丢包 / 抖动） | 8 流稳态 400M（实收 / 丢包 / 抖动） | 单流极限实收（kPPS / 抖动） | 8 流极限实收（kPPS / 抖动） | 8 流极限内存 (RSS) |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `baseline`（裸直连基线） | 149.92M / 0.04% / 0.026 ms | 399.94M / 0.00% / 0.055 ms | **290.42 Mbps** (30.3 / 0.028 ms) | **907.89 Mbps** (94.6 / 0.320 ms) | — |
+| `direct`（单跳直出转发） | 149.88M / 0.06% / 0.031 ms | 399.85M / 0.00% / 0.102 ms | **257.66 Mbps** (26.9 / 0.020 ms) | **643.28 Mbps** (67.1 / 0.136 ms) | 37.3 / — MiB |
+| `tls_simple`（TLS 1.3 + SMUX v2） | 149.79M / 0.12% / 0.031 ms | 397.94M / 0.40% / 0.188 ms | **271.38 Mbps** (28.3 / 0.023 ms) | **539.50 Mbps** (56.5 / 0.311 ms) | 47.8 / 45.8 MiB |
+| `quic_stream`（QUIC Stream） | 149.71M / 0.16% / 0.030 ms | 395.68M / 0.77% / 0.168 ms | **255.84 Mbps** (26.7 / 0.058 ms) | **517.59 Mbps** (54.3 / 0.266 ms) | 53.0 / 63.0 MiB |
+| `ws`（WebSocket + SMUX） | 149.87M / 0.06% / 0.018 ms | 397.82M / 0.49% / 0.113 ms | **244.54 Mbps** (25.5 / 0.032 ms) | **514.81 Mbps** (53.8 / 0.307 ms) | 47.7 / 53.4 MiB |
+| `http`（明文 + SMUX） | 149.61M / 0.23% / 0.031 ms | 396.36M / 0.67% / 0.305 ms | **257.38 Mbps** (26.9 / 0.029 ms) | **490.46 Mbps** (51.4 / 0.267 ms) | 44.3 / 45.5 MiB |
+| `quic`（RFC 9221 Datagram） | 149.78M / 0.11% / **0.025 ms** | 379.67M / 4.91% / 0.215 ms | **213.49 Mbps** (22.3 / **0.024 ms**) | **353.51 Mbps** (37.2 / 0.303 ms) | 48.9 / 41.8 MiB |
+
+### 协议选型参考
+- **公网通用大带宽转发（默认推荐）**：选择 **`tls_simple`**（TLS 1.3 + SMUX v2），4 核即可输出 **2.21 Gbps TCP / 539.5 Mbps UDP**，双端常驻内存仅 **32–48 MiB**。
+- **弱网 / 游戏加速 / 语音 / WireGuard 等实时 UDP 场景**：选择 **`quic`（默认 Datagram）**，单流抖动最低（**0.024–0.025 ms**），在跨公网存在真实丢包时可消除流式封装的队头阻塞。
+- **可信私网 / IPLC 专线极速场景**：单跳首选 **`direct`**（TCP 3.00 Gbps / UDP 643.3 Mbps），双跳无二次加密需求可选 **`http`**（单流 TCP 2.13 Gbps）。
+
+---
+
 ## 快速开始（从源码构建）
 
 ### 1. 环境要求
@@ -203,7 +240,7 @@ npm --prefix frontend run build
 # 前端关键路径 E2E 回归（Windows / Linux，需本机 Chrome/Chromium）
 node frontend/tests/manual_parity_e2e.mjs
 
-# Linux 浏览器集成回归（18 站业务流程）
+# Linux 浏览器集成回归（19 站业务流程）
 bash frontend/tests/run-linux.sh
 ```
 
@@ -211,6 +248,7 @@ bash frontend/tests/run-linux.sh
 - [目录结构说明](docs/DIRECTORY_STRUCTURE.md)
 - [项目交接与研发指南](docs/PROJECT_HANDOVER.md)
 - [测试说明指南](docs/TESTING_DOCUMENTATION_GUIDE.md)
+- [全协议 TCP/UDP 性能测试报告](docs/benchmarks/2026-12-09-tcp-udp-protocol-benchmark.md)
 - [控制台文档](frontend/README.md)
 
 ---

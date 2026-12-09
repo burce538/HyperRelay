@@ -2,7 +2,6 @@ package forwarder
 
 import (
 	"fmt"
-	"github.com/pires/go-proxyproto"
 	"github.com/sirupsen/logrus"
 	"net"
 	"hyperrelay/pkg/resource"
@@ -47,7 +46,7 @@ func NewTCPForwarderWithAllOptions(
 ) *TCPForwarder {
 
 	return &TCPForwarder{
-		StreamEngine: NewStreamEngine(StreamEngineConfig{RuleID: ruleID, TargetAddr: targetAddr, Dialer: dialer, Policy: NewRulePolicy(maxConn, maxIPs, speedLimitBps, nil), LoadBalancer: lb, ProxyProtocol: proxyProtocol}),
+		StreamEngine: NewStreamEngine(StreamEngineConfig{RuleID: ruleID, TargetAddr: targetAddr, Dialer: dialer, Policy: NewRulePolicy(maxConn, maxIPs, speedLimitBps, nil), LoadBalancer: lb, AcceptProxyProtocol: acceptProxyProtocol, ProxyProtocol: proxyProtocol}),
 		listenPort:   listenPort, acceptProxyProtocol: acceptProxyProtocol,
 	}
 }
@@ -71,7 +70,6 @@ func (f *TCPForwarder) Start(onTraffic func(ruleID uint, delta uint64)) error {
 func (f *TCPForwarder) serve(baseListener net.Listener, onTraffic func(uint, uint64)) {
 	var l net.Listener = baseListener
 	if f.acceptProxyProtocol == 1 {
-		l = &proxyproto.Listener{Listener: baseListener}
 		logrus.Infof("[TCP] 规则 #%d 开启接受 Proxy Protocol (TCP)", f.ruleID)
 	}
 	f.listener = l
