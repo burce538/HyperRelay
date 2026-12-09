@@ -327,9 +327,6 @@ bash frontend/tests/run-linux.sh
 
 ---
 
-## 安全与开源提示
+## 开源协议
 
-1. **生产配置隔离**：请勿将包含实际密钥的 `config.yml`、SQLite 数据库文件（`*.db`）或个人运维脚本提交至公开仓库。
-2. **反向代理与 HTTPS**：生产环境建议使用 Caddy / Nginx 终止 HTTPS 并将 `trusted-proxies` 仅配置为可信反代 IP，避免伪造来源头。
-3. **测试工具说明**：`scripts/` 下部分历史联调与压测脚本默认读取环境变量（如 `NYANPASS_MASTER_SSH_PASSWORD`、`NYANPASS_REVIEW_SSH_PASSWORD` 等）以连接用户自行搭建的测试环境。
-4. **开源协议**：请在正式对外发布前在仓库根目录补充并声明你选择的开源许可证文件（`LICENSE`）。
+本项目基于 [MIT License](LICENSE) 开源。
