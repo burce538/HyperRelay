@@ -122,6 +122,10 @@ jobs:
             docker pull ghcr.io/burce538/hyperrelay:${{ steps.meta.outputs.version }}
             ```
 
+            ### 交流与文档
+            - Telegram 交流群：https://t.me/ourhyperrelay
+            - 项目主页与完整文档：https://github.com/burce538/HyperRelay
+
             > 所有发布包均附带 `SHA256SUMS.txt`，`install.sh` 会自动校验完整性，并在您的服务器上首次本地生成专属 RSA-4096 节点签名密钥。
           files: |
             dist/release/hyperrelay-linux-amd64.tar.gz

@@ -1,5 +1,9 @@
 # HyperRelay
 
+[![Release](https://img.shields.io/github/v/release/burce538/HyperRelay?style=flat-square)](https://github.com/burce538/HyperRelay/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Telegram Group](https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ourhyperrelay)
+
 **HyperRelay** 是一套完全自主可控的分布式网络流量转发与隧道调度系统，由 **纯 Go 控制面（Master）**、**高性能数据面（Node）** 以及 **React + TypeScript 控制台（Frontend）** 组成，内置去中心化运行能力、多节点链路调度、双向倍率计费、探针监控与运维工具。
 
 ### 一键安装 / 原地升级（Linux `amd64` / `arm64`）
@@ -324,6 +328,13 @@ bash frontend/tests/run-linux.sh
 ├── config.example.yml    # 主控配置模板
 └── go.mod / go.sum       # Go 模块依赖
 ```
+
+---
+
+## 交流与反馈
+
+- **Telegram 交流群**：[https://t.me/ourhyperrelay](https://t.me/ourhyperrelay)
+- **问题反馈 / 功能建议**：[GitHub Issues](https://github.com/burce538/HyperRelay/issues)
 
 ---
 

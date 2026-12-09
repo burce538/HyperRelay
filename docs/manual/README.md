@@ -2,6 +2,9 @@
 
 欢迎查阅 **HyperRelay 控制台完整说明书**。本手册严格对照当前系统源码与控制台界面编写，按使用角色拆分为两套独立手册，并配有实机界面截图、字段字典、生效时机说明以及上下游联动关系。
 
+- **开源仓库**：[GitHub - burce538/HyperRelay](https://github.com/burce538/HyperRelay)
+- **Telegram 交流群**：[https://t.me/ourhyperrelay](https://t.me/ourhyperrelay)
+
 ---
 
 ## 请选择你的身份手册
