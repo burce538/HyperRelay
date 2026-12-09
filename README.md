@@ -2,6 +2,14 @@
 
 **HyperRelay** 是一套完全自主可控的分布式网络流量转发与隧道调度系统，由 **纯 Go 控制面（Master）**、**高性能数据面（Node）** 以及 **React + TypeScript 控制台（Frontend）** 组成，内置去中心化运行能力、多节点链路调度、双向倍率计费、探针监控与运维工具。
 
+### 一键安装 / 原地升级（Linux `amd64` / `arm64`）
+
+```bash
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh)
+```
+
+> 安装完成后输入 **`hyperrelay`** 即可呼出交互式管理菜单（查看状态、启停、实时日志、重置密码、数据库备份、节点签名公钥、一键在线升级与卸载）。国内服务器可前置镜像代理：`GH_PROXY=https://gh-proxy.com bash <(curl -Ls ...)`。
+
 ---
 
 ## 核心特性
@@ -97,9 +105,48 @@ flowchart LR
 
 ---
 
-## 快速开始（从源码构建）
+## 快速开始
 
-### 1. 环境要求
+### 方式一：Linux 一键安装脚本（推荐，`systemd`）
+
+支持 Debian / Ubuntu / CentOS / Rocky / AlmaLinux（`amd64` / `arm64`），自动从 GitHub Releases 下载并校验 SHA-256，首次安装时在本地生成站长专属 RSA-4096 节点签名密钥并打包 `amd64/arm64` 节点在线/离线安装包；重复执行自动热备数据库并执行平滑原地升级（完整保留配置、数据与节点签名私钥）：
+
+```bash
+# 交互式安装（可选自定义端口、域名 Caddy 自动 HTTPS、管理员密码）
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh)
+
+# 非交互一键安装并自动配置域名 HTTPS（通过 Caddy 申请 Let's Encrypt 证书）
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
+  --domain panel.example.com --port 18888 --yes
+```
+
+常用管理命令（安装后自动注册 `/usr/local/bin/hyperrelay`）：
+
+```bash
+hyperrelay              # 打开交互式管理菜单
+hyperrelay status       # 查看服务状态、版本与 API 健康度
+hyperrelay update       # 从 GitHub Releases 一键在线平滑升级
+hyperrelay reset-pass   # 重置管理员密码（不传参数自动生成强随机密码）
+hyperrelay backup       # 在线 WAL 安全备份 SQLite 数据库
+hyperrelay pubkey       # 查看节点签名公钥 (/etc/hyperrelay/release-signing.pub)
+hyperrelay log          # 查看主控实时日志
+```
+
+### 方式二：Docker Compose（`ghcr.io` 多架构镜像）
+
+镜像已内置前端控制台、在线手册与 `amd64/arm64` 节点程序，首次启动会在 `./data/secrets/` 自动生成站长专属 RSA-4096 签名密钥并初始化管理员密码（可通过 `docker logs hyperrelay-master` 查看初始密码，或通过 `ADMIN_PASS` 指定）：
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/burce538/HyperRelay/main/docker-compose.yml
+docker compose up -d
+docker logs -f hyperrelay-master
+```
+
+> 转发节点（`node`）建议直接部署在目标宿主机上，在主控面板「设备组管理 → 复制部署命令」一键接入即可。
+
+### 方式三：从源码构建
+
+#### 1. 环境要求
 - **Go**: `1.26+`（按 [go.mod](go.mod)）
 - **Node.js**: `^20.19.0 || >=22.12.0`（用于构建 `frontend/` 控制台与在线手册）
 

@@ -1,0 +1,16 @@
+services:
+  hyperrelay:
+    image: ghcr.io/burce538/hyperrelay:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hyperrelay-master
+    restart: unless-stopped
+    ports:
+      - "${HYPERRELAY_BIND:-0.0.0.0:18888}:18888"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Shanghai
+      - ADMIN=${ADMIN:-admin}
+      - ADMIN_PASS=${ADMIN_PASS:-}
