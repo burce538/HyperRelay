@@ -11,6 +11,8 @@ SERVICE_NAME="hyperrelay-master"
 VERSION="${HYPERRELAY_VERSION:-}"
 PORT="${HYPERRELAY_PORT:-}"
 DOMAIN="${HYPERRELAY_DOMAIN:-}"
+TLS_MODE="${HYPERRELAY_TLS_MODE:-}"
+TLS_IP="${HYPERRELAY_TLS_IP:-}"
 ADMIN_USER="${HYPERRELAY_ADMIN:-admin}"
 ADMIN_PASS="${HYPERRELAY_ADMIN_PASS:-}"
 LOCAL_TARBALL="${HYPERRELAY_TARBALL:-}"
@@ -39,7 +41,9 @@ HyperRelay Master 一键安装 / 升级脚本
 选项:
   --version <tag>       指定安装版本（如 v1.0.0，默认拉取 GitHub 最新 Release）
   --port <port>         指定主控监听端口（默认 18888）
-  --domain <domain>     可选：绑定域名并自动配置 Caddy HTTPS 反向代理
+  --domain <domain>     绑定域名并自动配置 Caddy HTTPS 反向代理（等价 --tls-mode domain）
+  --tls-mode <mode>     HTTPS 模式: domain | ip-acme | self-signed | http
+  --tls-ip <ip>         配合 ip-acme / self-signed 指定主控 IP（默认自动探测）
   --admin <username>    首次安装管理员用户名（默认 admin）
   --admin-pass <pass>   首次安装管理员密码（默认自动生成 18 位随机强密码）
   --tarball <path>      从本地发布压缩包安装/升级（适合离线环境或预发验证）
@@ -55,7 +59,9 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --version) VERSION="${2:-}"; shift 2 ;;
         --port) PORT="${2:-}"; shift 2 ;;
-        --domain) DOMAIN="${2:-}"; shift 2 ;;
+        --domain) DOMAIN="${2:-}"; TLS_MODE="domain"; shift 2 ;;
+        --tls-mode) TLS_MODE="${2:-}"; shift 2 ;;
+        --tls-ip) TLS_IP="${2:-}"; shift 2 ;;
         --admin) ADMIN_USER="${2:-}"; shift 2 ;;
         --admin-pass) ADMIN_PASS="${2:-}"; shift 2 ;;
         --tarball) LOCAL_TARBALL="${2:-}"; shift 2 ;;
@@ -218,18 +224,62 @@ main() {
     # Interactive prompts only on fresh install when running in a TTY
     if [ "$is_upgrade" = "0" ] && [ "$NON_INTERACTIVE" = "0" ] && [ -c /dev/tty ] && [ -t 1 ]; then
         if [ -z "$PORT" ]; then
-            read -r -p "主控监听端口 [默认 18888]: " input_port < /dev/tty || true
+            read -r -p "1) 主控监听端口 [默认 18888]: " input_port < /dev/tty || true
             PORT="${input_port:-18888}"
         fi
-        if [ -z "$DOMAIN" ]; then
-            read -r -p "是否绑定域名并通过 Caddy 自动配置 HTTPS？（留空则直接监听端口）: " input_domain < /dev/tty || true
-            DOMAIN="${input_domain:-}"
+        if [ -z "$TLS_MODE" ]; then
+            echo ""
+            echo "2) 请选择主控 HTTPS / 证书模式:"
+            echo "   1. 绑定域名（Caddy 自动申请与续签 Let's Encrypt 证书，推荐）"
+            echo "   2. 公网 IP / 内网 IP 启用 HTTPS（支持 Let's Encrypt 正式 IP 证书或带 IP SAN 自签证书）"
+            echo "   3. 仅 HTTP 监听（已有 Nginx/Cloudflare/1Panel 前置反代，或纯内网测试）"
+            read -r -p "   请输入选项 [1-3, 默认 1]: " tls_choice < /dev/tty || true
+            case "${tls_choice:-1}" in
+                1)
+                    read -r -p "   请输入已解析到本机的域名（如 panel.example.com，留空将切到选项 2）: " input_domain < /dev/tty || true
+                    if [ -n "${input_domain:-}" ]; then
+                        DOMAIN="$input_domain"
+                        TLS_MODE="domain"
+                    else
+                        tls_choice="2"
+                    fi
+                    ;;
+            esac
+            if [ "${tls_choice:-1}" = "2" ] && [ -z "$TLS_MODE" ]; then
+                local detected_ip
+                detected_ip=$(detect_public_ip)
+                echo "   请选择 IP 证书方式:"
+                echo "     a. 自动申请 Let's Encrypt 正式公网 IP 证书（浏览器/节点原生零警告信任，需 80 端口公网可达，每 12h 自动巡检续签）"
+                echo "     b. 生成带 IP SAN 的自签证书（无需 80 端口，适合内网或受限网络，安装后提供节点一键信任命令）"
+                read -r -p "   请输入 [a/b, 默认 a]: " ip_sub < /dev/tty || true
+                read -r -p "   请输入主控 IP [默认 ${detected_ip}]: " input_ip < /dev/tty || true
+                TLS_IP="${input_ip:-$detected_ip}"
+                if [ "${ip_sub:-a}" = "b" ] || [ "${ip_sub:-a}" = "B" ]; then
+                    TLS_MODE="self-signed"
+                else
+                    TLS_MODE="ip-acme"
+                fi
+            elif [ "${tls_choice:-1}" = "3" ] && [ -z "$TLS_MODE" ]; then
+                TLS_MODE="http"
+            fi
         fi
         if [ -z "$ADMIN_PASS" ]; then
-            read -r -p "管理员初始密码（留空则自动生成 18 位强随机密码）: " input_pass < /dev/tty || true
+            read -r -p "3) 管理员初始密码（留空则自动生成 18 位强随机密码）: " input_pass < /dev/tty || true
             ADMIN_PASS="${input_pass:-}"
         fi
     fi
+
+    if [ -z "$TLS_MODE" ]; then
+        if [ -n "$DOMAIN" ]; then
+            TLS_MODE="domain"
+        else
+            TLS_MODE="http"
+        fi
+    fi
+    case "$TLS_MODE" in
+        domain|ip-acme|self-signed|http) ;;
+        *) log_error "无效的 --tls-mode: ${TLS_MODE}（仅支持 domain | ip-acme | self-signed | http）"; exit 1 ;;
+    esac
 
     PORT="${PORT:-18888}"
     if [[ ! "$PORT" =~ ^[0-9]+$ ]] || [ "$PORT" -lt 1 ] || [ "$PORT" -gt 65535 ]; then
@@ -356,9 +406,12 @@ main() {
     done
     log_ok "amd64 / arm64 节点程序签名与离线包构建完成。"
 
-    # 4. Install management CLI (/usr/local/bin/hyperrelay)
+    # 4. Install management CLI (/usr/local/bin/hyperrelay) & cert helper
     if [ -f "${stage}/hyperrelay.sh" ]; then
         install -m 0755 "${stage}/hyperrelay.sh" /usr/local/bin/hyperrelay
+    fi
+    if [ -f "${stage}/cert.sh" ]; then
+        install -m 0755 "${stage}/cert.sh" "${APP_DIR}/cert.sh"
     fi
 
     # 5. Fresh install config & DB initialization (preserve existing config/DB on upgrade)
@@ -416,8 +469,25 @@ EOF
     systemctl enable "$SERVICE_NAME" >/dev/null 2>&1
     systemctl restart "$SERVICE_NAME"
 
-    if [ "$is_upgrade" = "0" ] && [ -n "$DOMAIN" ]; then
-        install_caddy_https "$DOMAIN" "$PORT"
+    local effective_tls="$TLS_MODE"
+    if [ "$is_upgrade" = "0" ] && [ -x "${APP_DIR}/cert.sh" ]; then
+        case "$TLS_MODE" in
+            domain)
+                "${APP_DIR}/cert.sh" domain "$DOMAIN" "$PORT"
+                ;;
+            ip-acme)
+                if ! "${APP_DIR}/cert.sh" ip-acme "${TLS_IP:-$(detect_public_ip)}" "$PORT"; then
+                    log_warn "公网 IP 正式证书申请失败，自动降级为带 IP SAN 的自签 HTTPS 证书以保证加密通信可用..."
+                    "${APP_DIR}/cert.sh" self-signed "${TLS_IP:-$(detect_public_ip)}" "$PORT"
+                    effective_tls="self-signed"
+                fi
+                ;;
+            self-signed)
+                "${APP_DIR}/cert.sh" self-signed "${TLS_IP:-$(detect_public_ip)}" "$PORT"
+                ;;
+            http)
+                ;;
+        esac
     fi
 
     # 7. Verify service startup & health
@@ -457,19 +527,33 @@ EOF
         echo -e "${GREEN}  HyperRelay 主控已平滑升级完成！ (${installed_ver})${NC}"
         echo -e "  已有数据库、配置与节点签名私钥均已完整保留。"
     else
-        local access_url
-        if [ -n "$DOMAIN" ]; then
-            access_url="https://${DOMAIN}/console/"
-        else
-            access_url="http://$(detect_public_ip):${active_port}/console/"
-        fi
+        local access_url show_ip
+        show_ip="${TLS_IP:-$(detect_public_ip)}"
+        case "$effective_tls" in
+            domain)
+                access_url="https://${DOMAIN}/console/"
+                ;;
+            ip-acme|self-signed)
+                access_url="https://${show_ip}:${active_port}/console/"
+                ;;
+            *)
+                access_url="http://${show_ip}:${active_port}/console/"
+                ;;
+        esac
         echo -e "${GREEN}  HyperRelay 主控安装成功！ (${installed_ver})${NC}"
         echo -e "  控制台地址  : ${CYAN}${access_url}${NC}"
         echo -e "  在线手册    : ${CYAN}${access_url%/console/}/docs/${NC}"
+        echo -e "  HTTPS 模式  : ${effective_tls}"
         echo -e "  管理员账号  : ${YELLOW}${ADMIN_USER}${NC}"
         echo -e "  管理员密码  : ${YELLOW}${ADMIN_PASS}${NC}$([ "$generated_pass" = "1" ] && echo " (自动生成，请妥善保存)")"
+        if [ "$effective_tls" = "http" ]; then
+            echo -e "  ${YELLOW}提示: 当前为纯 HTTP，接入节点若未前置 HTTPS 反代需加 --trust-private-network；随时可运行 hyperrelay cert 启用 HTTPS。${NC}"
+        elif [ "$effective_tls" = "self-signed" ]; then
+            echo -e "  ${YELLOW}提示: 自签根证书位于 ${PUB_DIR}/master-ca.crt，节点安装请附带 --ca-cert /etc/hyperrelay/master-ca.crt。${NC}"
+        fi
     fi
     echo -e "  节点签名公钥: ${PUB_DIR}/release-signing.pub"
+    echo -e "  证书管理命令: ${CYAN}hyperrelay cert${NC}（切换域名/IP证书/自签/续签/查看到期时间）"
     echo -e "  快捷管理菜单: 输入 ${CYAN}hyperrelay${NC} 即可管理启停、日志、改密、备份与升级"
     echo -e "${GREEN}============================================================${NC}"
 }

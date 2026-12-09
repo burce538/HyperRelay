@@ -9,6 +9,7 @@ URL=""
 TRUST_PRIVATE=""
 ALLOW_TARGETS="${HYPERRELAY_ALLOW_TARGETS:-}"
 PUBLIC_KEY="${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
+CA_CERT="${HYPERRELAY_CA_CERT:-}"
 
 for ((i=1; i<=$#; i++)); do
     arg="${!i}"
@@ -24,8 +25,14 @@ for ((i=1; i<=$#; i++)); do
         TRUST_PRIVATE="-trust-private-network"
     elif [ "$arg" = "--allow-targets" ] || [ "$arg" = "-allow-targets" ]; then
         ALLOW_TARGETS="$next_val"
+    elif [ "$arg" = "--ca-cert" ] || [ "$arg" = "-ca-cert" ] || [ "$arg" = "--cacert" ]; then
+        CA_CERT="$next_val"
     fi
 done
+
+if [ -z "$CA_CERT" ] && [ -r /etc/hyperrelay/master-ca.crt ]; then
+    CA_CERT="/etc/hyperrelay/master-ca.crt"
+fi
 
 if [ "$(id -u)" != "0" ]; then
     echo "错误: 需要 root 权限执行，请使用 sudo 或切换 root。" >&2
@@ -58,6 +65,38 @@ fi
 
 openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$DIR/rel_nodeclient.sig" "$DIR/rel_nodeclient"
 
+SYSTEMD_TLS_ENV=""
+if [ -n "$CA_CERT" ]; then
+    if [ ! -r "$CA_CERT" ] || ! openssl x509 -in "$CA_CERT" -noout >/dev/null 2>&1; then
+        echo "错误: --ca-cert 指定的文件不存在或不是有效 X.509 证书: $CA_CERT" >&2
+        exit 1
+    fi
+    install -d -m 0755 /etc/hyperrelay
+    if [ "$(readlink -f "$CA_CERT" 2>/dev/null || echo "$CA_CERT")" != "/etc/hyperrelay/master-ca.crt" ]; then
+        install -m 0644 "$CA_CERT" /etc/hyperrelay/master-ca.crt
+    fi
+    CA_CERT="/etc/hyperrelay/master-ca.crt"
+    if command -v update-ca-certificates >/dev/null 2>&1 && [ -d /usr/local/share/ca-certificates ]; then
+        install -m 0644 "$CA_CERT" /usr/local/share/ca-certificates/hyperrelay-master.crt
+        update-ca-certificates >/dev/null 2>&1 || true
+    elif command -v update-ca-trust >/dev/null 2>&1 && [ -d /etc/pki/ca-trust/source/anchors ]; then
+        install -m 0644 "$CA_CERT" /etc/pki/ca-trust/source/anchors/hyperrelay-master.crt
+        update-ca-trust extract >/dev/null 2>&1 || true
+    else
+        for sys_bundle in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do
+            if [ -r "$sys_bundle" ]; then
+                cat "$sys_bundle" "$CA_CERT" > /etc/hyperrelay/ca-bundle.crt
+                chmod 0644 /etc/hyperrelay/ca-bundle.crt
+                SYSTEMD_TLS_ENV="Environment=SSL_CERT_FILE=/etc/hyperrelay/ca-bundle.crt"
+                break
+            fi
+        done
+        if [ -z "$SYSTEMD_TLS_ENV" ]; then
+            SYSTEMD_TLS_ENV="Environment=SSL_CERT_FILE=${CA_CERT}"
+        fi
+    fi
+fi
+
 install -d -m 0755 /opt/hyperrelay
 stage=$(mktemp /opt/hyperrelay/.node.XXXXXXXX)
 trap 'rm -f "$stage"' EXIT
@@ -73,6 +112,7 @@ After=network.target
 Type=simple
 LimitNOFILE=1048576
 LimitNPROC=512000
+${SYSTEMD_TLS_ENV}
 ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always
 RestartSec=5

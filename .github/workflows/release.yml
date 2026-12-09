@@ -77,6 +77,7 @@ jobs:
             printf '%s\n' "$REL_VERSION" > "$stage/VERSION"
             install -m 0755 scripts/release/offline.sh "$stage/offline.sh"
             install -m 0755 scripts/release/hyperrelay.sh "$stage/hyperrelay.sh"
+            install -m 0755 scripts/release/cert.sh "$stage/cert.sh"
             cp release/docker/config.example.yml "$stage/config.example.yml"
 
             # Static public assets + freshly built console + online manual

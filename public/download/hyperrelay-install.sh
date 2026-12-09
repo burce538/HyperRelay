@@ -16,17 +16,20 @@ URL=""
 TRUST_PRIVATE=""
 ALLOW_TARGETS="${HYPERRELAY_ALLOW_TARGETS:-}"
 PUBLIC_KEY="${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
+CA_CERT="${HYPERRELAY_CA_CERT:-}"
 NET_MODE="${NET_MODE:-}"
 
 for ((i=1; i<=$#; i++)); do
     arg="${!i}"
     next_index=$((i+1))
-    next_val="${!next_index}"
+    next_val="${!next_index:-}"
     
     if [ "$arg" = "--trust-private-network" ]; then
         TRUST_PRIVATE="-trust-private-network"
     elif [ "$arg" = "--allow-targets" ] || [ "$arg" = "-allow-targets" ]; then
         ALLOW_TARGETS="$next_val"
+    elif [ "$arg" = "--ca-cert" ] || [ "$arg" = "-ca-cert" ] || [ "$arg" = "--cacert" ]; then
+        CA_CERT="$next_val"
     elif [ "$arg" = "-o" ]; then
         IS_OUTBOUND="-o"
     elif [ "$arg" = "-t" ]; then
@@ -37,6 +40,10 @@ for ((i=1; i<=$#; i++)); do
         NET_MODE="$next_val"
     fi
 done
+
+if [ -z "$CA_CERT" ] && [ -r /etc/hyperrelay/master-ca.crt ]; then
+    CA_CERT="/etc/hyperrelay/master-ca.crt"
+fi
 
 ALLOW_TARGETS_FLAG=""
 if [ -n "$ALLOW_TARGETS" ]; then
@@ -62,6 +69,41 @@ if [ ! -r "$PUBLIC_KEY" ]; then
 fi
 URL="${URL%/}"
 
+CURL_CA_ARGS=()
+SYSTEMD_TLS_ENV=""
+if [ -n "$CA_CERT" ]; then
+    if [ ! -r "$CA_CERT" ] || ! openssl x509 -in "$CA_CERT" -noout >/dev/null 2>&1; then
+        echo "错误: --ca-cert 指定的文件不存在或不是有效 X.509 证书: $CA_CERT" >&2
+        exit 1
+    fi
+    install -d -m 0755 /etc/hyperrelay
+    if [ "$(readlink -f "$CA_CERT" 2>/dev/null || echo "$CA_CERT")" != "/etc/hyperrelay/master-ca.crt" ]; then
+        install -m 0644 "$CA_CERT" /etc/hyperrelay/master-ca.crt
+    fi
+    CA_CERT="/etc/hyperrelay/master-ca.crt"
+    CURL_CA_ARGS=(--cacert "$CA_CERT")
+    if command -v update-ca-certificates >/dev/null 2>&1 && [ -d /usr/local/share/ca-certificates ]; then
+        install -m 0644 "$CA_CERT" /usr/local/share/ca-certificates/hyperrelay-master.crt
+        update-ca-certificates >/dev/null 2>&1 || true
+    elif command -v update-ca-trust >/dev/null 2>&1 && [ -d /etc/pki/ca-trust/source/anchors ]; then
+        install -m 0644 "$CA_CERT" /etc/pki/ca-trust/source/anchors/hyperrelay-master.crt
+        update-ca-trust extract >/dev/null 2>&1 || true
+    else
+        for sys_bundle in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do
+            if [ -r "$sys_bundle" ]; then
+                cat "$sys_bundle" "$CA_CERT" > /etc/hyperrelay/ca-bundle.crt
+                chmod 0644 /etc/hyperrelay/ca-bundle.crt
+                SYSTEMD_TLS_ENV="Environment=SSL_CERT_FILE=/etc/hyperrelay/ca-bundle.crt"
+                break
+            fi
+        done
+        if [ -z "$SYSTEMD_TLS_ENV" ]; then
+            SYSTEMD_TLS_ENV="Environment=SSL_CERT_FILE=${CA_CERT}"
+        fi
+    fi
+    echo ">> 已导入主控自签 CA 根证书并启用严格 TLS 校验 (${CA_CERT})"
+fi
+
 echo "[1/5] 正在检测系统架构..."
 ARCH=$(uname -m)
 if [ "$ARCH" = "x86_64" ]; then
@@ -81,8 +123,8 @@ download_protocol="=https"
 if [[ "$URL" == http://* ]]; then
     download_protocol="=http"
 fi
-curl --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME" -o "$stage/node"
-curl --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME.sig" -o "$stage/node.sig"
+curl "${CURL_CA_ARGS[@]}" --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME" -o "$stage/node"
+curl "${CURL_CA_ARGS[@]}" --proto "$download_protocol" --fail --silent --show-error "$URL/download/$BIN_NAME.sig" -o "$stage/node.sig"
 openssl dgst -sha256 -verify "$PUBLIC_KEY" -signature "$stage/node.sig" "$stage/node"
 chmod 0755 "$stage/node"
 mv -f "$stage/node" /opt/hyperrelay/node
@@ -165,6 +207,7 @@ After=network.target
 Type=simple
 LimitNOFILE=1048576
 LimitNPROC=512000
+${SYSTEMD_TLS_ENV}
 ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always
 RestartSec=5

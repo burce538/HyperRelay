@@ -112,12 +112,20 @@ flowchart LR
 支持 Debian / Ubuntu / CentOS / Rocky / AlmaLinux（`amd64` / `arm64`），自动从 GitHub Releases 下载并校验 SHA-256，首次安装时在本地生成站长专属 RSA-4096 节点签名密钥并打包 `amd64/arm64` 节点在线/离线安装包；重复执行自动热备数据库并执行平滑原地升级（完整保留配置、数据与节点签名私钥）：
 
 ```bash
-# 交互式安装（可选自定义端口、域名 Caddy 自动 HTTPS、管理员密码）
+# 交互式安装（内置 3 选 1 HTTPS 菜单：域名自动证书 / 公网 IP 正式证书或 IP 自签证书 / 仅 HTTP）
 bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh)
 
-# 非交互一键安装并自动配置域名 HTTPS（通过 Caddy 申请 Let's Encrypt 证书）
+# 非交互：绑定域名并通过 Caddy 自动申请/续签 HTTPS 证书
 bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
   --domain panel.example.com --port 18888 --yes
+
+# 非交互：申请公网 IP 正式 HTTPS 证书（Let's Encrypt shortlived，需 80 端口，每 12h 自动巡检续签；失败自动降级 IP 自签）
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
+  --tls-mode ip-acme --port 18888 --yes
+
+# 非交互：生成带 IP SAN 的自签证书（无需 80 端口，节点安装传 --ca-cert /etc/hyperrelay/master-ca.crt 自动导入信任根）
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
+  --tls-mode self-signed --port 18888 --yes
 ```
 
 常用管理命令（安装后自动注册 `/usr/local/bin/hyperrelay`）：
@@ -125,6 +133,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/insta
 ```bash
 hyperrelay              # 打开交互式管理菜单
 hyperrelay status       # 查看服务状态、版本与 API 健康度
+hyperrelay cert         # HTTPS 证书管理菜单（查看到期时间 / 绑定域名 / 公网 IP 证书 / IP 自签 / 续签）
 hyperrelay update       # 从 GitHub Releases 一键在线平滑升级
 hyperrelay reset-pass   # 重置管理员密码（不传参数自动生成强随机密码）
 hyperrelay backup       # 在线 WAL 安全备份 SQLite 数据库

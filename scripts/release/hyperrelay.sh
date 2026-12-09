@@ -187,10 +187,11 @@ show_menu() {
     echo -e "  ${GREEN}7.${NC} 重置管理员密码 (reset-pass)"
     echo -e "  ${GREEN}8.${NC} 备份 SQLite 数据库 (backup)"
     echo -e "  ${GREEN}9.${NC} 查看节点签名公钥 (pubkey)"
-    echo -e "  ${RED}10.${NC} 卸载 HyperRelay 主控 (uninstall)"
+    echo -e "  ${GREEN}10.${NC} HTTPS 证书管理 (cert: 域名/公网IP/自签/续签)"
+    echo -e "  ${RED}11.${NC} 卸载 HyperRelay 主控 (uninstall)"
     echo -e "  ${YELLOW}0.${NC} 退出菜单"
     echo -e "${CYAN}================================================${NC}"
-    read -r -p "请输入选项 [0-10]: " choice || exit 0
+    read -r -p "请输入选项 [0-11]: " choice || exit 0
     case "$choice" in
         1) cmd_status ;;
         2) require_root; systemctl start "$SERVICE_NAME"; cmd_status ;;
@@ -201,7 +202,8 @@ show_menu() {
         7) cmd_reset_pass ;;
         8) cmd_backup ;;
         9) cmd_pubkey ;;
-        10) cmd_uninstall ;;
+        10) "${APP_DIR}/cert.sh" menu ;;
+        11) cmd_uninstall ;;
         0) exit 0 ;;
         *) echo -e "${RED}无效选项: ${choice}${NC}"; exit 1 ;;
     esac
@@ -218,10 +220,11 @@ case "${1:-menu}" in
     reset-pass|passwd) cmd_reset_pass "${2:-}" ;;
     backup) cmd_backup ;;
     pubkey) cmd_pubkey ;;
+    cert) shift; "${APP_DIR}/cert.sh" "$@" ;;
     uninstall) cmd_uninstall "${2:-}" ;;
     version|-v|--version) get_version ;;
     *)
-        echo "用法: hyperrelay [status|start|stop|restart|log|update|reset-pass|backup|pubkey|uninstall|version]"
+        echo "用法: hyperrelay [status|start|stop|restart|log|update|reset-pass|backup|pubkey|cert|uninstall|version]"
         exit 1
         ;;
 esac
