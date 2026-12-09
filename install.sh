@@ -116,6 +116,10 @@ ensure_deps() {
         dnf install -y -q curl tar openssl ca-certificates coreutils
     elif command -v yum >/dev/null 2>&1; then
         yum install -y -q curl tar openssl ca-certificates coreutils
+    elif command -v pacman >/dev/null 2>&1; then
+        pacman -Sy --noconfirm --needed curl tar openssl ca-certificates coreutils
+    elif command -v zypper >/dev/null 2>&1; then
+        zypper --non-interactive install -y curl tar openssl ca-certificates coreutils
     else
         log_error "无法自动安装依赖 (${missing[*]})，请手动安装后重试。"
         exit 1
@@ -166,36 +170,6 @@ PY
     fi
     chmod 0600 "$out"
     log_ok "已备份现有数据库至: ${out}"
-}
-
-install_caddy_https() {
-    local domain="$1"
-    local port="$2"
-    if ! command -v caddy >/dev/null 2>&1; then
-        log_info "正在安装 Caddy 用于自动申请与续签 HTTPS 证书..."
-        if command -v apt-get >/dev/null 2>&1; then
-            DEBIAN_FRONTEND=noninteractive apt-get update -qq
-            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy
-        elif command -v dnf >/dev/null 2>&1; then
-            dnf install -y -q 'dnf-command(copr)' || true
-            dnf copr enable -y @caddy/caddy || true
-            dnf install -y -q caddy
-        else
-            log_warn "当前发行版未自动安装 Caddy，请手动配置反向代理到 127.0.0.1:${port}。"
-            return 0
-        fi
-    fi
-    install -d -m 0755 /etc/caddy
-    cat << EOF > /etc/caddy/Caddyfile
-${domain} {
-    @root path /
-    redir @root /console/ 302
-    reverse_proxy 127.0.0.1:${port}
-}
-EOF
-    systemctl enable caddy >/dev/null 2>&1 || true
-    systemctl reload-or-restart caddy
-    log_ok "Caddy HTTPS 反向代理已配置: https://${domain} -> 127.0.0.1:${port}"
 }
 
 detect_public_ip() {

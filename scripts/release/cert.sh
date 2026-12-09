@@ -237,6 +237,90 @@ cmd_status() {
     esac
 }
 
+detect_arch() {
+    case "$(uname -m)" in
+        x86_64|amd64) echo "amd64" ;;
+        aarch64|arm64) echo "arm64" ;;
+        *) log_error "不支持的架构: $(uname -m)"; exit 1 ;;
+    esac
+}
+
+install_caddy() {
+    if command -v caddy >/dev/null 2>&1; then
+        return 0
+    fi
+    log_info "正在安装 Caddy（用于自动申请与续签 Let's Encrypt / ZeroSSL 域名证书）..."
+    if command -v apt-get >/dev/null 2>&1; then
+        DEBIAN_FRONTEND=noninteractive apt-get update -qq || true
+        if DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy 2>/dev/null; then
+            return 0
+        fi
+        # Fallback for Debian 10/11 & Ubuntu 20.04/22.04: add Caddy official Cloudsmith repo
+        log_info "系统默认源未包含 caddy，正在添加 Caddy 官方软件源..."
+        DEBIAN_FRONTEND=noninteractive apt-get install -y -qq debian-keyring debian-archive-keyring apt-transport-https curl gnupg 2>/dev/null || true
+        if curl -fsSL 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg 2>/dev/null \
+            && curl -fsSL 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' -o /etc/apt/sources.list.d/caddy-stable.list 2>/dev/null; then
+            DEBIAN_FRONTEND=noninteractive apt-get update -qq || true
+            if DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy 2>/dev/null; then
+                return 0
+            fi
+        fi
+    elif command -v dnf >/dev/null 2>&1; then
+        dnf install -y -q 'dnf-command(copr)' >/dev/null 2>&1 || true
+        dnf copr enable -y @caddy/caddy >/dev/null 2>&1 || true
+        if dnf install -y -q caddy >/dev/null 2>&1; then
+            return 0
+        fi
+    elif command -v pacman >/dev/null 2>&1; then
+        if pacman -Sy --noconfirm --needed caddy >/dev/null 2>&1; then
+            return 0
+        fi
+    elif command -v zypper >/dev/null 2>&1; then
+        if zypper --non-interactive install -y caddy >/dev/null 2>&1; then
+            return 0
+        fi
+    fi
+
+    # Universal static binary fallback (works on CentOS 7, minimal Debian/Ubuntu, Rocky/Alma, openSUSE, Arch)
+    local carch
+    carch=$(detect_arch)
+    log_info "正在从官方渠道下载 Caddy 静态二进制 (linux/${carch})..."
+    local ctmp
+    ctmp=$(mktemp /tmp/caddy.bin.XXXXXXXX)
+    if ! curl -fsSL --retry 3 "https://caddyserver.com/api/download?os=linux&arch=${carch}" -o "$ctmp"; then
+        rm -f "$ctmp"
+        log_error "Caddy 自动安装失败，请检查网络或手动配置 Nginx/Caddy 反代到 127.0.0.1。"
+        exit 1
+    fi
+    install -m 0755 "$ctmp" /usr/local/bin/caddy
+    rm -f "$ctmp"
+    install -d -m 0755 /etc/caddy /var/lib/caddy
+    if [ ! -f /etc/systemd/system/caddy.service ] && [ ! -f /lib/systemd/system/caddy.service ]; then
+        cat << 'EOF' > /etc/systemd/system/caddy.service
+[Unit]
+Description=Caddy
+After=network.target network-online.target
+Requires=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/caddy run --environ --config /etc/caddy/Caddyfile
+ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile --force
+TimeoutStopSec=5s
+LimitNOFILE=1048576
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+Environment=XDG_DATA_HOME=/var/lib/caddy/.local/share
+Environment=XDG_CONFIG_HOME=/var/lib/caddy/.config
+Restart=on-abnormal
+
+[Install]
+WantedBy=multi-user.target
+EOF
+        systemctl daemon-reload
+    fi
+    log_ok "已通过官方静态二进制安装 Caddy (/usr/local/bin/caddy)"
+}
+
 cmd_domain() {
     require_root
     local domain="${1:-}"
@@ -249,20 +333,7 @@ cmd_domain() {
         exit 1
     fi
 
-    if ! command -v caddy >/dev/null 2>&1; then
-        log_info "正在安装 Caddy（用于自动申请与续签 Let's Encrypt / ZeroSSL 域名证书）..."
-        if command -v apt-get >/dev/null 2>&1; then
-            DEBIAN_FRONTEND=noninteractive apt-get update -qq
-            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq caddy
-        elif command -v dnf >/dev/null 2>&1; then
-            dnf install -y -q 'dnf-command(copr)' || true
-            dnf copr enable -y @caddy/caddy || true
-            dnf install -y -q caddy
-        else
-            log_error "当前发行版无法自动安装 Caddy，请手动安装 Caddy 或使用外置 Nginx 反代到 127.0.0.1:${port}。"
-            exit 1
-        fi
-    fi
+    install_caddy
 
     disable_acme_timer
     rm -f "$MASTER_CA" "${APP_DIR}/public/download/master-ca.crt"
@@ -270,6 +341,10 @@ cmd_domain() {
     write_meta "domain" "$domain"
 
     install -d -m 0755 /etc/caddy
+    if [ -f /etc/caddy/Caddyfile ] && ! grep -q "reverse_proxy 127.0.0.1:" /etc/caddy/Caddyfile 2>/dev/null; then
+        cp -a /etc/caddy/Caddyfile "/etc/caddy/Caddyfile.bak.$(date +%Y%m%d-%H%M%S)"
+        log_warn "已备份原有 /etc/caddy/Caddyfile"
+    fi
     cat << EOF > /etc/caddy/Caddyfile
 ${domain} {
     @root path /
@@ -295,6 +370,10 @@ ensure_acme_sh() {
             dnf install -y -q socat
         elif command -v yum >/dev/null 2>&1; then
             yum install -y -q socat
+        elif command -v pacman >/dev/null 2>&1; then
+            pacman -Sy --noconfirm --needed socat
+        elif command -v zypper >/dev/null 2>&1; then
+            zypper --non-interactive install -y socat
         fi
     fi
     if [ ! -x "$ACME_BIN" ]; then

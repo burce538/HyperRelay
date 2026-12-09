@@ -85,9 +85,15 @@ if [ -n "$CA_CERT" ]; then
     if command -v update-ca-certificates >/dev/null 2>&1 && [ -d /usr/local/share/ca-certificates ]; then
         install -m 0644 "$CA_CERT" /usr/local/share/ca-certificates/hyperrelay-master.crt
         update-ca-certificates >/dev/null 2>&1 || true
+    elif command -v update-ca-certificates >/dev/null 2>&1 && [ -d /etc/pki/trust/anchors ]; then
+        install -m 0644 "$CA_CERT" /etc/pki/trust/anchors/hyperrelay-master.crt
+        update-ca-certificates >/dev/null 2>&1 || true
     elif command -v update-ca-trust >/dev/null 2>&1 && [ -d /etc/pki/ca-trust/source/anchors ]; then
         install -m 0644 "$CA_CERT" /etc/pki/ca-trust/source/anchors/hyperrelay-master.crt
         update-ca-trust extract >/dev/null 2>&1 || true
+    elif command -v trust >/dev/null 2>&1 && [ -d /etc/ca-certificates/trust-source/anchors ]; then
+        install -m 0644 "$CA_CERT" /etc/ca-certificates/trust-source/anchors/hyperrelay-master.crt
+        trust extract-compat >/dev/null 2>&1 || true
     else
         for sys_bundle in /etc/ssl/certs/ca-certificates.crt /etc/pki/tls/certs/ca-bundle.crt; do
             if [ -r "$sys_bundle" ]; then

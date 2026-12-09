@@ -113,7 +113,17 @@ flowchart LR
 
 ### 方式一：Linux 一键安装脚本（推荐，`systemd`）
 
-支持 Debian / Ubuntu / CentOS / Rocky / AlmaLinux（`amd64` / `arm64`），自动从 GitHub Releases 下载并校验 SHA-256，首次安装时在本地生成站长专属 RSA-4096 节点签名密钥并打包 `amd64/arm64` 节点在线/离线安装包；重复执行自动热备数据库并执行平滑原地升级（完整保留配置、数据与节点签名私钥）：
+二进制采用纯 Go 静态编译（`CGO_ENABLED=0`，无 glibc 版本依赖），一键脚本支持以下主流 Linux 发行版（`amd64` / `arm64`），并内置自动依赖补装、Caddy 三级安装兜底（系统源 → Caddy 官方源 → 官方静态二进制）、SHA-256 校验与原地平滑升级：
+
+| 发行版 / 环境 | 支持架构 | 一键脚本 (`install.sh`) | 域名 Caddy / 公网 IP / 自签 HTTPS | 推荐方式 |
+| :--- | :--- | :---: | :---: | :--- |
+| **Debian 10 / 11 / 12 / 13** | `amd64` / `arm64` | 完整支持 | 完整支持 | 一键脚本 / Docker |
+| **Ubuntu 20.04 / 22.04 / 24.04** | `amd64` / `arm64` | 完整支持 | 完整支持（自动补官方 Caddy 源） | 一键脚本 / Docker |
+| **CentOS 7 / 8 / 9、Rocky / AlmaLinux / Fedora** | `amd64` / `arm64` | 完整支持 | 完整支持（含静态二进制兜底） | 一键脚本 / Docker |
+| **Arch Linux / openSUSE** | `amd64` / `arm64` | 完整支持 | 完整支持 | 一键脚本 / Docker |
+| **Alpine Linux / OpenWrt / 无 systemd 容器** | `amd64` / `arm64` | 不适用（无 systemd） | 由前置反代或挂载证书提供 | **Docker Compose** |
+
+首次安装时会在本机生成站长专属 RSA-4096 节点签名私钥并打包 `amd64/arm64` 节点在线/离线安装包；重复执行自动热备数据库并执行平滑原地升级（完整保留配置、数据与节点签名私钥）：
 
 ```bash
 # 交互式安装（内置 3 选 1 HTTPS 菜单：域名自动证书 / 公网 IP 正式证书或 IP 自签证书 / 仅 HTTP）
