@@ -20,9 +20,32 @@
 | `register_captcha_policy` | `0` | 注册人机验证：`0` 关闭、`1` 开启点选文字验证码（需缓存支持，5 分钟过期，15 像素点击容差）。 |
 | `diagnose_hide_ip` | `0` | **规则诊断**中是否脱敏真实 IP：`0` 不隐藏、`1` 对非管理员隐藏、`2` 对所有用户隐藏。（*注：仅作用于“规则诊断”，不影响“网络拨测”返回的原始 ping 输出。*） |
 | `theme_policy` | `0` | 控制台背景主题：`0` 仅经典主题、`1` 强制透明主题、`2` 可切换且默认经典、`3` 可切换且默认透明（`2`/`3` 在顶部栏显示背景切换按钮）。 |
+| `ui_style` | `"obsidian"` | **全站控制台界面风格**，内置 4 套视觉风格可选：`obsidian`（Obsidian 极简碳灰，默认）、`infra`（Infra 工程橙灰 / Cloudflare 风）、`emerald`（Terminal 翠绿石墨 / Supabase 风）、`swiss`（Swiss 工业亮灰 / Tailscale 风）。保存后立即对全站生效。 |
 | `transparent_theme_bg_desktop` / `_mobile` | `""` | 透明主题下桌面端与移动端竖屏使用的背景图 URL（仅接受 `http://` 或 `https://` 无凭据 URL）。 |
 
 *(注：节点安装包下载地址配置 `/download/hyperrelay_config.json` 为磁盘静态文件，不存储在 `kvs` 中，如需修改需直接编辑服务器 `/opt/hyperrelay/public/download/hyperrelay_config.json`。)*
+
+#### 多 UI 风格选择（4 套内置控制台风格）
+
+在 **系统设置 → 站点与注册 → 界面风格** 下拉框中可一键切换全站视觉风格，保存后所有页面（含登录页、用户端与管理端）即时生效：
+
+| 配置值 (`ui_style`) | 界面名称 | 视觉定位 | 默认明暗策略 |
+|---|---|---|---|
+| `obsidian` | **Obsidian 极简碳灰（默认）** | 中性碳黑底色 + 高对比黑白主按钮（Linear / Vercel 极简质感） | 跟随浏览器系统明暗偏好 |
+| `infra` | **Infra 工程橙灰（Cloudflare 风）** | 暖炭灰底色 + 工程橙主点缀（基础设施控制台质感） | 跟随浏览器系统明暗偏好 |
+| `emerald` | **Terminal 翠绿石墨（Supabase 风）** | 深石墨底色 + 信号翠绿主点缀（开发者运维终端质感） | 跟随浏览器系统明暗偏好 |
+| `swiss` | **Swiss 工业亮灰（Tailscale 风）** | 温润工业白纸 + 深海青 Teal 点缀（清爽高对比办公风） | 未手动锁定主题的访客**默认浅色** |
+
+- **与明暗按钮及透明背景的组合**：4 套风格均完整适配亮色与暗色两套配色，终端用户仍可随时点击顶部栏的 **明暗主题按钮**（偏好保存在浏览器 `localStorage`）按个人习惯覆盖；若同时配置了 `theme_policy` 透明背景图，透明毛玻璃层次会自动适配当前所选风格。
+- **向后兼容**：选回默认的 `obsidian` 保存时，前端会省略 `ui_style` 字段以保持配置 JSON 简洁。
+
+![Obsidian 极简碳灰风格](../assets/screenshots/ui-style-obsidian.png)
+
+![Infra 工程橙灰风格](../assets/screenshots/ui-style-infra.png)
+
+![Terminal 翠绿石墨风格](../assets/screenshots/ui-style-emerald.png)
+
+![Swiss 工业亮灰风格](../assets/screenshots/ui-style-swiss.png)
 
 ### 1.2 站点公告（`site_notice`）
 
@@ -57,6 +80,7 @@
 |---|---|
 | **启用 (`enable`)** | 总开关，开启且 `token` 有效后生效。 |
 | **Bot Token (`token`)** | 格式校验 `数字:字母数字横线`（由 Telegram `@BotFather` 获取）。 |
+| **Bot 用户名 (`bot_username`)** | 选填，如 `@OurHyperRelayBot`（支持自动清理 `https://t.me/` 前缀）；配置后用户端绑定弹窗可直接展示跳转链接。 |
 | **Webhook URL (`webhook_url`)** | 若填写（可用“自动填充 Webhook”一键填入 `/api/v1/guest/telegram/webhook`），主控自动调 Telegram `setWebhook` 接收私聊事件；**若留空，主控自动调 `deleteWebhook` 并切为每 3 秒一次的长轮询 (`getUpdates`)**（适合面板在国内无反向代理或不方便暴露回调的场景）。 |
 | **Webhook Secret (`webhook_secret`)** | 32–256 位合法字符，留空则由主控根据 Token 自动派生稳定校验密钥。 |
 | **API Base URL (`api_base_url`)** | 留空默认 `https://api.telegram.org`；面板网络无法直连 Telegram 时可填自建反代地址。 |
@@ -99,4 +123,5 @@
 | **设备组 `down_sec`** | 规则编排与探针状态即时读新值；已建立的 WS 控制连接 `SetReadDeadline` 等重连后生效 | **半即时（WS 需重连）** |
 | **节点权重设为 `0`**（在探针页） | 主控将该节点视作禁用，立即触发备用切换或停转关联规则 | **实时生效** |
 | **修改/新增“同机 IP”规则目标** | 新规则触发后端对出口重新计算 `--allow-targets`；**老节点需用新部署命令重跑才能更新启动白名单** | **需重跑部署命令** |
+| **系统设置 `ui_style`（界面风格）** | 全站登录页、用户端与管理端控制台视觉风格（`obsidian` / `infra` / `emerald` / `swiss`；选 `swiss` 时未手动切换明暗的访客默认浅色） | **实时生效** |
 | **系统设置 `allow_register` / `register_policy` / `captcha`** | 注册页面入口显示、表单字段与服务端注册拦截校验 | **实时生效** |
