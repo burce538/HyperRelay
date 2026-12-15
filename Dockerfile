@@ -11,6 +11,7 @@ RUN npm run build
 FROM --platform=$BUILDPLATFORM golang:1.26-bookworm AS go-builder
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
+ARG RELEASE_VERSION=dev
 ENV GOTOOLCHAIN=auto
 WORKDIR /src
 COPY go.mod go.sum ./
@@ -20,7 +21,7 @@ COPY cmd ./cmd
 COPY internal ./internal
 COPY pkg ./pkg
 RUN mkdir -p /out \
-    && CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /out/master ./cmd/master \
+    && CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w -X hyperrelay/internal/master/service.BuildVersion=${RELEASE_VERSION}" -o /out/master ./cmd/master \
     && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o /out/node_linux_amd64 ./cmd/node \
     && CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o /out/node_linux_arm64 ./cmd/node
 

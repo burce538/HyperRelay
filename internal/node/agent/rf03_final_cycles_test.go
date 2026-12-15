@@ -178,12 +178,11 @@ func TestRF03FinalNativeAndBudgetCycles(t *testing.T) {
 				c.Close()
 				t.Fatal(e)
 			}
-			out := make([]byte, len(payload))
-			if _, e = io.ReadFull(c, out); e != nil || string(out) != string(payload) {
-				c.Close()
-				t.Fatal("TCP payload", e)
-			}
+			out, e := io.ReadAll(c)
 			c.Close()
+			if e != nil || string(out) != string(payload) {
+				t.Fatal("TCP payload", e, string(out))
+			}
 			expected[item.ID] += 2 * uint64(len(payload))
 			packet := []byte(fmt.Sprintf("rf03-%d-%s-udp", round, kinds[i]))
 			u, e := net.DialUDP("udp4", nil, &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1), Port: item.ListenPort})
@@ -231,6 +230,7 @@ func TestRF03FinalNativeAndBudgetCycles(t *testing.T) {
 				t.Fatal("retired user byte owner retained")
 			}
 		}
+		waitBudgets()
 		reports := pm.CollectTrafficReports()
 		if len(reports) != 4 {
 			t.Fatal("accounting rule count", len(reports))
@@ -242,7 +242,6 @@ func TestRF03FinalNativeAndBudgetCycles(t *testing.T) {
 			}
 			bytes += r.Bytes
 		}
-		waitBudgets()
 		return bytes
 	}
 	run(-1)

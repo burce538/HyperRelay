@@ -56,10 +56,12 @@ jobs:
           npm run build
 
       - name: Cross-compile static Linux binaries (amd64 & arm64)
+        env:
+          REL_VERSION: ${{ steps.meta.outputs.version }}
         run: |
           mkdir -p dist/bin
           for arch in amd64 arm64; do
-            CGO_ENABLED=0 GOOS=linux GOARCH=${arch} go build -trimpath -ldflags="-s -w" -o "dist/bin/master_linux_${arch}" ./cmd/master
+            CGO_ENABLED=0 GOOS=linux GOARCH=${arch} go build -trimpath -ldflags="-s -w -X hyperrelay/internal/master/service.BuildVersion=${REL_VERSION}" -o "dist/bin/master_linux_${arch}" ./cmd/master
             CGO_ENABLED=0 GOOS=linux GOARCH=${arch} go build -trimpath -ldflags="-s -w" -o "dist/bin/node_linux_${arch}" ./cmd/node
           done
 
@@ -173,6 +175,8 @@ jobs:
           file: ./Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
+          build-args: |
+            RELEASE_VERSION=${{ github.ref_name }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha

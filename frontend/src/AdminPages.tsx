@@ -52,7 +52,11 @@ export function AdminDashboard({ context }: { context: Context }) {
   const stats = useResource<Row>('/admin/statistic', context)
   const system = useResource<Row>('/system/info', context)
   const queue = useResource<Row>('/system/info/queue', context)
-  return <><PageTitle title="管理概览" description={system.data ? `Master ${string(system.data.version)}` : undefined}>
+  const relVer = string(system.data?.release_version)
+  const verLabel = system.data
+    ? `Master ${relVer && relVer !== 'dev' ? `${relVer} (${string(system.data.version)})` : string(system.data.version)}`
+    : undefined
+  return <><PageTitle title="管理概览" description={verLabel}>
     <button type="button" className="button" onClick={() => { stats.refresh(); system.refresh(); queue.refresh() }}>刷新数据</button>
     <a className="button" href="#/nodes">查看节点探针</a>
   </PageTitle>

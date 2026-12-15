@@ -26,11 +26,15 @@ func main() {
 	flag.Parse()
 
 	version := "20261022-open"
+	versionLine := version
+	if service.BuildVersion != "" && service.BuildVersion != "dev" {
+		versionLine = fmt.Sprintf("%s (%s)", service.BuildVersion, version)
+	}
 	if *versionFlag {
-		fmt.Printf("Version: %s\n", version)
+		fmt.Printf("Version: %s\n", versionLine)
 		return
 	}
-	fmt.Printf("Version: %s\n", version)
+	fmt.Printf("Version: %s\n", versionLine)
 
 	// 1. 读取配置文件
 	cfg, err := config.LoadConfig(*configPath)

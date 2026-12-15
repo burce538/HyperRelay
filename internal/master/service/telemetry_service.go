@@ -122,6 +122,9 @@ func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.
 	return fmt.Sprintf("--- 节点 [%s] 拨测输出 ---\n%s", group.Name, output), nil
 }
 
+// BuildVersion 由发布构建通过 -ldflags "-X hyperrelay/internal/master/service.BuildVersion=vX.Y.Z" 注入
+var BuildVersion = "dev"
+
 // GetSystemInfo 系统授权与基础特性元数据
 func (s *telemetryService) GetSystemInfo(ctx context.Context) map[string]interface{} {
 	allowRegister := true
@@ -131,6 +134,7 @@ func (s *telemetryService) GetSystemInfo(ctx context.Context) map[string]interfa
 
 	return map[string]interface{}{
 		"version":          "20261022-open",
+		"release_version":  BuildVersion,
 		"name":             "HyperRelay",
 		"license_expire":   4102415999, // 2099-12-31 23:59:59 脱机企业永久商业授权
 		"auth_required":    true,
