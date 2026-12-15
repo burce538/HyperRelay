@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { ArrowRight, ArrowUpRight, BookMarked, BookOpen, Eye, EyeOff, LogOut, Menu, Radio, Waypoints } from 'lucide-react'
 import { account, authenticate, errorText, logout, rememberPassword, SessionExpired, type Account } from './api'
 import { adminRoutes, pageFor, userRoutes } from './routes'
-import { ThemeButton, useSiteBackground, useSiteStyle } from './theme'
+import { ThemeButton, useSiteBackground, useSiteStyle, type UiStyle } from './theme'
 import { Register } from './UserPages'
 import { jsonObject, useResource, type Row } from './PageParts'
 
@@ -12,9 +12,9 @@ function Brand() {
   return <span className="brand"><span className="brand-mark"><Waypoints size={22} /></span>HyperRelay</span>
 }
 
-function Login({ message, onLogin, inviter, site, allowRegistration }: {
+function Login({ message, onLogin, inviter, site, allowRegistration, siteStyle }: {
   message: string; onLogin: (token: string) => void; inviter: string | null
-  site: ReturnType<typeof useResource<string>>; allowRegistration: boolean
+  site: ReturnType<typeof useResource<string>>; allowRegistration: boolean; siteStyle: UiStyle
 }) {
   const [visible, setVisible] = useState(false)
   const [pending, setPending] = useState(false)
@@ -41,7 +41,7 @@ function Login({ message, onLogin, inviter, site, allowRegistration }: {
 
   return (
     <div className="login-page">
-      <header className="login-top"><Brand /><ThemeButton /></header>
+      <header className="login-top"><Brand /><ThemeButton siteStyle={siteStyle} /></header>
       <main className="login-main">
         <section className="login-illustration">
           <div className="illustration-copy">
@@ -123,7 +123,7 @@ export function App() {
   const site = useResource<string>('/guest/kv/site_info', { token: '', onExpired: clearSession })
   let siteInfo: Row = {}
   try { siteInfo = jsonObject(site.data) } catch { /* Invalid site policy leaves optional features disabled. */ }
-  useSiteStyle(siteInfo)
+  const siteStyle = useSiteStyle(siteInfo)
   const background = useSiteBackground(siteInfo)
 
   useEffect(() => {
@@ -163,7 +163,7 @@ export function App() {
 
   const registration = /^\/register(?:\/([^/]+))?$/.exec(path)
   if (!token) return <Login message={message} onLogin={beginSession} inviter={registration ? registration[1] ?? '' : null}
-    site={site} allowRegistration={siteInfo.allow_register === true} />
+    site={site} allowRegistration={siteInfo.allow_register === true} siteStyle={siteStyle} />
   if (!user) {
     return (
       <div className="session-page">
@@ -217,7 +217,7 @@ export function App() {
         <header className="workspace-top">
           <div className="breadcrumb"><span>控制台</span><span aria-hidden="true">/</span><strong>{page.label}</strong></div>
           <div className="session-actions">
-            <ThemeButton />
+            <ThemeButton siteStyle={siteStyle} />
             {background.control}
             <span className="top-divider" aria-hidden="true" />
             <div className="account">

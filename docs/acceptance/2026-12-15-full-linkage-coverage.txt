@@ -1,0 +1,104 @@
+# HyperRelay 全站上下游联动、真实数据面与安装证书覆盖补齐验收记录
+# 日期: 2026-12-15
+# 验证范围:
+#   1. 修复 3 处存量脚本与文档断链 (coverage_live.py, acceptance_edits_live.py, TESTING_DOCUMENTATION_GUIDE.md)
+#   2. 修复 2 处回归期间新定位的真实产品缺陷:
+#      - frontend/src/theme.tsx + App.tsx: Swiss 风格未锁主题新访客在深色 OS 下被 ThemeButton 反覆写回深色
+#      - install.sh + scripts/release/cert.sh: 连续高频重启触发 systemd 默认 StartLimitBurst (补齐 StartLimitIntervalSec=0 与 reset-failed)
+#   3. 补齐并实机跑绿全部 16 项上下游 CRUD 联动、数据面、UI 专项与安装运维缺口
+
+===============================================================================
+一、Go 上下游联动单元测试 (go test -count=1 ./internal/master/service -run TestLinkage)
+===============================================================================
+PASS TestLinkage_BatchCreateExceedsMaxRules (0.01s)
+PASS TestLinkage_PlanEditIsolationUntilPush (0.00s)
+PASS TestLinkage_TrafficExhaustionAndBanRevokeIngressAndEgressGrant (0.00s)
+PASS TestLinkage_ConnectHostUpdateRecompilesTunnelAddr (0.00s)
+PASS TestLinkage_UserGroupDeleteMigratesAndRevokesRestrictedRules (0.00s)
+(全仓跨平台 Go 包同步验证 PASS; Linux 专用套接字 2 例于 Linux CI/实机执行)
+
+===============================================================================
+二、浏览器 E2E 专项 (node frontend/tests/manual_parity_e2e.mjs, 8/8 组 PASS)
+===============================================================================
+[PASS] 1. /docs/ online manual routes & sub-sites verified
+[PASS] 2. Register/Login PasswordCredential, invite prefill, eye toggle, spaces & 72B check
+[PASS] 3. Profile shop link, 12-char password regen + session revocation, 16-char invite regen
+[PASS] 4B. 4 UI styles (obsidian/infra/emerald/swiss), swiss default-light & theme_policy=3 toggle
+[PASS] 4. Admin theme_policy, site_notice XSS safety & retired payment guard
+[PASS] 5. Device group fallback_group auto-clear, clean deploy & outbound secret redaction
+[PASS] 6. Forward rules direct_policy 0/1/2, SSRF, copy, batch 128-limit/import/update, --allow-targets
+[PASS] 8. GB quota edge cases + zero-drift, bot_username, Admin DeviceGroup 3-type UI create & live browser ban eviction
+[PASS] 7. CanStacked shop pack, live ephemeral node, instant ban kick & 429 rate-limit
+ALL MANUAL PARITY E2E CHECKS PASSED
+
+===============================================================================
+三、10 条上下游真实数据面联动套件 (Debian 12 实机 192.168.0.194 隔离实例)
+    scripts/tests/full_system_suite/linkage_dataplane_e2e.py (10/10 PASS)
+===============================================================================
+[PASS] 1. max_rules: single + batch_create cap + plan push raise(2->3) & lower(3->2)
+[PASS] 2. speed_limit: plan-push cap TCP=17.0M UDP=17.2M -> uncap(0) TCP=3991.3M UDP=149.7M
+[PASS] 3. ip_limit: ip_limit=1 cross-rule block(127.0.0.2 TCP+UDP) + live release recovery + ip_limit=2 block(127.0.0.3)
+[PASS] 4. connection_limit: connection_limit=2 cross-rule TCP+UDP shared cap + live slot release recovery (TCP & UDP)
+[PASS] 5. quota_exhaustion_&_6_recoveries: quota_blocked + TCP/UDP stop + all 6 live recovery triggers passed
+          (manual renew / 15s auto_renew / buy new plan / CanStacked / redeem / admin traffic_enable & traffic_used)
+[PASS] 6. user_ban_unban_dataplane: banned=true immediately stops TCP+UDP & rejects JWT; unban restores TCP+UDP
+[PASS] 7. usergroup_delete_revocation: deleting VIP group migrates user->#1 and stops restricted live TCP+UDP rules
+[PASS] 8. devicegroup_live_mutations: port_range shrink + allowed_out + allowed_in + connect_host + weight=0 failover & sole-exit TCP/UDP stop
+[PASS] 9. batch_change_dataplane: batch_change live switched TCP+UDP forwarding from TAG-A to TAG-B
+[PASS] 10. personal_balance_tg_e2e: manual accounting delivered real TG sendMessage to chat_id=987654321
+ALL_LINKAGE_DATAPLANE_E2E_PASSED (10/10 chains)
+共享实例清理复核: 192.168.0.194:18888 /console/ -> HTTP 200
+
+===============================================================================
+四、发布安装、证书管理与节点 --ca-cert 严格 TLS 回归 (Ubuntu WSL2 systemd)
+    scripts/tests/release_installer_e2e.py (6/6 PASS)
+===============================================================================
+[PASS] 1. bash -n syntax check passed for all 6 release/installer scripts
+[PASS] 2. Fresh self-signed IP install + RSA-4096 signing + hyperrelay cert status
+[PASS] 3. hyperrelay CLI status/pubkey/backup/reset-pass & strict TLS API login
+[PASS] 4. Node installed via --ca-cert (zero -k) & connected online over strict WSS
+[PASS] 5. hyperrelay cert http <-> self-signed toggle
+[PASS] 6. In-place upgrade preserved DB, password, and RSA-4096 signing key
+ALL_RELEASE_INSTALLER_E2E_PASSED
+
+===============================================================================
+五、覆盖矩阵结构审计 (python frontend/tests/legacy_suite.py audit)
+===============================================================================
+{"menu_pages": 19, "items": 88, "linkage_dataplane_wired": true, "errors": 0}
+
+===============================================================================
+六、当前最新工作区 Linux 全量自包含回归复跑 (Debian 192.168.0.194 隔离环境)
+    执行内容: 全部 20 个 Linux Go 测试包 + legacy_suite.py 5 项全量自包含套件
+===============================================================================
+1. Linux 内核 (6.12.43+deb13-amd64) Go 全包实跑: 20/20 PASS, failed=0, total=65.1s
+   [PASS] cmd/node (0.01s)
+   [PASS] internal/master/api (0.23s)
+   [PASS] internal/master/geoip (0.12s)
+   [PASS] internal/master/middleware (0.31s)
+   [PASS] internal/master/model (5.50s)
+   [PASS] internal/master/router (0.21s)
+   [PASS] internal/master/service (3.23s)
+   [PASS] internal/node/agent (18.65s)   <- Linux 专用套接字用例全绿
+   [PASS] pkg/diagnostics (0.08s)
+   [PASS] pkg/forwarder (8.60s)          <- Linux 专用 UDP/Failover 用例全绿
+   [PASS] pkg/lifecycle (0.00s)
+   [PASS] pkg/limiter (0.10s)
+   [PASS] pkg/meter (0.09s)
+   [PASS] pkg/pool (0.01s)
+   [PASS] pkg/probe (0.00s)
+   [PASS] pkg/protocol (0.01s)
+   [PASS] pkg/relay (0.29s)
+   [PASS] pkg/resource (0.02s)
+   [PASS] pkg/tunnel (27.61s)
+   [PASS] pkg/wsutil (0.01s)
+
+2. legacy_suite.py run --only stations browser captcha manual-parity linkage-dataplane (Debian 12 隔离容器, CONTAINER_EXIT=0):
+   - stations:          completed=true, exit_code=0, PASS=19/19 (198 项断言全绿, 0 failed, 0 incomplete, 0 skips)
+   - browser:           completed=true, exit_code=0, PASS=20/20 (0 skips, 含 Swiss/主题修复后回归)
+   - captcha:           completed=true, exit_code=0, PASS=1/1   (37.06s, Chromium 156 + Selenium 4.8.3)
+   - manual-parity:     completed=true, exit_code=0, PASS=9/9   (0 skips, 全部 8 大组含 4B 与 8)
+   - linkage-dataplane: completed=true, exit_code=0, PASS=10/10 (TCP 17.1M->3745.3M, UDP 17.2M->149.9M, 6 种自动恢复全绿)
+
+3. 清理与共享实例复核:
+   - 一次性容器镜像 hyperrelay-qa-runner:tmp20261215 与 /var/tmp/hr-reg-20261215 已彻底删除
+   - 共享测试服 https://192.168.0.194:18888/console/ -> HTTP 200, /docs/ -> HTTP 200 (零影响)

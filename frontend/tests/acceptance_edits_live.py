@@ -1923,7 +1923,11 @@ def numeric_user_edits():
     ui.text('8.388608 Mbps')
     live.visit(None,'/admin/users','用户管理')
     for key in fields:
-        open_row(owner['name'],'编辑',key,profile()[key])
+        cur_val = profile()[key]
+        cur_form_val = (cur_val / 1024**3) if key == 'traffic_enable' else cur_val
+        if key == 'traffic_enable':
+            cur_form_val = int(cur_form_val) if float(cur_form_val).is_integer() else round(cur_form_val, 10)
+        open_row(owner['name'],'编辑',key,cur_form_val)
         live.dialog({key:0},'保存')
         assert profile()[key] == 0,key
     assert live.profile(reference) == checker

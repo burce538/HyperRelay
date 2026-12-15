@@ -424,6 +424,7 @@ EOF
 [Unit]
 Description=HyperRelay Master Panel
 After=network.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -440,6 +441,7 @@ WantedBy=multi-user.target
 EOF
 
     systemctl daemon-reload
+    systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
     systemctl enable "$SERVICE_NAME" >/dev/null 2>&1
     systemctl restart "$SERVICE_NAME"
 

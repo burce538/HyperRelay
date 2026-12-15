@@ -353,6 +353,7 @@ ${domain} {
 }
 EOF
 
+    systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
     systemctl restart "$SERVICE_NAME"
     verify_master_health "$port" "http"
     systemctl enable caddy >/dev/null 2>&1 || true
@@ -438,6 +439,7 @@ cmd_ip_acme() {
     write_meta "ip-acme" "$ip"
     install_acme_timer
 
+    systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
     systemctl restart "$SERVICE_NAME"
     verify_master_health "$port" "https"
     log_ok "公网 IP 正式 HTTPS 证书已启用: https://${ip}:${port}/console/"
@@ -510,6 +512,7 @@ EOF
     update_config_tls "0.0.0.0:${port}" "$TLS_CERT" "$TLS_KEY"
     write_meta "self-signed" "$ip"
 
+    systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
     systemctl restart "$SERVICE_NAME"
     verify_master_health "$port" "https" "$MASTER_CA"
 
@@ -567,6 +570,7 @@ cmd_http() {
     rm -f "$MASTER_CA" "${APP_DIR}/public/download/master-ca.crt"
     update_config_tls "0.0.0.0:${port}" "" ""
     write_meta "http" "0.0.0.0:${port}"
+    systemctl reset-failed "$SERVICE_NAME" 2>/dev/null || true
     systemctl restart "$SERVICE_NAME"
     verify_master_health "$port" "http"
     log_ok "已切换为纯 HTTP 监听: http://0.0.0.0:${port}/console/"

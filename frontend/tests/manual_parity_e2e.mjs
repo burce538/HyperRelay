@@ -404,6 +404,38 @@ try {
   assert.equal(siteAfter.theme_policy, 3)
   assert.equal(siteAfter.transparent_theme_bg_desktop, 'https://example.invalid/desktop.webp')
 
+  // Verify theme_policy=3 downstream: fresh browser session defaults to transparent & can toggle to classic
+  await userPage.evaluate(() => sessionStorage.removeItem('hyperrelay.console.background'))
+  await userPage.reload({ waitUntil: 'networkidle0' })
+  await userPage.waitForSelector('.workspace.site-background')
+  await userPage.click('button[aria-label="切换经典主题"]')
+  await userPage.waitForFunction(() => !document.querySelector('.workspace.site-background'))
+
+  // Verify all 4 UI styles (infra / emerald / swiss / obsidian) live update without reload, swiss default-light, obsidian omitted
+  for (const styleName of ['infra', 'emerald', 'swiss', 'obsidian']) {
+    await adminPage.select('select[name="ui_style"]', styleName)
+    await adminPage.evaluate(() => {
+      const sec = [...document.querySelectorAll('section.panel-block')].find(s => s.innerText.includes('站点与注册'))
+      sec.querySelector('button.primary').click()
+    })
+    await visibleText(adminPage, '保存站点与注册', 'dialog[open]')
+    await button(adminPage, '确认', 'dialog[open]')
+    await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+    await adminPage.waitForFunction(s => document.documentElement.dataset.style === s, {}, styleName)
+    const kvNow = JSON.parse(await ok('/guest/kv/site_info'))
+    if (styleName === 'obsidian') {
+      assert.equal(kvNow.ui_style, undefined, 'obsidian default style must omit ui_style from site_info JSON')
+    } else {
+      assert.equal(kvNow.ui_style, styleName, `site_info.ui_style must save ${styleName}`)
+    }
+    if (styleName === 'swiss') {
+      await userPage.evaluate(() => localStorage.removeItem('hyperrelay.console.theme'))
+      await userPage.reload({ waitUntil: 'networkidle0' })
+      await userPage.waitForFunction(() => document.documentElement.dataset.style === 'swiss' && document.documentElement.dataset.theme === 'light')
+    }
+  }
+  console.log('[PASS] 4B. 4 UI styles (obsidian/infra/emerald/swiss), swiss default-light & theme_policy=3 toggle')
+
   // Retired gateway URL (/api/) check: save legacy /api/ gateway, verify deposit checkout rejects it!
   await ok('/admin/kv/payment_info', 'PUT', {
     min_deposit: 1,
@@ -624,10 +656,126 @@ try {
     assert.ok(!JSON.stringify(userProbeNodes).includes(srv.ip4 || '203.0.113.13'), 'Probe node API must redact ip4/connect_host for non-admin')
   }
 
-  // Ban user while holding active JWT -> immediate rejection on next UI/API call!
+  // Ban user while holding active JWT -> immediate rejection on next API call AND active browser tab eviction to login!
   await ok(`/admin/user/${targetUser.id}`, 'POST', { banned: true }, adminToken)
   const afterBan = await api('/user/info', 'GET', undefined, updatedUser)
   assert.ok(afterBan.status === 401 || afterBan.body?.code !== 0, 'Banned user JWT must be rejected immediately')
+  await userPage.reload({ waitUntil: 'networkidle0' })
+  await userPage.waitForSelector('input[name="username"]', { timeout: 10000 })
+  await ok(`/admin/user/${targetUser.id}`, 'POST', { banned: false }, adminToken)
+
+  // ---------------------------------------------------------------------------
+  // 8. GB Quota UI (Plans & Users: label, decimal, negative, prefill, odd-byte zero-drift),
+  //    telegram bot_username normalization & validation, and Admin DeviceGroup UI Create (In/Out/User)
+  // ---------------------------------------------------------------------------
+  await goto(adminPage, '/admin/plans', '套餐管理')
+  await button(adminPage, '新建', 'main')
+  await adminPage.waitForSelector('dialog[open] input[name="traffic"]')
+  const planDlgText = await adminPage.$eval('dialog[open]', el => el.innerText)
+  assert.ok(planDlgText.includes('流量额度（GB）') && !planDlgText.includes('流量额度（字节）'), 'Plans dialog must label 流量额度（GB）')
+  await setInput(adminPage, 'dialog[open] input[name="name"]', fix + '-GB-Plan')
+  await setInput(adminPage, 'dialog[open] input[name="price"]', '9.90')
+  await setInput(adminPage, 'dialog[open] input[name="multiple"]', '1')
+  await setInput(adminPage, 'dialog[open] input[name="traffic"]', '0.5')
+  await button(adminPage, '保存', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const gbPlan = (await ok('/admin/shop/plan', 'GET', undefined, adminToken)).find(p => p.name === fix + '-GB-Plan')
+  assert.equal(gbPlan.traffic, 512 * 1024 ** 2, '0.5 GB plan must persist as 536870912 bytes')
+
+  // Reopen edit -> prefill '0.5', reject negative -1, then verify odd-byte zero-drift on unrelated edit
+  await clickRowAction(adminPage, fix + '-GB-Plan', '编辑')
+  await adminPage.waitForSelector('dialog[open] input[name="traffic"]')
+  assert.equal(await adminPage.$eval('dialog[open] input[name="traffic"]', el => el.value), '0.5')
+  await setInput(adminPage, 'dialog[open] input[name="traffic"]', '-1')
+  await button(adminPage, '保存', 'dialog[open]')
+  const planNegBlocked = await adminPage.evaluate(() => {
+    const inp = document.querySelector('dialog[open] input[name="traffic"]')
+    return Boolean(inp && inp.validationMessage) || Boolean(document.querySelector('dialog[open] [role="alert"]'))
+  })
+  assert.equal(planNegBlocked, true, 'Negative plan GB quota must be rejected in UI')
+  await button(adminPage, '取消', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+
+  await ok(`/admin/shop/plan/${gbPlan.id}`, 'POST', { name: gbPlan.name, type: gbPlan.type, price: '9.90', multiple: 1, group_id: 1, traffic: 1234567 }, adminToken)
+  await adminPage.reload({ waitUntil: 'networkidle0' })
+  await visibleText(adminPage, fix + '-GB-Plan')
+  await clickRowAction(adminPage, fix + '-GB-Plan', '编辑')
+  await adminPage.waitForSelector('dialog[open] textarea[name="desc"]')
+  await setInput(adminPage, 'dialog[open] textarea[name="desc"]', 'zero-drift-plan')
+  await button(adminPage, '保存', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const gbPlanAfter = (await ok('/admin/shop/plan', 'GET', undefined, adminToken)).find(p => p.id === gbPlan.id)
+  assert.equal(gbPlanAfter.traffic, 1234567, 'Editing unrelated plan field must preserve odd legacy byte quota with zero drift')
+
+  // Admin Users GB quota: label, 2.5 GB, odd-byte zero-drift
+  await goto(adminPage, '/admin/users', '用户管理')
+  await clickRowAction(adminPage, regUser, '编辑')
+  await adminPage.waitForSelector('dialog[open] input[name="traffic_enable"]')
+  const userDlgText = await adminPage.$eval('dialog[open]', el => el.innerText)
+  assert.ok(userDlgText.includes('流量额度（GB）') && !userDlgText.includes('流量额度（字节）'), 'Users dialog must label 流量额度（GB）')
+  await setInput(adminPage, 'dialog[open] input[name="traffic_enable"]', '2.5')
+  await button(adminPage, '保存', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const gbUser1 = (await ok('/admin/user?page=1&size=50', 'GET', undefined, adminToken)).find(u => u.id === targetUser.id)
+  assert.equal(gbUser1.traffic_enable, 2.5 * 1024 ** 3, '2.5 GB user quota must persist as 2684354560 bytes')
+  await ok(`/admin/user/${targetUser.id}`, 'POST', { traffic_enable: 7654321 }, adminToken)
+  await adminPage.reload({ waitUntil: 'networkidle0' })
+  await visibleText(adminPage, regUser)
+  await clickRowAction(adminPage, regUser, '编辑')
+  await adminPage.waitForSelector('dialog[open] textarea[name="note"]')
+  await setInput(adminPage, 'dialog[open] textarea[name="note"]', 'zero-drift-user')
+  await button(adminPage, '保存', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const gbUser2 = (await ok('/admin/user?page=1&size=50', 'GET', undefined, adminToken)).find(u => u.id === targetUser.id)
+  assert.equal(gbUser2.traffic_enable, 7654321, 'Editing unrelated user field must preserve odd legacy byte quota with zero drift')
+
+  // Admin Push Settings: telegram-bot-config bot_username invalid rejection + URL normalization + /user/kv/telegram_bot readback
+  await goto(adminPage, '/admin/push_settings', '推送设置')
+  await adminPage.waitForSelector('input[name="bot_username"]')
+  await setInput(adminPage, 'input[name="token"]', '123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11')
+  await setInput(adminPage, 'input[name="bot_username"]', 'bad bot!')
+  await adminPage.evaluate(() => {
+    const sec = [...document.querySelectorAll('section.panel-block')].find(s => s.innerText.includes('Telegram Bot'))
+    const chk = sec.querySelector('input[name="enable"]')
+    if (chk && !chk.checked) chk.click()
+    sec.querySelector('button.primary').click()
+  })
+  await visibleText(adminPage, '保存Telegram Bot', 'dialog[open]')
+  await button(adminPage, '确认', 'dialog[open]')
+  await visibleText(adminPage, 'Telegram Bot 用户名格式无效', 'dialog[open]')
+  await button(adminPage, '取消', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+
+  await setInput(adminPage, 'input[name="bot_username"]', 'https://t.me/OurHyperRelayBot?start=1')
+  await adminPage.evaluate(() => {
+    const sec = [...document.querySelectorAll('section.panel-block')].find(s => s.innerText.includes('Telegram Bot'))
+    sec.querySelector('button.primary').click()
+  })
+  await visibleText(adminPage, '保存Telegram Bot', 'dialog[open]')
+  await button(adminPage, '确认', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const tgCfg = JSON.parse(await ok('/admin/kv/telegram-bot-config', 'GET', undefined, adminToken))
+  assert.equal(tgCfg.bot_username, 'OurHyperRelayBot', 'bot_username must strip https://t.me/ prefix and query string')
+  const userTgBot = JSON.parse(await ok('/user/kv/telegram_bot', 'GET', undefined, updatedUser))
+  assert.equal(userTgBot.bot_username, 'OurHyperRelayBot', '/user/kv/telegram_bot must expose normalized bot_username')
+
+  // Admin DeviceGroup UI Create for Inbound, OutboundBySite, OutboundByUser (closing 5-type UI creation gap)
+  await goto(adminPage, '/admin/device_group', '设备组管理')
+  for (const [dgType, suffix] of [
+    ['DeviceGroupType_Inbound', 'ui-in'],
+    ['DeviceGroupType_OutboundBySite', 'ui-out'],
+    ['DeviceGroupType_OutboundByUser', 'ui-user-out'],
+  ]) {
+    await button(adminPage, '新建设备组', 'main')
+    await adminPage.waitForSelector('dialog[open] select[name="type"]')
+    await setInput(adminPage, 'dialog[open] input[name="name"]', `${fix}-${suffix}`)
+    await adminPage.select('dialog[open] select[name="type"]', dgType)
+    await button(adminPage, '确认', 'dialog[open]')
+    await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+    const found = (await ok('/admin/devicegroup', 'GET', undefined, adminToken)).find(g => g.name === `${fix}-${suffix}`)
+    assert.ok(found && found.type === dgType, `UI-created DeviceGroup ${suffix} must persist with type ${dgType}`)
+  }
+  console.log('[PASS] 8. GB quota edge cases + zero-drift, bot_username, Admin DeviceGroup 3-type UI create & live browser ban eviction')
 
   // Auth rate-limit HTTP 429 burst check at the very end
   let hit429 = false

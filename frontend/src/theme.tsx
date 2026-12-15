@@ -26,6 +26,10 @@ function applySiteStyle(style: UiStyle) {
   document.documentElement.dataset.style = style
 }
 
+function defaultThemeFor(style: UiStyle, prefersDark: boolean): Theme {
+  return style === 'swiss' ? 'light' : prefersDark ? 'dark' : 'light'
+}
+
 applyTheme(storedTheme() ?? (preference.matches ? 'dark' : 'light'))
 applySiteStyle('obsidian')
 
@@ -34,16 +38,16 @@ export function useSiteStyle(siteInfo: { ui_style?: unknown }) {
   useEffect(() => {
     applySiteStyle(style)
     if (!storedTheme()) {
-      applyTheme(style === 'swiss' ? 'light' : preference.matches ? 'dark' : 'light')
+      applyTheme(defaultThemeFor(style, preference.matches))
     }
   }, [style])
   return style
 }
 
-export function ThemeButton() {
+export function ThemeButton({ siteStyle = 'obsidian' }: { siteStyle?: UiStyle }) {
   const [chosen, setChosen] = useState(storedTheme)
   const [system, setSystem] = useState(() => preference.matches)
-  const theme = chosen ?? (system ? 'dark' : 'light')
+  const theme = chosen ?? defaultThemeFor(siteStyle, system)
 
   useEffect(() => {
     const follow = (event: MediaQueryListEvent) => setSystem(event.matches)

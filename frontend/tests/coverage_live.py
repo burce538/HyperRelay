@@ -1436,7 +1436,9 @@ def create_plan(suffix, kind, traffic=1024**2):
     visit(None, '/admin/plans', '套餐管理')
     c.click('新建')
     name = prefix + '-' + suffix
-    fields = {'name': name, 'price': '2.00', 'type': kind, 'group_id': 1, 'traffic': traffic,
+    traffic_gb = traffic / 1024**3
+    traffic_input = int(traffic_gb) if float(traffic_gb).is_integer() else round(traffic_gb, 10)
+    fields = {'name': name, 'price': '2.00', 'type': kind, 'group_id': 1, 'traffic': traffic_input,
               'max_rules': 20, 'speed_limit': 2000, 'ip_limit': 2, 'connection_limit': 3}
     if kind in ('PlanType_Month', 'PlanType_Day'):
         fields['multiple'] = 1

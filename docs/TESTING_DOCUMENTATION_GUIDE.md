@@ -16,13 +16,15 @@
 
 | 脚本/入口 | 位置 | 能验证什么 |
 | --- | --- | --- |
-| Go 单元与安全回归 | `go test -count=1 ./cmd/... ./internal/... ./pkg/...` | 验证主控服务/API/鉴权/计费、隧道 mTLS 与预算、转发引擎 PROXY/Failover、节点代理等核心逻辑（含 P0/P1/P2 专项回归单测）。部分 UDP 时钟/ICMP 与目录 `fsync` 用例依赖 Linux 环境，完整包验证建议在 Linux 下执行。 |
+| Go 单元与联动/安全回归 | `go test -count=1 ./cmd/... ./internal/... ./pkg/...` | 验证主控服务/API/鉴权/计费、隧道 mTLS 与预算、转发引擎 PROXY/Failover、节点代理等核心逻辑（含 P0/P1/P2 专项回归 `p0_p1_*_test.go`、`halfclose_timeout_test.go` 以及批量 `max_rules`/套餐改前隔离/流量耗尽与封禁撤出口授权/`connect_host` 重编译/删用户组停转专项 `linkage_gaps_test.go`）。部分 UDP 时钟/ICMP 与端口复用用例依赖 Linux 环境，完整包验证建议在 Linux 下执行。 |
 | 覆盖矩阵结构审计 | `frontend/tests/legacy_suite.py audit` | 检查功能说明中的 19 个页面、关联入口和覆盖表引用是否能对应到现存脚本函数或 19 个站点脚本。此命令不启动服务、不调用业务 API，也不表示业务已通过。 |
-| Linux 测试编排器 | `frontend/tests/legacy_suite.py run` | 汇总运行站点回归、浏览器回归、验证码集成、手册一致性回归（`manual-parity`）及纳入编排的详细业务脚本；写出逐组结果、日志和 `summary.json`。它不是 150 组手册验收项的一键替代。只接受 Linux，测试夹具必须标为隔离实例。 |
+| Linux 测试编排器 | `frontend/tests/legacy_suite.py run` | 汇总运行站点回归、浏览器回归、验证码集成、手册一致性回归（`manual-parity`）、上下游数据面联动回归（`linkage-dataplane`）及纳入编排的详细业务脚本；写出逐组结果、日志和 `summary.json`。它不是 150 组手册验收项的一键替代。只接受 Linux，测试夹具必须标为隔离实例。 |
 | 兼容入口 | `scripts/tests/full_system_suite/run_all_stations.js --legacy` | 将后续参数转交给 `legacy_suite.py run`。不带 `--legacy` 时只运行 19 个站点回归。 |
-| 19 站业务回归 | `scripts/tests/full_system_suite/run-linux.sh` | 运行 `station1` 至 `station19`。每站建立自己的临时 Master 和 SQLite 数据库；覆盖认证、商城、规则、设备、管理、推送、仪表盘、出站代理与在线文档等站点流程。第 9、12 站使用受控集成服务，第 18 站启动真实 Linux Node。 |
+| 19 站业务回归 | `scripts/tests/full_system_suite/run-linux.sh` | 运行 `station1` 至 `station19`。每站建立自己的临时 Master 和 SQLite 数据库；覆盖认证、商城、规则、设备、管理、推送、仪表盘、出站代理与在线文档等站点流程。第 9、12 站使用受控集成服务，第 18 站启动真实 Linux Node（不含转发数据面，数据面联动由下方 `linkage-dataplane` 覆盖）。 |
+| 上下游数据面联动 E2E | `scripts/tests/full_system_suite/linkage_dataplane_e2e.py` | **单机自包含 Linux 实机数据面闭环**（1 隔离主控 + 3 真实节点 [入口/主出口/备用出口] + 2 组双标签回显 + `iperf3` + Mock Telegram）：覆盖 `max_rules`（含 `batch_create` 与 Push 升降）、TCP/UDP 限速与归零恢复、`ip_limit` 3 源 IP 跨规则与释放恢复、`connection_limit` 跨规则 TCP/UDP 释放恢复、流量耗尽停转 + `quota_blocked` + 全部 6 种自动恢复（手动续费/15s 自动续费/购新套餐/叠加包/卡密/管理员调额）、封禁实时停转与解封恢复、删用户组停转、设备组 `port_range`/`allowed_out`/`allowed_in`/`connect_host`/`weight=0` 容灾与停转、`batch_change` 真实切目标以及个人 `balance` 调账 Telegram 实投。 |
 | 浏览器回归 | `frontend/tests/run-linux.sh`、`frontend/tests/regression.mjs` | 构建或复用控制台，在临时端口和临时 SQLite 数据库启动隔离 Master，再由浏览器执行新版控制台回归。脚本结束时会清理自己的临时服务与数据库。 |
-| 手册一致性 E2E | `frontend/tests/manual_parity_e2e.mjs` | 在临时 SQLite 与隔离 Master 上用本机 Chrome/Chromium 验证 `/docs/`、注册/登录、资料、主题与公告 XSS 防护、设备组策略、转发规则批量/SSRF 以及实时节点等 7 组关键路径。 |
+| 手册一致性与 UI 专项 E2E | `frontend/tests/manual_parity_e2e.mjs` | 在临时 SQLite 与隔离 Master 上用本机 Chrome/Chromium（支持 `CONSOLE_TEST_BUILD_DIR` 复用预编译包）验证 8 组关键路径：`/docs/`、注册/登录、资料、**4 套 UI 风格 (`obsidian`/`infra`/`emerald`/`swiss` + 默认浅色)**、`theme_policy=3`、公告 XSS 防护、**套餐/用户 GB 额度（标签/小数/负数/回填/非整 GB 零漂移）**、`telegram-bot-config.bot_username`、管理端多类型设备组创建、规则批量/SSRF、实时节点与封禁实时踢出浏览器会话。 |
+| 安装与证书运维 E2E | `scripts/tests/release_installer_e2e.py` | 在干净 Linux（root + systemd）上验证 6 个发布/安装脚本 `bash -n`、`install.sh` 带 IP SAN 自签安装、RSA-4096 节点签名与离线包、`hyperrelay` 快捷命令、`hyperrelay cert` 证书状态与模式切换、节点 `hyperrelay-install.sh --ca-cert` 全程无 `-k` 严格 TLS 鉴权上线，以及原地升级保留数据与私钥。 |
 | 详细业务脚本 | `frontend/tests/*_live.py` | 按覆盖表中的函数名执行规则、账户、套餐、列表、探针、支付/通知受控流程、终端和 Node 更新等业务用例。大多数脚本要求预先准备相应的隔离 Linux 实例、测试账号、节点和回显服务。 |
 | 验证码浏览器夹具 | `frontend/tests/captcha_fixture_browser.py` 与 `internal/master/api/captcha_registration_test.go` | 由 Go API 测试启动实际注册 API，并用浏览器完成验证码及邀请码注册流程。 |
 
@@ -36,12 +38,18 @@
 python3 frontend/tests/legacy_suite.py audit
 ```
 
-只运行不依赖业务夹具的站点、浏览器、验证码和手册一致性集成：
+只运行不依赖外部业务夹具的自包含全套回归（19 站、浏览器、验证码、手册一致性与 UI 专项、以及 10 条上下游真实数据面联动）：
 
 ```bash
 node scripts/tests/full_system_suite/run_all_stations.js --legacy \
-  --only stations browser captcha manual-parity \
+  --only stations browser captcha manual-parity linkage-dataplane \
   --output /tmp/hyperrelay-run-$(date +%Y%m%d-%H%M%S)
+```
+
+在干净的 Linux 测试机（root + systemd，无既有 `/opt/hyperrelay/data/data.db`）上额外执行发布安装与证书运维回归：
+
+```bash
+python3 scripts/tests/release_installer_e2e.py --port 18796
 ```
 
 运行所有详细业务用例前，先按覆盖矩阵准备测试实例，并创建一个新的 JSON 文件，例如 `/opt/hyperrelay/test-fixtures.json`：
@@ -56,6 +64,7 @@ node scripts/tests/full_system_suite/run_all_stations.js --legacy \
   "probe": "/opt/hyperrelay/fixtures/probe",
   "audit-fixes": "/opt/hyperrelay/fixtures/audit-fixes",
   "spec-repairs": "/opt/hyperrelay/fixtures/spec-repairs",
+  "acceptance-edits": "/opt/hyperrelay/fixtures/acceptance-edits",
   "maintenance": {
     "terminal": "/opt/hyperrelay/fixtures/maintenance-terminal",
     "bad": "/opt/hyperrelay/fixtures/maintenance-bad",
@@ -109,16 +118,16 @@ python3 frontend/tests/legacy_suite.py run \
 python3 frontend/tests/legacy_suite.py audit
 ```
 
-运行 19 站、浏览器、验证码和手册一致性集成，并保存独立结果目录：
+运行 19 站、浏览器、验证码、手册一致性及 10 条上下游真实数据面联动集成，并保存独立结果目录：
 
 ```bash
 python3 frontend/tests/legacy_suite.py run \
-  --only stations browser captcha manual-parity \
+  --only stations browser captcha manual-parity linkage-dataplane \
   --output /opt/hyperrelay/results/base-$(date +%Y%m%d-%H%M%S)
 ```
 
-完整编排器运行方式和 Linux 夹具 JSON 见本指南“在 Linux 上执行”。它会运行已纳入编排的测试组；**覆盖矩阵中未纳入编排的专项脚本及验收手册中的每个编号仍需按第 5、6 步补跑、核对和签收**。任一自动化汇总通过也不自动把验收手册全部勾成通过。
+完整编排器运行方式和 Linux 夹具 JSON 见本指南“在 Linux 上执行”。11 个详细业务脚本（含 `acceptance-edits`）均已纳入 `legacy_suite.py` 编排；**仅少数依赖特殊环境参数的独立子用例（如 `chain_editor_runtime`、ARM64 QEMU 安装、`acceptance_edits_live.py --case 10-02`）以及发布安装脚本回归 `release_installer_e2e.py` 需按需单独执行并签收**。任一自动化汇总通过也不自动把验收手册全部勾成通过。
 
-历史全量验收记录参见最新 [`docs/acceptance/2026-12-09-p0-p1-p2-reaccept.txt`](acceptance/2026-12-09-p0-p1-p2-reaccept.txt)（P0/P1/P2 安全与转发修复 + 4 套视觉风格三层 150 组全量复验签收）、[`docs/acceptance/2026-12-06-release-reaccept.txt`](acceptance/2026-12-06-release-reaccept.txt) 及更早的 [`docs/acceptance/2026-11-27-clean-rerun.txt`](acceptance/2026-11-27-clean-rerun.txt)。这些文件仅代表对应构建的当次运行结果；代码变更后仍需按本指南与验收手册重新验证。
+历史全量验收记录参见最新 [`docs/acceptance/2026-12-15-full-linkage-coverage.txt`](acceptance/2026-12-15-full-linkage-coverage.txt)（全站上下游联动 + 10 条真实数据面闭环 + UI/GB/4风格/安装证书全量补齐验证）、[`docs/acceptance/2026-12-09-p0-p1-p2-reaccept.txt`](acceptance/2026-12-09-p0-p1-p2-reaccept.txt)（P0/P1/P2 安全与转发修复 + 4 套视觉风格三层 150 组全量复验签收）、[`docs/acceptance/2026-12-06-release-reaccept.txt`](acceptance/2026-12-06-release-reaccept.txt) 及更早的 [`docs/acceptance/2026-11-27-clean-rerun.txt`](acceptance/2026-11-27-clean-rerun.txt)。这些文件仅代表对应构建的当次运行结果；代码变更后仍需按本指南与验收手册重新验证。
 
 真实 ePay 商户收单和真实 Telegram 外部投递沿用既有第三方豁免。受控支付回调、Bot/API 交互、Master 写库和页面呈现仍按覆盖矩阵测试；具体边界见功能覆盖文档和验收手册。

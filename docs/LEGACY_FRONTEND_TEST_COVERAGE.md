@@ -124,6 +124,7 @@ node scripts/tests/full_system_suite/run_all_stations.js --legacy \
 | `probe` | 同机有当前 Node 和缺少 TCP/UDP 指标的旧版本 Node，另准备启动时间不同的 Linux 节点 `boot_peer`。预置两组 IPv4/IPv6 地区样本和普通账号。 |
 | `audit-fixes` | `parity-` 前缀，管理员和普通用户测试密码。规则、账户、卡密及权限由脚本创建。 |
 | `spec-repairs` | `specrepair-` 前缀，同目录含 Node。脚本写 `seed-groups.json` 后，对应测试库只为该账号的两个私有设备写入非零流量，再创建 `seed-ready`。UDP 回显地址可通过 `HYPERRELAY_SPEC_ECHO` 设置。 |
+| `acceptance-edits` | 隔离测试库与账号夹具，用于执行 `acceptance_edits_live.py` 的全页面编辑/修改专项（`M01`–`M19`）。 |
 | `maintenance` | 每个阶段指向各自已准备的目录。`terminal` 预置目标标记文件，`bad`/`good` 准备签名错误/正确的发行包。`batch`/`all` 各准备至少两台仍需升级的 Node、真实更新能力、二进制路径和发行包 SHA-256。 |
 
 每个测试配置以对应脚本读取的字段为准。保留测试的角色、目标地址和初始化条件，便于按日志重现。
@@ -159,3 +160,11 @@ SQLite 直接核对了流量账号最终权益 `5 GiB`、余额 `14.00` 元和 4
   - **远程终端与签名 OTA 维护生命周期（P0）**：[remote_ops_test.go](../internal/node/agent/remote_ops_test.go) 与 [maintenance_ops_test.go](../internal/master/service/maintenance_ops_test.go)。
   - **鉴权、中间件限流、核心服务与 API 缺口（P1）**：[auth_test.go](../internal/master/middleware/auth_test.go)、[manual_gaps_service_test.go](../internal/master/service/manual_gaps_service_test.go)、[manual_gaps_api_test.go](../internal/master/api/manual_gaps_api_test.go)。
   - **跨平台浏览器 E2E 与 Linux 集成套（P0/P1/P2）**：[manual_parity_e2e.mjs](../frontend/tests/manual_parity_e2e.mjs)（涵盖 `/docs/` 帮助站点、`PasswordCredential`、安全改密与 16 位邀请码、主题策略与公告 XSS 防护、`fallback_group` 自动清零、`--allow-targets` 自动附加、规则复制/SSRF/批量导入与更新、叠加流量包、临时 Node 在线探针脱敏与 `weight=0`、封禁实时踢出及 429 限流）；[coverage_live.py](../frontend/tests/coverage_live.py#L1968-L1990) 补充规则关联 `--allow-targets` 校验；[station19_outbound_proxy_and_docs_flow.js](../scripts/tests/full_system_suite/station19_outbound_proxy_and_docs_flow.js) 与 [legacy_suite.py](../frontend/tests/legacy_suite.py) 接入 `acceptance-edits`、`manual-parity` 及 `station19`。
+
+## 2026-12-15 上下游联动与真实数据面全量覆盖补齐
+
+- **修复存量 GB 单位测试断链**：同步修正 [coverage_live.py](../frontend/tests/coverage_live.py#L1435-L1446)（`create_plan` 按 GB 填入表单并核对精确字节）与 [acceptance_edits_live.py](../frontend/tests/acceptance_edits_live.py#L1925-L1930)（第二轮归零循环按 GB 校验回填），以及 [TESTING_DOCUMENTATION_GUIDE.md](TESTING_DOCUMENTATION_GUIDE.md) 夹具示例补充 `acceptance-edits`。
+- **Go 上下游联动专项单测**：新增 [linkage_gaps_test.go](../internal/master/service/linkage_gaps_test.go)，覆盖 `BatchCreateRules` 触顶 `max_rules` 限额截断与拦截、`UpdatePlan` 改前隔离与 `PushPlanToHolders` 选定同步、流量耗尽与封禁同时撤销入口与出口隧道授权、`ConnectHost` 修改重编译隧道地址以及删除用户组迁移成员并撤销受限设备组规则。
+- **浏览器 UI 全缺口闭环（[manual_parity_e2e.mjs](../frontend/tests/manual_parity_e2e.mjs)）**：补齐 4 套 UI 风格（`obsidian`/`infra`/`emerald`/`swiss` 无刷新切换、`swiss` 默认浅色修复 [theme.tsx](../frontend/src/theme.tsx)、`obsidian` 省略键）、`theme_policy=3` 默认透明与切经典、套餐与用户 `流量额度（GB）`（标签/小数/负数/回填/非整 GB 历史字节零漂移）、`telegram-bot-config.bot_username` 格式校验与归一化、管理端新建 `Inbound`/`OutboundBySite`/`OutboundByUser` 弹窗以及封禁实时踢出已登录浏览器标签页。
+- **单机自包含 10 条上下游真实数据面联动套件（[linkage_dataplane_e2e.py](../scripts/tests/full_system_suite/linkage_dataplane_e2e.py)）**：已接入 [legacy_suite.py](../frontend/tests/legacy_suite.py)（`--only linkage-dataplane`），实机覆盖 `max_rules`（单条+批量+Push 升降）、TCP/UDP 限速与归零恢复、`ip_limit` 3 源 IP 跨规则与槽位释放恢复、`connection_limit` 跨规则 TCP/UDP 释放恢复、流量耗尽停转 + `quota_blocked` + 全部 6 种自动恢复（手动续费/15s 自动续费/购新套餐/叠加包/卡密/管理员调额）、封禁实时停转与解封恢复、删用户组停转、设备组 `port_range`/`allowed_out`/`allowed_in`/`connect_host`/`weight=0` 容灾与停转、`batch_change` 真实切目标以及个人 `balance` 调账 Telegram 实投。
+- **发布安装与证书运维回归（[release_installer_e2e.py](../scripts/tests/release_installer_e2e.py)）**：覆盖 6 个安装/证书/容器脚本语法、`install.sh` 带 IP SAN 自签安装、`hyperrelay` 快捷 CLI、`hyperrelay cert` 状态与模式互切、节点 `hyperrelay-install.sh --ca-cert` 全程无 `-k` 严格 TLS 鉴权上线及原地升级保留数据与 RSA 私钥（并顺带修复 [install.sh](../install.sh) 与 [cert.sh](../scripts/release/cert.sh) 的 systemd `StartLimitIntervalSec=0` 连续重启保护）。
