@@ -1,76 +1,115 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Languages } from 'lucide-react'
+import { translateZhToEn } from './i18n_en'
 
 export type Locale = 'zh-CN' | 'en-US'
 
 const localeKey = 'hyperrelay.console.locale'
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'NOSCRIPT', 'SVG'])
+const TRANSLATED_ATTRS = ['placeholder', 'aria-label', 'data-tooltip', 'title'] as const
 
-const zhToEn: Record<string, string> = {
-  '概览': 'Overview',
-  '转发规则': 'Forward Rules',
-  '单端隧道': 'Single Tunnel',
-  '设备组与单端隧道': 'Device Groups & Tunnels',
-  '节点探针': 'Node Probe',
-  '网络拨测': 'Looking Glass',
-  '套餐商城': 'Shop & Plans',
-  '我的订单': 'My Orders',
-  '邀请返佣': 'Affiliate',
-  '个人资料': 'Profile',
-  '用户手册': 'User Manual',
-  '管理': 'Admin',
-  '管理概览': 'Admin Overview',
-  '用户管理': 'Users',
-  '用户组': 'User Groups',
-  '设备组管理': 'Device Groups',
-  '套餐管理': 'Plans',
-  '订单管理': 'Orders',
-  '返佣记录': 'Affiliate Logs',
-  '兑换码管理': 'Redeem Codes',
-  '系统设置': 'System Settings',
-  '推送设置': 'Push Settings',
-  '审计日志': 'Audit Logs',
-  '管理员手册': 'Admin Manual',
-  '控制台': 'Console',
-  '管理员': 'Admin',
-  '用户': 'User',
-  '退出登录': 'Sign Out',
-  '打开导航': 'Open Navigation',
-  '登录控制台': 'Sign In',
-  '使用现有 HyperRelay 账号登录。': 'Sign in with your HyperRelay account.',
-  '转发控制台': 'Relay Console',
-  '管理跨节点的 TCP 与 UDP 转发。': 'Manage TCP & UDP forwarding across nodes.',
-  '用户名': 'Username',
-  '输入用户名': 'Enter username',
-  '密码': 'Password',
-  '输入密码': 'Enter password',
-  '登录': 'Sign In',
-  '登录中…': 'Signing in…',
-  '注册账号': 'Register',
-  '忘记密码？': 'Forgot password?',
-  '通过 Telegram 找回密码': 'Reset Password via Telegram',
-  '返回登录': 'Back to Sign In',
-  '发送验证码': 'Send Code',
-  '发送中…': 'Sending…',
-  '重置密码': 'Reset Password',
-  '提交中…': 'Submitting…',
-  '两步验证码 / 恢复码': '2FA Code / Recovery Code',
-  '输入 6 位动态码或恢复码': 'Enter 6-digit code or recovery code',
-  '刷新数据': 'Refresh',
-  '查看节点探针': 'Node Probe',
-  '查看审计日志': 'Audit Logs',
-  '管理账户、套餐和消息通知。': 'Manage account, subscription, 2FA, and notifications.',
-  '账户设置': 'Account Settings',
-  '两步验证 (2FA)': 'Two-Factor Auth (2FA)',
-  '开启两步验证': 'Enable 2FA',
-  '关闭两步验证': 'Disable 2FA',
-  '自动定时备份': 'Scheduled Auto-Backup',
-  '立即热备': 'Backup Now',
-  'Prometheus 监控指标': 'Prometheus Metrics',
-  '页面不存在': 'Page Not Found',
-  '访问受限': 'Access Denied',
-  '返回概览': 'Back to Overview',
-  '代管规则': 'Managed Rules',
-  '节点终端': 'Node Terminal',
+type TextRecord = { zh: string; en: string }
+
+const textOriginals = new WeakMap<Text, TextRecord>()
+const attrOriginals = new WeakMap<Element, Map<string, TextRecord>>()
+const translatedTexts = new Set<Text>()
+const translatedElements = new Set<Element>()
+
+function isSkippedElement(el: Element | null): boolean {
+  let cur: Element | null = el
+  while (cur) {
+    if (SKIP_TAGS.has(cur.tagName)) return true
+    if (cur.classList?.contains('announcement') || cur.classList?.contains('result-text') || cur.getAttribute('data-no-i18n') === 'true') {
+      return true
+    }
+    cur = cur.parentElement
+  }
+  return false
+}
+
+function translateTextNode(node: Text) {
+  if (isSkippedElement(node.parentElement)) return
+  const cur = node.nodeValue ?? ''
+  if (!cur.trim()) return
+
+  const prev = textOriginals.get(node)
+  if (prev && cur === prev.en) return
+
+  const translated = translateZhToEn(cur)
+  if (translated !== cur) {
+    textOriginals.set(node, { zh: cur, en: translated })
+    translatedTexts.add(node)
+    node.nodeValue = translated
+  } else if (prev && cur !== prev.zh) {
+    textOriginals.delete(node)
+    translatedTexts.delete(node)
+  }
+}
+
+function translateElementAttrs(el: Element) {
+  if (SKIP_TAGS.has(el.tagName) || el.getAttribute('data-no-i18n') === 'true') return
+  let map = attrOriginals.get(el)
+  for (const attr of TRANSLATED_ATTRS) {
+    const val = el.getAttribute(attr)
+    if (!val || !val.trim()) continue
+    const prev = map?.get(attr)
+    if (prev && val === prev.en) continue
+    const translated = translateZhToEn(val)
+    if (translated !== val) {
+      if (!map) {
+        map = new Map<string, TextRecord>()
+        attrOriginals.set(el, map)
+      }
+      map.set(attr, { zh: val, en: translated })
+      translatedElements.add(el)
+      el.setAttribute(attr, translated)
+    }
+  }
+}
+
+function translateSubtree(root: Node) {
+  if (root.nodeType === Node.TEXT_NODE) {
+    translateTextNode(root as Text)
+    return
+  }
+  if (root.nodeType !== Node.ELEMENT_NODE) return
+  const el = root as Element
+  if (isSkippedElement(el)) return
+  translateElementAttrs(el)
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT)
+  let current: Node | null = walker.nextNode()
+  while (current) {
+    if (current.nodeType === Node.TEXT_NODE) {
+      translateTextNode(current as Text)
+    } else if (current.nodeType === Node.ELEMENT_NODE) {
+      translateElementAttrs(current as Element)
+    }
+    current = walker.nextNode()
+  }
+}
+
+function restoreAllZh() {
+  for (const node of translatedTexts) {
+    const rec = textOriginals.get(node)
+    if (rec && node.nodeValue === rec.en) {
+      node.nodeValue = rec.zh
+    }
+    textOriginals.delete(node)
+  }
+  translatedTexts.clear()
+
+  for (const el of translatedElements) {
+    const map = attrOriginals.get(el)
+    if (map) {
+      for (const [attr, rec] of map) {
+        if (el.getAttribute(attr) === rec.en) {
+          el.setAttribute(attr, rec.zh)
+        }
+      }
+      attrOriginals.delete(el)
+    }
+  }
+  translatedElements.clear()
 }
 
 type I18nContextValue = {
@@ -99,6 +138,45 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = locale
     document.documentElement.dataset.locale = locale
+
+    if (locale !== 'en-US') {
+      restoreAllZh()
+      return
+    }
+
+    const root = document.body
+    if (!root) return
+    translateSubtree(root)
+
+    let paused = false
+    const observer = new MutationObserver(mutations => {
+      if (paused) return
+      paused = true
+      try {
+        for (const m of mutations) {
+          if (m.type === 'characterData' && m.target.nodeType === Node.TEXT_NODE) {
+            translateTextNode(m.target as Text)
+          } else if (m.type === 'attributes' && m.target.nodeType === Node.ELEMENT_NODE) {
+            translateElementAttrs(m.target as Element)
+          } else if (m.type === 'childList') {
+            m.addedNodes.forEach(node => translateSubtree(node))
+          }
+        }
+      } finally {
+        paused = false
+      }
+    })
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: [...TRANSLATED_ATTRS],
+    })
+    return () => {
+      observer.disconnect()
+      restoreAllZh()
+    }
   }, [locale])
 
   function setLocale(next: Locale) {
@@ -108,7 +186,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   function t(zh: string, en?: string) {
     if (locale === 'zh-CN') return zh
-    return en ?? zhToEn[zh] ?? zh
+    return en ?? translateZhToEn(zh)
   }
 
   return <I18nContext.Provider value={{ locale, setLocale, t }}>{children}</I18nContext.Provider>
@@ -126,6 +204,7 @@ export function LocaleButton() {
     <button
       type="button"
       className="button compact"
+      data-no-i18n="true"
       aria-label={label}
       data-tooltip={label}
       onClick={() => setLocale(next)}

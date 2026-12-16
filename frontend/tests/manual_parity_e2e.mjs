@@ -796,12 +796,46 @@ try {
     return String(code).padStart(6, '0')
   }
 
-  // 9a. i18n zh-CN -> en-US toggle, reload persistence, and switch back to zh-CN
+  // 9a. i18n zh-CN -> en-US toggle, reload persistence, full 20-page EN UI chrome audit, and switch back to zh-CN
   assert.equal(await adminPage.evaluate(() => document.documentElement.lang), 'zh-CN')
   await button(adminPage, 'EN', 'header')
   await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US' && document.querySelector('main h1')?.textContent === 'Device Groups')
   await adminPage.reload({ waitUntil: 'networkidle0' })
   await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US')
+
+  const enRoutes = [
+    '/', '/forward_rules', '/device_group', '/nodes', '/looking_glass', '/shop', '/orders',
+    '/afflog', '/userinfo', '/admin/main', '/admin/users', '/admin/user_group', '/admin/device_group',
+    '/admin/plans', '/admin/orders', '/admin/afflog', '/admin/redeem', '/admin/settings',
+    '/admin/push_settings', '/admin/audit_logs',
+  ]
+  const dbSeedIgnore = ['默认用户组', '入口节点组', '出口节点组', '单端隧道组', '主控入口节点', '专线出口节点', '单端出口节点', '专线套餐', '系统默认', '公测', '内测', '在线充值', '测试']
+  const strayZh = []
+  for (const r of enRoutes) {
+    await adminPage.goto(base + '/console/#' + r, { waitUntil: 'networkidle0' })
+    await adminPage.waitForSelector('main h1')
+    await new Promise(res => setTimeout(res, 150))
+    const hits = await adminPage.evaluate(ignore => {
+      const cjk = /[\u4e00-\u9fff]/
+      const out = []
+      const els = document.querySelectorAll('main h1, main h2, main h3, main th, main dt, main label, main button, main p, main legend, nav a, header .breadcrumb')
+      for (const el of els) {
+        if (el.closest('[data-no-i18n="true"], code, pre, .announcement, .result-text')) continue
+        // inspect direct text nodes + span/strong children (skip select/option data values)
+        for (const n of el.childNodes) {
+          if (n.nodeType === Node.TEXT_NODE) {
+            const t = (n.nodeValue || '').trim()
+            if (t && cjk.test(t) && !ignore.some(k => t.includes(k))) out.push(`${el.tagName}:${t}`)
+          }
+        }
+      }
+      return [...new Set(out)]
+    }, dbSeedIgnore)
+    for (const h of hits) strayZh.push(`${r} -> ${h}`)
+  }
+  assert.deepEqual(strayZh, [], `Untranslated Chinese UI chrome found in EN mode:\n${strayZh.join('\n')}`)
+
+  await goto(adminPage, '/admin/device_group', 'Device Groups')
   await button(adminPage, '中文', 'header')
   await adminPage.waitForFunction(() => document.documentElement.lang === 'zh-CN' && document.querySelector('main h1')?.textContent === '设备组管理')
 

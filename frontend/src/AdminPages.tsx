@@ -79,7 +79,7 @@ export function AdminDashboard({ context }: { context: Context }) {
           const rows = (stats.data?.[`${kind}_traffic_rank_${period}`] ?? []) as Row[]
           const peak = Math.max(1, ...rows.map(row => numeric(row.traffic)))
           return <section className="panel-block section-stack" key={`${period}-${kind}`}>
-            <h2>{kind === 'user' ? '用户' : '节点'}{period === 'today' ? '今日' : '昨日'}{kind === 'user' ? '计费' : '实测'}流量排行</h2>
+            <h2>{`${kind === 'user' ? '用户' : '节点'}${period === 'today' ? '今日' : '昨日'}${kind === 'user' ? '计费' : '实测'}流量排行`}</h2>
             <DataTable rows={rows} columns={[
               { key: 'name', label: '名称', render: row => string(row.username ?? row.name ?? row.uid ?? row.gid, '—') },
               { key: 'traffic', label: '流量', render: row => <div className="traffic-rank-value"><span>{bytes(row.traffic)}</span>
@@ -713,7 +713,7 @@ export function AuditLogs({ context }: { context: Context }) {
           { key: 'detail', label: '摘要（已脱敏）', render: row => <code style={{ wordBreak: 'break-all' }}>{string(row.detail, '—')}</code> },
         ]} />
         <div className="page-actions">
-          <span className="muted">共 {total} 条 · 第 {page} / {totalPages} 页</span>
+          <span className="muted">{`共 ${total} 条 · 第 ${page} / ${totalPages} 页`}</span>
           <button type="button" className="button compact" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}>上一页</button>
           <button type="button" className="button compact" disabled={page >= totalPages} onClick={() => setPage(p => Math.min(totalPages, p + 1))}>下一页</button>
         </div>
