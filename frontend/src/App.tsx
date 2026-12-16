@@ -193,7 +193,7 @@ function Login({ message, onLogin, inviter, forgot, site, allowRegistration, sit
 }
 
 function AppShell() {
-  const { t } = useI18n()
+  const { locale, t } = useI18n()
   const [token, setToken] = useState(() => window.sessionStorage.getItem(sessionKey) ?? '')
   const [user, setUser] = useState<Account | null>(null)
   const [message, setMessage] = useState('')
@@ -277,12 +277,12 @@ function AppShell() {
           <>
             <p className="notice" role="alert">{accountError}</p>
             <div className="button-row">
-              <button className="button primary" onClick={() => setAccountRetry(value => value + 1)}>重试</button>
-              <button className="button" onClick={signOut} disabled={leaving}>退出登录</button>
+              <button className="button primary" onClick={() => setAccountRetry(value => value + 1)}>{t('重试')}</button>
+              <button className="button" onClick={signOut} disabled={leaving}>{t('退出登录')}</button>
             </div>
             {logoutError && <p className="notice" role="alert">{logoutError}</p>}
           </>
-        ) : <p role="status">正在加载账号…</p>}
+        ) : <p role="status">{t('正在加载账号…')}</p>}
       </div>
     )
   }
@@ -309,12 +309,12 @@ function AppShell() {
               if (item.route === '/device_group') return !!user.admin || user.allow_device === true || siteInfo.allow_single_tunnel === true
               return true
             }))}
-            <a className="nav-item" href="/docs/user/" target="_blank" rel="noopener noreferrer"><BookOpen size={17} />{t('用户手册')}</a>
+            <a className="nav-item" href={locale === 'en-US' ? '/docs/en/user/' : '/docs/user/'} target="_blank" rel="noopener noreferrer"><BookOpen size={17} />{t('用户手册')}</a>
           </div>
           {user.admin && <div className="nav-section">
             <p className="nav-caption">{t('管理')}</p>
             {nav(adminRoutes)}
-            <a className="nav-item" href="/docs/admin/" target="_blank" rel="noopener noreferrer"><BookMarked size={17} />{t('管理员手册')}</a>
+            <a className="nav-item" href={locale === 'en-US' ? '/docs/en/admin/' : '/docs/admin/'} target="_blank" rel="noopener noreferrer"><BookMarked size={17} />{t('管理员手册')}</a>
           </div>}
         </nav>
       </aside>

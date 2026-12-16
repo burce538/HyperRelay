@@ -10,100 +10,246 @@ const SHOTS_DST = path.join(SITE_ROOT, "assets", "screenshots");
 const ASSETS_DST = path.join(SITE_ROOT, "assets");
 
 const DOC_PAGES = [
+  // Chinese (default /docs/)
   {
+    lang: "zh",
     src: "README.md",
     out: "index.html",
+    altOut: "en/index.html",
     group: "overview",
     groupLabel: "文档总览",
     shortTitle: "说明书首页与全局架构",
     order: 0,
   },
   {
+    lang: "zh",
     src: "user/README.md",
     out: "user/index.html",
+    altOut: "en/user/index.html",
     group: "user",
     groupLabel: "普通用户使用手册",
     shortTitle: "用户手册导读与 3 分钟上手",
     order: 1,
   },
   {
+    lang: "zh",
     src: "user/01-account-and-overview.md",
     out: "user/01-account-and-overview.html",
+    altOut: "en/user/01-account-and-overview.html",
     group: "user",
     groupLabel: "普通用户使用手册",
     shortTitle: "1. 登录注册、概览与个人资料",
     order: 2,
   },
   {
+    lang: "zh",
     src: "user/02-forward-rules.md",
     out: "user/02-forward-rules.html",
+    altOut: "en/user/02-forward-rules.html",
     group: "user",
     groupLabel: "普通用户使用手册",
     shortTitle: "2. 转发规则全指南",
     order: 3,
   },
   {
+    lang: "zh",
     src: "user/03-single-tunnel-and-tools.md",
     out: "user/03-single-tunnel-and-tools.html",
+    altOut: "en/user/03-single-tunnel-and-tools.html",
     group: "user",
     groupLabel: "普通用户使用手册",
     shortTitle: "3. 单端隧道、探针与拨测",
     order: 4,
   },
   {
+    lang: "zh",
     src: "user/04-shop-orders-affiliate.md",
     out: "user/04-shop-orders-affiliate.html",
+    altOut: "en/user/04-shop-orders-affiliate.html",
     group: "user",
     groupLabel: "普通用户使用手册",
     shortTitle: "4. 商城、订单与邀请返佣",
     order: 5,
   },
   {
+    lang: "zh",
     src: "admin/README.md",
     out: "admin/index.html",
+    altOut: "en/admin/index.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "管理手册导读与建站流程",
     order: 6,
   },
   {
+    lang: "zh",
     src: "admin/01-dashboard-users-groups.md",
     out: "admin/01-dashboard-users-groups.html",
+    altOut: "en/admin/01-dashboard-users-groups.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "1. 管理概览、用户与用户组",
     order: 7,
   },
   {
+    lang: "zh",
     src: "admin/02-device-groups-and-json.md",
     out: "admin/02-device-groups-and-json.html",
+    altOut: "en/admin/02-device-groups-and-json.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "2. 设备组管理与高级 JSON",
     order: 8,
   },
   {
+    lang: "zh",
     src: "admin/03-node-deployment-and-ops.md",
     out: "admin/03-node-deployment-and-ops.html",
+    altOut: "en/admin/03-node-deployment-and-ops.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "3. 节点部署、探针与终端升级",
     order: 9,
   },
   {
+    lang: "zh",
     src: "admin/04-commerce-plans-redeem.md",
     out: "admin/04-commerce-plans-redeem.html",
+    altOut: "en/admin/04-commerce-plans-redeem.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "4. 套餐、订单、返佣与卡密",
     order: 10,
   },
   {
+    lang: "zh",
     src: "admin/05-settings-push-and-linkage.md",
     out: "admin/05-settings-push-and-linkage.html",
+    altOut: "en/admin/05-settings-push-and-linkage.html",
     group: "admin",
     groupLabel: "管理员运维手册",
     shortTitle: "5. 系统设置、推送与联动表",
+    order: 11,
+  },
+  // English (/docs/en/)
+  {
+    lang: "en",
+    src: "en/README.md",
+    out: "en/index.html",
+    altOut: "index.html",
+    group: "overview",
+    groupLabel: "Documentation Overview",
+    shortTitle: "Manual Home & Architecture",
+    order: 0,
+  },
+  {
+    lang: "en",
+    src: "en/user/README.md",
+    out: "en/user/index.html",
+    altOut: "user/index.html",
+    group: "user",
+    groupLabel: "User Manual",
+    shortTitle: "User Guide & 3-Min Quickstart",
+    order: 1,
+  },
+  {
+    lang: "en",
+    src: "en/user/01-account-and-overview.md",
+    out: "en/user/01-account-and-overview.html",
+    altOut: "user/01-account-and-overview.html",
+    group: "user",
+    groupLabel: "User Manual",
+    shortTitle: "1. Account, Overview & Profile",
+    order: 2,
+  },
+  {
+    lang: "en",
+    src: "en/user/02-forward-rules.md",
+    out: "en/user/02-forward-rules.html",
+    altOut: "user/02-forward-rules.html",
+    group: "user",
+    groupLabel: "User Manual",
+    shortTitle: "2. Forwarding Rules Guide",
+    order: 3,
+  },
+  {
+    lang: "en",
+    src: "en/user/03-single-tunnel-and-tools.md",
+    out: "en/user/03-single-tunnel-and-tools.html",
+    altOut: "user/03-single-tunnel-and-tools.html",
+    group: "user",
+    groupLabel: "User Manual",
+    shortTitle: "3. Single-End Tunnels & Tools",
+    order: 4,
+  },
+  {
+    lang: "en",
+    src: "en/user/04-shop-orders-affiliate.md",
+    out: "en/user/04-shop-orders-affiliate.html",
+    altOut: "user/04-shop-orders-affiliate.html",
+    group: "user",
+    groupLabel: "User Manual",
+    shortTitle: "4. Shop, Orders & Affiliate",
+    order: 5,
+  },
+  {
+    lang: "en",
+    src: "en/admin/README.md",
+    out: "en/admin/index.html",
+    altOut: "admin/index.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "Admin Guide & Launch Checklist",
+    order: 6,
+  },
+  {
+    lang: "en",
+    src: "en/admin/01-dashboard-users-groups.md",
+    out: "en/admin/01-dashboard-users-groups.html",
+    altOut: "admin/01-dashboard-users-groups.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "1. Dashboard, Users & Groups",
+    order: 7,
+  },
+  {
+    lang: "en",
+    src: "en/admin/02-device-groups-and-json.md",
+    out: "en/admin/02-device-groups-and-json.html",
+    altOut: "admin/02-device-groups-and-json.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "2. Device Groups & Advanced JSON",
+    order: 8,
+  },
+  {
+    lang: "en",
+    src: "en/admin/03-node-deployment-and-ops.md",
+    out: "en/admin/03-node-deployment-and-ops.html",
+    altOut: "admin/03-node-deployment-and-ops.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "3. Node Deployment & Operations",
+    order: 9,
+  },
+  {
+    lang: "en",
+    src: "en/admin/04-commerce-plans-redeem.md",
+    out: "en/admin/04-commerce-plans-redeem.html",
+    altOut: "admin/04-commerce-plans-redeem.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "4. Plans, Orders & Redeem Codes",
+    order: 10,
+  },
+  {
+    lang: "en",
+    src: "en/admin/05-settings-push-and-linkage.md",
+    out: "en/admin/05-settings-push-and-linkage.html",
+    altOut: "admin/05-settings-push-and-linkage.html",
+    group: "admin",
+    groupLabel: "Admin Manual",
+    shortTitle: "5. Settings, Push & Linkage Matrix",
     order: 11,
   },
 ];
@@ -269,7 +415,7 @@ function isTableSeparator(line) {
   );
 }
 
-function renderMathBlock(latex) {
+function renderMathBlock(latex, lang = "zh") {
   // Exact formula present in admin/04-commerce-plans-redeem.md
   if (latex.includes("用户本次扣除额度")) {
     return `<div class="formula-card" role="math" aria-label="用户本次扣除额度计算公式">
@@ -277,12 +423,19 @@ function renderMathBlock(latex) {
       <div class="formula-expr">用户本次扣除额度 = ⌊ 节点上报原始字节 × (入口倍率 + 出口倍率) + 历史余数 ⌋</div>
     </div>`;
   }
+  if (latex.includes("User Billed Bytes")) {
+    return `<div class="formula-card" role="math" aria-label="User billed traffic calculation formula">
+      <div class="formula-title">Billing Precision Formula</div>
+      <div class="formula-expr">User Billed Bytes = ⌊ Raw Node Reported Bytes × (Inbound Ratio + Outbound Ratio) + Previous Remainder ⌋</div>
+    </div>`;
+  }
   return `<div class="formula-card"><div class="formula-expr">${escapeHtml(
     latex
   )}</div></div>`;
 }
 
-function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
+function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs, lang = "zh") {
+  const isEn = lang === "en";
   const lines = mdText.replace(/\r\n/g, "\n").split("\n");
   const toc = [];
   const headingCounts = {};
@@ -321,7 +474,9 @@ function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
           const svg = mermaidSvgs.get(code.trim());
           if (svg) {
             parts.push(
-              `<div class="mermaid-card">${svg}<details class="mermaid-src"><summary>查看架构图源码 (Mermaid)</summary><pre><code>${escapeHtml(
+              `<div class="mermaid-card">${svg}<details class="mermaid-src"><summary>${
+                isEn ? "View Diagram Source (Mermaid)" : "查看架构图源码 (Mermaid)"
+              }</summary><pre><code>${escapeHtml(
                 code
               )}</code></pre></details></div>`
             );
@@ -337,7 +492,9 @@ function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
           parts.push(
             `<div class="code-block"><div class="code-head"><span class="code-lang">${escapeHtml(
               langLabel
-            )}</span><button type="button" class="copy-btn" data-copy>复制</button></div><pre><code>${escapeHtml(
+            )}</span><button type="button" class="copy-btn" data-copy>${
+              isEn ? "Copy" : "复制"
+            }</button></div><pre><code>${escapeHtml(
               code
             )}</code></pre></div>`
           );
@@ -349,7 +506,7 @@ function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
       if (trimmed.startsWith("$$") && trimmed.endsWith("$$") && trimmed.length > 4) {
         const expr = trimmed.slice(2, -2).trim();
         i++;
-        parts.push(renderMathBlock(expr));
+        parts.push(renderMathBlock(expr, lang));
         continue;
       }
 
@@ -387,7 +544,7 @@ function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
         parts.push(
           `<h${level} id="${escapeHtml(id)}">${inner}<a class="anchor-link" href="#${escapeHtml(
             id
-          )}" aria-label="本节链接">#</a></h${level}>`
+          )}" aria-label="${isEn ? "Section link" : "本节链接"}">#</a></h${level}>`
         );
         continue;
       }
@@ -406,7 +563,7 @@ function parseMarkdown(mdText, srcFilePath, currentOut, mermaidSvgs) {
               : ""
           )
           .join("");
-        const isWarn = /注意|警告|拦截|禁止|不可覆盖|慎重/.test(
+        const isWarn = /注意|警告|拦截|禁止|不可覆盖|慎重|caution|warning|important|blocked|denied|prohibited|before purchasing/i.test(
           quoteLines.join(" ")
         );
         parts.push(
@@ -673,15 +830,22 @@ async function preRenderMermaid(diagrams) {
   return result;
 }
 
-function buildSidebar(currentOut) {
-  const groups = [
-    { key: "overview", label: "总览", badge: "INDEX" },
-    { key: "user", label: "普通用户使用手册", badge: "USER" },
-    { key: "admin", label: "管理员运维手册", badge: "ADMIN" },
-  ];
+function buildSidebar(currentOut, lang = "zh") {
+  const isEn = lang === "en";
+  const groups = isEn
+    ? [
+        { key: "overview", label: "Overview", badge: "INDEX" },
+        { key: "user", label: "User Manual", badge: "USER" },
+        { key: "admin", label: "Admin Manual", badge: "ADMIN" },
+      ]
+    : [
+        { key: "overview", label: "总览", badge: "INDEX" },
+        { key: "user", label: "普通用户使用手册", badge: "USER" },
+        { key: "admin", label: "管理员运维手册", badge: "ADMIN" },
+      ];
   return groups
     .map((g) => {
-      const items = DOC_PAGES.filter((p) => p.group === g.key)
+      const items = DOC_PAGES.filter((p) => p.lang === lang && p.group === g.key)
         .map((p) => {
           const active = p.out === currentOut ? " active" : "";
           const href = relHref(currentOut, p.out);
@@ -702,13 +866,70 @@ function buildSidebar(currentOut) {
     .join("\n");
 }
 
-function buildPageHtml(page, parsed, index) {
+function buildPageHtml(page, parsed, langPages, langIdx) {
+  const isEn = page.lang === "en";
   const styleHref = relHref(page.out, "assets/style.css");
-  const searchDataHref = relHref(page.out, "assets/search-data.js");
+  const searchDataHref = relHref(
+    page.out,
+    isEn ? "assets/search-data-en.js" : "assets/search-data.js"
+  );
   const appJsHref = relHref(page.out, "assets/app.js");
-  const homeHref = relHref(page.out, "index.html");
-  const prev = index > 0 ? DOC_PAGES[index - 1] : null;
-  const next = index < DOC_PAGES.length - 1 ? DOC_PAGES[index + 1] : null;
+  const homeHref = relHref(page.out, isEn ? "en/index.html" : "index.html");
+  const altHref = relHref(page.out, page.altOut);
+  const prev = langIdx > 0 ? langPages[langIdx - 1] : null;
+  const next = langIdx < langPages.length - 1 ? langPages[langIdx + 1] : null;
+
+  const ui = isEn
+    ? {
+        htmlLang: "en",
+        siteTitleSuffix: "HyperRelay Help Center",
+        menuAria: "Toggle navigation",
+        brandSub: "Online Documentation",
+        searchTrigger: "Search features, fields, CLI flags or troubleshooting…",
+        roleAria: "Filter by role",
+        roleAll: "All",
+        roleUser: "User Manual",
+        roleAdmin: "Admin Manual",
+        langSwitchLabel: "中文",
+        langSwitchTitle: "切换到中文手册",
+        themeTitle: "Toggle light/dark theme",
+        breadcrumbHome: "HyperRelay Docs",
+        pagerAria: "Chapter navigation",
+        pagerPrev: "← Previous",
+        pagerNext: "Next →",
+        footerLeft: "HyperRelay Official User & Ops Documentation · Source-Verified",
+        footerRight: "Press <kbd>Ctrl K</kbd> to search docs anytime",
+        tocTitle: "On This Page",
+        searchDialogAria: "Search documentation",
+        searchPlaceholder: "Search keywords, e.g. fallback_group, --allow-targets, ratio, Telegram…",
+        searchEmpty: "Type 1 or more keywords to search across all User Manual and Admin Manual chapters.",
+        lightboxCloseAria: "Close image preview",
+      }
+    : {
+        htmlLang: "zh-CN",
+        siteTitleSuffix: "HyperRelay 帮助中心",
+        menuAria: "展开导航",
+        brandSub: "在线帮助文档",
+        searchTrigger: "搜索功能、字段名、CLI 参数或排障关键词…",
+        roleAria: "角色筛选",
+        roleAll: "全部",
+        roleUser: "用户手册",
+        roleAdmin: "管理员手册",
+        langSwitchLabel: "EN",
+        langSwitchTitle: "Switch to English Manual",
+        themeTitle: "切换深浅色主题",
+        breadcrumbHome: "HyperRelay 文档中心",
+        pagerAria: "章节翻页",
+        pagerPrev: "← 上一篇",
+        pagerNext: "下一篇 →",
+        footerLeft: "HyperRelay 官方使用与运维文档 · 源码级核对版本",
+        footerRight: "按 <kbd>Ctrl K</kbd> 随时检索全站内容",
+        tocTitle: "本页目录",
+        searchDialogAria: "全站搜索",
+        searchPlaceholder: "输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…",
+        searchEmpty: "输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。",
+        lightboxCloseAria: "关闭大图",
+      };
 
   const tocItems = parsed.toc
     .map(
@@ -719,12 +940,12 @@ function buildPageHtml(page, parsed, index) {
     )
     .join("");
 
-  const pagerHtml = `<nav class="doc-pager" aria-label="章节翻页">
+  const pagerHtml = `<nav class="doc-pager" aria-label="${escapeHtml(ui.pagerAria)}">
     ${
       prev
         ? `<a class="pager-card pager-prev" href="${escapeHtml(
             relHref(page.out, prev.out)
-          )}"><span class="pager-dir">← 上一篇</span><strong>${escapeHtml(
+          )}"><span class="pager-dir">${escapeHtml(ui.pagerPrev)}</span><strong>${escapeHtml(
             prev.shortTitle
           )}</strong><small>${escapeHtml(prev.groupLabel)}</small></a>`
         : `<span class="pager-spacer"></span>`
@@ -733,7 +954,7 @@ function buildPageHtml(page, parsed, index) {
       next
         ? `<a class="pager-card pager-next" href="${escapeHtml(
             relHref(page.out, next.out)
-          )}"><span class="pager-dir">下一篇 →</span><strong>${escapeHtml(
+          )}"><span class="pager-dir">${escapeHtml(ui.pagerNext)}</span><strong>${escapeHtml(
             next.shortTitle
           )}</strong><small>${escapeHtml(next.groupLabel)}</small></a>`
         : `<span class="pager-spacer"></span>`
@@ -741,11 +962,11 @@ function buildPageHtml(page, parsed, index) {
   </nav>`;
 
   return `<!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="${ui.htmlLang}" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(parsed.title || page.shortTitle)} - HyperRelay 帮助中心</title>
+  <title>${escapeHtml(parsed.title || page.shortTitle)} - ${escapeHtml(ui.siteTitleSuffix)}</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="icon" sizes="any" href="/favicon.ico" />
   <link rel="stylesheet" href="${escapeHtml(styleHref)}" />
@@ -765,40 +986,41 @@ function buildPageHtml(page, parsed, index) {
   )}">
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航">☰</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="${escapeHtml(ui.menuAria)}">☰</button>
       <a class="brand" href="${escapeHtml(homeHref)}">
         <span class="brand-logo" aria-hidden="true">⇄</span>
         <span class="brand-name">HyperRelay</span>
-        <span class="brand-sub">在线帮助文档</span>
+        <span class="brand-sub">${escapeHtml(ui.brandSub)}</span>
       </a>
     </div>
     <div class="topbar-center">
       <button type="button" class="search-trigger" id="searchTrigger">
         <span class="search-icon">🔍</span>
-        <span>搜索功能、字段名、CLI 参数或排障关键词…</span>
+        <span>${escapeHtml(ui.searchTrigger)}</span>
         <kbd>Ctrl K</kbd>
       </button>
     </div>
     <div class="topbar-right">
-      <div class="role-tabs" role="tablist" aria-label="角色筛选">
-        <button type="button" class="role-tab is-active" data-role="all">全部</button>
-        <button type="button" class="role-tab" data-role="user">用户手册</button>
-        <button type="button" class="role-tab" data-role="admin">管理员手册</button>
+      <div class="role-tabs" role="tablist" aria-label="${escapeHtml(ui.roleAria)}">
+        <button type="button" class="role-tab is-active" data-role="all">${escapeHtml(ui.roleAll)}</button>
+        <button type="button" class="role-tab" data-role="user">${escapeHtml(ui.roleUser)}</button>
+        <button type="button" class="role-tab" data-role="admin">${escapeHtml(ui.roleAdmin)}</button>
       </div>
-      <button type="button" class="theme-toggle" id="themeToggle" title="切换深浅色主题">☀ / 🌙</button>
+      <a class="lang-switch" href="${escapeHtml(altHref)}" title="${escapeHtml(ui.langSwitchTitle)}">${escapeHtml(ui.langSwitchLabel)}</a>
+      <button type="button" class="theme-toggle" id="themeToggle" title="${escapeHtml(ui.themeTitle)}">☀ / 🌙</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
-        ${buildSidebar(page.out)}
+        ${buildSidebar(page.out, page.lang)}
       </div>
     </aside>
 
     <main class="main">
       <div class="breadcrumbs">
-        <a href="${escapeHtml(homeHref)}">HyperRelay 文档中心</a>
+        <a href="${escapeHtml(homeHref)}">${escapeHtml(ui.breadcrumbHome)}</a>
         <span>/</span>
         <span>${escapeHtml(page.groupLabel)}</span>
         <span>/</span>
@@ -809,14 +1031,14 @@ function buildPageHtml(page, parsed, index) {
       </article>
       ${pagerHtml}
       <footer class="doc-footer">
-        <span>HyperRelay 官方使用与运维文档 · 源码级核对版本</span>
-        <span>按 <kbd>Ctrl K</kbd> 随时检索全站内容</span>
+        <span>${escapeHtml(ui.footerLeft)}</span>
+        <span>${ui.footerRight}</span>
       </footer>
     </main>
 
-    <aside class="toc" aria-label="本页目录">
+    <aside class="toc" aria-label="${escapeHtml(ui.tocTitle)}">
       <div class="toc-inner">
-        <div class="toc-title">本页目录</div>
+        <div class="toc-title">${escapeHtml(ui.tocTitle)}</div>
         <ul>${tocItems}</ul>
       </div>
     </aside>
@@ -824,14 +1046,14 @@ function buildPageHtml(page, parsed, index) {
 
   <div class="search-modal" id="searchModal" hidden>
     <div class="search-backdrop" data-close-search></div>
-    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="${escapeHtml(ui.searchDialogAria)}">
       <div class="search-input-wrap">
         <span>🔍</span>
-        <input type="search" id="searchInput" placeholder="输入关键字，如 备用设备组、--allow-targets、计费倍率、TG 推送…" autocomplete="off" />
+        <input type="search" id="searchInput" placeholder="${escapeHtml(ui.searchPlaceholder)}" autocomplete="off" />
         <button type="button" class="search-close" data-close-search>Esc</button>
       </div>
       <div class="search-results" id="searchResults">
-        <div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>
+        <div class="search-empty">${escapeHtml(ui.searchEmpty)}</div>
       </div>
     </div>
   </div>
@@ -841,7 +1063,7 @@ function buildPageHtml(page, parsed, index) {
     <figure class="lightbox-frame">
       <img id="lightboxImg" src="" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
-      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭大图">✕</button>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="${escapeHtml(ui.lightboxCloseAria)}">✕</button>
     </figure>
   </div>
 
@@ -996,6 +1218,7 @@ body {
   font-weight: 600;
 }
 
+.lang-switch,
 .theme-toggle {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -1003,7 +1226,18 @@ body {
   border-radius: 9px;
   padding: 6px 10px;
   font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  transition: border-color .15s, color .15s;
+}
+.lang-switch:hover,
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--heading);
 }
 
 .layout {
@@ -1467,6 +1701,7 @@ html[data-theme="light"] .doc-article code { color: #1d4ed8; }
 
 const APP_JS = `(function () {
   var root = document.documentElement;
+  var isEn = (root.getAttribute("lang") || "").toLowerCase().indexOf("en") === 0;
   var themeBtn = document.getElementById("themeToggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
@@ -1511,8 +1746,8 @@ const APP_JS = `(function () {
       var text = codeEl.textContent || "";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = "已复制";
-          setTimeout(function () { btn.textContent = "复制"; }, 1400);
+          btn.textContent = isEn ? "Copied" : "已复制";
+          setTimeout(function () { btn.textContent = isEn ? "Copy" : "复制"; }, 1400);
         });
       }
     });
@@ -1569,7 +1804,9 @@ const APP_JS = `(function () {
   function runSearch(q) {
     var query = (q || "").trim();
     if (!query) {
-      searchResults.innerHTML = '<div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>';
+      searchResults.innerHTML = isEn
+        ? '<div class="search-empty">Type 1 or more keywords to search across all User Manual and Admin Manual chapters.</div>'
+        : '<div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>';
       return;
     }
     var data = window.__HYPERRELAY_SEARCH__ || [];
@@ -1591,7 +1828,9 @@ const APP_JS = `(function () {
     }
     hits.sort(function (a, b) { return b.score - a.score; });
     if (hits.length === 0) {
-      searchResults.innerHTML = '<div class="search-empty">未找到匹配「' + escHtml(query) + '」的内容，请尝试更短的关键词。</div>';
+      searchResults.innerHTML = isEn
+        ? '<div class="search-empty">No matches found for “' + escHtml(query) + '”. Try a shorter keyword.</div>'
+        : '<div class="search-empty">未找到匹配「' + escHtml(query) + '」的内容，请尝试更短的关键词。</div>';
       return;
     }
     var escRe = query.replace(/[.*+?^\${}()|[\\]\\\\]/g, "\\\\$&");
@@ -1638,6 +1877,9 @@ async function main() {
   fs.mkdirSync(SHOTS_DST, { recursive: true });
   fs.mkdirSync(path.join(SITE_ROOT, "user"), { recursive: true });
   fs.mkdirSync(path.join(SITE_ROOT, "admin"), { recursive: true });
+  fs.mkdirSync(path.join(SITE_ROOT, "en"), { recursive: true });
+  fs.mkdirSync(path.join(SITE_ROOT, "en", "user"), { recursive: true });
+  fs.mkdirSync(path.join(SITE_ROOT, "en", "admin"), { recursive: true });
 
   // Copy screenshots
   for (const file of fs.readdirSync(SHOTS_SRC)) {
@@ -1661,39 +1903,54 @@ async function main() {
 
   const mermaidSvgs = await preRenderMermaid(mermaidBlocks);
 
-  const searchIndex = [];
+  const searchIndexZh = [];
+  const searchIndexEn = [];
 
-  for (let idx = 0; idx < DOC_PAGES.length; idx++) {
-    const page = DOC_PAGES[idx];
-    const { abs, md } = rawDocs.get(page.out);
-    const parsed = parseMarkdown(md, abs, page.out, mermaidSvgs);
-    const html = buildPageHtml(page, parsed, idx);
-    fs.writeFileSync(path.join(SITE_ROOT, page.out), html, "utf8");
+  for (const lang of ["zh", "en"]) {
+    const langPages = DOC_PAGES.filter((p) => p.lang === lang);
+    const targetIndex = lang === "en" ? searchIndexEn : searchIndexZh;
+    for (let idx = 0; idx < langPages.length; idx++) {
+      const page = langPages[idx];
+      const { abs, md } = rawDocs.get(page.out);
+      const parsed = parseMarkdown(md, abs, page.out, mermaidSvgs, lang);
+      const html = buildPageHtml(page, parsed, langPages, idx);
+      fs.writeFileSync(path.join(SITE_ROOT, page.out), html, "utf8");
 
-    searchIndex.push({
-      url: page.out,
-      title: parsed.title || page.shortTitle,
-      groupLabel: page.groupLabel,
-      headings: parsed.toc.map((t) => t.text).join(" "),
-      text: stripMdForSearch(md),
-    });
+      targetIndex.push({
+        url: page.out,
+        title: parsed.title || page.shortTitle,
+        groupLabel: page.groupLabel,
+        headings: parsed.toc.map((t) => t.text).join(" "),
+        text: stripMdForSearch(md),
+      });
+    }
   }
 
   fs.writeFileSync(path.join(ASSETS_DST, "style.css"), STYLE_CSS, "utf8");
   fs.writeFileSync(path.join(ASSETS_DST, "app.js"), APP_JS, "utf8");
   fs.writeFileSync(
     path.join(ASSETS_DST, "search-data.js"),
-    `window.__HYPERRELAY_SEARCH__ = ${JSON.stringify(searchIndex)};\n`,
+    `window.__HYPERRELAY_SEARCH__ = ${JSON.stringify(searchIndexZh)};\n`,
     "utf8"
   );
   fs.writeFileSync(
     path.join(ASSETS_DST, "search-index.json"),
-    JSON.stringify(searchIndex, null, 2),
+    JSON.stringify(searchIndexZh, null, 2),
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(ASSETS_DST, "search-data-en.js"),
+    `window.__HYPERRELAY_SEARCH__ = ${JSON.stringify(searchIndexEn)};\n`,
+    "utf8"
+  );
+  fs.writeFileSync(
+    path.join(ASSETS_DST, "search-index-en.json"),
+    JSON.stringify(searchIndexEn, null, 2),
     "utf8"
   );
 
   console.log(
-    `Built static online help site into ${SITE_ROOT} (${DOC_PAGES.length} HTML pages, ${fs.readdirSync(SHOTS_DST).length} screenshots).`
+    `Built bilingual static online help site into ${SITE_ROOT} (${DOC_PAGES.length} HTML pages: ${searchIndexZh.length} ZH + ${searchIndexEn.length} EN, ${fs.readdirSync(SHOTS_DST).length} screenshots).`
   );
 }
 

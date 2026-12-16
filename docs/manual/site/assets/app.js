@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  var isEn = (root.getAttribute("lang") || "").toLowerCase().indexOf("en") === 0;
   var themeBtn = document.getElementById("themeToggle");
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
@@ -44,8 +45,8 @@
       var text = codeEl.textContent || "";
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = "已复制";
-          setTimeout(function () { btn.textContent = "复制"; }, 1400);
+          btn.textContent = isEn ? "Copied" : "已复制";
+          setTimeout(function () { btn.textContent = isEn ? "Copy" : "复制"; }, 1400);
         });
       }
     });
@@ -102,7 +103,9 @@
   function runSearch(q) {
     var query = (q || "").trim();
     if (!query) {
-      searchResults.innerHTML = '<div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>';
+      searchResults.innerHTML = isEn
+        ? '<div class="search-empty">Type 1 or more keywords to search across all User Manual and Admin Manual chapters.</div>'
+        : '<div class="search-empty">输入 1 个以上关键词开始全文检索（支持用户手册与管理员手册所有章节及字段）。</div>';
       return;
     }
     var data = window.__HYPERRELAY_SEARCH__ || [];
@@ -124,7 +127,9 @@
     }
     hits.sort(function (a, b) { return b.score - a.score; });
     if (hits.length === 0) {
-      searchResults.innerHTML = '<div class="search-empty">未找到匹配「' + escHtml(query) + '」的内容，请尝试更短的关键词。</div>';
+      searchResults.innerHTML = isEn
+        ? '<div class="search-empty">No matches found for “' + escHtml(query) + '”. Try a shorter keyword.</div>'
+        : '<div class="search-empty">未找到匹配「' + escHtml(query) + '」的内容，请尝试更短的关键词。</div>';
       return;
     }
     var escRe = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

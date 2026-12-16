@@ -796,12 +796,35 @@ try {
     return String(code).padStart(6, '0')
   }
 
-  // 9a. i18n zh-CN -> en-US toggle, reload persistence, full 20-page EN UI chrome audit, and switch back to zh-CN
+  // 9a. i18n zh-CN -> en-US toggle, reload persistence, full 20-page EN UI chrome audit, bilingual manual links & /docs/en/ check, and switch back to zh-CN
   assert.equal(await adminPage.evaluate(() => document.documentElement.lang), 'zh-CN')
+  const zhManualHrefs = await adminPage.evaluate(() => [...document.querySelectorAll('#console-nav a[href^="/docs/"]')].map(a => a.getAttribute('href')))
+  assert.deepEqual(zhManualHrefs, ['/docs/user/', '/docs/admin/'], 'ZH mode sidebar manual links must point to /docs/user/ and /docs/admin/')
   await button(adminPage, 'EN', 'header')
   await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US' && document.querySelector('main h1')?.textContent === 'Device Groups')
   await adminPage.reload({ waitUntil: 'networkidle0' })
   await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US')
+  const enManualHrefs = await adminPage.evaluate(() => [...document.querySelectorAll('#console-nav a[href^="/docs/"]')].map(a => a.getAttribute('href')))
+  assert.deepEqual(enManualHrefs, ['/docs/en/user/', '/docs/en/admin/'], 'EN mode sidebar manual links must point to /docs/en/user/ and /docs/en/admin/')
+
+  // Verify bilingual online manual pages (/docs/en/ + /docs/en/user/ + /docs/en/admin/ + search-data-en.js + lang switcher)
+  for (const [docPath, expectedH1] of [
+    ['/docs/en/', 'HyperRelay'],
+    ['/docs/en/user/', 'HyperRelay User Manual'],
+    ['/docs/en/admin/', 'HyperRelay Administrator &amp; Operations Manual'],
+    ['/docs/en/user/03-single-tunnel-and-tools.html', 'Chapter 3: Single-End Tunnels'],
+    ['/docs/en/admin/05-settings-push-and-linkage.html', 'Chapter 5: System Settings'],
+  ]) {
+    const res = await fetch(base + docPath)
+    assert.equal(res.status, 200, `${docPath} must return HTTP 200`)
+    const html = await res.text()
+    assert.ok(html.includes('<html lang="en"'), `${docPath} must declare lang="en"`)
+    assert.ok(html.includes(expectedH1), `${docPath} must contain expected English heading "${expectedH1}"`)
+    assert.ok(html.includes('class="lang-switch"') && html.includes('>中文</a>'), `${docPath} must include top-bar switcher back to Chinese`)
+    assert.ok(html.includes('search-data-en.js'), `${docPath} must load English search index`)
+  }
+  const zhDocHome = await (await fetch(base + '/docs/')).text()
+  assert.ok(zhDocHome.includes('class="lang-switch"') && zhDocHome.includes('>EN</a>'), '/docs/ must include top-bar switcher to English')
 
   const enRoutes = [
     '/', '/forward_rules', '/device_group', '/nodes', '/looking_glass', '/shop', '/orders',

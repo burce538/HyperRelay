@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Node Deployment, Probe Operations &amp; Remote Terminal/Updates - HyperRelay Help Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231677ff'/%3E%3Cstop offset='100%25' stop-color='%230965dc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(4,4)' fill='none' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2.5'/%3E%3Cpath d='m10.2 6.3-3.9 3.9'/%3E%3Ccircle cx='4.5' cy='12' r='2.5'/%3E%3Cpath d='M7 12h10'/%3E%3Ccircle cx='19.5' cy='12' r='2.5'/%3E%3Cpath d='m13.8 17.7 3.9-3.9'/%3E%3Ccircle cx='12' cy='19.5' r='2.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="icon" sizes="any" href="/favicon.ico" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("hyperrelay.manual.theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page-out="en/admin/03-node-deployment-and-ops.html" data-root-prefix="../../">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <a class="brand" href="../index.html">
+        <span class="brand-logo" aria-hidden="true">⇄</span>
+        <span class="brand-name">HyperRelay</span>
+        <span class="brand-sub">Online Documentation</span>
+      </a>
+    </div>
+    <div class="topbar-center">
+      <button type="button" class="search-trigger" id="searchTrigger">
+        <span class="search-icon">🔍</span>
+        <span>Search features, fields, CLI flags or troubleshooting…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <div class="role-tabs" role="tablist" aria-label="Filter by role">
+        <button type="button" class="role-tab is-active" data-role="all">All</button>
+        <button type="button" class="role-tab" data-role="user">User Manual</button>
+        <button type="button" class="role-tab" data-role="admin">Admin Manual</button>
+      </div>
+      <a class="lang-switch" href="../../admin/03-node-deployment-and-ops.html" title="切换到中文手册">中文</a>
+      <button type="button" class="theme-toggle" id="themeToggle" title="Toggle light/dark theme">☀ / 🌙</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+        <div class="nav-group" data-group="overview">
+        <div class="nav-group-title"><span>Overview</span><span class="nav-badge nav-badge-overview">INDEX</span></div>
+        <ul><li><a class="nav-link" href="../index.html">Manual Home &amp; Architecture</a></li></ul>
+      </div>
+<div class="nav-group" data-group="user">
+        <div class="nav-group-title"><span>User Manual</span><span class="nav-badge nav-badge-user">USER</span></div>
+        <ul><li><a class="nav-link" href="../user/index.html">User Guide &amp; 3-Min Quickstart</a></li><li><a class="nav-link" href="../user/01-account-and-overview.html">1. Account, Overview &amp; Profile</a></li><li><a class="nav-link" href="../user/02-forward-rules.html">2. Forwarding Rules Guide</a></li><li><a class="nav-link" href="../user/03-single-tunnel-and-tools.html">3. Single-End Tunnels &amp; Tools</a></li><li><a class="nav-link" href="../user/04-shop-orders-affiliate.html">4. Shop, Orders &amp; Affiliate</a></li></ul>
+      </div>
+<div class="nav-group" data-group="admin">
+        <div class="nav-group-title"><span>Admin Manual</span><span class="nav-badge nav-badge-admin">ADMIN</span></div>
+        <ul><li><a class="nav-link" href="index.html">Admin Guide &amp; Launch Checklist</a></li><li><a class="nav-link" href="01-dashboard-users-groups.html">1. Dashboard, Users &amp; Groups</a></li><li><a class="nav-link" href="02-device-groups-and-json.html">2. Device Groups &amp; Advanced JSON</a></li><li><a class="nav-link active" href="03-node-deployment-and-ops.html">3. Node Deployment &amp; Operations</a></li><li><a class="nav-link" href="04-commerce-plans-redeem.html">4. Plans, Orders &amp; Redeem Codes</a></li><li><a class="nav-link" href="05-settings-push-and-linkage.html">5. Settings, Push &amp; Linkage Matrix</a></li></ul>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="breadcrumbs">
+        <a href="../index.html">HyperRelay Docs</a>
+        <span>/</span>
+        <span>Admin Manual</span>
+        <span>/</span>
+        <strong>3. Node Deployment &amp; Operations</strong>
+      </div>
+      <article class="doc-article">
+        <h1 id="chapter-3-node-deployment-probe-operations-remote-terminalupdates">Chapter 3: Node Deployment, Probe Operations &amp; Remote Terminal/Updates<a class="anchor-link" href="#chapter-3-node-deployment-probe-operations-remote-terminalupdates" aria-label="Section link">#</a></h1>
+<p>This chapter details node binary deployment, the signed public-key security model, the complete CLI reference, probe weights, remote terminal access, and OTA upgrades.</p>
+<hr />
+<h2 id="1-node-installation-release-signing-public-key">1. Node Installation &amp; Release Signing Public Key<a class="anchor-link" href="#1-node-installation-release-signing-public-key" aria-label="Section link">#</a></h2>
+<h3 id="11-signing-public-key-prerequisite-required">1.1 Signing Public Key Prerequisite (Required)<a class="anchor-link" href="#11-signing-public-key-prerequisite-required" aria-label="Section link">#</a></h3>
+<p>Both the HyperRelay node installer and OTA updater strictly verify <strong>RSA/ECDSA SHA-256 signatures</strong>, and the installer <strong>intentionally does not auto-download the public key from the master</strong> (preventing MITM tampering of both binary and signature).</p>
+<ul><li>On the panel server, the public key lives at <code>/etc/hyperrelay/release-signing.pub</code> (and in the release directory <code>/opt/hyperrelay/public/download/release-signing.pub</code>).</li><li>Before deploying on any new Linux node, install that public key to <code>/etc/hyperrelay/release-signing.pub</code> (or set <code>HYPERRELAY_RELEASE_PUBLIC_KEY</code> to a custom path):</li></ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">BASH</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code>mkdir -p /etc/hyperrelay
+curl -fLSs 'https://your-panel-domain:18888/download/release-signing.pub' -o /etc/hyperrelay/release-signing.pub</code></pre></div>
+<blockquote class="callout callout-info"><p>If the panel still uses an untrusted self-signed certificate, add <code>-k</code> to <code>curl</code> (or import the panel CA into the node OS trust store); using a domain with Let's Encrypt or a trusted IP certificate is strongly recommended.</p></blockquote>
+<h3 id="12-online-overseas-offline-installation">1.2 Online, Overseas &amp; Offline Installation<a class="anchor-link" href="#12-online-overseas-offline-installation" aria-label="Section link">#</a></h3>
+<p>Click <strong>Deploy (🚀)</strong> on any device group in <strong>Device Groups</strong> to generate commands using <code>/download/hyperrelay_config.json</code>:</p>
+<ul><li><strong>Online Install</strong> (<code>Linux x86_64</code> and <code>Linux aarch64</code>):<div class="code-block"><div class="code-head"><span class="code-lang">BASH</span><button type="button" class="copy-btn" data-copy>Copy</button></div><pre><code>  bash &lt;(curl -fLSs 'https://your-panel-url/download/hyperrelay-install.sh') rel_nodeclient [-o] -t '&lt;Token&gt;' -u 'https://your-panel-url' [--allow-targets '&lt;target-whitelist&gt;']</code></pre></div>
+<p>The script automatically detects CPU architecture → downloads binary &amp; <code>.sig</code> → verifies signature via <code>openssl</code> → installs to <code>/opt/hyperrelay/node</code> → tunes kernel TCP queues &amp; congestion control (<code>-m 1</code> Cubic+fq_codel, <code>-m 2</code> BBR+fq) → registers and starts <code>hyperrelay-node.service</code>.</p></li><li><strong>Offline Install</strong>: Download the matching architecture <code>.tar.gz</code> archive from the Deploy dialog, upload it as <code>offline.tar.gz</code>, and execute the provided <code>tar -xzf ... &amp;&amp; bash &quot;$work_dir/offline.sh&quot; ...</code> command (also supports <code>--allow-targets</code> and signature verification).</li></ul>
+<h3 id="13-automatic---allow-targets-network-security-policy">1.3 Automatic <code>--allow-targets</code> &amp; Network Security Policy<a class="anchor-link" href="#13-automatic---allow-targets-network-security-policy" aria-label="Section link">#</a></h3>
+<p>The node enforces a three-tier anti-SSRF destination policy (see <code>pkg/forwarder/destination.go#L67-L134</code>):</p>
+<ol><li><strong>Always Denied (Non-Overridable)</strong>: Loopback (<code>127.0.0.1/::1</code>), link-local (<code>169.254.x.x</code>), <code>0.0.0.0/8</code>, <code>100.64.0.0/10</code> reserved ranges, and <strong>the resolved IP of the master panel itself</strong>.</li><li><strong>Local Interface IPs (<code>Local</code>)</strong>: Traffic targeting the node's own public or private NIC IP is blocked by default to prevent self-looping; <strong>it is permitted only when explicitly listed with a port suffix in <code>--allow-targets</code> (e.g., <code>198.51.100.20/32@1445</code>)</strong>.</li><li><strong>Private RFC 1918 IPs</strong>: Blocked by default; may be allowed via <code>--allow-targets '10.0.0.0/8'</code> or <code>'192.168.1.5/32@3306'</code>.</li></ol>
+<p><strong>Automatic Computation by Master</strong> (<code>internal/master/service/allow_targets.go</code>):</p>
+<ul><li>When generating a deploy command, the master scans all rules targeting this device group (direct rules, fallback takeover rules, and chain last-hop rules) and appends deduplicated, sorted <code>IP/32@port</code> (or <code>IP/128@port</code> for IPv6) entries to <code>--allow-targets '...'</code>.</li><li>Private IP targets are included only when created by an <strong>admin</strong> or by the <strong>single-end tunnel owner</strong>, preventing regular users from probing operator LANs via shared outbounds.</li><li>If you <strong>deploy a node first and add a same-host target rule later</strong>, re-open <strong>Deploy</strong> and re-run the updated command to refresh the <code>systemd</code> unit flags.</li></ul>
+<hr />
+<h2 id="2-full-node-binary-cli-reference-environment-variables">2. Full Node Binary CLI Reference &amp; Environment Variables<a class="anchor-link" href="#2-full-node-binary-cli-reference-environment-variables" aria-label="Section link">#</a></h2>
+<p>Main node binary version <code>nc20260412-open</code> (<code>cmd/node/main.go</code>):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Flag / Subcommand</th><th style="text-align:left">Env Fallback</th><th style="text-align:left">Default</th><th style="text-align:left">Description</th></tr></thead><tbody><tr><td style="text-align:left"><code>-t &lt;Token&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left">Required</td><td style="text-align:left">Device group authentication token</td></tr><tr><td style="text-align:left"><code>-u &lt;MasterURL&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left">Required</td><td style="text-align:left">Master URL (<code>https://</code>; <code>http://</code> requires <code>--trust-private-network</code> on private LANs only)</td></tr><tr><td style="text-align:left"><code>-o</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Enable outbound mode (starts local <code>QUIC/UDP</code> and <code>TLS/TCP</code> tunnel servers)</td></tr><tr><td style="text-align:left"><code>-ws-port &lt;Port&gt;</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>0</code></td><td style="text-align:left">Outbound tunnel listen port. If <code>&lt;= 0</code> and <code>--state-dir</code> is set, uses <code>28888</code>; otherwise attempts to read the port from master <code>connect_host</code>, falling back to <code>28888</code></td></tr><tr><td style="text-align:left"><code>-tunnel-type</code></td><td style="text-align:left">—</td><td style="text-align:left"><code>&quot;quic&quot;</code></td><td style="text-align:left">Compatibility startup label (actual transport is governed by master rule sync)</td></tr><tr><td style="text-align:left"><code>--allow-targets</code></td><td style="text-align:left"><code>HYPERRELAY_ALLOW_TARGETS</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">Permitted private or local-NIC target exceptions, comma-separated <code>CIDR</code> or <code>CIDR@port</code></td></tr><tr><td style="text-align:left"><code>--block-targets</code></td><td style="text-align:left"><code>HYPERRELAY_BLOCK_TARGETS</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">Additional forced block CIDRs (takes precedence over <code>--allow-targets</code>), comma-separated</td></tr><tr><td style="text-align:left"><code>--trust-private-network</code></td><td style="text-align:left"><code>HYPERRELAY_TRUST_PRIVATE_NETWORK=1</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Allows <code>http://</code> master URLs and plaintext <code>http</code>/<code>ws</code> tunnels in isolated private-network test labs</td></tr><tr><td style="text-align:left"><code>--state-dir</code></td><td style="text-align:left"><code>HYPERRELAY_STATE_DIR</code></td><td style="text-align:left">OS app state dir</td><td style="text-align:left">Absolute path for persistent traffic ledger; Linux root defaults to per-master/per-group paths under <code>/var/lib/hyperrelay/state</code></td></tr><tr><td style="text-align:left"><code>--pool-size</code></td><td style="text-align:left"><code>HYPERRELAY_TUNNEL_POOL_SIZE</code></td><td style="text-align:left"><code>4</code></td><td style="text-align:left">Multiplexed tunnel pool slots per inbound-to-outbound pair (<code>1..16</code>)</td></tr><tr><td style="text-align:left"><code>--tls-smux-v2</code></td><td style="text-align:left"><code>HYPERRELAY_TLS_SMUX_V2</code></td><td style="text-align:left"><code>true</code> (<code>&quot;1&quot;</code>)</td><td style="text-align:left">Enable TLS SMUX v2 protocol negotiation</td></tr><tr><td style="text-align:left"><code>--quic-udp-mode</code></td><td style="text-align:left"><code>HYPERRELAY_QUIC_UDP_MODE</code></td><td style="text-align:left"><code>&quot;auto&quot;</code></td><td style="text-align:left">QUIC UDP transport mode: <code>auto</code> or <code>stream</code></td></tr><tr><td style="text-align:left"><code>--rust-quic-binary</code></td><td style="text-align:left"><code>NYANPASS_RUST_QUIC_BINARY</code></td><td style="text-align:left"><code>&quot;&quot;</code></td><td style="text-align:left">Optional Linux Rust QUIC worker binary path</td></tr><tr><td style="text-align:left"><code>--no-prewarm</code></td><td style="text-align:left"><code>HYPERRELAY_NO_PREWARM=1</code></td><td style="text-align:left"><code>false</code></td><td style="text-align:left">Disable tunnel pool prewarming</td></tr><tr><td style="text-align:left">Concurrency &amp; Admission Limits</td><td style="text-align:left"><code>HYPERRELAY_PROCESS_TCP_LIMIT</code>, etc.</td><td style="text-align:left"><code>16384</code> / <code>1024</code> / <code>128</code> / <code>64 MiB</code>, etc.</td><td style="text-align:left">Covers <code>process-tcp-limit</code>, <code>process-pending-limit</code>, <code>peer-pending-limit</code>, <code>user-udp-buffer-bytes</code>, <code>inbound-transport-limit</code>, <code>inbound-auth-limit</code>, <code>authorized-udp-limit</code>, <code>outbound-slot-limit</code>, <code>peer-outbound-slot-limit</code>, <code>listener-limit</code></td></tr><tr><td style="text-align:left"><code>traffic-migrate</code> subcommand</td><td style="text-align:left">—</td><td style="text-align:left">—</td><td style="text-align:left"><code>node traffic-migrate -from &lt;old-dir&gt; -to &lt;new-dir&gt;</code>: migrate a stopped node's local traffic ledger</td></tr></tbody></table></div>
+<p><strong>Environment-Only Advanced Ops Flags</strong> (no CLI flags; see <code>cmd/node/main.go#L159-L161</code>):</p>
+<ul><li><code>HYPERRELAY_REMOTE_TERMINAL=1</code>: Allow admins to open a remote web terminal on this node (requires Linux + HTTPS master link).</li><li><code>HYPERRELAY_REMOTE_UPDATE=1</code>: Allow admins to trigger remote OTA binary upgrades from the console.</li><li><code>HYPERRELAY_RELEASE_PUBLIC_KEY</code>: Custom signing public key path (default <code>/etc/hyperrelay/release-signing.pub</code>).</li></ul>
+<hr />
+<h2 id="3-node-probe-weight-scheduling-remote-terminal-ota-updates">3. Node Probe, Weight Scheduling, Remote Terminal &amp; OTA Updates<a class="anchor-link" href="#3-node-probe-weight-scheduling-remote-terminal-ota-updates" aria-label="Section link">#</a></h2>
+<figure class="doc-figure"><img src="../../assets/screenshots/admin-nodes-probe.png" alt="Admin Node Probe Page" decoding="async" data-zoomable="1" /><figcaption>Admin Node Probe Page</figcaption></figure>
+<h3 id="31-node-probe-nodes-metrics-quick-actions">3.1 Node Probe (<code>#/nodes</code>) Metrics &amp; Quick Actions<a class="anchor-link" href="#31-node-probe-nodes-metrics-quick-actions" aria-label="Section link">#</a></h3>
+<ul><li><strong>Admin View Metrics</strong>: Shows online status, region/IP scope (<code>public</code>/<code>private</code>), CPU %, memory, disk, live inbound/outbound throughput, TCP/UDP connections, and last heartbeat. Click <strong>Details</strong> for public IPv4/IPv6, hostname, uptime, boot time, last rule sync, OS/arch/version, CPU model, Swap, 1/5/15-min load averages, process count, cumulative traffic, and expandable &quot;Group Traffic Summary&quot;.</li><li><strong>Admin Quick Actions</strong>:<ul><li><strong>Weight (<code>0–10</code> integer, <code>Site Outbound</code> only)</strong>: Takes effect immediately upon save. <strong>Setting weight to <code>0</code> drains the outbound</strong>: the master treats it as <code>Disabled</code> and immediately fails traffic over to its <code>fallback_group</code> (if none is configured, affected rules pause with <code>egress disabled by weight</code>).</li><li><strong>Disconnect / Clean Offline</strong>: Kick an active node session, or clean offline nodes — note that if an offline device group has <strong>no referencing rules and is a single-end tunnel (<code>uid &gt; 0</code>)</strong>, Clean Offline <strong>deletes the device group</strong>; otherwise it sets <code>hide_status = 1</code> (hides from probe).</li><li><strong>Update / Update All Upgradable Nodes</strong>: Pushes a binary upgrade command to selected nodes (max 16 per batch). Each node verifies SHA-256 and signature, backs up the old binary to <code>.previous</code>, replaces the executable, and restarts via systemd (3-minute timeout; requires <code>HYPERRELAY_REMOTE_UPDATE=1</code>).</li><li><strong>Terminal (<code>#/terminal/:handle</code>)</strong>: Requires <code>Admin</code> + <code>HTTPS control link</code> + <code>Linux</code> + <code>HYPERRELAY_REMOTE_TERMINAL=1</code>. Generates a one-time <strong>30-second</strong> <code>/terminal.html</code> ticket; max 1 active session per node, max <strong>30 minutes</strong> per session, with admin session validity re-verified every 5 seconds.</li></ul></li></ul>
+<hr />
+<h2 id="4-node-deployment-forwarding-troubleshooting">4. Node Deployment &amp; Forwarding Troubleshooting<a class="anchor-link" href="#4-node-deployment-forwarding-troubleshooting" aria-label="Section link">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Symptom / Error</th><th style="text-align:left">Root Cause</th><th style="text-align:left">Solution</th></tr></thead><tbody><tr><td style="text-align:left"><code>curl: (60) SSL certificate problem</code></td><td style="text-align:left">Panel uses a self-signed cert without a trusted domain</td><td style="text-align:left">Configure a domain + Let's Encrypt cert (recommended), or change <code>curl -fLSs</code> to <code>curl -kfLSs</code></td></tr><tr><td style="text-align:left"><code>Please install the release signing public key from a trusted channel</code></td><td style="text-align:left">Missing <code>/etc/hyperrelay/release-signing.pub</code> on the node</td><td style="text-align:left">Copy the current panel's public key to <code>/etc/hyperrelay/release-signing.pub</code> (see Section 1.1)</td></tr><tr><td style="text-align:left"><code>Verification failure / RSA_padding_check...</code></td><td style="text-align:left">Stale public key from an <strong>older panel</strong> does not match the current private key</td><td style="text-align:left">Re-download and overwrite <code>/etc/hyperrelay/release-signing.pub</code> from the active panel</td></tr><tr><td style="text-align:left"><code>Auth failed: metering identity confirmation failed</code></td><td style="text-align:left">Node was reinstalled/migrated without its old local traffic ledger, generating a new <code>stream</code> ID while the token was not reset</td><td style="text-align:left">Click <strong>Reset Token</strong> on the device group (sets <code>allow_stream_replace = true</code>) and redeploy with the new token</td></tr><tr><td style="text-align:left">Rule is <code>Active</code> but unreachable; diagnostics report <code>destination denied by node network policy</code></td><td style="text-align:left">Target points to the node's <strong>own NIC IP</strong> (e.g., co-located Shadowsocks) without <code>--allow-targets</code></td><td style="text-align:left">Open <strong>Deploy</strong> in the panel and re-run the updated command with <code>--allow-targets 'IP/32@port'</code></td></tr><tr><td style="text-align:left">Node logs <code>context deadline exceeded</code> or <code>TLS Tunnel</code> timeout</td><td style="text-align:left">Panel <code>18888/TCP</code> or outbound <code>28888/TCP+UDP</code> is blocked by a firewall/security group</td><td style="text-align:left">Open required ports in cloud security groups / <code>ufw</code> / <code>iptables</code>, and verify <code>connect_host</code> is not set to an inbound IP or <code>127.0.0.1</code></td></tr></tbody></table></div>
+      </article>
+      <nav class="doc-pager" aria-label="Chapter navigation">
+    <a class="pager-card pager-prev" href="02-device-groups-and-json.html"><span class="pager-dir">← Previous</span><strong>2. Device Groups &amp; Advanced JSON</strong><small>Admin Manual</small></a>
+    <a class="pager-card pager-next" href="04-commerce-plans-redeem.html"><span class="pager-dir">Next →</span><strong>4. Plans, Orders &amp; Redeem Codes</strong><small>Admin Manual</small></a>
+  </nav>
+      <footer class="doc-footer">
+        <span>HyperRelay Official User &amp; Ops Documentation · Source-Verified</span>
+        <span>Press <kbd>Ctrl K</kbd> to search docs anytime</span>
+      </footer>
+    </main>
+
+    <aside class="toc" aria-label="On This Page">
+      <div class="toc-inner">
+        <div class="toc-title">On This Page</div>
+        <ul><li class="toc-l2"><a href="#1-node-installation-release-signing-public-key">1. Node Installation &amp; Release Signing Public Key</a></li><li class="toc-l3"><a href="#11-signing-public-key-prerequisite-required">1.1 Signing Public Key Prerequisite (Required)</a></li><li class="toc-l3"><a href="#12-online-overseas-offline-installation">1.2 Online, Overseas &amp; Offline Installation</a></li><li class="toc-l3"><a href="#13-automatic---allow-targets-network-security-policy">1.3 Automatic --allow-targets &amp; Network Security Policy</a></li><li class="toc-l2"><a href="#2-full-node-binary-cli-reference-environment-variables">2. Full Node Binary CLI Reference &amp; Environment Variables</a></li><li class="toc-l2"><a href="#3-node-probe-weight-scheduling-remote-terminal-ota-updates">3. Node Probe, Weight Scheduling, Remote Terminal &amp; OTA Updates</a></li><li class="toc-l3"><a href="#31-node-probe-nodes-metrics-quick-actions">3.1 Node Probe (#/nodes) Metrics &amp; Quick Actions</a></li><li class="toc-l2"><a href="#4-node-deployment-forwarding-troubleshooting">4. Node Deployment &amp; Forwarding Troubleshooting</a></li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="search-modal" id="searchModal" hidden>
+    <div class="search-backdrop" data-close-search></div>
+    <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="search" id="searchInput" placeholder="Search keywords, e.g. fallback_group, --allow-targets, ratio, Telegram…" autocomplete="off" />
+        <button type="button" class="search-close" data-close-search>Esc</button>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="search-empty">Type 1 or more keywords to search across all User Manual and Admin Manual chapters.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-frame">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="Close image preview">✕</button>
+    </figure>
+  </div>
+
+  <script src="../../assets/search-data-en.js"></script>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
