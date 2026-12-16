@@ -33,6 +33,11 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 	registerSource := middleware.NewAuthRateLimit(12, 8)
 	captchaGenerate := middleware.NewAuthRateLimit(20, 5)
 	captchaCheck := middleware.NewAuthRateLimit(24, 15)
+	resetReqLimit := middleware.NewAuthRateLimit(6, 15)
+	resetConfirmLimit := middleware.NewAuthRateLimit(10, 15)
+
+	// Prometheus 监控导出端点（需在系统设置 metrics_config 或 METRICS_TOKEN 中启用并鉴权）
+	r.GET("/metrics", api.HandlePrometheusMetrics)
 
 	// 挂载 REST API
 	v1 := r.Group("/api/v1")
@@ -44,6 +49,8 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		v1.POST("/auth/login", loginSource.BySource, api.HandleLogin(loginAccount))
 		v1.POST("/auth/register", registerSource.BySource, api.HandleRegister)
 		v1.POST("/auth/logout", api.HandleLogout)
+		v1.POST("/auth/password/reset-request", resetReqLimit.BySource, api.HandleTelegramPasswordResetRequest(resetReqLimit))
+		v1.POST("/auth/password/reset-confirm", resetConfirmLimit.BySource, api.HandleTelegramPasswordResetConfirm(resetConfirmLimit))
 		v1.GET("/auth/captcha/get", captchaGenerate.BySource, api.HandleGetCaptcha)
 		v1.POST("/auth/captcha/get", captchaGenerate.BySource, api.HandleGetCaptcha)
 		v1.POST("/auth/captcha/check", captchaCheck.BySource, api.HandleCheckCaptcha)
@@ -63,14 +70,14 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 
 		// 网页交互式终端 WebSocket 通道 (terminal.html)
 		v1.GET("/system/node/terminal_ws/:sessionId", middleware.WebSocketAuth(service.TerminalWebSocketProtocol), middleware.AdminRequired(), api.HandleNodeTerminalWS)
-		v1.POST("/system/node/terminal", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeTerminalSession)
-		v1.POST("/system/node/terminal/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeTerminalSession)
+		v1.POST("/system/node/terminal", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleNodeTerminalSession)
+		v1.POST("/system/node/terminal/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleNodeTerminalSession)
 
 		// 探针看板控制与维护接口 (tz.html 与 tz2.html)
-		v1.PUT("/system/node/weight/:gid/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleSetNodeWeight)
-		v1.POST("/system/node/kick/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleKickNode)
-		v1.POST("/system/node/kick/offline", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleKickOfflineNodes)
-		v1.POST("/system/node/update", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleUpdateNodeClient)
+		v1.PUT("/system/node/weight/:gid/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleSetNodeWeight)
+		v1.POST("/system/node/kick/:handle", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleKickNode)
+		v1.POST("/system/node/kick/offline", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleKickOfflineNodes)
+		v1.POST("/system/node/update", middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware(), api.HandleUpdateNodeClient)
 		v1.GET("/system/node/update/:id", middleware.AuthRequired(), middleware.AdminRequired(), api.HandleNodeUpdateStatus)
 
 		// 节点 WebSocket 控制信道与配置接口
@@ -85,6 +92,7 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 		v1.GET("/payment/simulate", api.HandleRetiredPayment)
 		v1.GET("/payment/epay/notify", api.HandleEpayNotify)
 		v1.POST("/payment/epay/notify", api.HandleEpayNotify)
+		v1.POST("/payment/epusdt/notify", api.HandleEpusdtNotify)
 		v1.GET("/payment/epay/return", func(c *gin.Context) {
 			c.Redirect(http.StatusFound, "/#/orders")
 		})
@@ -105,6 +113,9 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 			userAuthed.GET("/aff/log", api.HandleUserAffLog)
 			userAuthed.POST("/aff/deposit", api.HandleUserAffDeposit)
 			userAuthed.POST("/telegram/bind", api.HandleUserTelegramBind)
+			userAuthed.POST("/2fa/setup", api.HandleTOTPSetup)
+			userAuthed.POST("/2fa/enable", api.HandleTOTPEnable)
+			userAuthed.POST("/2fa/disable", api.HandleTOTPDisable)
 
 			// 转发规则
 			userAuthed.GET("/forward", api.HandleGetForwardRules)
@@ -149,15 +160,19 @@ func SetupRouter(cfg *config.Config) *gin.Engine {
 
 		// 管理员鉴权路由
 		adminAuthed := v1.Group("/admin")
-		adminAuthed.Use(middleware.AuthRequired(), middleware.AdminRequired())
+		adminAuthed.Use(middleware.AuthRequired(), middleware.AdminRequired(), api.AdminAuditMiddleware())
 		{
 			adminAuthed.GET("/kv/:key", api.HandleGetKV)
 			adminAuthed.PUT("/kv/:key", api.HandlePutKV)
+			adminAuthed.GET("/audit_logs", api.HandleAdminAuditLogs)
+			adminAuthed.GET("/backup/list", api.HandleAdminBackupList)
+			adminAuthed.POST("/backup/now", api.HandleAdminBackupNow)
 			adminAuthed.GET("/user", api.HandleAdminUserList)
 			adminAuthed.PUT("/user", api.HandleAdminUserCreate)
 			adminAuthed.POST("/user/:id", api.HandleAdminUserUpdate)
 			adminAuthed.DELETE("/user", api.HandleAdminUserDelete)
 			adminAuthed.POST("/user/:id/reset_password", api.HandleResetPassword)
+			adminAuthed.POST("/user/:id/reset_2fa", api.HandleAdminResetTOTP)
 			adminAuthed.GET("/usergroup", api.HandleAdminUserGroupList)
 			adminAuthed.PUT("/usergroup", api.HandleAdminUserGroupCreate)
 			adminAuthed.POST("/usergroup/:id", api.HandleAdminUserGroupUpdate)

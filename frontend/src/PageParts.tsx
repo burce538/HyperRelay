@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ChevronLeft, ChevronRight, Eye, EyeOff, RefreshCw } from 'lucide-react'
 import { errorText, request, SessionExpired, type Method } from './api'
+import { useI18n } from './i18n'
 import { Dialog } from './RuleEditor'
 
 export type Context = { token: string; onExpired: (message: string) => void; refreshSiteInfo?: () => void }
@@ -114,8 +115,9 @@ export function useResource<T>(path: string | null, { token, onExpired }: Contex
 }
 
 export function PageTitle({ title, description, children }: { title: string; description?: string; children?: ReactNode }) {
+  const { t } = useI18n()
   return <div className="page-heading">
-    <div><h1>{title}</h1>{description && <p>{description}</p>}</div>
+    <div><h1>{t(title)}</h1>{description && <p>{t(description)}</p>}</div>
     {children && <div className="page-actions">{children}</div>}
   </div>
 }

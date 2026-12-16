@@ -95,6 +95,47 @@ PY
     fi
     chmod 0600 "$out"
     echo -e "${GREEN}数据库已安全备份至: ${out}${NC}"
+    local keep="${HYPERRELAY_BACKUP_KEEP:-}"
+    if [[ "$keep" =~ ^[0-9]+$ ]] && [ "$keep" -ge 1 ]; then
+        ls -1t "${BACKUP_DIR}"/data.db.* 2>/dev/null | tail -n +"$((keep + 1))" | xargs -r rm -f --
+    fi
+}
+
+cmd_backup_cron() {
+    require_root
+    local sub="${1:-status}"
+    local cron_file="/etc/cron.d/hyperrelay-backup"
+    case "$sub" in
+        enable)
+            local hour="${2:-3}"
+            local keep="${3:-7}"
+            if ! [[ "$hour" =~ ^[0-9]+$ ]] || [ "$hour" -lt 0 ] || [ "$hour" -gt 23 ]; then
+                echo -e "${RED}错误: 小时参数必须为 0-23${NC}" >&2; exit 1
+            fi
+            if ! [[ "$keep" =~ ^[0-9]+$ ]] || [ "$keep" -lt 1 ] || [ "$keep" -gt 365 ]; then
+                echo -e "${RED}错误: 保留份数必须为 1-365${NC}" >&2; exit 1
+            fi
+            cat > "$cron_file" <<EOF
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+0 ${hour} * * * root HYPERRELAY_BACKUP_KEEP=${keep} /usr/local/bin/hyperrelay backup >/dev/null 2>&1
+EOF
+            chmod 0644 "$cron_file"
+            echo -e "${GREEN}已开启每日 ${hour}:00 自动备份，保留最近 ${keep} 份 (${cron_file})${NC}"
+            ;;
+        disable)
+            rm -f "$cron_file"
+            echo -e "${GREEN}已关闭系统定时备份任务。${NC}"
+            ;;
+        status|*)
+            if [ -f "$cron_file" ]; then
+                echo -e "${CYAN}=== 定时备份任务已启用 (${cron_file}) ===${NC}"
+                cat "$cron_file"
+            else
+                echo -e "${YELLOW}定时备份任务未启用。启用示例: hyperrelay backup-cron enable 3 7${NC}"
+            fi
+            ;;
+    esac
 }
 
 cmd_reset_pass() {
@@ -219,12 +260,13 @@ case "${1:-menu}" in
     update|upgrade) cmd_update "${2:-}" ;;
     reset-pass|passwd) cmd_reset_pass "${2:-}" ;;
     backup) cmd_backup ;;
+    backup-cron) shift; cmd_backup_cron "$@" ;;
     pubkey) cmd_pubkey ;;
     cert) shift; "${APP_DIR}/cert.sh" "$@" ;;
     uninstall) cmd_uninstall "${2:-}" ;;
     version|-v|--version) get_version ;;
     *)
-        echo "用法: hyperrelay [status|start|stop|restart|log|update|reset-pass|backup|pubkey|cert|uninstall|version]"
+        echo "用法: hyperrelay [status|start|stop|restart|log|update|reset-pass|backup|backup-cron|pubkey|cert|uninstall|version]"
         exit 1
         ;;
 esac

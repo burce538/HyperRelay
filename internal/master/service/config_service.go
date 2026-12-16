@@ -188,6 +188,22 @@ func (s *configService) DefaultValue(key string) string {
 		}
 		bytes, _ := json.Marshal(defaultOffline)
 		return string(bytes)
+	case "auto_backup_config":
+		defaultBackup := map[string]interface{}{
+			"enable":         false,
+			"interval_hours": 24,
+			"keep_count":     7,
+			"backup_dir":     "",
+		}
+		bytes, _ := json.Marshal(defaultBackup)
+		return string(bytes)
+	case "metrics_config":
+		defaultMetrics := map[string]interface{}{
+			"enable": false,
+			"token":  "",
+		}
+		bytes, _ := json.Marshal(defaultMetrics)
+		return string(bytes)
 	}
 	return ""
 }
@@ -259,13 +275,13 @@ func (s *configService) PutKV(ctx context.Context, key string, rawBytes []byte) 
 	}
 
 	// 核心配置防止被空字符串洗掉
-	if finalValue == "" && (key == "site_info" || key == "invite_config" || key == "payment_info" || key == "telegram-bot-config" || key == "device-offline-notify-config") {
+	if finalValue == "" && (key == "site_info" || key == "invite_config" || key == "payment_info" || key == "telegram-bot-config" || key == "device-offline-notify-config" || key == "auto_backup_config" || key == "metrics_config") {
 		return ErrConfigEmpty
 	}
 
 	// 核心配置 JSON 格式与 Schema 合法性校验
 	switch key {
-	case "site_info", "invite_config", "payment_info", "telegram-bot-config", "device-offline-notify-config":
+	case "site_info", "invite_config", "payment_info", "telegram-bot-config", "device-offline-notify-config", "auto_backup_config", "metrics_config":
 		if finalValue != "" {
 			var check map[string]interface{}
 			if err := json.Unmarshal([]byte(finalValue), &check); err != nil {

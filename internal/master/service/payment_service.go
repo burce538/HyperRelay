@@ -1,6 +1,7 @@
 package service
 
 import (
+	"bytes"
 	"context"
 	"crypto/md5"
 	"crypto/subtle"
@@ -8,9 +9,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"math"
+	"net/http"
 	"net/url"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -56,9 +60,18 @@ func (g PaymentGateway) merchantID() string {
 func (g PaymentGateway) SupportsCheckout() bool {
 	submit, valid := parsePaymentURL(g.URL)
 	_, callbackValid := parsePaymentURL(g.CallbackHost)
-	return g.Enable && g.Type == "epay" && g.Name != "" && g.Secret != "" && g.MerchantID() != "" &&
-		valid && callbackValid && !strings.HasPrefix(submit.Path, "/api/") &&
-		g.FeeRatio >= 0 && !math.IsInf(g.FeeRatio, 0)
+	if !g.Enable || g.Name == "" || g.Secret == "" || !valid || !callbackValid ||
+		strings.HasPrefix(submit.Path, "/api/") || g.FeeRatio < 0 || math.IsInf(g.FeeRatio, 0) || math.IsNaN(g.FeeRatio) {
+		return false
+	}
+	switch g.Type {
+	case "epay":
+		return g.MerchantID() != ""
+	case "epusdt":
+		return true
+	default:
+		return false
+	}
 }
 
 func (g PaymentGateway) supportsCheckout() bool {
@@ -112,6 +125,8 @@ type PaymentService interface {
 	GetDepositPaymentURL(ctx context.Context, uid uint, orderNo string, consoleReturn bool) (string, error)
 	AcceptEpayNotify(ctx context.Context, params url.Values) error
 	EpaySignature(params url.Values, secret string) [md5.Size]byte
+	AcceptEpusdtNotify(ctx context.Context, payload map[string]interface{}) error
+	EpusdtSignature(params map[string]string, secret string) [md5.Size]byte
 }
 
 type paymentService struct{}
@@ -205,6 +220,16 @@ func (s *paymentService) CreateDepositOrder(ctx context.Context, uid uint, gatew
 		return "", fmt.Errorf("创建充值订单失败: %w", err)
 	}
 
+	if gw.Type == "epusdt" {
+		payURL, err := s.createEpusdtTransaction(ctx, gw, order, consoleReturn)
+		if err != nil {
+			_ = model.DB.WithContext(ctx).Delete(&order).Error
+			return "", err
+		}
+		_ = model.DB.WithContext(ctx).Model(&order).Update("payment_url", payURL).Error
+		return payURL, nil
+	}
+
 	return s.buildPaymentURL(gw, order, consoleReturn), nil
 }
 
@@ -225,6 +250,18 @@ func (s *paymentService) GetDepositPaymentURL(ctx context.Context, uid uint, ord
 	gw, ok := info.CheckoutGateway(order.PaymentGateway)
 	if !ok {
 		return "", ErrGatewayUnavailable
+	}
+
+	if gw.Type == "epusdt" {
+		if order.PaymentURL != "" {
+			return order.PaymentURL, nil
+		}
+		payURL, err := s.createEpusdtTransaction(ctx, gw, order, consoleReturn)
+		if err != nil {
+			return "", err
+		}
+		_ = model.DB.WithContext(ctx).Model(&order).Update("payment_url", payURL).Error
+		return payURL, nil
 	}
 
 	return s.buildPaymentURL(gw, order, consoleReturn), nil
@@ -305,4 +342,174 @@ func (s *paymentService) EpaySignature(params url.Values, secret string) [md5.Si
 		fields = append(fields, key+"="+params.Get(key))
 	}
 	return md5.Sum([]byte(strings.Join(fields, "&") + secret))
+}
+
+// EpusdtSignature 计算 EPUSDT 标准 MD5 签名 (按参数名 ASCII 排序拼接 k=v&... + secret)
+func (s *paymentService) EpusdtSignature(params map[string]string, secret string) [md5.Size]byte {
+	keys := make([]string, 0, len(params))
+	for k, v := range params {
+		if k != "signature" && v != "" {
+			keys = append(keys, k)
+		}
+	}
+	sort.Strings(keys)
+	parts := make([]string, 0, len(keys))
+	for _, k := range keys {
+		parts = append(parts, k+"="+params[k])
+	}
+	return md5.Sum([]byte(strings.Join(parts, "&") + secret))
+}
+
+func formatEpusdtNumber(v interface{}) (string, bool) {
+	switch n := v.(type) {
+	case json.Number:
+		s := strings.TrimSpace(n.String())
+		if f, err := strconv.ParseFloat(s, 64); err == nil {
+			return strconv.FormatFloat(f, 'f', -1, 64), true
+		}
+		return s, s != ""
+	case float64:
+		return strconv.FormatFloat(n, 'f', -1, 64), true
+	case int:
+		return strconv.Itoa(n), true
+	case int64:
+		return strconv.FormatInt(n, 10), true
+	case string:
+		s := strings.TrimSpace(n)
+		return s, s != ""
+	default:
+		return "", false
+	}
+}
+
+func (s *paymentService) createEpusdtTransaction(ctx context.Context, gw PaymentGateway, order model.Order, consoleReturn bool) (string, error) {
+	amountFloat, err := strconv.ParseFloat(order.PaymentAmount, 64)
+	if err != nil || amountFloat <= 0 {
+		return "", ErrInvalidDepositAmount
+	}
+	callback := strings.TrimRight(gw.CallbackHost, "/")
+	returnPath := "/#/orders"
+	if consoleReturn {
+		returnPath = "/console/#/orders"
+	}
+	notifyURL := callback + "/api/v1/payment/epusdt/notify"
+	redirectURL := callback + returnPath
+	amountStr := strconv.FormatFloat(amountFloat, 'f', -1, 64)
+
+	signParams := map[string]string{
+		"amount":       amountStr,
+		"notify_url":   notifyURL,
+		"order_id":     order.OrderNo,
+		"redirect_url": redirectURL,
+	}
+	sig := s.EpusdtSignature(signParams, gw.Secret)
+
+	reqBody := map[string]interface{}{
+		"order_id":     order.OrderNo,
+		"amount":       amountFloat,
+		"notify_url":   notifyURL,
+		"redirect_url": redirectURL,
+		"signature":    hex.EncodeToString(sig[:]),
+	}
+	rawReq, _ := json.Marshal(reqBody)
+
+	endpoint := strings.TrimRight(gw.URL, "/") + "/api/v1/order/create-transaction"
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(rawReq))
+	if err != nil {
+		return "", fmt.Errorf("构造 EPUSDT 请求失败: %w", err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{
+		Timeout: 10 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", fmt.Errorf("请求 EPUSDT 网关失败: %w", err)
+	}
+	defer resp.Body.Close()
+	body, err := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+	if err != nil {
+		return "", fmt.Errorf("读取 EPUSDT 响应失败: %w", err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		return "", fmt.Errorf("EPUSDT 网关返回异常状态码: %d", resp.StatusCode)
+	}
+	var parsed struct {
+		StatusCode int    `json:"status_code"`
+		Message    string `json:"message"`
+		Data       struct {
+			PaymentURL string `json:"payment_url"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(body, &parsed); err != nil {
+		return "", fmt.Errorf("解析 EPUSDT 响应失败: %w", err)
+	}
+	if parsed.StatusCode != 200 || parsed.Data.PaymentURL == "" {
+		msg := strings.TrimSpace(parsed.Message)
+		if msg == "" {
+			msg = "EPUSDT 未返回有效支付链接"
+		}
+		return "", errors.New(msg)
+	}
+	u, err := url.Parse(parsed.Data.PaymentURL)
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" {
+		return "", errors.New("EPUSDT 返回的支付链接无效")
+	}
+	return parsed.Data.PaymentURL, nil
+}
+
+// AcceptEpusdtNotify 处理 EPUSDT 异步回调通知并原子入账
+func (s *paymentService) AcceptEpusdtNotify(ctx context.Context, payload map[string]interface{}) error {
+	if len(payload) == 0 {
+		return ErrInvalidPaymentNotify
+	}
+	orderID, _ := payload["order_id"].(string)
+	tradeID, _ := payload["trade_id"].(string)
+	sigHex, _ := payload["signature"].(string)
+	statusStr, okStatus := formatEpusdtNumber(payload["status"])
+	amountStr, okAmount := formatEpusdtNumber(payload["amount"])
+	if orderID == "" || tradeID == "" || sigHex == "" || !okStatus || statusStr != "2" || !okAmount {
+		return ErrInvalidPaymentNotify
+	}
+
+	var order model.Order
+	if err := model.DB.WithContext(ctx).Where("order_no = ? AND type = ?", orderID, DepositOrderType).First(&order).Error; err != nil {
+		return err
+	}
+
+	info, err := s.GetPaymentConfig(ctx)
+	if err != nil {
+		return err
+	}
+	gw, ok := info.CheckoutGateway(order.PaymentGateway)
+	if !ok || gw.Type != "epusdt" {
+		return ErrInvalidPaymentNotify
+	}
+
+	received, amountErr := MoneyCents(amountStr)
+	expected, expectedErr := MoneyCents(order.PaymentAmount)
+	if amountErr != nil || expectedErr != nil || expected <= 0 || received != expected {
+		return ErrInvalidPaymentNotify
+	}
+
+	signMap := make(map[string]string, len(payload))
+	for k, v := range payload {
+		if k == "signature" || v == nil {
+			continue
+		}
+		if sVal, ok := formatEpusdtNumber(v); ok && sVal != "" {
+			signMap[k] = sVal
+		}
+	}
+	sigBytes, err := hex.DecodeString(strings.ToLower(strings.TrimSpace(sigHex)))
+	expectedSig := s.EpusdtSignature(signMap, gw.Secret)
+	if err != nil || subtle.ConstantTimeCompare(sigBytes, expectedSig[:]) != 1 {
+		return ErrInvalidPaymentNotify
+	}
+
+	return DefaultOrderService.SettleDeposit(model.DB.WithContext(ctx), order.ID)
 }

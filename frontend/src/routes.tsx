@@ -3,7 +3,7 @@ import {
   Network, Package, Settings2, ShoppingBag, Ticket, UserRound, UsersRound,
 } from 'lucide-react'
 import { LoadState, PageTitle, type Context, type Row } from './PageParts'
-import { AdminAffiliate, AdminDashboard, AdminOrders, Plans, RedeemCodes, Settings, UserGroups, Users } from './AdminPages'
+import { AdminAffiliate, AdminDashboard, AdminOrders, AuditLogs, Plans, RedeemCodes, Settings, UserGroups, Users } from './AdminPages'
 import { Devices, LookingGlass, Nodes, Terminal } from './NodePages'
 import { Affiliate, Dashboard, Orders, Profile, Shop } from './UserPages'
 import { Rules } from './Rules'
@@ -47,6 +47,7 @@ export function pageFor(path: string, context: Context, user: Row, siteInfo: Row
   }
   if (path === '/nodes/compact') return { label: '节点探针', content: <Nodes context={context} admin={!!user.admin} userId={Number(user.id)} compact /> }
   if (path.startsWith('/terminal/')) return { label: '节点终端', content: <Terminal key={path} handle={path.split('/')[2]} context={context} /> }
+  if (path === '/admin/audit_logs') return { label: '审计日志', content: <AuditLogs context={context} /> }
   const scopedUser = /^\/admin\/users\/([1-9]\d*)\/rules$/.exec(path)
   if (user.admin && scopedUser) return {
     label: '代管规则', content: <Rules {...context} owner={Number(scopedUser[1])} />,

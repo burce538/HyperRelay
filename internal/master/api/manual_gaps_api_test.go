@@ -233,14 +233,14 @@ func TestManualGapsAPI_TelegramWebhookHandlerAndDerivedSecret(t *testing.T) {
 func TestManualGapsAPI_PaymentValidationRetired410AndCaptcha15px(t *testing.T) {
 	setupManualGapsAPIDB(t)
 
-	// 1. Cyber, epusdt, and /api/ submit URL are all rejected by SupportsCheckout()
+	// 1. Cyber and /api/ submit URL are rejected; valid ePay and EPUSDT are supported by SupportsCheckout()
 	for _, gw := range []PaymentGateway{
 		{Name: "cyber-gw", Type: "cyber", Enable: true, URL: "https://pay.example.com/submit.php", PID: "1", Secret: "s", CallbackHost: "https://panel.example.com"},
-		{Name: "epusdt-gw", Type: "epusdt", Enable: true, URL: "https://pay.example.com/submit.php", PID: "1", Secret: "s", CallbackHost: "https://panel.example.com"},
+		{Name: "epusdt-gw", Type: "epusdt", Enable: true, URL: "https://pay.example.com", Secret: "s", CallbackHost: "https://panel.example.com"},
 		{Name: "api-prefix", Type: "epay", Enable: true, URL: "https://pay.example.com/api/submit.php", PID: "1", Secret: "s", CallbackHost: "https://panel.example.com"},
 		{Name: "valid-epay", Type: "epay", Enable: true, URL: "https://pay.example.com/submit.php", PID: "1", Secret: "s", CallbackHost: "https://panel.example.com"},
 	} {
-		want := gw.Name == "valid-epay"
+		want := gw.Name == "valid-epay" || gw.Name == "epusdt-gw"
 		if got := gw.SupportsCheckout(); got != want {
 			t.Fatalf("gateway %s SupportsCheckout()=%v want=%v", gw.Name, got, want)
 		}

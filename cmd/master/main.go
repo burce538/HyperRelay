@@ -72,6 +72,7 @@ func main() {
 	defer cancelObservations()
 	service.StartMasterObservations(observationCtx)
 	service.StartAutoRenewal(observationCtx)
+	service.StartAutoBackup(observationCtx)
 	service.StartTelegramNotifications(observationCtx)
 	service.GlobalTrafficAggregator.Start()
 	defer service.GlobalTrafficAggregator.Stop()

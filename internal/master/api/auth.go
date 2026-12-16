@@ -22,6 +22,7 @@ import (
 type LoginReq struct {
 	Username string `json:"username" binding:"required"`
 	Password string `json:"password" binding:"required"`
+	TOTPCode string `json:"totp_code"`
 }
 
 type RegisterReq struct {
@@ -43,8 +44,17 @@ func HandleLogin(accountLimit *middleware.AuthRateLimit) gin.HandlerFunc {
 			return
 		}
 
-		_, token, err := service.DefaultUserService.Login(c.Request.Context(), req.Username, req.Password)
+		_, token, err := service.DefaultUserService.LoginWithTOTP(c.Request.Context(), req.Username, req.Password, req.TOTPCode)
 		if err != nil {
+			if errors.Is(err, service.ErrTOTPRequired) {
+				c.Header("Cache-Control", "no-store")
+				c.JSON(http.StatusOK, gin.H{
+					"code": 4020,
+					"msg":  err.Error(),
+					"data": gin.H{"totp_required": true},
+				})
+				return
+			}
 			failAuth(c, err)
 			return
 		}

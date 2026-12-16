@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 
@@ -77,4 +78,20 @@ func HandleEpayNotify(c *gin.Context) {
 		return
 	}
 	c.String(http.StatusOK, "success")
+}
+
+// HandleEpusdtNotify EPUSDT 异步回调通知网关
+func HandleEpusdtNotify(c *gin.Context) {
+	dec := json.NewDecoder(http.MaxBytesReader(c.Writer, c.Request.Body, 32<<10))
+	dec.UseNumber()
+	var payload map[string]interface{}
+	if err := dec.Decode(&payload); err != nil {
+		c.String(http.StatusBadRequest, "fail")
+		return
+	}
+	if err := service.DefaultPaymentService.AcceptEpusdtNotify(c.Request.Context(), payload); err != nil {
+		c.String(http.StatusBadRequest, "fail")
+		return
+	}
+	c.String(http.StatusOK, "ok")
 }

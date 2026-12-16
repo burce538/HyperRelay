@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, Pencil, Trash2 } from 'lucide-react'
 import {
-  DataTable, IconAction, jsonObject, LoadState, numeric, object, string, useOperations, useResource,
+  bytes, DataTable, date, IconAction, jsonObject, LoadState, numeric, object, string, useOperations, useResource,
   type Context, type Field, type Row,
 } from './PageParts'
 
@@ -64,8 +64,8 @@ function PaymentEditor({ context, initial, save }: ConfigEditorProps) {
       { key: 'name', label: '通道名称', required: true }, { key: 'enable', label: '启用', type: 'check' },
       { key: 'type', label: '通道类型', required: true, options: gatewayTypes.some(item => item.value === type) || !type
         ? gatewayTypes : [...gatewayTypes, { value: type, label: type }] },
-      { key: 'url', label: '支付网关 URL' }, { key: 'pid', label: '商户 ID（PID）' },
-      { key: 'secret', label: '商户密钥', type: 'secret' }, { key: 'callback_host', label: '回调站点 URL' },
+      { key: 'url', label: '支付网关 URL' }, { key: 'pid', label: '商户 ID（ePay 必填，EPUSDT 留空）' },
+      { key: 'secret', label: '商户密钥 / API Token', type: 'secret' }, { key: 'callback_host', label: '回调站点 URL' },
       { key: 'fee_ratio', label: '手续费比例（0.02 表示 2%）', type: 'number', required: true },
     ]
     operations.open({ title: index < 0 ? '添加支付通道' : '编辑支付通道', initial: gateway, fields, submit: '应用', run: async values => {
@@ -73,9 +73,10 @@ function PaymentEditor({ context, initial, save }: ConfigEditorProps) {
       if (!name) throw new Error('请输入通道名称')
       if (gateways.some((gateway, i) => i !== index && gateway.name === name)) throw new Error('通道名称已存在')
       if (numeric(values.fee_ratio) < 0 || !Number.isFinite(values.fee_ratio)) throw new Error('手续费比例必须为非负数')
-      if (values.enable && values.type !== 'epay') throw new Error('当前收单服务支持启用 ePay 通道')
+      if (values.enable && !['epay', 'epusdt'].includes(string(values.type))) throw new Error('当前收单服务支持启用 ePay 或 EPUSDT 通道')
       if (values.enable) {
-        if (!string(values.pid).trim() || !string(values.secret).trim()) throw new Error('请输入商户 ID 和密钥')
+        if (values.type === 'epay' && !string(values.pid).trim()) throw new Error('ePay 通道请输入商户 ID（PID）')
+        if (!string(values.secret).trim()) throw new Error('请输入商户密钥 / API Token')
         for (const value of [values.url, values.callback_host]) {
           let url: URL
           try { url = new URL(string(value)) } catch { throw new Error('请输入有效的网关及回调站点 URL') }
@@ -206,4 +207,84 @@ function OfflineEditor({ context, initial, save }: ConfigEditorProps) {
 
 export function OfflineNotificationSettings({ context }: { context: Context }) {
   return <StructuredConfig context={context} name="device-offline-notify-config" title="节点离线通知" editor={props => <OfflineEditor {...props} />} />
+}
+
+function BackupEditor({ context, initial, save }: ConfigEditorProps) {
+  const backups = useResource<{ backup_dir?: string; files?: Row[]; last_backup_time?: number; last_backup_file?: string; last_error?: string }>('/admin/backup/list', context)
+  const operations = useOperations(context)
+  const [enable, setEnable] = useState(initial.enable === true)
+  const [intervalHours, setIntervalHours] = useState(numeric(initial.interval_hours) || 24)
+  const [keepCount, setKeepCount] = useState(numeric(initial.keep_count) || 7)
+  const [backupDir, setBackupDir] = useState(string(initial.backup_dir))
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    save({ ...initial, enable, interval_hours: Math.max(1, Math.round(intervalHours)), keep_count: Math.max(1, Math.round(keepCount)), backup_dir: backupDir.trim() })
+  }
+
+  return <>
+    {operations.components}
+    <form className="section-stack" onSubmit={submit}>
+      <label className="field"><span>启用定时自动热备（SQLite）</span><input type="checkbox" checked={enable} onChange={e => setEnable(e.target.checked)} /></label>
+      <div className="form-fields">
+        <label className="field">备份间隔（小时）<input type="number" min={1} max={720} value={intervalHours} onChange={e => setIntervalHours(Number(e.target.value))} required /></label>
+        <label className="field">保留份数<input type="number" min={1} max={100} value={keepCount} onChange={e => setKeepCount(Number(e.target.value))} required /></label>
+      </div>
+      <label className="field">备份目录（留空则使用数据库同级 backups/ 目录）<input value={backupDir} onChange={e => setBackupDir(e.target.value)} placeholder="/opt/hyperrelay/data/backups" /></label>
+      <div className="page-actions">
+        <button className="button primary">保存备份设置</button>
+        <button type="button" className="button" onClick={() => operations.open({
+          title: '立即执行数据库热备',
+          description: '使用 SQLite VACUUM INTO 执行一致性在线热备，不会中断转发业务。',
+          run: async () => {
+            await operations.mutate('/admin/backup/now', 'POST')
+            backups.refresh()
+          },
+        })}>立即热备</button>
+      </div>
+    </form>
+    <LoadState {...backups} />
+    {backups.data && <div className="section-stack">
+      <p className="muted">备份目录：{string(backups.data.backup_dir, '—')}{backups.data.last_backup_file ? ` · 最近备份：${string(backups.data.last_backup_file)} (${date(backups.data.last_backup_time)})` : ''}</p>
+      {backups.data.last_error && <p className="notice" role="alert">{string(backups.data.last_error)}</p>}
+      <DataTable rows={backups.data.files ?? []} columns={[
+        { key: 'name', label: '备份文件' },
+        { key: 'size', label: '大小', render: row => bytes(row.size) },
+        { key: 'modified_at', label: '备份时间', render: row => date(row.modified_at) },
+      ]} />
+    </div>}
+  </>
+}
+
+export function BackupSettings({ context }: { context: Context }) {
+  return <StructuredConfig context={context} name="auto_backup_config" title="自动定时备份" editor={props => <BackupEditor {...props} />} />
+}
+
+function MetricsEditor({ initial, save }: ConfigEditorProps) {
+  const [enable, setEnable] = useState(initial.enable === true)
+  const [token, setToken] = useState(string(initial.token))
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    save({ ...initial, enable, token: token.trim() })
+  }
+
+  function genToken() {
+    const raw = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('')
+    setToken(raw)
+  }
+
+  return <form className="section-stack" onSubmit={submit}>
+    <label className="field"><span>启用 Prometheus /metrics 导出</span><input type="checkbox" checked={enable} onChange={e => setEnable(e.target.checked)} /></label>
+    <label className="field">访问令牌（Bearer Token，必填）<input value={token} onChange={e => setToken(e.target.value)} placeholder="点击下方按钮生成强随机令牌" /></label>
+    <p className="muted">开启后可通过 <code>GET {location.origin}/metrics</code>（携带请求头 <code>Authorization: Bearer &lt;token&gt;</code>）接入 Prometheus / Grafana。</p>
+    <div className="page-actions">
+      <button type="button" className="button" onClick={genToken}>生成随机令牌</button>
+      <button className="button primary">保存监控设置</button>
+    </div>
+  </form>
+}
+
+export function MetricsSettings({ context }: { context: Context }) {
+  return <StructuredConfig context={context} name="metrics_config" title="Prometheus 监控指标" editor={props => <MetricsEditor {...props} />} />
 }

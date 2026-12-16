@@ -103,6 +103,7 @@ func (p *devicePermission) UnmarshalJSON(data []byte) error {
 // UserService 用户领域服务接口 (Station 1, Station 2, Station 10, Station 17)
 type UserService interface {
 	Login(ctx context.Context, username, password string) (*model.User, string, error)
+	LoginWithTOTP(ctx context.Context, username, password, totpCode string) (*model.User, string, error)
 	Register(ctx context.Context, req *RegisterRequest) (*model.User, string, error)
 	Logout(ctx context.Context, token string) error
 	GetUserInfo(ctx context.Context, uid uint) (*model.User, error)
@@ -127,8 +128,13 @@ type userService struct{}
 
 var DefaultUserService UserService = &userService{}
 
-// Login 登录业务
+// Login 登录业务（无 2FA 参数的兼容入口）
 func (s *userService) Login(ctx context.Context, username, password string) (*model.User, string, error) {
+	return s.LoginWithTOTP(ctx, username, password, "")
+}
+
+// LoginWithTOTP 登录业务（支持两步验证 TOTP 与备用恢复码）
+func (s *userService) LoginWithTOTP(ctx context.Context, username, password, totpCode string) (*model.User, string, error) {
 	var user model.User
 	err := model.DB.WithContext(ctx).Where("username = ?", username).First(&user).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -143,6 +149,14 @@ func (s *userService) Login(ctx context.Context, username, password string) (*mo
 	}
 	if user.Banned {
 		return nil, "", ErrUserBanned
+	}
+	if user.TOTPEnabled {
+		if strings.TrimSpace(totpCode) == "" {
+			return nil, "", ErrTOTPRequired
+		}
+		if !VerifyUserTOTPOrRecovery(model.DB.WithContext(ctx), &user, totpCode) {
+			return nil, "", ErrInvalidTOTP
+		}
 	}
 
 	token, err := createUserSession(model.DB.WithContext(ctx), &user)

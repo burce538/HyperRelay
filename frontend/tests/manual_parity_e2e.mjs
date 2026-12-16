@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { randomBytes } from 'node:crypto'
+import { createHmac, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import net from 'node:net'
 import os from 'node:os'
@@ -776,6 +776,125 @@ try {
     assert.ok(found && found.type === dgType, `UI-created DeviceGroup ${suffix} must persist with type ${dgType}`)
   }
   console.log('[PASS] 8. GB quota edge cases + zero-drift, bot_username, Admin DeviceGroup 3-type UI create & live browser ban eviction')
+
+  // =========================================================================
+  // 9. Ops features UI E2E: i18n (zh/en), EPUSDT UI, Auto-Backup, Prometheus /metrics, Audit Logs, 2FA TOTP & Forgot Password
+  // =========================================================================
+  function computeTotp(base32Secret) {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
+    const clean = base32Secret.toUpperCase().replace(/[^A-Z2-7]/g, '')
+    let bits = ''
+    for (const ch of clean) bits += alphabet.indexOf(ch).toString(2).padStart(5, '0')
+    const keyBytes = []
+    for (let i = 0; i + 8 <= bits.length; i += 8) keyBytes.push(parseInt(bits.slice(i, i + 8), 2))
+    const counter = BigInt(Math.floor(Date.now() / 1000 / 30))
+    const buf = Buffer.alloc(8)
+    buf.writeBigUInt64BE(counter, 0)
+    const hmac = createHmac('sha1', Buffer.from(keyBytes)).update(buf).digest()
+    const offset = hmac[hmac.length - 1] & 0x0f
+    const code = (((hmac[offset] & 0x7f) << 24) | (hmac[offset + 1] << 16) | (hmac[offset + 2] << 8) | hmac[offset + 3]) % 1000000
+    return String(code).padStart(6, '0')
+  }
+
+  // 9a. i18n zh-CN -> en-US toggle, reload persistence, and switch back to zh-CN
+  assert.equal(await adminPage.evaluate(() => document.documentElement.lang), 'zh-CN')
+  await button(adminPage, 'EN', 'header')
+  await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US' && document.querySelector('main h1')?.textContent === 'Device Groups')
+  await adminPage.reload({ waitUntil: 'networkidle0' })
+  await adminPage.waitForFunction(() => document.documentElement.lang === 'en-US')
+  await button(adminPage, '中文', 'header')
+  await adminPage.waitForFunction(() => document.documentElement.lang === 'zh-CN' && document.querySelector('main h1')?.textContent === '设备组管理')
+
+  // 9b. Admin Settings: EPUSDT UI enable (no PID), Auto-Backup trigger, Prometheus /metrics enable & live scrape
+  await goto(adminPage, '/admin/settings', '系统设置')
+  await button(adminPage, '添加支付通道', 'main')
+  await adminPage.waitForSelector('dialog[open] input[name="name"]')
+  await setInput(adminPage, 'dialog[open] input[name="name"]', `${fix}-usdt`)
+  await adminPage.select('dialog[open] select[name="type"]', 'epusdt')
+  await adminPage.$eval('dialog[open] input[name="enable"]', el => { if (!el.checked) el.click() })
+  await setInput(adminPage, 'dialog[open] input[name="url"]', 'https://epusdt.example.com')
+  await setInput(adminPage, 'dialog[open] input[name="secret"]', 'epusdt-ui-token-123')
+  await setInput(adminPage, 'dialog[open] input[name="callback_host"]', 'https://panel.example.com')
+  await setInput(adminPage, 'dialog[open] input[name="fee_ratio"]', '0.02')
+  await button(adminPage, '应用', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await button(adminPage, '保存支付设置', 'main')
+  await button(adminPage, '确认', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  const savedPay = JSON.parse(await ok('/admin/kv/payment_info', 'GET', undefined, adminToken))
+  assert.ok(savedPay.gateways.some(g => g.name === `${fix}-usdt` && g.type === 'epusdt' && g.enable === true), 'EPUSDT gateway must persist enabled without PID')
+
+  // Trigger manual backup via UI & confirm backup file appears
+  await button(adminPage, '立即热备', 'main')
+  await button(adminPage, '确认', 'dialog[open]')
+  await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await adminPage.waitForFunction(() => document.body.innerText.includes('hyperrelay-manual-'))
+
+  // Enable Prometheus metrics via API & verify /metrics endpoint returns 401 without token and 200 with Bearer token
+  const metricsTok = 'e2e-prom-secret-token-999'
+  await ok('/admin/kv/metrics_config', 'PUT', { enable: true, token: metricsTok }, adminToken)
+  const mUnauth = await fetch(base + '/metrics')
+  assert.equal(mUnauth.status, 401, '/metrics without token must return 401')
+  const mAuth = await fetch(base + '/metrics', { headers: { Authorization: 'Bearer ' + metricsTok } })
+  assert.equal(mAuth.status, 200, '/metrics with Bearer token must return 200')
+  const mText = await mAuth.text()
+  assert.ok(mText.includes('hyperrelay_users_total ') && mText.includes('hyperrelay_build_info{'), 'Prometheus metrics must expose core gauges')
+
+  // 9c. Audit Logs page via button & verify redaction
+  await button(adminPage, '查看审计日志', 'main')
+  await adminPage.waitForFunction(() => document.querySelector('main h1')?.textContent === '审计日志')
+  await adminPage.waitForFunction(() => document.body.innerText.includes('/admin/kv/:key') && document.body.innerText.includes('[REDACTED]'))
+  const auditBody = await adminPage.evaluate(() => document.body.innerText)
+  assert.ok(!auditBody.includes(metricsTok), 'Audit Logs UI must never display plaintext secret tokens')
+
+  // 9d. 2FA TOTP UI setup -> enable -> logout -> 2FA login challenge -> verify login -> disable + Forgot Password view
+  const totpCtx = await browser.createBrowserContext()
+  const totpPage = await totpCtx.newPage()
+  totpPage.setDefaultTimeout(15000)
+  totpPage.on('pageerror', err => pageErrors.push(err.message))
+  await totpPage.goto(base + '/console/#/forgot-password', { waitUntil: 'networkidle0' })
+  await totpPage.waitForFunction(() => document.body.innerText.includes('通过 Telegram 找回密码'))
+  await totpPage.goto(base + '/console/#/login', { waitUntil: 'networkidle0' })
+  const totpUser = `${fix}-2fa`
+  const totpPass = 'TotpPass123456!'
+  await ok('/admin/user', 'PUT', { username: totpUser }, adminToken)
+  const uList2 = await ok('/admin/user', 'GET', undefined, adminToken)
+  const u2 = uList2.find(u => u.username === totpUser)
+  await ok(`/admin/user/${u2.id}/reset_password`, 'POST', { new_password: totpPass }, adminToken)
+
+  await setInput(totpPage, 'input[name="username"]', totpUser)
+  await setInput(totpPage, 'input[name="password"]', totpPass)
+  await button(totpPage, '登录')
+  await totpPage.waitForFunction(() => document.querySelector('main h1')?.textContent === '概览')
+  await goto(totpPage, '/userinfo', '个人资料')
+  await button(totpPage, '开启两步验证', 'main')
+  await button(totpPage, '确认', 'dialog[open]')
+  await totpPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await totpPage.waitForFunction(() => [...document.querySelectorAll('main input[readonly]')].some(i => i.value.startsWith('otpauth://totp/')))
+  const secretVal = await totpPage.evaluate(() => {
+    const inputs = [...document.querySelectorAll('main input[readonly]')]
+    return inputs.find(i => /^[A-Z2-7]{24,}$/.test(i.value))?.value ?? ''
+  })
+  assert.ok(secretVal.length >= 24, 'TOTP Base32 secret must be displayed after setup')
+  await button(totpPage, '输入动态码完成启用', 'main')
+  await setInput(totpPage, 'dialog[open] input[name="code"]', computeTotp(secretVal))
+  await button(totpPage, '确认', 'dialog[open]')
+  await totpPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+  await totpPage.waitForFunction(() => document.body.innerText.includes('备用恢复码'))
+
+  // Logout & verify 2FA login challenge works in browser UI
+  await button(totpPage, '退出登录', 'header')
+  await totpPage.waitForSelector('#login-title')
+  await totpPage.goto(base + '/console/#/login', { waitUntil: 'networkidle0' })
+  await setInput(totpPage, 'input[name="username"]', totpUser)
+  await setInput(totpPage, 'input[name="password"]', totpPass)
+  await button(totpPage, '登录')
+  await totpPage.waitForSelector('input[name="totp_code"]')
+  await setInput(totpPage, 'input[name="totp_code"]', computeTotp(secretVal))
+  await button(totpPage, '登录')
+  await totpPage.waitForFunction(() => document.querySelector('main h1')?.textContent === '概览')
+  await totpCtx.close()
+  console.log('[PASS] 9. Ops features UI E2E: zh/en i18n, EPUSDT UI, Auto-Backup, Prometheus /metrics, Audit Logs, TOTP 2FA & Forgot Password')
 
   // Auth rate-limit HTTP 429 burst check at the very end
   let hit429 = false

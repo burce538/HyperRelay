@@ -1,4 +1,4 @@
-export type Account = { id: number; username: string; admin: boolean; allow_device?: boolean }
+export type Account = { id: number; username: string; admin: boolean; allow_device?: boolean; totp_enabled?: boolean }
 
 export type Rule = {
   id: number
@@ -45,6 +45,7 @@ type Reply<T> = { code: number; msg?: string; data?: T; count?: number; rejected
 export type Method = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
 export class SessionExpired extends Error {}
+export class TOTPRequiredError extends Error {}
 
 export function errorText(error: unknown) {
   return error instanceof Error ? error.message : '请求失败，请稍后重试'
@@ -85,8 +86,28 @@ export async function request<T, Extra = object>(
   return reply
 }
 
-export async function authenticate(username: string, password: string) {
-  const reply = await request<string>('/auth/login', { method: 'POST', body: { username, password } })
+export async function authenticate(username: string, password: string, totpCode = '') {
+  const headers = new Headers({ Accept: 'application/json', 'Content-Type': 'application/json' })
+  let response: Response
+  try {
+    response = await fetch('/api/v1/auth/login', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ username, password, ...(totpCode ? { totp_code: totpCode } : {}) }),
+      mode: 'same-origin',
+      redirect: 'error',
+      cache: 'no-store',
+    })
+  } catch {
+    throw new Error('无法连接到控制端，请稍后重试')
+  }
+  const reply = await response.json().catch(() => null) as (Reply<string | { totp_required?: boolean }> | null)
+  if (reply?.code === 4020 || (reply?.data && typeof reply.data === 'object' && reply.data.totp_required)) {
+    throw new TOTPRequiredError(reply?.msg || '请输入两步验证码 (2FA)')
+  }
+  if (!response.ok || reply?.code !== 0) {
+    throw new Error(reply?.msg || `请求失败（${response.status}）`)
+  }
   if (typeof reply.data !== 'string' || !reply.data) throw new Error('控制端未返回有效会话')
   return reply.data
 }

@@ -175,10 +175,14 @@ def main():
         assert "self-signed" in st_cert and f"IP Address:{host_ip}" in st_cert, st_cert
         print("[PASS] 2. Fresh self-signed IP install + RSA-4096 signing + hyperrelay cert status", flush=True)
 
-        # 3. CLI commands: status, pubkey, backup, reset-pass + sentinel user
+        # 3. CLI commands: status, pubkey, backup, backup-cron, reset-pass + sentinel user
         assert "v1.0.0-e2e" in subprocess.check_output(["hyperrelay", "status"], text=True)
         assert "BEGIN PUBLIC KEY" in subprocess.check_output(["hyperrelay", "pubkey"], text=True)
         run(["hyperrelay", "backup"])
+        run(["hyperrelay", "backup-cron", "enable", "4", "5"])
+        assert "HYPERRELAY_BACKUP_KEEP=5" in subprocess.check_output(["hyperrelay", "backup-cron", "status"], text=True)
+        run(["hyperrelay", "backup-cron", "disable"])
+        assert not pathlib.Path("/etc/cron.d/hyperrelay-backup").exists()
         run(["hyperrelay", "reset-pass", "NewRelPass_2026!"])
         time.sleep(2.0)
 
@@ -248,6 +252,7 @@ def main():
         print("[PASS] 6. In-place upgrade preserved DB, password, and RSA-4096 signing key", flush=True)
         print("\nALL_RELEASE_INSTALLER_E2E_PASSED", flush=True)
     finally:
+        pathlib.Path("/etc/cron.d/hyperrelay-backup").unlink(missing_ok=True)
         cleanup()
         shutil.rmtree(work, ignore_errors=True)
 

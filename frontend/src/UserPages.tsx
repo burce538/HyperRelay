@@ -184,6 +184,8 @@ export function Profile({ context }: { context: Context }) {
   const [bindingCommand, setBindingCommand] = useState('')
   const [copyMessage, setCopyMessage] = useState('')
   const [editingNotification, setEditingNotification] = useState(false)
+  const [totpSetup, setTotpSetup] = useState<{ secret: string; otpauth_uri: string } | null>(null)
+  const [totpRecoveryCodes, setTotpRecoveryCodes] = useState<string[]>([])
   const user = info.data
   let rawBotName = ''
   try { rawBotName = string(jsonObject(botInfo.data).bot_username).trim().replace(/^@+/, '') } catch { /* Optional bot handle. */ }
@@ -249,6 +251,55 @@ export function Profile({ context }: { context: Context }) {
             run: async () => { await operations.mutate('/user/renew', 'POST'); info.refresh() },
           })}>续费</button>}
         </div>
+      </section>
+      <section className="panel-block section-stack full-span"><h2>两步验证 (2FA)</h2>
+        <p className="muted">{user.totp_enabled ? '已开启两步验证（TOTP 动态口令），登录时需输入 6 位动态码或备用恢复码。' : '尚未开启两步验证。建议管理员及高权限账号启用 Google Authenticator / Authy 动态口令保护。'}</p>
+        <div className="page-actions">
+          {!user.totp_enabled ? (
+            <button className="button" onClick={() => operations.open({
+              title: '生成两步验证密钥',
+              run: async () => {
+                const res = object(await operations.mutate('/user/2fa/setup', 'POST'))
+                setTotpSetup({ secret: string(res.secret), otpauth_uri: string(res.otpauth_uri) })
+                setTotpRecoveryCodes([])
+              },
+            })}>开启两步验证</button>
+          ) : (
+            <button className="button danger" onClick={() => operations.open({
+              title: '关闭两步验证',
+              fields: [
+                { key: 'password', label: '当前密码', type: 'secret', required: true },
+                { key: 'code', label: '6 位动态码或恢复码', required: true },
+              ],
+              run: async values => {
+                await operations.mutate('/user/2fa/disable', 'POST', values)
+                setTotpSetup(null)
+                setTotpRecoveryCodes([])
+                info.refresh()
+              },
+            })}>关闭两步验证</button>
+          )}
+        </div>
+        {!user.totp_enabled && totpSetup && <div className="section-stack">
+          <CopyText label="TOTP 密钥 (Base32)" value={totpSetup.secret} />
+          <CopyText label="OTPAuth URI" value={totpSetup.otpauth_uri} />
+          <div className="page-actions">
+            <button className="button primary" onClick={() => operations.open({
+              title: '验证并启用两步验证',
+              fields: [{ key: 'code', label: '验证器 6 位动态码', required: true }],
+              run: async values => {
+                const res = object(await operations.mutate('/user/2fa/enable', 'POST', { code: string(values.code).trim() }))
+                setTotpSetup(null)
+                setTotpRecoveryCodes(Array.isArray(res.recovery_codes) ? res.recovery_codes.map(item => string(item)) : [])
+                info.refresh()
+              },
+            })}>输入动态码完成启用</button>
+          </div>
+        </div>}
+        {totpRecoveryCodes.length > 0 && <div className="section-stack">
+          <p className="notice" role="status">请妥善保存以下一次性备用恢复码（关闭页面后不再显示）：</p>
+          <CopyText label="备用恢复码" value={totpRecoveryCodes.join('\n')} multiline />
+        </div>}
       </section>
       <section className="panel-block section-stack full-span"><h2>Telegram 与通知</h2>
         <p className="muted">{user.telegram_id ? `已绑定 Telegram #${string(user.telegram_id)}` : '尚未绑定 Telegram'}</p>

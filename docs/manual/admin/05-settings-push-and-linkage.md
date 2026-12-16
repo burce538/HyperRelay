@@ -6,7 +6,7 @@
 
 ![系统设置页面](../assets/screenshots/admin-settings.png)
 
-系统设置将全站配置分 4 张卡片持久化在数据库 `kvs` 表中（每张卡片均提供“编辑 JSON”切换）：
+系统设置将全站配置分 6 张卡片持久化在数据库 `kvs` 表中（每张卡片均提供“编辑 JSON”切换），并在顶部提供一键进入 **查看审计日志**（`#/admin/audit_logs`）入口：
 
 ### 1.1 站点与注册（`site_info`）
 
@@ -65,8 +65,22 @@
 ### 1.4 在线支付（`payment_info`）
 
 - **最低充值金额 (`min_deposit`)**：默认 `10` 元。
-- **支付通道列表 (`gateways`)**：支持多通道配置与拖拽/按钮调整顺序；字段包括 `name`（显示名）、`type`（界面可选 `epay` / `epusdt` / `cyber`）、`enable`（启用开关）、`url`（网关根地址，不可 `/api/` 开头）、`pid`（商户 ID）、`secret`（通信密钥）、`callback_host`（公网可回调域名，用于拼接 `/api/v1/payment/epay/notify` 异步回调和 `/console/#/orders` 返回跳转）、`fee_ratio`（通道手续费率，如 `0.02` 收取 2% 手续费）。
-- **重要提示**：当前支付内核（`SupportsCheckout()`）与前端表单**仅支持实际启用 `type = epay` 的通道**（默认走支付宝 MD5 签名通道）。本地调试时的旧模拟支付接口已被永久禁用（返回 HTTP `410`）。
+- **支付通道列表 (`gateways`)**：支持多通道配置与排序；字段包括 `name`（显示名）、`type`（支持启用 **`epay`（易支付）** 与 **`epusdt`（USDT TRC20/BEP20 自动收款）**）、`enable`（启用开关）、`url`（网关根地址，不可 `/api/` 开头）、`pid`（商户 ID，**ePay 必填，EPUSDT 可留空**）、`secret`（通信密钥 / EPUSDT API Token）、`callback_host`（公网可回调域名，ePay 回调 `/api/v1/payment/epay/notify`，EPUSDT 回调 `/api/v1/payment/epusdt/notify`）、`fee_ratio`（通道手续费率，如 `0.02` 收取 2% 手续费）。
+- **重要提示**：EPUSDT 下单会自动缓存支付链接（点击“继续支付”复用原交易不重复建单），异步回调强制校验 MD5 签名、实付金额与状态 `status=2` 并幂等入账。本地调试时的旧模拟支付接口已被永久禁用（返回 HTTP `410`）。
+
+### 1.5 自动定时备份（`auto_backup_config`）
+
+- 支持在后台开启 SQLite 在线一致性热备（基于 `VACUUM INTO`，不中断转发业务），配置备份间隔（小时）、保留份数与备份目录（留空默认保存在数据库同级 `backups/` 目录，自动清理超额旧备份）。
+- 点击 **立即热备** 可随时手工触发一次备份并查看已有备份文件列表；通过一键脚本安装的宿主机也可使用 `hyperrelay backup-cron enable [小时] [保留份数]` 管理 systemd/cron 级定时备份。
+
+### 1.6 Prometheus 监控指标（`metrics_config`）
+
+- 默认关闭（访问 `/metrics` 返回 `404`）；启用并生成强随机 **Bearer Token**（或通过环境变量 `METRICS_TOKEN` 注入）后，可通过 `GET /metrics`（请求头 `Authorization: Bearer <token>` 或 `?token=<token>`）接入 Prometheus / Grafana，导出构建版本、在线/总节点数、用户/规则/待支付订单数及今日/昨日流量与收入指标。
+
+### 1.7 操作审计日志（`#/admin/audit_logs`）与管理员重置 2FA
+
+- **操作审计日志**：管理端自动记录所有管理员成功的写操作（人工调账/补单、用户增删改/封禁/重置密码/重置 2FA、设备组/套餐/用户组/系统设置变更、节点远程终端与 OTA 更新等），请求体内的 `password`/`secret`/`token`/`key`/`totp` 自动脱敏为 `[REDACTED]`；可在 **管理概览** 或 **系统设置** 顶部点击 **查看审计日志** 按管理员、动作或关键词分页检索。
+- **管理员应急重置 2FA**：若某用户遗失两步验证器，管理员可在 **用户管理**（`#/admin/users`）对应行点击 **重置 2FA** 强制解除，该操作同步记入审计日志。
 
 ---
 

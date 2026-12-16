@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import {
-  ArrowUpDown, BadgePercent, CheckCircle2, Ellipsis, KeyRound, Package, Pencil, Plus, RefreshCw, Trash2,
+  ArrowUpDown, BadgePercent, CheckCircle2, Ellipsis, KeyRound, Package, Pencil, Plus, RefreshCw, ShieldOff, Trash2,
 } from 'lucide-react'
 import { request } from './api'
 import {
@@ -8,7 +8,7 @@ import {
   useOperations, useResource, type Column, type Context, type Field, type FormSpec, type Row,
 } from './PageParts'
 import { affColumns, isOpenOrder, ledgerOwnerColumn, ledgerQuery, orderColumns } from './LedgerLists'
-import { OfflineNotificationSettings, PaymentSettings } from './ManagementSettings'
+import { BackupSettings, MetricsSettings, OfflineNotificationSettings, PaymentSettings } from './ManagementSettings'
 import { useListQuery, type ListQuerySpec } from './ListQuery'
 import { Announcement } from './Announcement'
 import { ruleTuningFields } from './Rules'
@@ -59,6 +59,7 @@ export function AdminDashboard({ context }: { context: Context }) {
   return <><PageTitle title="管理概览" description={verLabel}>
     <button type="button" className="button" onClick={() => { stats.refresh(); system.refresh(); queue.refresh() }}>刷新数据</button>
     <a className="button" href="#/nodes">查看节点探针</a>
+    <a className="button" href="#/admin/audit_logs">查看审计日志</a>
   </PageTitle>
     <LoadState {...stats} /><LoadState {...system} />
     {stats.data && <>
@@ -300,6 +301,11 @@ export function Users({ context }: { context: Context }) {
           const password = string(object(result).password)
           return password ? <CopyText label="新密码" value={password} /> : null
         },
+      }),
+    }, {
+      label: '重置 2FA', icon: <ShieldOff size={16} />, show: row => row.totp_enabled === true, form: row => ({
+        path: `/admin/user/${row?.id}/reset_2fa`, method: 'POST',
+        description: `确定要强制解除用户 ${string(row?.username)} (#${string(row?.id)}) 的两步验证吗？`,
       }),
     }],
   }
@@ -656,9 +662,62 @@ function PushSubscriptions({ context }: { context: Context }) {
 
 export function Settings({ context, push = false }: { context: Context; push?: boolean }) {
   const keys: (keyof typeof configuration)[] = push ? ['telegram-bot-config'] : ['site_info', 'site_notice', 'invite_config']
-  return <><PageTitle title={push ? '推送设置' : '系统设置'} />
+  return <><PageTitle title={push ? '推送设置' : '系统设置'}>
+    {!push && <a className="button" href="#/admin/audit_logs">查看审计日志</a>}
+  </PageTitle>
     <div className="content-grid">{keys.map(key => <ConfigPanel context={context} configKey={key} key={key} />)}
-      {push ? <><OfflineNotificationSettings context={context} /><PushSubscriptions context={context} /></> : <PaymentSettings context={context} />}
+      {push
+        ? <><OfflineNotificationSettings context={context} /><PushSubscriptions context={context} /></>
+        : <><PaymentSettings context={context} /><BackupSettings context={context} /><MetricsSettings context={context} /></>}
     </div>
+  </>
+}
+
+export function AuditLogs({ context }: { context: Context }) {
+  const [page, setPage] = useState(1)
+  const [admin, setAdmin] = useState('')
+  const [keyword, setKeyword] = useState('')
+  const [applied, setApplied] = useState({ admin: '', keyword: '' })
+  const qs = new URLSearchParams({ page: String(page), size: '20' })
+  if (applied.admin) qs.set('admin', applied.admin)
+  if (applied.keyword) qs.set('keyword', applied.keyword)
+  const logs = useResource<{ list?: Row[]; total?: number }>(`/admin/audit_logs?${qs.toString()}`, context)
+  const rows = logs.data?.list ?? []
+  const total = numeric(logs.data?.total)
+  const totalPages = Math.max(1, Math.ceil(total / 20))
+
+  function search(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setPage(1)
+    setApplied({ admin: admin.trim(), keyword: keyword.trim() })
+  }
+
+  return <>
+    <PageTitle title="审计日志" description="记录管理员在后台执行的所有写操作、资金记账、设置修改与节点维护。">
+      <button type="button" className="button" onClick={logs.refresh}>刷新数据</button>
+    </PageTitle>
+    <section className="panel-block section-stack">
+      <form className="page-actions" onSubmit={search}>
+        <label className="field">管理员<input value={admin} onChange={e => setAdmin(e.target.value)} placeholder="按管理员用户名筛选" /></label>
+        <label className="field">关键词<input value={keyword} onChange={e => setKeyword(e.target.value)} placeholder="动作 / 目标 / IP / 摘要" /></label>
+        <div><button className="button primary">查询</button></div>
+      </form>
+      <LoadState {...logs} />
+      {logs.data && <>
+        <DataTable rows={rows} columns={[
+          { key: 'created_at', label: '时间', render: row => date(row.created_at) },
+          { key: 'admin_username', label: '管理员', render: row => `${string(row.admin_username)} (#${string(row.admin_id)})` },
+          { key: 'action', label: '操作动作' },
+          { key: 'target', label: '对象', render: row => row.target_id ? `${string(row.target_type)} #${string(row.target_id)}` : string(row.target_type, '—') },
+          { key: 'ip', label: '来源 IP', render: row => string(row.ip, '—') },
+          { key: 'detail', label: '摘要（已脱敏）', render: row => <code style={{ wordBreak: 'break-all' }}>{string(row.detail, '—')}</code> },
+        ]} />
+        <div className="page-actions">
+          <span className="muted">共 {total} 条 · 第 {page} / {totalPages} 页</span>
+          <button type="button" className="button compact" disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))}>上一页</button>
+          <button type="button" className="button compact" disabled={page >= totalPages} onClick={() => setPage(p => Math.min(totalPages, p + 1))}>下一页</button>
+        </div>
+      </>}
+    </section>
   </>
 }

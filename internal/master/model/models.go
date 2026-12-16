@@ -50,8 +50,11 @@ type User struct {
 	Banned          bool      `gorm:"column:banned" json:"banned"`
 	Admin           bool      `gorm:"column:admin" json:"admin"`
 	AllowDevice     bool      `gorm:"column:allow_device" json:"allow_device"`
-	TelegramID      int64     `gorm:"column:telegram_id" json:"telegram_id"`
-	Note            string    `gorm:"column:note" json:"note"`
+	TelegramID         int64     `gorm:"column:telegram_id" json:"telegram_id"`
+	TOTPSecret         string    `gorm:"column:totp_secret;not null;default:''" json:"-"`
+	TOTPEnabled        bool      `gorm:"column:totp_enabled;not null;default:false" json:"totp_enabled"`
+	TOTPRecoveryHashes string    `gorm:"column:totp_recovery_hashes;not null;default:''" json:"-"`
+	Note               string    `gorm:"column:note" json:"note"`
 
 	GroupName  string `gorm:"-" json:"group_name"`
 	PlanName   string `gorm:"-" json:"plan_name"`
@@ -136,6 +139,7 @@ type Order struct {
 	PaymentGateway string    `gorm:"not null;default:''" json:"-"`
 	PaymentPID     string    `gorm:"not null;default:''" json:"-"`
 	PaymentAmount  string    `gorm:"not null;default:''" json:"-"`
+	PaymentURL     string    `gorm:"not null;default:''" json:"-"`
 }
 
 func (Order) TableName() string { return "orders" }
@@ -274,6 +278,21 @@ type DeviceGroupFolderRel struct {
 
 func (DeviceGroupFolderRel) TableName() string { return "device_group_folder_rels" }
 
+// AuditLog 管理员高危操作审计日志
+type AuditLog struct {
+	ID            uint      `gorm:"primaryKey;autoIncrement" json:"id"`
+	CreatedAt     time.Time `gorm:"column:created_at;index" json:"created_at"`
+	AdminID       uint      `gorm:"column:admin_id;index" json:"admin_id"`
+	AdminUsername string    `gorm:"column:admin_username;index" json:"admin_username"`
+	Action        string    `gorm:"column:action;index" json:"action"`
+	TargetType    string    `gorm:"column:target_type" json:"target_type"`
+	TargetID      string    `gorm:"column:target_id" json:"target_id"`
+	Detail        string    `gorm:"column:detail" json:"detail"`
+	IP            string    `gorm:"column:ip" json:"ip"`
+}
+
+func (AuditLog) TableName() string { return "audit_logs" }
+
 // AllModels 返回需要自动迁移的所有模型切片
 func AllModels() []interface{} {
 	return []interface{}{
@@ -281,6 +300,7 @@ func AllModels() []interface{} {
 		&TrafficStream{},
 		&TrafficInbox{},
 		&Log{},
+		&AuditLog{},
 		&User{},
 		&UserSession{},
 		&ForwardRule{},
