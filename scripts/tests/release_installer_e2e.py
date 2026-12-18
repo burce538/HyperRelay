@@ -212,18 +212,30 @@ def main():
             f"NET_MODE=1 bash <(curl --cacert /etc/hyperrelay/master-ca.crt -fLSs 'https://{host_ip}:{port}/download/hyperrelay-install.sh') "
             f"--ca-cert /etc/hyperrelay/master-ca.crt -t '{node_token}' -u 'https://{host_ip}:{port}'",
         ])
+        unit_text = pathlib.Path("/etc/systemd/system/hyperrelay-node.service").read_text(encoding="utf-8")
+        assert "Environment=HYPERRELAY_REMOTE_UPDATE=1" in unit_text, f"installer missing OTA env:\n{unit_text}"
         dl = time.time() + 25
+        ota_ready = False
         while time.time() < dl:
             res = subprocess.run(
                 ["curl", "-fsS", f"https://{host_ip}:{port}/api/v1/client/config_v2?token={node_token}"],
                 capture_output=True, text=True,
             )
             if res.returncode == 0 and '"is_online": true' in res.stdout:
-                break
+                status_list = json.load(urllib.request.urlopen(
+                    urllib.request.Request(f"https://{host_ip}:{port}/api/v1/system/node/status", headers={"Authorization": tok}),
+                    context=ctx, timeout=10,
+                ))["data"]
+                for g in status_list:
+                    for sv in g.get("servers") or []:
+                        if sv.get("online") and sv.get("remote_update") is True:
+                            ota_ready = True
+                if ota_ready:
+                    break
             time.sleep(1.0)
         else:
-            raise AssertionError("Node failed to connect online over strict self-signed IP TLS")
-        print("[PASS] 4. Node installed via --ca-cert (zero -k) & connected online over strict WSS", flush=True)
+            raise AssertionError("Node failed to connect online with remote_update=true over strict self-signed IP TLS")
+        print("[PASS] 4. Node installed via --ca-cert (zero -k), systemd has HYPERRELAY_REMOTE_UPDATE=1 & probe reports remote_update=true", flush=True)
 
         # 5. hyperrelay cert http <-> self-signed live toggle
         subprocess.run(["systemctl", "stop", "hyperrelay-node"], check=False)

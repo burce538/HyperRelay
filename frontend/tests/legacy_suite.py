@@ -30,7 +30,7 @@ PROFILES = {
     'maintenance': [('maintenance_live.py', 'terminal'), ('maintenance_live.py', 'bad'),
                     ('maintenance_live.py', 'good'), ('maintenance_live.py', 'batch'), ('maintenance_live.py', 'all')],
 }
-INTEGRATION = ('stations', 'browser', 'captcha', 'manual-parity', 'linkage-dataplane')
+INTEGRATION = ('stations', 'browser', 'captcha', 'manual-parity', 'linkage-dataplane', 'multinode-proxy-ota')
 
 
 def audit_matrix():
@@ -101,6 +101,9 @@ def execute(output, label, command, env, needs_checks=False):
     elif label == 'linkage-dataplane':
         checks = [{'check': line[7:], 'status': 'PASS'} for line in log_summary.splitlines() if line.startswith('[PASS] ')]
         integration_complete = 'ALL_LINKAGE_DATAPLANE_E2E_PASSED' in log_summary and len(checks) >= 10
+    elif label == 'multinode-proxy-ota':
+        checks = [{'check': line[7:], 'status': 'PASS'} for line in log_summary.splitlines() if line.startswith('[PASS] ')]
+        integration_complete = 'ALL_MULTINODE_AND_PROXY_OTA_E2E_PASSED' in log_summary and len(checks) >= 12
     elif label == 'captcha':
         integration_complete = 'Chromium tested reset, refresh, cancellation, failed point order and successful registration with invite' in log_summary
         if integration_complete:
@@ -134,6 +137,8 @@ def run(args, matrix):
             results.append(execute(output, profile, ['node', str(TESTS / 'manual_parity_e2e.mjs')], env))
         elif profile == 'linkage-dataplane':
             results.append(execute(output, profile, [sys.executable, str(STATIONS / 'linkage_dataplane_e2e.py')], env))
+        elif profile == 'multinode-proxy-ota':
+            results.append(execute(output, profile, [sys.executable, str(STATIONS / 'multinode_and_proxy_ota_e2e.py')], env))
         elif profile == 'captcha':
             build = env.get('CONSOLE_TEST_BUILD_DIR')
             assets = Path(build).resolve() / 'public/console' if build else TESTS.parent / 'dist'

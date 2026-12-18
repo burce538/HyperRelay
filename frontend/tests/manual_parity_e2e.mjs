@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { createHmac, randomBytes } from 'node:crypto'
+import { createHmac, createHash, generateKeyPairSync, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
 import net from 'node:net'
 import os from 'node:os'
@@ -102,6 +102,8 @@ async function setupEnvironment() {
     'diagnostics: true',
     'default-rate-limit: 1000',
     'user-rate-limit: 1000',
+    'trusted-proxies:',
+    '  - "127.0.0.1"',
   ].join('\n'))
 
   const logs = []
@@ -952,6 +954,174 @@ try {
   await totpPage.waitForFunction(() => document.querySelector('main h1')?.textContent === '概览')
   await totpCtx.close()
   console.log('[PASS] 9. Ops features UI E2E: zh/en i18n, EPUSDT UI, Auto-Backup, Prometheus /metrics, Audit Logs, TOTP 2FA & Forgot Password')
+
+  // 10. Reverse-Proxy HTTPS Node Probe UI (checkbox + OTA update + terminal + plaintext guard + 1:N multi-node rows)
+  const connectMockNodeWS = async ({ token, hostname, trafficStream, bootId, xForwardedProto }) => {
+    const u = new URL(base)
+    const wsKey = randomBytes(16).toString('base64')
+    const { publicKey } = generateKeyPairSync('ed25519')
+    const rawPub = publicKey.export({ format: 'der', type: 'spki' }).subarray(-32).toString('base64').replace(/=+$/, '')
+    const sock = net.createConnection({ host: u.hostname, port: Number(u.port) })
+    await new Promise((resolve, reject) => {
+      sock.once('connect', resolve)
+      sock.once('error', reject)
+    })
+    const headers = [
+      `GET /api/v1/client/ws HTTP/1.1`,
+      `Host: ${u.host}`,
+      `Upgrade: websocket`,
+      `Connection: Upgrade`,
+      `Sec-WebSocket-Key: ${wsKey}`,
+      `Sec-WebSocket-Version: 13`,
+      ...(xForwardedProto ? [`X-Forwarded-Proto: ${xForwardedProto}`] : []),
+      '', '',
+    ].join('\r\n')
+    sock.write(headers)
+    await new Promise((resolve, reject) => {
+      let buf = ''
+      const onData = chunk => {
+        buf += chunk.toString('latin1')
+        if (buf.includes('\r\n\r\n')) {
+          sock.off('data', onData)
+          if (!buf.startsWith('HTTP/1.1 101')) return reject(new Error('WS upgrade failed: ' + buf.split('\r\n')[0]))
+          resolve()
+        }
+      }
+      sock.on('data', onData)
+      sock.once('error', reject)
+    })
+    const sendText = text => {
+      const payload = Buffer.from(text, 'utf8')
+      const mask = randomBytes(4)
+      let head
+      if (payload.length < 126) {
+        head = Buffer.from([0x81, 0x80 | payload.length])
+      } else {
+        head = Buffer.alloc(4)
+        head[0] = 0x81
+        head[1] = 0x80 | 126
+        head.writeUInt16BE(payload.length, 2)
+      }
+      const masked = Buffer.alloc(payload.length)
+      for (let i = 0; i < payload.length; i++) masked[i] = payload[i] ^ mask[i & 3]
+      sock.write(Buffer.concat([head, mask, masked]))
+    }
+    sendText(JSON.stringify({
+      type: 'auth',
+      payload: {
+        token,
+        version: 'v1.0.9-e2e',
+        hostname,
+        boot_id: bootId,
+        target_policy_version: 1,
+        security_version: 1,
+        policy_version: 1,
+        outbound_version: 1,
+        plan_version: 1,
+        plan_capabilities: ['rules-v1', 'user-policy-v1', 'outbound-policy-v1', 'tunnel-auth-v1'],
+        traffic_version: 2,
+        traffic_stream: trafficStream,
+        tunnel_public_key: rawPub,
+        maintenance: { terminal: true, update: true, arch: 'amd64', build: 'a'.repeat(64) },
+      },
+    }))
+    return sock
+  }
+
+  const proxySocks = []
+  try {
+    await ok('/admin/devicegroup', 'PUT', { name: `${fix}-proxy-ota`, type: 'DeviceGroupType_Inbound', port_range: '10000-20000', down_sec: 30 }, adminToken)
+    await ok('/admin/devicegroup', 'PUT', { name: `${fix}-proxy-plain`, type: 'DeviceGroupType_Inbound', port_range: '10000-20000', down_sec: 30 }, adminToken)
+    const dgAll = await ok('/admin/devicegroup', 'GET', undefined, adminToken)
+    const dgOta = dgAll.find(g => g.name === `${fix}-proxy-ota`)
+    const dgPlain = dgAll.find(g => g.name === `${fix}-proxy-plain`)
+    assert.ok(dgOta && dgPlain, 'created reverse-proxy OTA test device groups')
+
+    // Connect 2 physical instances to dgOta via trusted-proxy X-Forwarded-Proto: https, and 1 plaintext instance to dgPlain
+    proxySocks.push(await connectMockNodeWS({
+      token: dgOta.token, hostname: 'edge-proxy-1',
+      trafficStream: randomBytes(16).toString('hex'), bootId: randomBytes(16).toString('hex'),
+      xForwardedProto: 'https',
+    }))
+    proxySocks.push(await connectMockNodeWS({
+      token: dgOta.token, hostname: 'edge-proxy-2',
+      trafficStream: randomBytes(16).toString('hex'), bootId: randomBytes(16).toString('hex'),
+      xForwardedProto: 'https',
+    }))
+    proxySocks.push(await connectMockNodeWS({
+      token: dgPlain.token, hostname: 'edge-plain-1',
+      trafficStream: randomBytes(16).toString('hex'), bootId: randomBytes(16).toString('hex'),
+      xForwardedProto: '',
+    }))
+
+    // Wait until master status reports 2 online OTA-capable servers on dgOta and 1 non-OTA server on dgPlain
+    const deadline10 = Date.now() + 10000
+    let otaGroup, plainGroup
+    while (Date.now() < deadline10) {
+      const st = await ok('/system/node/status', 'GET', undefined, adminToken)
+      otaGroup = st.find(g => g.id === dgOta.id)
+      plainGroup = st.find(g => g.id === dgPlain.id)
+      if (otaGroup?.display_num === 2 && plainGroup?.display_num === 1) break
+      await new Promise(r => setTimeout(r, 200))
+    }
+    assert.equal(otaGroup?.display_num, 2, '1:N reverse-proxy group must show display_num=2')
+    assert.equal(otaGroup.servers.length, 2, '1:N reverse-proxy group must expose 2 server entries')
+    for (const sv of otaGroup.servers) {
+      assert.equal(sv.remote_update, true, `trusted-proxy HTTPS node ${sv.handle} must have remote_update=true`)
+      assert.equal(sv.remote_terminal, true, `trusted-proxy HTTPS node ${sv.handle} must have remote_terminal=true`)
+    }
+    assert.equal(plainGroup.servers[0].remote_update, false, 'plaintext node must have remote_update=false')
+    assert.equal(plainGroup.servers[0].remote_terminal, false, 'plaintext node must have remote_terminal=false')
+
+    // Verify in real Chrome Probe UI (#/nodes): 2 expanded rows, checkboxes enabled & checkable, Update enabled, Terminal link visible, plaintext checkbox disabled
+    await goto(adminPage, '/nodes', '节点探针')
+    await adminPage.waitForFunction(
+      prefix => document.body.innerText.includes(`${prefix}-proxy-ota (edge-proxy-1)`) && document.body.innerText.includes(`${prefix}-proxy-ota (edge-proxy-2)`),
+      {},
+      fix,
+    )
+    const probeCheck = await adminPage.evaluate(prefix => {
+      const rows = [...document.querySelectorAll('tbody tr')]
+      const findRow = text => rows.find(r => r.textContent.includes(text))
+      const r1 = findRow(`${prefix}-proxy-ota (edge-proxy-1)`)
+      const r2 = findRow(`${prefix}-proxy-ota (edge-proxy-2)`)
+      const rp = findRow(`${prefix}-proxy-plain`)
+      const info = r => {
+        if (!r) return null
+        const cb = r.querySelector('input[type="checkbox"]')
+        const upd = r.querySelector('button[aria-label="更新"]')
+        const term = r.querySelector('a[aria-label="终端"]')
+        return {
+          cbDisabled: cb?.disabled ?? null,
+          updDisabled: upd?.disabled ?? null,
+          termHref: term?.getAttribute('href') ?? null,
+        }
+      }
+      return { r1: info(r1), r2: info(r2), rp: info(rp) }
+    }, fix)
+    assert.equal(probeCheck.r1?.cbDisabled, false, 'proxy node #1 checkbox must be enabled in Probe UI')
+    assert.equal(probeCheck.r1?.updDisabled, false, 'proxy node #1 Update button must be enabled in Probe UI')
+    assert.ok(probeCheck.r1?.termHref?.startsWith('#/terminal/node-'), 'proxy node #1 Terminal link must render in Probe UI')
+    assert.equal(probeCheck.r2?.cbDisabled, false, 'proxy node #2 checkbox must be enabled in Probe UI')
+    assert.equal(probeCheck.r2?.updDisabled, false, 'proxy node #2 Update button must be enabled in Probe UI')
+    assert.equal(probeCheck.rp?.cbDisabled, true, 'plaintext node checkbox must remain disabled in Probe UI')
+    assert.equal(probeCheck.rp?.updDisabled, true, 'plaintext node Update button must remain disabled in Probe UI')
+    assert.equal(probeCheck.rp?.termHref, null, 'plaintext node Terminal link must not render in Probe UI')
+
+    // Click both checkboxes and verify batch update button enables with count (2)
+    await adminPage.evaluate(prefix => {
+      for (const label of [`${prefix}-proxy-ota (edge-proxy-1)`, `${prefix}-proxy-ota (edge-proxy-2)`]) {
+        const row = [...document.querySelectorAll('tbody tr')].find(r => r.textContent.includes(label))
+        row.querySelector('input[type="checkbox"]').click()
+      }
+    }, fix)
+    await adminPage.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent.includes('批量更新（2）') && !b.disabled))
+    console.log('[PASS] 10. Reverse-proxy HTTPS Probe UI (1:N rows, enabled checkboxes/OTA/terminal, plaintext guard)')
+  } finally {
+    for (const s of proxySocks) {
+      try { s.destroy() } catch { /* ignore */ }
+    }
+  }
 
   // Auth rate-limit HTTP 429 burst check at the very end
   let hit429 = false
