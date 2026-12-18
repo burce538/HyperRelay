@@ -176,6 +176,11 @@ type SmuxSessionWrapper struct {
 	*smux.Session
 	transport net.Conn
 	version   int
+	fastAuth  bool
+}
+
+func (s *SmuxSessionWrapper) SupportsFastAuth() bool {
+	return s.fastAuth
 }
 
 func (s *SmuxSessionWrapper) OpenStreamContext(ctx context.Context) (net.Conn, error) {
@@ -561,7 +566,13 @@ func (p *MultiSessionPool) openStreamOnSession(ctx context.Context, network, tar
 			if network == "udp" {
 				mode = 1
 			}
-			if e := clientAuthorize(ctx, stream, p.security, mode, 0, targetHost, targetPort); e != nil {
+			var e error
+			if fast, ok := sess.(interface{ SupportsFastAuth() bool }); ok && fast.SupportsFastAuth() {
+				e = clientAuthorizeFast(ctx, stream, p.security, mode, 0, targetHost, targetPort)
+			} else {
+				e = clientAuthorize(ctx, stream, p.security, mode, 0, targetHost, targetPort)
+			}
+			if e != nil {
 				return stageError(StageAuthorization, e)
 			}
 		} else {
@@ -666,6 +677,9 @@ func DialQUIC(ctx context.Context, serverAddr string, slot int) (Session, error)
 	}()
 	dialCtx = nativebudget.WithContext(dialCtx, budget)
 	tlsConfig := clientTLSConfig(ctx, QuicALPN)
+	if len(tlsConfig.Certificates) > 0 {
+		tlsConfig.NextProtos = []string{QuicFastAuthALPN, QuicALPN}
+	}
 	quicConfig := &quic.Config{
 		NativeMemoryBudget:             budget,
 		EnableDatagrams:                true,
@@ -704,9 +718,7 @@ func dialTLS(ctx context.Context, serverAddr string, slot int, enableV2 bool) (S
 	}
 
 	tlsConfig := clientTLSConfig(ctx, tlsTunnelALPN)
-	if enableV2 {
-		tlsConfig.NextProtos = tlsTunnelALPNs(true)
-	}
+	tlsConfig.NextProtos = tlsClientALPNs(enableV2, len(tlsConfig.Certificates) > 0)
 	tlsConn := tls.Client(rawConn, tlsConfig)
 	if err := tlsConn.HandshakeContext(ctx); err != nil {
 		_ = rawConn.Close()
@@ -720,7 +732,7 @@ func dialTLS(ctx context.Context, serverAddr string, slot int, enableV2 bool) (S
 		_ = tlsConn.Close()
 		return nil, fmt.Errorf("smux client init to %s (slot %d) failed: %w", serverAddr, slot, err)
 	}
-	return newSmuxSession(sess, rawConn, config.Version), nil
+	return newSmuxSession(sess, rawConn, config.Version, tlsFastAuthNegotiated(tlsConn.ConnectionState())), nil
 }
 
 // DialHTTPPlaintext 内网明文 TCP 链路拨号 (http)
@@ -845,8 +857,9 @@ func NewClientWithOptions(protocol, serverAddr string, poolSize int, options Cli
 	}
 }
 
-func newSmuxSession(session *smux.Session, transport net.Conn, version int) *SmuxSessionWrapper {
-	wrapper := &SmuxSessionWrapper{Session: session, transport: transport, version: version}
+func newSmuxSession(session *smux.Session, transport net.Conn, version int, fastAuth ...bool) *SmuxSessionWrapper {
+	fast := len(fastAuth) > 0 && fastAuth[0]
+	wrapper := &SmuxSessionWrapper{Session: session, transport: transport, version: version, fastAuth: fast}
 	go func() {
 		select {
 		case <-session.CloseChan():

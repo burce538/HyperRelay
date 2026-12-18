@@ -20,12 +20,24 @@ import (
 )
 
 const (
-	tlsTunnelALPN  = "hyperrelay-tls"
-	tlsSmuxV2ALPN  = "hyperrelay-tls-smux-v2"
-	tlsSmuxLongRTT = 40 * time.Millisecond
+	tlsTunnelALPN         = "hyperrelay-tls"
+	tlsSmuxV2ALPN         = "hyperrelay-tls-smux-v2"
+	tlsFastAuthALPN       = "hyperrelay-tls-fastauth"
+	tlsSmuxV2FastAuthALPN = "hyperrelay-tls-smux-v2-fastauth"
+	tlsSmuxLongRTT        = 40 * time.Millisecond
 )
 
 func tlsTunnelALPNs(enableV2 bool) []string {
+	if enableV2 {
+		return []string{tlsSmuxV2FastAuthALPN, tlsSmuxV2ALPN, tlsFastAuthALPN, tlsTunnelALPN}
+	}
+	return []string{tlsFastAuthALPN, tlsTunnelALPN}
+}
+
+func tlsClientALPNs(enableV2, allowFastAuth bool) []string {
+	if allowFastAuth {
+		return tlsTunnelALPNs(enableV2)
+	}
 	if enableV2 {
 		return []string{tlsSmuxV2ALPN, tlsTunnelALPN}
 	}
@@ -33,10 +45,14 @@ func tlsTunnelALPNs(enableV2 bool) []string {
 }
 
 func tlsSmuxVersion(state tls.ConnectionState) int {
-	if state.NegotiatedProtocol == tlsSmuxV2ALPN {
+	if state.NegotiatedProtocol == tlsSmuxV2ALPN || state.NegotiatedProtocol == tlsSmuxV2FastAuthALPN {
 		return 2
 	}
 	return 1
+}
+
+func tlsFastAuthNegotiated(state tls.ConnectionState) bool {
+	return state.NegotiatedProtocol == tlsFastAuthALPN || state.NegotiatedProtocol == tlsSmuxV2FastAuthALPN
 }
 
 func configureTLSSmux(cfg *smux.Config, conn *tls.Conn) {
@@ -239,9 +255,16 @@ func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundT
 	_ = conn.SetDeadline(time.Time{})
 	tlsConn, isTLS := conn.(*tls.Conn)
 	peerAuthed := !isTLS // Plaintext paths already passed AllowPlaintext && PrivateAddress.
+	fastPeer := ""
 	if isTLS {
-		if peer, valid := verifyPeerLeafCert(tlsConn.ConnectionState()); valid && ts.security.AllowsPeer(peer) {
-			peerAuthed = true
+		state := tlsConn.ConnectionState()
+		if peer, valid := verifyPeerLeafCert(state); valid {
+			if tlsFastAuthNegotiated(state) {
+				fastPeer = peer
+			}
+			if ts.security.AllowsPeer(peer) {
+				peerAuthed = true
+			}
 		}
 	}
 	markAuthed := func() {}
@@ -282,7 +305,7 @@ func (ts *TLSTunnelServer) serveSmux(conn net.Conn, admission *resource.InboundT
 			stream.Close()
 			continue
 		}
-		go ts.handleStream(stream, authorizing, markAuthed)
+		go ts.handleStream(stream, authorizing, markAuthed, fastPeer)
 	}
 }
 
@@ -291,17 +314,17 @@ func NewHTTPTunnelClient(serverAddr string) (Client, error) {
 	return NewClient("http", serverAddr, DefaultPoolSize)
 }
 
-func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resource.InboundAuthorization, markAuthed func()) {
+func (ts *TLSTunnelServer) handleStream(stream *smux.Stream, authorizing *resource.InboundAuthorization, markAuthed func(), fastPeer string) {
 	defer authorizing.Release()
 	_ = stream.SetDeadline(time.Now().Add(EstablishmentTimeout))
 	defer stream.Close()
 
-	request, err := serverAuthorize(stream, ts.security)
+	request, err := serverAuthorizeWithPeer(stream, ts.security, fastPeer)
 	if err != nil || request.mode == 2 {
 		_, _ = stream.Write([]byte{2})
 		return
 	}
-	if markAuthed != nil {
+	if markAuthed != nil && ts.security.AllowsPeer(request.peer) {
 		markAuthed()
 	}
 	isUDP := request.mode == 1

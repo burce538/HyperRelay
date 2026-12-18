@@ -11,7 +11,10 @@ import (
 	"net"
 )
 
-var securityMagic = []byte{0xee, 0x53, 0x02}
+var (
+	securityMagic     = []byte{0xee, 0x53, 0x02}
+	securityMagicFast = []byte{0xee, 0x53, 0x03}
+)
 
 type authorizedRequest struct {
 	mode       byte
@@ -34,6 +37,32 @@ func writeFull(writer io.Writer, data []byte) error {
 		e = io.ErrShortWrite
 	}
 	return e
+}
+
+// clientAuthorizeFast sends a single-flight authorization header (v3) over a
+// physical TLS 1.3 or QUIC connection whose mutual Ed25519 leaf certificates
+// were already verified during the transport handshake, eliminating 1 RTT and
+// per-stream Ed25519 signing overhead.
+func clientAuthorizeFast(ctx context.Context, conn net.Conn, security *ClientSecurity, mode byte, channel uint32, host string, port int) error {
+	scope := scopeFor(ctx, security)
+	if security == nil || security.Identity == nil || scope == 0 {
+		return ErrTunnelAuthorization
+	}
+	if _, e := ParsePublicKey(security.Peer); e != nil {
+		return e
+	}
+	if err := validateTarget(host, port); err != nil {
+		return ErrTunnelAuthorization
+	}
+	frame := make([]byte, 3+16+len(host))
+	copy(frame[0:3], securityMagicFast)
+	frame[3] = mode
+	binary.BigEndian.PutUint64(frame[4:12], uint64(scope))
+	binary.BigEndian.PutUint32(frame[12:16], channel)
+	binary.BigEndian.PutUint16(frame[16:18], uint16(port))
+	frame[18] = byte(len(host))
+	copy(frame[19:], host)
+	return writeFull(conn, frame)
 }
 
 func clientAuthorize(ctx context.Context, conn net.Conn, security *ClientSecurity, mode byte, channel uint32, host string, port int) error {
@@ -72,6 +101,13 @@ func clientAuthorize(ctx context.Context, conn net.Conn, security *ClientSecurit
 }
 
 func serverAuthorize(conn io.ReadWriter, security *ServerSecurity) (authorizedRequest, error) {
+	return serverAuthorizeWithPeer(conn, security, "")
+}
+
+// serverAuthorizeWithPeer accepts v2 challenge-response on any transport, and
+// accepts 1-way v3 headers only when authenticatedPeer was cryptographically
+// extracted from a verified TLS 1.3 / QUIC client leaf certificate.
+func serverAuthorizeWithPeer(conn io.ReadWriter, security *ServerSecurity, authenticatedPeer string) (authorizedRequest, error) {
 	var request authorizedRequest
 	if security == nil || security.Identity == nil {
 		return request, ErrTunnelAuthorization
@@ -79,6 +115,39 @@ func serverAuthorize(conn io.ReadWriter, security *ServerSecurity) (authorizedRe
 	initial := make([]byte, 35)
 	if _, e := io.ReadFull(conn, initial[:3]); e != nil {
 		return request, e
+	}
+	if bytes.Equal(initial[:3], securityMagicFast) {
+		if authenticatedPeer == "" {
+			return request, ErrTunnelAuthorization
+		}
+		header := make([]byte, 16)
+		if _, e := io.ReadFull(conn, header); e != nil {
+			return request, e
+		}
+		length := int(header[15])
+		if length == 0 || header[0] > 2 {
+			return request, ErrTunnelAuthorization
+		}
+		hostBytes := make([]byte, length)
+		if _, e := io.ReadFull(conn, hostBytes); e != nil {
+			return request, e
+		}
+		scope := binary.BigEndian.Uint64(header[1:9])
+		if scope == 0 || uint64(uint(scope)) != scope {
+			return request, ErrTunnelAuthorization
+		}
+		request = authorizedRequest{
+			mode:    header[0],
+			scope:   uint(scope),
+			channel: binary.BigEndian.Uint32(header[9:13]),
+			port:    int(binary.BigEndian.Uint16(header[13:15])),
+			host:    string(hostBytes),
+			peer:    authenticatedPeer,
+		}
+		if validateTarget(request.host, request.port) != nil {
+			return request, ErrTunnelAuthorization
+		}
+		return request, nil
 	}
 	if !bytes.Equal(initial[:3], securityMagic) {
 		return request, ErrTunnelAuthorization

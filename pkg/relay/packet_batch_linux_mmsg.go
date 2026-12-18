@@ -1,4 +1,4 @@
-//go:build linux && amd64
+//go:build linux && (amd64 || arm64)
 
 package relay
 
@@ -12,7 +12,7 @@ import (
 	"unsafe"
 )
 
-// Linux amd64 mmsghdr ABI. Other architectures retain the ordinary net path.
+// Linux 64-bit (amd64/arm64) mmsghdr ABI. Other targets retain the ordinary net path.
 type multiMessage struct {
 	header unix.Msghdr
 	length uint32

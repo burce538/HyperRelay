@@ -28,13 +28,20 @@ const (
 // QuicSessionWrapper 将 *quic.Conn 封装为既支持 Stream 又支持原生 RFC 9221 Datagram 的物理会话
 type QuicSessionWrapper struct {
 	conn           quicWire
+	fastAuth       bool
 	channels       sync.Map // map[uint32]*QuicDatagramConn
 	channelCounter uint32
 	dgOnce         sync.Once
 }
 
 func NewQuicSessionWrapper(conn *quic.Conn) *QuicSessionWrapper {
-	return newQUICSession(nativeQUICWire{conn})
+	w := newQUICSession(nativeQUICWire{conn})
+	w.fastAuth = conn.ConnectionState().TLS.NegotiatedProtocol == QuicFastAuthALPN
+	return w
+}
+
+func (q *QuicSessionWrapper) SupportsFastAuth() bool {
+	return q.fastAuth
 }
 
 func newQUICSession(conn quicWire) *QuicSessionWrapper {
@@ -116,7 +123,13 @@ func (q *QuicSessionWrapper) OpenDatagramPacketConnContext(ctx context.Context, 
 
 	err = establishConn(ctx, stream, func() error {
 		if security, _ := ctx.Value(securityContextKey{}).(*ClientSecurity); security != nil {
-			if e := clientAuthorize(ctx, stream, security, 2, chID, targetHost, targetPort); e != nil {
+			var e error
+			if q.fastAuth {
+				e = clientAuthorizeFast(ctx, stream, security, 2, chID, targetHost, targetPort)
+			} else {
+				e = clientAuthorize(ctx, stream, security, 2, chID, targetHost, targetPort)
+			}
+			if e != nil {
 				return stageError(StageAuthorization, e)
 			}
 		} else {

@@ -29,7 +29,8 @@ import (
 )
 
 const (
-	QuicALPN = "hyperrelay-quic"
+	QuicALPN         = "hyperrelay-quic"
+	QuicFastAuthALPN = "hyperrelay-quic-fastauth"
 )
 
 // GenerateTLSConfig 动态在内存中生成自签 ECDSA TLS 1.3 证书 (零证书文件依赖)
@@ -183,7 +184,7 @@ func (qs *QUICTunnelServer) Start() error {
 		return err
 	}
 
-	tlsConf.NextProtos = []string{QuicALPN}
+	tlsConf.NextProtos = []string{QuicFastAuthALPN, QuicALPN}
 	quicConf := &quic.Config{
 		EnableDatagrams:                true,
 		MaxIdleTimeout:                 30 * time.Second,
@@ -194,10 +195,13 @@ func (qs *QUICTunnelServer) Start() error {
 		MaxConnectionReceiveWindow:     128 * 1024 * 1024,
 	}
 
-	addr := fmt.Sprintf("0.0.0.0:%d", qs.listenPort)
-	udp, err := net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4zero, Port: qs.listenPort})
+	udp, err := net.ListenUDP("udp", &net.UDPAddr{Port: qs.listenPort})
 	if err != nil {
-		return fmt.Errorf("quic listen on %s failed: %w", addr, err)
+		// Fall back to IPv4-only on hosts with IPv6 disabled at the kernel level.
+		udp, err = net.ListenUDP("udp4", &net.UDPAddr{IP: net.IPv4zero, Port: qs.listenPort})
+	}
+	if err != nil {
+		return fmt.Errorf("quic listen on :%d failed: %w", qs.listenPort, err)
 	}
 	socket := wrapQUICListenerSocket(udp)
 	transport := &quic.Transport{Conn: socket, ConnContext: qs.inboundContext, NativeMemoryBudget: qs.nativeBudget}
@@ -205,11 +209,11 @@ func (qs *QUICTunnelServer) Start() error {
 	if err != nil {
 		transport.Close()
 		socket.Close()
-		return fmt.Errorf("quic listen on %s failed: %w", addr, err)
+		return fmt.Errorf("quic listen on :%d failed: %w", qs.listenPort, err)
 	}
 	qs.listener = listener
 	qs.transport, qs.udpSocket = transport, socket
-	logrus.Infof("[QUIC Server] 出口 QUIC (UDP) 多路复用隧道已监听: %s (ALPN: %s)", addr, QuicALPN)
+	logrus.Infof("[QUIC Server] 出口 QUIC (UDP) 多路复用隧道已监听: %s (ALPN: %v)", listener.Addr(), tlsConf.NextProtos)
 
 	go qs.acceptLoop()
 	return nil
@@ -266,6 +270,7 @@ func (qs *QUICTunnelServer) acceptLoop() {
 
 type quicServerConnSession struct {
 	conn     quicWire
+	fastPeer string
 	channels sync.Map // map[uint32]*quicServerChannel
 }
 
@@ -333,11 +338,18 @@ func (qs *QUICTunnelServer) handleConnection(conn *quic.Conn) {
 		delete(qs.connections, conn)
 		qs.mu.Unlock()
 	}()
+	tlsState := conn.ConnectionState().TLS
 	peerAuthed := false
-	if peer, valid := verifyPeerLeafCert(conn.ConnectionState().TLS); valid && qs.security.AllowsPeer(peer) {
-		peerAuthed = true
+	fastPeer := ""
+	if peer, valid := verifyPeerLeafCert(tlsState); valid {
+		if tlsState.NegotiatedProtocol == QuicFastAuthALPN {
+			fastPeer = peer
+		}
+		if qs.security.AllowsPeer(peer) {
+			peerAuthed = true
+		}
 	}
-	qs.handleTransport(nativeQUICWire{conn}, admission, peerAuthed)
+	qs.handleTransport(nativeQUICWire{conn}, admission, peerAuthed, fastPeer)
 }
 
 func (qs *QUICTunnelServer) acceptRust(listener *net.UnixConn) {
@@ -376,12 +388,12 @@ func (qs *QUICTunnelServer) acceptRust(listener *net.UnixConn) {
 				delete(qs.rustConnections, conn)
 				qs.mu.Unlock()
 			}()
-			qs.handleTransport(conn, admission, false)
+			qs.handleTransport(conn, admission, false, "")
 		}()
 	}
 }
 
-func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.InboundTransport, peerAuthed bool) {
+func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.InboundTransport, peerAuthed bool, fastPeer string) {
 	logrus.Infof("[QUIC Server] 收到来自入口节点 %s 的 QUIC 隧道长连接", conn.RemoteAddr())
 	ctx := conn.Context()
 
@@ -400,7 +412,8 @@ func (qs *QUICTunnelServer) handleTransport(conn quicWire, admission *resource.I
 	}
 
 	sess := &quicServerConnSession{
-		conn: conn,
+		conn:     conn,
+		fastPeer: fastPeer,
 	}
 	// 启动该物理长连接的 RFC 9221 原生 Datagram 统一解包接收循环
 	receiver := admission.Retain()
@@ -550,12 +563,12 @@ func (qs *QUICTunnelServer) handleStream(sess *quicServerConnSession, stream qui
 		_ = stream.Close()
 	}()
 
-	request, err := serverAuthorize(stream, qs.security)
+	request, err := serverAuthorizeWithPeer(stream, qs.security, sess.fastPeer)
 	if err != nil {
 		reject(2)
 		return
 	}
-	if markAuthed != nil {
+	if markAuthed != nil && qs.security.AllowsPeer(request.peer) {
 		markAuthed()
 	}
 	if request.mode == 2 {

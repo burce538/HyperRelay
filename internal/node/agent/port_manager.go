@@ -38,6 +38,7 @@ type PortManager struct {
 	trustPrivateNetwork bool
 	destinationPolicy   forwarder.DestinationPolicy
 	masterHost          string
+	protectedCache      protectedDestCache
 	directDial          forwarder.DialFunc
 	applyMu             sync.Mutex // Serializes complete snapshots; never used by diagnostics.
 	mu                  sync.RWMutex
