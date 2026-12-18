@@ -101,7 +101,7 @@ func TestChainRoutingTargetsAndAuthorization(t *testing.T) {
 				}
 				var receiver model.DeviceGroup
 				must(db.First(&receiver, 901+sender).Error)
-				policy, err := manager.serverTunnelPolicy(receiver, manager.routeSnapshot())
+				policy, err := manager.serverTunnelPolicyForNode(receiver, receiver.Token, manager.routeSnapshot())
 				must(err)
 				if len(policy.Grants) != 1 || policy.Grants[0].Scope != item.ID || !reflect.DeepEqual(policy.Grants[0].Targets, item.Targets) || policy.Grants[0].Peer != manager.nodes[group.Token].TunnelPublicKey || item.TunnelPeerKey != manager.nodes[receiver.Token].TunnelPublicKey {
 					t.Fatalf("sender %d routing and authorization differ: route=%+v policy=%+v", sender, item, policy)

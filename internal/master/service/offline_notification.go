@@ -74,25 +74,30 @@ func (s offlineSettings) durations(group uint, fallbackGrace time.Duration) (gra
 	return grace, retention
 }
 
-func (m *NodeManager) offlineEvents(now time.Time, settings offlineSettings, pendingRecovery map[uint]struct{}) []telegramEvent {
+func (m *NodeManager) offlineEvents(now time.Time, settings offlineSettings, pendingRecovery map[string]struct{}) []telegramEvent {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	var events []telegramEvent
-	for token, node := range m.nodes {
+	for key, node := range m.nodes {
 		grace, retention := settings.durations(node.ID, node.offlineGrace)
 		elapsed := now.Sub(node.LastSeen)
-		_, wasOffline := pendingRecovery[node.ID]
+		_, wasOffline := pendingRecovery[key]
+		label := fmt.Sprintf("设备组 %s (#%d)", node.Name, node.ID)
+		if node.Hostname != "" && len(m.nodesByTokenLocked(node.Token)) > 1 {
+			label = fmt.Sprintf("设备组 %s (#%d · %s)", node.Name, node.ID, node.Hostname)
+		}
 		if elapsed >= grace && !node.LastSeen.IsZero() {
 			if !wasOffline {
-				pendingRecovery[node.ID] = struct{}{}
-				events = append(events, telegramEvent{kind: "updown", group: node.ID, text: fmt.Sprintf("设备组 %s (#%d) 离线", node.Name, node.ID)})
+				pendingRecovery[key] = struct{}{}
+				events = append(events, telegramEvent{kind: "updown", group: node.ID, text: fmt.Sprintf("%s 离线", label)})
 			}
 			if !node.Online && elapsed-grace >= retention {
-				delete(m.nodes, token)
+				delete(m.nodes, key)
+				delete(pendingRecovery, key)
 			}
 		} else if node.Online && wasOffline {
-			delete(pendingRecovery, node.ID)
-			events = append(events, telegramEvent{kind: "updown", group: node.ID, text: fmt.Sprintf("设备组 %s (#%d) 恢复在线", node.Name, node.ID)})
+			delete(pendingRecovery, key)
+			events = append(events, telegramEvent{kind: "updown", group: node.ID, text: fmt.Sprintf("%s 恢复在线", label)})
 		}
 	}
 	return events
@@ -101,7 +106,7 @@ func (m *NodeManager) offlineEvents(now time.Time, settings offlineSettings, pen
 func watchOfflineNodes(ctx context.Context, nodes *NodeManager) {
 	ticker := time.NewTicker(2 * time.Second)
 	defer ticker.Stop()
-	pendingRecovery := make(map[uint]struct{})
+	pendingRecovery := make(map[string]struct{})
 	for {
 		select {
 		case <-ctx.Done():

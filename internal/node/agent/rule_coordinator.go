@@ -127,6 +127,7 @@ func (d *ruleReconciler) setPlan(plan *rulePlan) {
 	for i := range plan.items {
 		item := &plan.items[i]
 		item.Targets = append([]string(nil), item.Targets...)
+		item.TunnelBackends = append([]protocol.TunnelEndpoint(nil), item.TunnelBackends...)
 		*item = normalizeRuleRoute(*item)
 		if _, ok := d.wanted[item.ID]; ok {
 			d.inputErr = fmt.Errorf("duplicate rule ID")

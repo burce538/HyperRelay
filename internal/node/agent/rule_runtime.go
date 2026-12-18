@@ -103,32 +103,91 @@ func (pm *PortManager) prepareRuleTunnel(rule *RunningRule, targetAddr string) (
 	if pm.identity == nil {
 		return ruleDialers{}, invalidRoute("tunnel identity unavailable")
 	}
-	security := &tunnel.ClientSecurity{Identity: pm.identity, Peer: item.TunnelPeerKey, AllowPlaintext: pm.trustPrivateNetwork}
-	client, release, err := tunnel.GlobalSharedManager.AcquireSecureClient(item.TunnelType, item.TunnelAddr, pm.poolSize, security, item.TunnelEpoch, pm.clientOptions)
-	if err != nil {
-		if errors.Is(err, resource.ErrOutboundSlots) || errors.Is(err, resource.ErrPeerOutboundSlots) {
-			resource.ProcessOutbound().ReportRejection(err)
-			return ruleDialers{}, fmt.Errorf("tunnel pool admission: %w", err)
-		}
-		return ruleDialers{}, invalidRoute("unsupported tunnel protocol")
+	endpoints := item.TunnelBackends
+	if len(endpoints) == 0 {
+		endpoints = []protocol.TunnelEndpoint{{
+			Addr:    item.TunnelAddr,
+			PeerKey: item.TunnelPeerKey,
+			Epoch:   item.TunnelEpoch,
+			Weight:  1,
+		}}
 	}
-	transport, err := tunnel.AdaptLegacyClient(client)
-	if err != nil {
-		release()
-		return ruleDialers{}, err
-	}
-	rule.tunnelClient = client
-	rule.tunnelRelease = release
 
-	logrus.Infof("[Rule #%d] 挂载跨节点 %s 共享连接池隧道: %s -> 出口 %s", item.ID, strings.ToUpper(item.TunnelType), targetAddr, item.TunnelAddr)
+	backends := make([]*weightedTunnelBackend, 0, len(endpoints))
+	releases := make([]func(), 0, len(endpoints))
+	releaseAll := func() {
+		for _, rel := range releases {
+			if rel != nil {
+				rel()
+			}
+		}
+	}
+
+	var firstClient tunnel.Client
+	for _, ep := range endpoints {
+		security := &tunnel.ClientSecurity{Identity: pm.identity, Peer: ep.PeerKey, AllowPlaintext: pm.trustPrivateNetwork}
+		client, release, err := tunnel.GlobalSharedManager.AcquireSecureClient(item.TunnelType, ep.Addr, pm.poolSize, security, ep.Epoch, pm.clientOptions)
+		if err != nil {
+			releaseAll()
+			if errors.Is(err, resource.ErrOutboundSlots) || errors.Is(err, resource.ErrPeerOutboundSlots) {
+				resource.ProcessOutbound().ReportRejection(err)
+				return ruleDialers{}, fmt.Errorf("tunnel pool admission: %w", err)
+			}
+			return ruleDialers{}, invalidRoute("unsupported tunnel protocol")
+		}
+		transport, err := tunnel.AdaptLegacyClient(client)
+		if err != nil {
+			release()
+			releaseAll()
+			return ruleDialers{}, err
+		}
+		if firstClient == nil {
+			firstClient = client
+		}
+		releases = append(releases, release)
+		backends = append(backends, &weightedTunnelBackend{
+			addr:      ep.Addr,
+			weight:    ep.Weight,
+			transport: transport,
+		})
+	}
+
+	rule.tunnelClient = firstClient
+	rule.tunnelReleases = releases
+
+	if len(backends) == 1 {
+		transport := backends[0].transport
+		logrus.Infof("[Rule #%d] 挂载跨节点 %s 共享连接池隧道: %s -> 出口 %s", item.ID, strings.ToUpper(item.TunnelType), targetAddr, backends[0].addr)
+		return ruleDialers{
+			tcp: func(ctx context.Context, _, addr string) (net.Conn, error) {
+				host, port := ruleDialTarget(addr, item.TargetHost, item.TargetPort)
+				return transport.OpenStreamContext(tunnel.WithScope(ctx, item.ID), host, port)
+			},
+			udp: func(ctx context.Context, _, addr string) (net.Conn, error) {
+				host, port := ruleDialTarget(addr, item.TargetHost, item.TargetPort)
+				channel, err := transport.OpenPacketChannelContext(tunnel.WithScope(ctx, item.ID), host, port)
+				if err != nil {
+					return nil, err
+				}
+				return tunnel.PacketConn(channel), nil
+			},
+		}, nil
+	}
+
+	weighted := newWeightedTunnelTransport(backends)
+	addrs := make([]string, 0, len(backends))
+	for _, b := range backends {
+		addrs = append(addrs, fmt.Sprintf("%s(w=%d)", b.addr, b.weight))
+	}
+	logrus.Infof("[Rule #%d] 挂载跨节点 %s 多出口加权隧道 (%d 台): %s -> %s", item.ID, strings.ToUpper(item.TunnelType), len(backends), targetAddr, strings.Join(addrs, ", "))
 	return ruleDialers{
 		tcp: func(ctx context.Context, _, addr string) (net.Conn, error) {
 			host, port := ruleDialTarget(addr, item.TargetHost, item.TargetPort)
-			return transport.OpenStreamContext(tunnel.WithScope(ctx, item.ID), host, port)
+			return weighted.OpenStreamContext(tunnel.WithScope(ctx, item.ID), host, port)
 		},
 		udp: func(ctx context.Context, _, addr string) (net.Conn, error) {
 			host, port := ruleDialTarget(addr, item.TargetHost, item.TargetPort)
-			channel, err := transport.OpenPacketChannelContext(tunnel.WithScope(ctx, item.ID), host, port)
+			channel, err := weighted.OpenPacketChannelContext(tunnel.WithScope(ctx, item.ID), host, port)
 			if err != nil {
 				return nil, err
 			}

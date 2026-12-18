@@ -27,7 +27,7 @@ bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/insta
 
 ### 数据面（Node）
 - **纯 Go 原生跨平台**：基于 Go 构建，支持 Linux（`amd64` / `arm64`）、Windows 等平台零 CGO 交叉编译。
-- **TCP / UDP 转发与多协议隧道**：支持单端直连转发、入口-出口中转、2~16 跳链式出口（Chain Outbound），支持 **QUIC** 与 **TLS + smux**（以及 WebSocket / HTTP 等隧道传输）、多路连接池与端口复用。
+- **TCP / UDP 转发与多协议隧道**：支持单端直连转发、**N 对 M 多节点设备组（单组最多挂载 32 台物理机，入口并发同步与独立计量汇总，出口按单机权重平滑分流 + 自动故障转移）**、2~16 跳链式出口（Chain Outbound），支持 **QUIC** 与 **TLS + smux**（以及 WebSocket / HTTP 等隧道传输）、多路连接池与端口复用。
 - **真实源 IP 透传与安全隔离**：支持 HAProxy **PROXY Protocol v1/v2**、目标私网隔离与显式例外控制（`--allow-targets` / `--block-targets`）、连接预算与速率整形。
 - **精准双向流量计费**：基于持久化流量账本与复合倍率计费：`计费流量 = 原始流量 × (入口倍率 + 出口倍率)`（直连规则出口倍率为 `0`）。
 - **可观测性与远程运维**：基于 `gopsutil` 采集节点硬件与网卡指标，支持 Web 交互式终端（PTY over WebSocket）及 RSA-4096 签名验证的节点 OTA 在线升级。
@@ -49,10 +49,10 @@ flowchart LR
     Browser["浏览器控制台<br/>/console/ & /docs/ & /tz.html"] -->|HTTP API / WebSocket| Master["Master 控制面"]
     Master --> DB[("SQLite / MySQL")]
     Master -.可选缓存.-> Redis[("Redis")]
-    Master <-->|"控制信道 / 心跳 / 遥测 / 终端"| Ingress["Node 入口节点"]
-    Master <-->|"控制信道"| Egress["Node 出口节点"]
+    Master <-->|"控制信道 / 心跳 / 遥测 / 终端"| Ingress["Node 入口设备组 (1..N 台)"]
+    Master <-->|"控制信道 / 加权授权"| Egress["Node 出口设备组 (1..M 台)"]
     Client["用户流量"] --> Ingress
-    Ingress -->|"单端直连 / QUIC / smux 加密隧道"| Egress
+    Ingress -->|"单端直连 / QUIC / smux 加权多出口隧道"| Egress
     Egress --> Target["目标服务"]
 ```
 

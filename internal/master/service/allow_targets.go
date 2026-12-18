@@ -176,15 +176,14 @@ func computeDeviceGroupAllowTargets(ctx context.Context, targetGroups []model.De
 
 			set := targetSets[id]
 			for _, rawTarget := range ruleCfg.Targets {
-				entry, ok := formatAllowTargetEntry(rawTarget, dg, allowPrivate)
-				if !ok {
-					continue
+				entries := formatAllowTargetEntries(rawTarget, dg, allowPrivate)
+				for _, entry := range entries {
+					if set == nil {
+						set = make(map[string]struct{})
+						targetSets[id] = set
+					}
+					set[entry] = struct{}{}
 				}
-				if set == nil {
-					set = make(map[string]struct{})
-					targetSets[id] = set
-				}
-				set[entry] = struct{}{}
 			}
 		}
 	}
@@ -204,46 +203,56 @@ func computeDeviceGroupAllowTargets(ctx context.Context, targetGroups []model.De
 	return result
 }
 
-func formatAllowTargetEntry(rawTarget string, dg allowTargetGroupMeta, allowPrivate bool) (string, bool) {
+func formatAllowTargetEntries(rawTarget string, dg allowTargetGroupMeta, allowPrivate bool) []string {
 	host, portText, err := net.SplitHostPort(strings.TrimSpace(rawTarget))
 	if err != nil {
-		return "", false
+		return nil
 	}
 	port, err := strconv.ParseUint(portText, 10, 16)
 	if err != nil || port == 0 {
-		return "", false
+		return nil
 	}
 
-	ip, err := netip.ParseAddr(host)
-	if err != nil {
-		// If target uses a hostname matching connect_host and the node is online,
-		// use the node's observed RemoteIP without performing blocking DNS lookups.
+	var ips []netip.Addr
+	if ip, err := netip.ParseAddr(host); err == nil {
+		ips = append(ips, ip)
+	} else {
+		// If target uses a hostname matching connect_host and nodes are online,
+		// use all online instances' observed probeIP/RemoteIP without blocking DNS lookups.
 		connectHost := stripOptionalPort(dg.ConnectHost)
 		if connectHost == "" || !strings.EqualFold(host, connectHost) || GlobalNodeManager == nil {
-			return "", false
+			return nil
 		}
-		node, online := GlobalNodeManager.GetNodeByToken(dg.Token)
-		if !online {
-			return "", false
-		}
-		ip, err = netip.ParseAddr(strings.TrimSpace(node.RemoteIP))
-		if err != nil {
-			return "", false
+		for _, node := range GlobalNodeManager.GetNodesByToken(dg.Token) {
+			if !node.Online {
+				continue
+			}
+			ip := node.probeIP
+			if !ip.IsValid() {
+				ip = parseProbeIP(node.RemoteIP)
+			}
+			if ip.IsValid() {
+				ips = append(ips, ip)
+			}
 		}
 	}
 
-	ip = ip.Unmap()
-	if forwarder.AlwaysDeniedDestination(ip) {
-		return "", false
+	var out []string
+	for _, ip := range ips {
+		ip = ip.Unmap()
+		if forwarder.AlwaysDeniedDestination(ip) {
+			continue
+		}
+		if ip.IsPrivate() && !allowPrivate {
+			continue
+		}
+		bits := 32
+		if ip.Is6() {
+			bits = 128
+		}
+		out = append(out, fmt.Sprintf("%s/%d@%d", ip.String(), bits, port))
 	}
-	if ip.IsPrivate() && !allowPrivate {
-		return "", false
-	}
-	bits := 32
-	if ip.Is6() {
-		bits = 128
-	}
-	return fmt.Sprintf("%s/%d@%d", ip.String(), bits, port), true
+	return out
 }
 
 func stripOptionalPort(raw string) string {

@@ -47,6 +47,7 @@ type AuthPayload struct {
 	Token               string           `json:"token"`
 	Version             string           `json:"version"`
 	IsOutbound          bool             `json:"is_outbound"`
+	TunnelPort          int              `json:"tunnel_port,omitempty"`
 	Hostname            string           `json:"hostname"`
 	BootID              string           `json:"boot_id,omitempty"`
 	PolicyVersion       int              `json:"policy_version,omitempty"`
@@ -119,33 +120,42 @@ type PolicyLimits struct {
 	ConnectionLimit int64 `json:"connection_limit"`
 }
 
+// TunnelEndpoint 出口设备组中单个物理节点实例的隧道端点
+type TunnelEndpoint struct {
+	Addr    string `json:"addr"`
+	PeerKey string `json:"peer_key"`
+	Epoch   string `json:"epoch,omitempty"`
+	Weight  int    `json:"weight"` // 1..10
+}
+
 // RuleItem 节点端接收的单条转发规则
 type RuleItem struct {
-	TunnelPeerKey       string       `json:"tunnel_peer_key,omitempty"`
-	RouteError          string       `json:"route_error,omitempty"`
-	Relay               bool         `json:"relay,omitempty"`
-	UserID              int64        `json:"user_id,omitempty"`
-	UserLimits          PolicyLimits `json:"user_limits"`
-	ID                  uint         `json:"id"`
-	Name                string       `json:"name"`
-	ListenPort          int          `json:"listen_port"`
-	TargetHost          string       `json:"target_host"`
-	TargetPort          int          `json:"target_port"`
-	Protocol            string       `json:"protocol"` // "tcp", "udp", "all"
-	SpeedLimit          int64        `json:"speed_limit"`
-	IPLimit             int          `json:"ip_limit,omitempty"`
-	ConnectionLimit     int64        `json:"connection_limit,omitempty"`
-	Targets             []string     `json:"targets,omitempty"`               // 多目标地址列表 (支持 IPv4, IPv6, 域名)
-	DestPolicy          string       `json:"dest_policy,omitempty"`           // 负载均衡策略: "random", "round", "least_load", "ip_hash", "failover"
-	AcceptProxyProtocol int          `json:"accept_proxy_protocol,omitempty"` // 0=关闭, 1=开启 (TCP)
-	ProxyProtocol       int          `json:"proxy_protocol,omitempty"`        // 0=关闭, 1=v1, 2=v2(tcp+udp), 3=v2(tcp)
-	UDPSourceBind       bool         `json:"udp_source_bind,omitempty"`
-	Paused              bool         `json:"paused"`
-	TunnelType          string       `json:"tunnel_type,omitempty"` // "quic", "smux", "direct"
-	TunnelEpoch         string       `json:"tunnel_epoch,omitempty"`
-	TunnelAddr          string       `json:"tunnel_addr,omitempty"`     // 出口隧道监听地址 (例如 "1.2.3.4:28888")
-	OutboundType        string       `json:"outbound_type,omitempty"`   // "direct", "socks5", "shadowsocks", "trojan", "http"
-	OutboundConfig      string       `json:"outbound_config,omitempty"` // 出站代理 URL 链接 (例如 "socks5://user:pass@1.1.1.1:1080")
+	TunnelPeerKey       string           `json:"tunnel_peer_key,omitempty"`
+	RouteError          string           `json:"route_error,omitempty"`
+	Relay               bool             `json:"relay,omitempty"`
+	UserID              int64            `json:"user_id,omitempty"`
+	UserLimits          PolicyLimits     `json:"user_limits"`
+	ID                  uint             `json:"id"`
+	Name                string           `json:"name"`
+	ListenPort          int              `json:"listen_port"`
+	TargetHost          string           `json:"target_host"`
+	TargetPort          int              `json:"target_port"`
+	Protocol            string           `json:"protocol"` // "tcp", "udp", "all"
+	SpeedLimit          int64            `json:"speed_limit"`
+	IPLimit             int              `json:"ip_limit,omitempty"`
+	ConnectionLimit     int64            `json:"connection_limit,omitempty"`
+	Targets             []string         `json:"targets,omitempty"`               // 多目标地址列表 (支持 IPv4, IPv6, 域名)
+	DestPolicy          string           `json:"dest_policy,omitempty"`           // 负载均衡策略: "random", "round", "least_load", "ip_hash", "failover"
+	AcceptProxyProtocol int              `json:"accept_proxy_protocol,omitempty"` // 0=关闭, 1=开启 (TCP)
+	ProxyProtocol       int              `json:"proxy_protocol,omitempty"`        // 0=关闭, 1=v1, 2=v2(tcp+udp), 3=v2(tcp)
+	UDPSourceBind       bool             `json:"udp_source_bind,omitempty"`
+	Paused              bool             `json:"paused"`
+	TunnelType          string           `json:"tunnel_type,omitempty"` // "quic", "smux", "direct"
+	TunnelEpoch         string           `json:"tunnel_epoch,omitempty"`
+	TunnelAddr          string           `json:"tunnel_addr,omitempty"`     // 出口隧道监听地址 (例如 "1.2.3.4:28888")
+	TunnelBackends      []TunnelEndpoint `json:"tunnel_backends,omitempty"` // 1:N 多出口节点加权端点列表
+	OutboundType        string           `json:"outbound_type,omitempty"`   // "direct", "socks5", "shadowsocks", "trojan", "http"
+	OutboundConfig      string           `json:"outbound_config,omitempty"` // 出站代理 URL 链接 (例如 "socks5://user:pass@1.1.1.1:1080")
 }
 
 // RuleSyncPayload 规则下发同步包

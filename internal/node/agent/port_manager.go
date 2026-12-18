@@ -20,8 +20,9 @@ type RunningRule struct {
 	item          protocol.RuleItem
 	tcp           *forwarder.TCPForwarder
 	udp           *forwarder.UDPForwarder
-	tunnelClient  tunnel.Client
-	tunnelRelease func()
+	tunnelClient   tunnel.Client
+	tunnelRelease  func()
+	tunnelReleases []func()
 	outboundClose func() error
 	parent        *forwarder.RulePolicy
 	barrier       uint64
@@ -90,7 +91,16 @@ func (r *RunningRule) close() {
 			workers.Add(1)
 			go func() { defer workers.Done(); _ = r.outboundClose() }()
 		}
-		if r.tunnelRelease != nil {
+		if len(r.tunnelReleases) > 0 {
+			for _, rel := range r.tunnelReleases {
+				if rel == nil {
+					continue
+				}
+				releaseFn := rel
+				workers.Add(1)
+				go func() { defer workers.Done(); releaseFn() }()
+			}
+		} else if r.tunnelRelease != nil {
 			workers.Add(1)
 			go func() { defer workers.Done(); r.tunnelRelease() }()
 		} else if r.tunnelClient != nil {

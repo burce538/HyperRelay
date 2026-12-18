@@ -197,12 +197,14 @@ func (r *DeviceGroupUpdateRequest) ToUpdatesMap() map[string]interface{} {
 
 // ClientDebugConfigDTO 节点/设备组调试配置出参实体 (Station 15)
 type ClientDebugConfigDTO struct {
-	DeviceGroup   model.DeviceGroup      `json:"device_group"`
-	ParsedConfig  map[string]interface{} `json:"parsed_config"`
-	Rules         []model.ForwardRule    `json:"rules"`
-	RulesCount    int                    `json:"rules_count"`
-	IsOnline      bool                   `json:"is_online"`
-	ConnectedNode *ConnectedNode         `json:"connected_node"`
+	DeviceGroup    model.DeviceGroup      `json:"device_group"`
+	ParsedConfig   map[string]interface{} `json:"parsed_config"`
+	Rules          []model.ForwardRule    `json:"rules"`
+	RulesCount     int                    `json:"rules_count"`
+	IsOnline       bool                   `json:"is_online"`
+	OnlineCount    int                    `json:"online_count"`
+	ConnectedNode  *ConnectedNode         `json:"connected_node"`
+	ConnectedNodes []*ConnectedNode       `json:"connected_nodes,omitempty"`
 }
 
 // DeviceGroupService 设备组与网络节点领域服务接口 (Station 5, Station 15)
@@ -506,11 +508,20 @@ func (s *deviceGroupService) ListDeviceGroups(ctx context.Context, opt DeviceGro
 		}
 
 		servers := make([]DeviceGroupServerItem, 0)
-		if node, ok := GlobalNodeManager.GetNodeByToken(g.Token); ok && node.Online {
+		allNodes := GlobalNodeManager.GetNodesByToken(g.Token)
+		multi := len(allNodes) > 1
+		for _, node := range allNodes {
+			if !node.Online {
+				continue
+			}
+			label := g.Name
+			if multi && node.Hostname != "" {
+				label = fmt.Sprintf("%s (%s)", g.Name, node.Hostname)
+			}
 			servers = append(servers, DeviceGroupServerItem{
 				ID:      node.ID,
-				Name:    g.Name,
-				Handle:  fmt.Sprintf("node-%d", node.ID),
+				Name:    label,
+				Handle:  node.Handle(multi),
 				Online:  true,
 				IP:      node.RemoteIP,
 				Version: node.Version,
@@ -597,7 +608,18 @@ func (s *deviceGroupService) GetClientDebugConfig(ctx context.Context, token str
 	var rules []model.ForwardRule
 	model.DB.WithContext(ctx).Where("device_group_in = ? OR device_group_out = ?", dg.ID, dg.ID).Find(&rules)
 
-	node, isOnline := GlobalNodeManager.GetNodeByToken(token)
+	allNodes := GlobalNodeManager.GetNodesByToken(token)
+	var onlineNodes []*ConnectedNode
+	for _, n := range allNodes {
+		if n.Online {
+			onlineNodes = append(onlineNodes, n)
+		}
+	}
+	var primary *ConnectedNode
+	if len(onlineNodes) > 0 {
+		primary = onlineNodes[0]
+	}
+	isOnline := len(onlineNodes) > 0
 
 	var parsedConfig map[string]interface{}
 	if dg.Config != "" {
@@ -605,12 +627,14 @@ func (s *deviceGroupService) GetClientDebugConfig(ctx context.Context, token str
 	}
 
 	return &ClientDebugConfigDTO{
-		DeviceGroup:   dg,
-		ParsedConfig:  parsedConfig,
-		Rules:         rules,
-		RulesCount:    len(rules),
-		IsOnline:      isOnline,
-		ConnectedNode: node,
+		DeviceGroup:    dg,
+		ParsedConfig:   parsedConfig,
+		Rules:          rules,
+		RulesCount:     len(rules),
+		IsOnline:       isOnline,
+		OnlineCount:    len(onlineNodes),
+		ConnectedNode:  primary,
+		ConnectedNodes: onlineNodes,
 	}, nil
 }
 

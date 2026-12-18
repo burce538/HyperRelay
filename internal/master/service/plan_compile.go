@@ -23,14 +23,115 @@ type compiledRulePlan struct {
 }
 
 func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode, startedAt, now time.Time) (*compiledRulePlan, error) {
+	selfKey := ""
+	if self, ok := input.groups[dgID]; ok {
+		selfKey = self.Token
+	}
+	return compileRulePlanForNodes(input, dgID, selfKey, wrapSingleRouteNodes(nodes), startedAt, now)
+}
+
+func clampEndpointWeight(w int) int {
+	if w < 1 {
+		return 1
+	}
+	if w > 10 {
+		return 10
+	}
+	return w
+}
+
+// resolveOutboundBackends 汇总指定出口设备组下全部健康在线物理节点实例，生成加权端点列表。
+// 仅当该组内全部实例均离线、超时或权重为 0 时才无健康端点（进而触发 fallback_group 或暂停）。
+func resolveOutboundBackends(outDG model.DeviceGroup, peers []routeNode, relay bool, network string, startedAt, now time.Time, allowPending bool) (endpoints []protocol.TunnelEndpoint, pending bool, routeError string, allDisabled bool) {
+	timeout := controlTimeout(outDG.DownSec)
+	if len(peers) == 0 {
+		if allowPending && now.Sub(startedAt) < timeout {
+			return nil, true, "", false
+		}
+		// Compute address/epoch diagnostics identically to single-node offline behavior.
+		var empty routeNode
+		if _, err := outboundTunnelAddress(outDG, empty, 0); err != nil {
+			routeError = err.Error()
+		}
+		if _, err := outboundRouteEpoch(outDG, empty, relay, network); err != nil {
+			routeError = err.Error()
+		}
+		if _, peerErr := securityPeer(empty); peerErr != "" {
+			routeError = peerErr
+		}
+		return nil, false, routeError, false
+	}
+
+	onlineCount := 0
+	disabledCount := 0
+	var lastErr string
+	for _, peer := range peers {
+		if !peer.Online || (!peer.LastSeen.IsZero() && now.Sub(peer.LastSeen) >= timeout) {
+			continue
+		}
+		onlineCount++
+		if peer.Disabled {
+			disabledCount++
+			continue
+		}
+		address, addrErr := outboundTunnelAddress(outDG, peer, len(peers))
+		if addrErr != nil {
+			lastErr = addrErr.Error()
+			continue
+		}
+		epoch, epochErr := outboundRouteEpoch(outDG, peer, relay, network)
+		if epochErr != nil {
+			lastErr = epochErr.Error()
+			continue
+		}
+		peerKey, peerErr := securityPeer(peer)
+		if peerErr != "" {
+			lastErr = peerErr
+			continue
+		}
+		endpoints = append(endpoints, protocol.TunnelEndpoint{
+			Addr:    address,
+			PeerKey: peerKey,
+			Epoch:   epoch,
+			Weight:  clampEndpointWeight(peer.Weight),
+		})
+	}
+	if len(endpoints) > 0 {
+		return endpoints, false, "", false
+	}
+	if onlineCount > 0 && disabledCount == onlineCount {
+		return nil, false, "egress disabled by weight", true
+	}
+	if lastErr != "" {
+		return nil, false, lastErr, false
+	}
+	// All peers present in snapshot are offline or timed out; surface accurate diagnostic.
+	sample := peers[0]
+	if _, err := outboundTunnelAddress(outDG, sample, len(peers)); err != nil {
+		lastErr = err.Error()
+	}
+	if _, err := outboundRouteEpoch(outDG, sample, relay, network); err != nil {
+		lastErr = err.Error()
+	}
+	if _, peerErr := securityPeer(sample); peerErr != "" {
+		lastErr = peerErr
+	}
+	if lastErr == "" {
+		lastErr = "egress node is offline"
+	}
+	return nil, false, lastErr, false
+}
+
+func compileRulePlanForNodes(input *planSnapshot, dgID uint, selfKey string, nodes map[string][]routeNode, startedAt, now time.Time) (*compiledRulePlan, error) {
 	self, exists := input.groups[dgID]
 	if !exists {
 		return nil, errors.New("plan device group unavailable")
 	}
+	selfNode, _ := findSelfRouteNode(nodes, self.Token, selfKey)
 	selfPolicy := serverOutboundPolicy(self)
-	tunnelPolicy := compileTunnelPolicy(input, self, nodes, startedAt, now)
+	tunnelPolicy := compileTunnelPolicyForNodes(input, self, selfKey, nodes, startedAt, now)
 	rules, users := input.ingress[dgID], input.users
-	udpSourceBind := self.IsInbound() && self.GetParsedConfig().UDPSmartBind && nodes[self.Token].UDPSourceBind
+	udpSourceBind := self.IsInbound() && self.GetParsedConfig().UDPSmartBind && selfNode.UDPSourceBind
 	var items []protocol.RuleItem
 	for _, r := range rules {
 		ruleCfg := r.GetParsedConfig()
@@ -59,9 +160,10 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 			}
 		}
 
-		// 解析跨节点出口隧道 (QUIC 隧道 / Outbound 代理)
+		// 解析跨节点出口隧道 (QUIC 隧道 / Outbound 代理 / 1:N 多出口加权选路)
 		var tunnelAddr string
 		var tunnelEpoch string
+		var tunnelBackends []protocol.TunnelEndpoint
 		tunnelPeerKey := ""
 		routeError := ""
 		network := "tcp"
@@ -82,41 +184,20 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 				routeError = "egress group is unavailable"
 			} else {
 				outDG = value
-				peer, known := nodes[outDG.Token]
-				if !outDG.IsChain() && !known && now.Sub(startedAt) < controlTimeout(outDG.DownSec) {
-					return nil, errPlanPeerPending
-				}
-				if !outDG.IsChain() && (peer.Disabled || !peer.Online || now.Sub(peer.LastSeen) >= controlTimeout(outDG.DownSec)) && outDG.FallbackGroup > 0 {
-					var fallback model.DeviceGroup
-					if value, exists := input.groups[uint(outDG.FallbackGroup)]; exists {
-						if !input.fallbackAllowed(r, outDG, value) {
-							routeError = "fallback egress group is unauthorized"
-						} else {
-							fallback = value
-							outDG = fallback
-							peer = nodes[outDG.Token]
-						}
-					} else {
-						routeError = "fallback egress group is unavailable"
-					}
-				}
 				relay := outDG.IsChain()
+				chainValid := true
 				if relay {
 					var hop model.ChainOutbound
 					if chain := input.chains[outDG.ID]; len(chain) == 0 || input.invalidChains[outDG.ID] {
 						routeError = "chain topology unavailable"
+						chainValid = false
 					} else {
 						hop = chain[0]
-						var first model.DeviceGroup
-						if value, exists := input.groups[uint(hop.ThisHop)]; !exists {
+						if first, exists := input.groups[uint(hop.ThisHop)]; !exists {
 							routeError = "chain first hop is unavailable"
+							chainValid = false
 						} else {
-							first = value
 							outDG = first
-							peer, known = nodes[outDG.Token]
-							if !known && now.Sub(startedAt) < controlTimeout(outDG.DownSec) {
-								return nil, errPlanPeerPending
-							}
 							// A one-hop chain is already at its final egress. Only
 							// nonterminal hops have a generated loopback relay.
 							relay = hop.NextHop > 0
@@ -131,32 +212,63 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 						}
 					}
 				}
-				config := outDG.GetParsedConfig()
-				tunnelType = config.Protocol
-				if tunnelType == "" {
-					tunnelType = "tls_simple"
+				if chainValid {
+					peers := nodes[outDG.Token]
+					endpoints, pending, resolveErr, allDisabled := resolveOutboundBackends(outDG, peers, relay, network, startedAt, now, true)
+					if pending {
+						return nil, errPlanPeerPending
+					}
+					// 非链式出口：仅当主出口组内全部节点均不可用（离线/超时/全为 0 权重）时，才切入备用出口组
+					if !value.IsChain() && len(endpoints) == 0 && value.FallbackGroup > 0 {
+						if fallback, exists := input.groups[uint(value.FallbackGroup)]; exists {
+							if !input.fallbackAllowed(r, value, fallback) {
+								routeError = "fallback egress group is unauthorized"
+							} else {
+								outDG = fallback
+								fbEndpoints, _, fbErr, fbAllDisabled := resolveOutboundBackends(outDG, nodes[outDG.Token], false, network, startedAt, now, false)
+								endpoints, resolveErr, allDisabled = fbEndpoints, fbErr, fbAllDisabled
+							}
+						} else {
+							routeError = "fallback egress group is unavailable"
+						}
+					}
+					config := outDG.GetParsedConfig()
+					tunnelType = config.Protocol
+					if tunnelType == "" {
+						tunnelType = "tls_simple"
+					}
+					if len(endpoints) > 0 {
+						tunnelBackends = endpoints
+						tunnelAddr = endpoints[0].Addr
+						tunnelEpoch = endpoints[0].Epoch
+						tunnelPeerKey = endpoints[0].PeerKey
+					} else if routeError == "" {
+						// Retain primary address/epoch/key diagnostics when available for troubleshooting.
+						if len(nodes[outDG.Token]) > 0 {
+							sample := nodes[outDG.Token][0]
+							if addr, err := outboundTunnelAddress(outDG, sample, len(nodes[outDG.Token])); err == nil {
+								tunnelAddr = addr
+							}
+							if ep, err := outboundRouteEpoch(outDG, sample, relay, network); err == nil {
+								tunnelEpoch = ep
+							}
+							if pk, pkErr := securityPeer(sample); pkErr == "" {
+								tunnelPeerKey = pk
+							}
+						} else if addr, err := tunnelAddress(outDG.ConnectHost, ""); err == nil {
+							tunnelAddr = addr
+						}
+						if resolveErr != "" {
+							routeError = resolveErr
+						}
+						if allDisabled {
+							paused = true
+							routeError = "egress disabled by weight"
+						}
+					}
+					// Proxy credentials go only to the node performing the proxy dial.
+					outboundType = config.OutboundType
 				}
-				if address, err := tunnelAddress(outDG.ConnectHost, peer.RemoteIP); err != nil {
-					routeError = err.Error()
-				} else {
-					tunnelAddr = address
-				}
-				if epoch, err := outboundRouteEpoch(outDG, peer, relay, network); err != nil {
-					routeError = err.Error()
-				} else {
-					tunnelEpoch = epoch
-				}
-				var peerError string
-				tunnelPeerKey, peerError = securityPeer(peer)
-				if peerError != "" {
-					routeError = peerError
-				}
-				if peer.Disabled {
-					paused = true
-					routeError = "egress disabled by weight"
-				}
-				// Proxy credentials go only to the node performing the proxy dial.
-				outboundType = config.OutboundType
 			}
 		} else {
 			config := self.GetParsedConfig()
@@ -190,16 +302,18 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 			ConnectionLimit:     connLimit,
 			TunnelType:          tunnelType,
 			TunnelAddr:          tunnelAddr,
-			TunnelEpoch:         tunnelEpoch, TunnelPeerKey: tunnelPeerKey,
-			OutboundType:   outboundType,
-			OutboundConfig: outboundConfig,
+			TunnelEpoch:         tunnelEpoch,
+			TunnelPeerKey:       tunnelPeerKey,
+			TunnelBackends:      tunnelBackends,
+			OutboundType:        outboundType,
+			OutboundConfig:      outboundConfig,
 		})
 	}
 
 	// 2. 检查当前 dgID 是否为链式出口 (ChainOutbound) 的中间跳板节点，若是则下发对应的中继中转规则
 	chainHopsForThisNode := input.relays[dgID]
 	for _, hop := range chainHopsForThisNode {
-		if input.invalidChains[hop.GroupID] || nodes[self.Token].Disabled {
+		if input.invalidChains[hop.GroupID] || selfNode.Disabled {
 			continue
 		}
 		chainRules := input.egress[hop.GroupID]
@@ -207,24 +321,9 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 			if !input.activeRule(cr, now.Unix()) {
 				continue
 			}
-			var nextDG model.DeviceGroup
-			if value, exists := input.groups[uint(hop.NextHop)]; exists {
-				nextDG = value
+			if nextDG, exists := input.groups[uint(hop.NextHop)]; exists {
 				nextTunnelType := "quic"
-				nextTunnelAddr := ""
-				nextEpoch := ""
-
 				nextCfg := nextDG.GetParsedConfig()
-				peer := nodes[nextDG.Token]
-				if peer.Disabled {
-					continue
-				}
-				routeError := ""
-				if address, err := tunnelAddress(nextDG.ConnectHost, peer.RemoteIP); err != nil {
-					routeError = err.Error()
-				} else {
-					nextTunnelAddr = address
-				}
 				if nextCfg.Protocol != "" {
 					nextTunnelType = nextCfg.Protocol
 				}
@@ -252,30 +351,35 @@ func compileRulePlan(input *planSnapshot, dgID uint, nodes map[string]routeNode,
 				if crCfg.Protocol == "udp" || crCfg.Protocol == "all" {
 					network = "udp"
 				}
-				if epoch, err := outboundRouteEpoch(nextDG, peer, hasNextHop, network); err != nil {
-					routeError = err.Error()
-				} else {
-					nextEpoch = epoch
+				nextEndpoints, _, routeError, allDisabled := resolveOutboundBackends(nextDG, nodes[nextDG.Token], hasNextHop, network, startedAt, now, false)
+				if allDisabled {
+					continue
 				}
-
-				nextPeerKey, peerError := securityPeer(peer)
-				if peerError != "" {
-					routeError = peerError
+				nextTunnelAddr := ""
+				nextEpoch := ""
+				nextPeerKey := ""
+				if len(nextEndpoints) > 0 {
+					nextTunnelAddr = nextEndpoints[0].Addr
+					nextEpoch = nextEndpoints[0].Epoch
+					nextPeerKey = nextEndpoints[0].PeerKey
 				}
 				items = append(items, protocol.RuleItem{
-					ID:    uint(100000 + cr.ID*10 + uint(hop.Seq)),
-					Relay: true, RouteError: routeError,
-					Name:        fmt.Sprintf("[ChainRelay] %s (Hop %d->%d)", cr.Name, hop.ThisHop, hop.NextHop),
-					ListenPort:  29000 + int(cr.ID),
-					TargetHost:  relayTargetHost,
-					TargetPort:  relayTargetPort,
-					Targets:     relayTargets,
-					DestPolicy:  crCfg.DestPolicy,
-					Protocol:    crCfg.Protocol,
-					TunnelType:  nextTunnelType,
-					TunnelAddr:  nextTunnelAddr,
-					TunnelEpoch: nextEpoch, TunnelPeerKey: nextPeerKey,
-					Paused: false,
+					ID:             uint(100000 + cr.ID*10 + uint(hop.Seq)),
+					Relay:          true,
+					RouteError:     routeError,
+					Name:           fmt.Sprintf("[ChainRelay] %s (Hop %d->%d)", cr.Name, hop.ThisHop, hop.NextHop),
+					ListenPort:     29000 + int(cr.ID),
+					TargetHost:     relayTargetHost,
+					TargetPort:     relayTargetPort,
+					Targets:        relayTargets,
+					DestPolicy:     crCfg.DestPolicy,
+					Protocol:       crCfg.Protocol,
+					TunnelType:     nextTunnelType,
+					TunnelAddr:     nextTunnelAddr,
+					TunnelEpoch:    nextEpoch,
+					TunnelPeerKey:  nextPeerKey,
+					TunnelBackends: nextEndpoints,
+					Paused:         false,
 				})
 			}
 		}

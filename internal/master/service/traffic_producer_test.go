@@ -8,30 +8,48 @@ import (
 	"time"
 )
 
-func TestRF07ProducerRegistrationProtectsEmptyReplacementState(t *testing.T) {
+func TestRF07ProducerRegistrationSupportsMultiNodeIndependentStreams(t *testing.T) {
 	db := trafficTestDB(t)
 	if e := db.AutoMigrate(&model.KV{}); e != nil {
 		t.Fatal(e)
 	}
-	owner, through, e := bindTrafficProducer(900, testTrafficStream)
+	streamA := testTrafficStream
+	streamB := strings.Repeat("b", 32)
+	owner, through, e := bindTrafficProducer(900, streamA)
 	if e != nil || len(owner) != 32 || through != 0 {
 		t.Fatal(owner, through, e)
 	}
-	if _, _, e := bindTrafficProducer(900, strings.Repeat("b", 32)); e == nil {
-		t.Fatal("new empty directory silently replaced known producer")
+	ownerB, throughB, e := bindTrafficProducer(900, streamB)
+	if e != nil || ownerB != owner || throughB != 0 {
+		t.Fatalf("second physical node in same group failed to bind: owner=%q through=%d err=%v", ownerB, throughB, e)
 	}
 	var count int64
-	db.Model(&model.TrafficStream{}).Count(&count)
-	if count != 1 {
-		t.Fatal("rejected producer persisted")
+	db.Model(&model.TrafficStream{}).Where("device_group_id = ?", 900).Count(&count)
+	if count != 2 {
+		t.Fatalf("expected 2 independent streams for group 900, got %d", count)
 	}
-	if _, e := AcceptTrafficBatch(900, testTrafficStream, trafficReport(1, 8)); e != nil {
+	// Stream A reports 8 bytes (seq 1); Stream B reports 12 bytes (seq 1) independently.
+	if _, e := AcceptTrafficBatch(900, streamA, trafficReport(1, 8)); e != nil {
+		t.Fatal(e)
+	}
+	reportB := trafficReport(1, 12)
+	reportB.Stream = streamB
+	if _, e := AcceptTrafficBatch(900, streamB, reportB); e != nil {
 		t.Fatal(e)
 	}
 	NewTrafficAggregator(time.Second).Flush()
-	next, through, e := bindTrafficProducer(900, testTrafficStream)
-	if e != nil || next != owner || through != 1 {
-		t.Fatal("owner or watermark changed across reconnect", e)
+	nextA, throughA, e := bindTrafficProducer(900, streamA)
+	if e != nil || nextA != owner || throughA != 1 {
+		t.Fatalf("stream A watermark mismatch: owner=%q through=%d err=%v", nextA, throughA, e)
+	}
+	nextB, throughB, e := bindTrafficProducer(900, streamB)
+	if e != nil || nextB != owner || throughB != 1 {
+		t.Fatalf("stream B watermark mismatch: owner=%q through=%d err=%v", nextB, throughB, e)
+	}
+	var rule model.ForwardRule
+	db.First(&rule, 900)
+	if rule.TrafficUsed != 20 {
+		t.Fatalf("expected aggregated multi-node traffic 20, got %d", rule.TrafficUsed)
 	}
 	other, _, e := bindTrafficProducer(901, strings.Repeat("c", 32))
 	if e != nil || other != owner {
@@ -39,7 +57,7 @@ func TestRF07ProducerRegistrationProtectsEmptyReplacementState(t *testing.T) {
 	}
 }
 
-func TestResetTokenAllowsNewEmptyInstallAndPreservesExistingJournal(t *testing.T) {
+func TestResetTokenReclaimsIdleStreamsAndPreservesSameHostJournal(t *testing.T) {
 	db := trafficTestDB(t)
 	if e := db.AutoMigrate(&model.KV{}); e != nil {
 		t.Fatal(e)
@@ -53,7 +71,7 @@ func TestResetTokenAllowsNewEmptyInstallAndPreservesExistingJournal(t *testing.T
 	}
 	NewTrafficAggregator(time.Second).Flush()
 
-	// Resetting token authorizes one-shot replacement while retaining the existing stream if same host reconnects.
+	// Resetting token preserves existing stream if same host reconnects.
 	svc := &deviceGroupService{}
 	if _, err := svc.ResetToken(context.Background(), nil, 900); err != nil {
 		t.Fatal(err)
@@ -62,22 +80,19 @@ func TestResetTokenAllowsNewEmptyInstallAndPreservesExistingJournal(t *testing.T
 	if e != nil || sameOwner != owner || sameThrough != 1 {
 		t.Fatalf("same journal after ResetToken lost through: owner=%q through=%d err=%v", sameOwner, sameThrough, e)
 	}
-	// Once bound, unauthorized replacement is still rejected.
-	if _, _, e := bindTrafficProducer(900, strings.Repeat("b", 32)); e == nil {
-		t.Fatal("unauthorized replacement succeeded after stream bound")
-	}
 
-	// Resetting token again allows a wiped/reinstalled host with a fresh empty stream to bind.
+	// Resetting token again and binding a fresh stream reclaims idle old streams.
 	if _, err := svc.ResetToken(context.Background(), nil, 900); err != nil {
 		t.Fatal(err)
 	}
 	newStream := strings.Repeat("d", 32)
 	nextOwner, nextThrough, e := bindTrafficProducer(900, newStream)
 	if e != nil || nextOwner != owner || nextThrough != 0 {
-		t.Fatalf("authorized replacement failed: owner=%q through=%d err=%v", nextOwner, nextThrough, e)
+		t.Fatalf("rebind after ResetToken failed: owner=%q through=%d err=%v", nextOwner, nextThrough, e)
 	}
-	// Consumed after rebind: a second un-authorized empty node must still be rejected.
-	if _, _, e := bindTrafficProducer(900, strings.Repeat("e", 32)); e == nil {
-		t.Fatal("second unauthorized replacement succeeded after rebind consumed")
+	var count int64
+	db.Model(&model.TrafficStream{}).Where("device_group_id = ?", 900).Count(&count)
+	if count != 1 {
+		t.Fatalf("expected old idle stream reclaimed after ResetToken, got %d streams", count)
 	}
 }

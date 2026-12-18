@@ -326,6 +326,7 @@ function NodeDetails({ row, close }: { row: Row; close: () => void }) {
   const data: [string, string][] = [
     ['出口 IPv4', string(server.ip4) || '—'], ['出口 IPv6', string(server.ip6) || '—'],
     ['设备组 ID', string(row.gid ?? row.id, '—')], ['主机名', string(info.hostname) || '—'],
+    ['节点权重', string(server.weight, '1')],
     ['运行时长', uptime], ['启动时间', date(info.boot_time)], ['最近在线', date(server.last_seen)], ['最近规则同步', date(server.last_sync)],
     ['操作系统', system || '—'], ['架构', string(info.arch) || '—'],
     ['节点版本', string(info.version) || '—'], ['CPU 型号', Array.isArray(info.cpu) ? info.cpu.filter(Boolean).join('、') || '—' : '—'],
@@ -400,7 +401,22 @@ export function Nodes({ context, admin, compact, userId }: { context: Context; a
       window.clearTimeout(timer); window.clearTimeout(reconnect); socket?.close()
     }
   }, [context.token, pull, foreground, background])
-  const rows = live ?? initial.data ?? []
+  const rawRows = live ?? initial.data ?? []
+  const rows: Row[] = rawRows.flatMap((groupRow): Row[] => {
+    const servers = Array.isArray(groupRow.servers) && groupRow.servers.length ? groupRow.servers.map(object) : []
+    if (servers.length <= 1) {
+      return [{ ...groupRow, gid: groupRow.gid ?? groupRow.id, group_name: string(groupRow.name) }]
+    }
+    return servers.map((server, idx) => ({
+      ...groupRow,
+      id: string(server.handle, `${groupRow.id}-${idx + 1}`),
+      gid: groupRow.gid ?? groupRow.id,
+      group_name: string(groupRow.name),
+      name: string(server.name, `${string(groupRow.name)} #${idx + 1}`),
+      online: server.online ?? groupRow.online,
+      servers: [server],
+    }))
+  })
   const groupId = (row: Row) => string(row.gid ?? row.id)
   const rowId = (row: Row) => string(row.id)
   const groupRows = rows.filter(row => !group || groupId(row) === group)
@@ -513,9 +529,9 @@ export function Nodes({ context, admin, compact, userId }: { context: Context; a
         {server.remote_terminal === true && <IconAction label="终端" href={`#/terminal/${handle}`} icon={<TerminalSquare size={16} />} />}
         <IconAction label="更新" tooltip="更新节点" icon={<ArrowUpCircle size={16} />} disabled={server.remote_update !== true} onClick={() => updateNodes([string(server.handle)],
           '更新节点', `「${string(row.name)}」将安装主控发布的签名版本并重启。`)} />
-        {row.gType === 'DeviceGroupType_OutboundBySite' && <IconAction label="权重" tooltip="调整权重" icon={<SlidersHorizontal size={16} />} onClick={() => operations.open({ title: '调整节点权重', initial: { value: server.weight },
+        {['DeviceGroupType_OutboundBySite', 'DeviceGroupType_OutboundByUser'].includes(string(row.gType)) && <IconAction label="权重" tooltip="调整权重" icon={<SlidersHorizontal size={16} />} onClick={() => operations.open({ title: '调整节点权重', initial: { value: server.weight },
           fields: [{ key: 'value', label: '权重', type: 'number', min: 0, max: 10, step: 1, required: true }],
-          run: async data => { await operations.mutate(`/system/node/weight/${row.id}/${handle}`, 'PUT', data); initial.refresh() },
+          run: async data => { await operations.mutate(`/system/node/weight/${row.gid ?? row.id}/${handle}`, 'PUT', data); initial.refresh() },
         })} />}
         <IconAction label={row.online ? '断开' : '删除离线'} tooltip={row.online ? '断开节点' : '删除离线节点'} icon={row.online ? <Unplug size={16} /> : <Trash2 size={16} />} danger
           onClick={() => operations.open({ title: row.online ? '断开节点' : '删除离线节点', description: string(row.name),
@@ -533,7 +549,7 @@ export function Nodes({ context, admin, compact, userId }: { context: Context; a
     }
     return [down, up]
   }, [0, 0])
-  const groups = [...new Map(rows.map(row => [groupId(row), string(row.name)])).entries()]
+  const groups = [...new Map(rows.map(row => [groupId(row), string(row.group_name ?? row.name)])).entries()]
   return <><PageTitle title="节点探针" description={streaming ? '实时更新已连接' : '使用最近一次节点快照'}>
     <a className="button" href={compact ? '#/nodes' : '#/nodes/compact'}>{compact ? '详细视图' : '紧凑视图'}</a>
     {adminView && <button className="button" disabled={!targets.length} onClick={() => updateNodes(targets, '批量更新节点',

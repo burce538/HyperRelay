@@ -10,6 +10,7 @@ import (
 
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/diagnostics"
+	"hyperrelay/pkg/protocol"
 
 	"github.com/sirupsen/logrus"
 	"gorm.io/gorm"
@@ -205,12 +206,24 @@ func (a *TrafficAggregator) enforceQuotas() {
 		if !online {
 			continue
 		}
-		needsPush := true
-		for _, result := range status.Results {
-			if result.RuleID == r.ID {
-				needsPush = result.State != "paused"
-				break
+		rulePausedIn := func(results []protocol.RuleApplyResult) bool {
+			for _, result := range results {
+				if result.RuleID == r.ID {
+					return result.State == "paused"
+				}
 			}
+			return false
+		}
+		needsPush := false
+		if len(status.Instances) > 0 {
+			for _, inst := range status.Instances {
+				if !rulePausedIn(inst.Results) {
+					needsPush = true
+					break
+				}
+			}
+		} else {
+			needsPush = !rulePausedIn(status.Results)
 		}
 		if needsPush {
 			GlobalNodeManager.PushRulesForForwardRule(&r)

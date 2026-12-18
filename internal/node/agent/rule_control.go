@@ -68,6 +68,7 @@ func (c *ruleControl) submit(ctx context.Context, conn *websocket.Conn, plan pro
 	next := make(map[uint]protocol.RuleItem, len(rules))
 	for i := range rules {
 		rules[i].Targets = append([]string(nil), rules[i].Targets...)
+		rules[i].TunnelBackends = append([]protocol.TunnelEndpoint(nil), rules[i].TunnelBackends...)
 		next[rules[i].ID] = rules[i]
 	}
 	active, live := c.agent.portMgr.ruleSyncSnapshot(c.received == nil)

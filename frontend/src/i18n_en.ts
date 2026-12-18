@@ -627,6 +627,7 @@ export const ZH_TO_EN: Record<string, string> = {
   '最近在线': 'Recently Online',
   '最近规则同步': 'Last Rule Sync',
   '权重': 'Weight',
+  '节点权重': 'Node Weight',
   '调整权重': 'Set Weight',
   '调整节点权重': 'Set Node Weight',
   '终端': 'Terminal',

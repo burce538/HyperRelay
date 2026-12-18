@@ -52,16 +52,17 @@ func (m *NodeManager) QueueNodeUpdates(ctx context.Context, htmlPath string, own
 	now := time.Now()
 	nodes := make([]*ConnectedNode, 0, len(handles))
 	releases := make(map[string]string, 2)
-	seen := make(map[uint]bool, len(handles))
+	seen := make(map[string]bool, len(handles))
 	for _, handle := range handles {
 		node, err := m.maintenanceNode(ctx, handle)
 		if err != nil {
 			return nil, err
 		}
-		if seen[node.ID] {
+		nodeKey := node.InstanceKey()
+		if seen[nodeKey] {
 			continue
 		}
-		seen[node.ID] = true
+		seen[nodeKey] = true
 		cap := node.Maintenance
 		if !cap.Update || protocol.NodeReleaseName(cap.Arch) == "" || len(cap.Build) != 64 {
 			return nil, fmt.Errorf("节点 #%d 未启用 HTTPS 远程更新", node.ID)
@@ -85,7 +86,7 @@ func (m *NodeManager) QueueNodeUpdates(ctx context.Context, htmlPath string, own
 		return nil, errors.New("节点更新任务已达上限，请稍后再试")
 	}
 	for _, job := range m.updates {
-		if seen[job.NodeID] && job.active() {
+		if job.node != nil && seen[job.node.InstanceKey()] && job.active() {
 			return nil, fmt.Errorf("节点 #%d 已有进行中的更新", job.NodeID)
 		}
 	}
@@ -144,8 +145,9 @@ func (m *NodeManager) observeUpdateRestart(node *ConnectedNode) {
 	}
 	m.maintenanceMu.Lock()
 	defer m.maintenanceMu.Unlock()
+	nodeKey := node.InstanceKey()
 	for _, job := range m.updates {
-		if job.active() && job.node.Token == node.Token && job.node.BootID != node.BootID && job.SHA256 == node.Maintenance.Build {
+		if job.active() && job.node != nil && job.node.InstanceKey() == nodeKey && job.node.BootID != node.BootID && job.SHA256 == node.Maintenance.Build {
 			job.State, job.Error = "succeeded", ""
 			logrus.WithFields(logrus.Fields{"admin_id": job.owner, "node_id": node.ID, "release_sha256": job.SHA256}).Info("节点已重新上线并确认更新")
 		}

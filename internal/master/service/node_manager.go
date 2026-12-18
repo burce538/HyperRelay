@@ -7,6 +7,7 @@ import (
 	"math"
 	"net/http"
 	"net/netip"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -38,15 +39,18 @@ type ConnectedNode struct {
 	TrafficVersion              int    `json:"-"`
 	TrafficStream               string `json:"-"`
 	ID                          uint   `json:"id"`
+	InstanceID                  string `json:"instance_id,omitempty"`
 	Name                        string `json:"name"`
 	Hostname                    string `json:"-"`
 	UDPSourceBind               bool   `json:"-"`
 	Token                       string `json:"token"`
 	Type                        string `json:"type"`
 	RemoteIP                    string `json:"remote_ip"`
+	TunnelPort                  int    `json:"tunnel_port,omitempty"`
 	probeIP                     netip.Addr
 	Version                     string    `json:"version"`
 	Online                      bool      `json:"online"`
+	ConnectedAt                 time.Time `json:"connected_at"`
 	LastSeen                    time.Time `json:"last_seen"`
 	offlineGrace                time.Duration
 	Metrics                     protocol.SystemMetrics     `json:"metrics"`
@@ -77,9 +81,9 @@ type NodeManager struct {
 	mu              sync.RWMutex
 	pushMu          sync.Mutex
 	startedAt       time.Time
-	nodes           map[string]*ConnectedNode // Key: Token (UUID)
+	nodes           map[string]*ConnectedNode // Key: InstanceKey (Token#InstanceID, or bare Token in legacy tests)
 	pendingLG       sync.Map                  // map[string]pendingProbe
-	weights         sync.Map                  // map[string]int
+	weights         sync.Map                  // map[string]int (keyed by InstanceKey, with bare Token fallback)
 	probeMu         sync.Mutex
 	probeUsers      map[uint]int
 	probeCount      int
@@ -103,6 +107,132 @@ var probeUpgrader = websocket.Upgrader{Subprotocols: []string{middleware.StatusW
 type pendingProbe struct {
 	node     *ConnectedNode
 	response chan protocol.LookingGlassRespPayload
+}
+
+// InstanceKey 返回该物理节点实例在 NodeManager 中的唯一注册键。
+// 当 InstanceID 为空时退化为 bare Token，保持与既有单实例测试及调用方兼容。
+func (n *ConnectedNode) InstanceKey() string {
+	if n == nil {
+		return ""
+	}
+	if n.InstanceID != "" {
+		return n.Token + "#" + n.InstanceID
+	}
+	return n.Token
+}
+
+func (n *ConnectedNode) Handle(multi bool) string {
+	if n == nil {
+		return ""
+	}
+	if multi && n.InstanceID != "" {
+		return fmt.Sprintf("node-%d-%s", n.ID, n.InstanceID)
+	}
+	return fmt.Sprintf("node-%d", n.ID)
+}
+
+func deriveInstanceID(auth protocol.AuthPayload) string {
+	if s := strings.TrimSpace(auth.TrafficStream); len(s) >= 12 {
+		return s[:12]
+	}
+	if b := strings.TrimSpace(auth.BootID); len(b) >= 12 {
+		return b[:12]
+	}
+	tok := middleware.GenerateToken()
+	if len(tok) >= 12 {
+		return tok[:12]
+	}
+	return tok
+}
+
+func (m *NodeManager) isRegisteredLocked(node *ConnectedNode) bool {
+	if node == nil {
+		return false
+	}
+	if m.nodes[node.InstanceKey()] == node {
+		return true
+	}
+	return node.InstanceID == "" && m.nodes[node.Token] == node
+}
+
+func (m *NodeManager) nodeKeyLocked(node *ConnectedNode) string {
+	if node == nil {
+		return ""
+	}
+	key := node.InstanceKey()
+	if m.nodes[key] == node {
+		return key
+	}
+	if m.nodes[node.Token] == node {
+		return node.Token
+	}
+	return key
+}
+
+func sortConnectedNodes(list []*ConnectedNode) {
+	sort.Slice(list, func(i, j int) bool {
+		if list[i].InstanceID != list[j].InstanceID {
+			return list[i].InstanceID < list[j].InstanceID
+		}
+		if !list[i].ConnectedAt.Equal(list[j].ConnectedAt) {
+			return list[i].ConnectedAt.Before(list[j].ConnectedAt)
+		}
+		return list[i].BootID < list[j].BootID
+	})
+}
+
+func (m *NodeManager) nodesByTokenLocked(token string) []*ConnectedNode {
+	var list []*ConnectedNode
+	for key, n := range m.nodes {
+		if n != nil && (n.Token == token || (n.Token == "" && key == token)) {
+			list = append(list, n)
+		}
+	}
+	sortConnectedNodes(list)
+	return list
+}
+
+func (m *NodeManager) findNodeByKeyLocked(key string) *ConnectedNode {
+	if key == "" {
+		return nil
+	}
+	if n := m.nodes[key]; n != nil {
+		return n
+	}
+	if idx := strings.IndexByte(key, '#'); idx > 0 {
+		tok, inst := key[:idx], key[idx+1:]
+		for _, n := range m.nodes {
+			if n != nil && n.Token == tok && n.InstanceID == inst {
+				return n
+			}
+		}
+		return nil
+	}
+	var fallback *ConnectedNode
+	for _, n := range m.nodesByTokenLocked(key) {
+		if n.Online {
+			return n
+		}
+		if fallback == nil {
+			fallback = n
+		}
+	}
+	return fallback
+}
+
+// GetNodeWeightForNode 返回指定节点实例的权重（优先实例级，缺省回退设备组级，默认 1）
+func (m *NodeManager) GetNodeWeightForNode(node *ConnectedNode) int {
+	if node == nil {
+		return 1
+	}
+	if key := node.InstanceKey(); key != "" {
+		if val, ok := m.weights.Load(key); ok {
+			if w, ok := val.(int); ok {
+				return w
+			}
+		}
+	}
+	return m.GetNodeWeight(node.Token)
 }
 
 // HandleWebSocketConnection 处理节点端长连接握手与控制信道
@@ -162,22 +292,32 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 		return
 	}
 
-	// 3. 注册到在线节点池
+	// 3. 注册到在线节点池（支持 1:N 多物理节点挂载）
+	instanceID := deriveInstanceID(authPayload)
+	tunnelPort := authPayload.TunnelPort
+	if tunnelPort < 0 || tunnelPort > 65535 {
+		tunnelPort = 0
+	}
+	nowConnected := time.Now()
 	node := &ConnectedNode{
-		ID:             dg.ID,
-		TrafficVersion: authPayload.TrafficVersion, TrafficStream: authPayload.TrafficStream,
+		ID:              dg.ID,
+		InstanceID:      instanceID,
+		TrafficVersion:  authPayload.TrafficVersion,
+		TrafficStream:   authPayload.TrafficStream,
 		Name:            dg.Name,
 		Hostname:        strings.TrimSpace(authPayload.Hostname),
 		Token:           token,
 		Type:            dg.Type,
 		RemoteIP:        remoteIP,
+		TunnelPort:      tunnelPort,
 		probeIP:         parseProbeIP(clientIP),
 		Version:         authPayload.Version,
 		BootID:          authPayload.BootID,
 		PolicyVersion:   authPayload.PolicyVersion,
 		OutboundVersion: authPayload.OutboundVersion,
 		Online:          true,
-		LastSeen:        time.Now(),
+		ConnectedAt:     nowConnected,
+		LastSeen:        nowConnected,
 		offlineGrace:    controlTimeout(dg.DownSec),
 		Conn:            conn,
 		SendChan:        make(chan []byte, 64),
@@ -211,28 +351,37 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 	if authPayload.OutboundStatus != nil {
 		node.Outbound = *authPayload.OutboundStatus
 	}
+	nodeKey := node.InstanceKey()
 	m.mu.Lock()
-	if len(m.nodes) >= maxPlanGroups && m.nodes[token] == nil {
-		m.mu.Unlock()
-		return
+	previous := m.nodes[nodeKey]
+	if previous == nil {
+		if len(m.nodes) >= maxPlanGroups*4 {
+			m.mu.Unlock()
+			return
+		}
+		if int64(len(m.nodesByTokenLocked(token))) >= trafficAdmissionLimits.groupStreams {
+			m.mu.Unlock()
+			_ = conn.SetWriteDeadline(time.Now().Add(5 * time.Second))
+			_ = conn.WriteJSON(protocol.Message{Type: protocol.MsgTypeAuthResp, Payload: protocol.AuthRespPayload{Success: false, Message: "该设备组在线物理节点数已达上限 (32)"}})
+			return
+		}
 	}
-	previous := m.nodes[token]
-	m.nodes[token] = node
+	m.nodes[nodeKey] = node
 	m.mu.Unlock()
 	if previous != nil && previous.Conn != nil {
 		_ = previous.Conn.Close()
 	}
 
-	logrus.Infof("节点上线成功: [%s] (ID: %d, Type: %s, IP: %s)", dg.Name, dg.ID, dg.Type, remoteIP)
+	logrus.Infof("节点上线成功: [%s] (ID: %d, Instance: %s, Type: %s, IP: %s)", dg.Name, dg.ID, node.InstanceID, dg.Type, remoteIP)
 
 	defer func() {
 		close(node.done)
 		if m.disconnectNode(node) {
-			logrus.Warnf("节点下线: [%s] (ID: %d)", dg.Name, dg.ID)
+			logrus.Warnf("节点下线: [%s] (ID: %d, Instance: %s)", dg.Name, dg.ID, node.InstanceID)
 			m.CheckAndPushFailoverRules(dg.ID)
 		}
 	}()
-	tunnelPolicy, policyErr := m.serverTunnelPolicy(dg, m.routeSnapshot())
+	tunnelPolicy, policyErr := m.serverTunnelPolicyForNode(dg, nodeKey, m.routeSnapshot())
 	if policyErr != nil {
 		return
 	}
@@ -263,7 +412,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 	_ = conn.SetReadDeadline(time.Now().Add(timeout))
 	conn.SetPongHandler(func(string) error {
 		m.mu.Lock()
-		if m.nodes[node.Token] == node {
+		if m.isRegisteredLocked(node) {
 			node.LastSeen = time.Now()
 		}
 		m.mu.Unlock()
@@ -293,7 +442,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 			if err := json.Unmarshal(hbBytes, &hb); err == nil {
 				valid := validDiagnostics(hb.Diagnostics, node.BootID)
 				m.mu.Lock()
-				if m.nodes[node.Token] == node {
+				if m.isRegisteredLocked(node) {
 					node.Metrics = hb.Metrics
 					if valid {
 						node.Diagnostics = hb.Diagnostics
@@ -390,7 +539,7 @@ func gormExprAdd(bytes uint64) interface{} {
 	return gorm.Expr("traffic_used + ?", bytes)
 }
 
-// PushRulesForDeviceGroup 向指定设备组连接的所有节点推送最新规则列表
+// PushRulesForDeviceGroup 向指定设备组连接的所有物理节点实例推送最新规则列表
 func (m *NodeManager) PushRulesForDeviceGroup(dgID uint) {
 	wait := masterStage.lock.Begin()
 	m.pushMu.Lock()
@@ -405,32 +554,57 @@ func (m *NodeManager) PushRulesForDeviceGroup(dgID uint) {
 		return
 	}
 	m.prunePlanNodes(input)
-	phase = masterStage.compile.Begin()
-	plan, err := compileRulePlan(input, dgID, m.routeSnapshot(), m.startedAt, time.Now())
-	phase.End()
-	if err != nil {
+	selfGroup, exists := input.groups[dgID]
+	if !exists {
 		m.deferRulePushWithError(dgID, "plan_compile_unavailable")
 		return
 	}
+	snapshotNodes := m.routeSnapshot()
+	now := time.Now()
 	type recipient struct {
 		node    *ConnectedNode
+		nodeKey string
 		profile ConnectedNode
 	}
 	m.mu.Lock()
 	m.ruleVersion++
 	version := m.ruleVersion
 	var recipients []recipient
-	for _, n := range m.nodes {
-		if n.ID == dgID && n.Online && n.Token == plan.self.Token {
-			recipients = append(recipients, recipient{node: n, profile: ConnectedNode{Token: n.Token, Name: n.Name, PolicyVersion: n.PolicyVersion, OutboundVersion: n.OutboundVersion, SecurityVersion: n.SecurityVersion, PlanVersion: n.PlanVersion, PlanSession: n.PlanSession, BootID: n.BootID}})
+	for _, n := range m.nodesByTokenLocked(selfGroup.Token) {
+		if n.ID == dgID && n.Online {
+			recipients = append(recipients, recipient{
+				node:    n,
+				nodeKey: m.nodeKeyLocked(n),
+				profile: ConnectedNode{
+					Token:           n.Token,
+					InstanceID:      n.InstanceID,
+					Name:            n.Name,
+					PolicyVersion:   n.PolicyVersion,
+					OutboundVersion: n.OutboundVersion,
+					SecurityVersion: n.SecurityVersion,
+					PlanVersion:     n.PlanVersion,
+					PlanSession:     n.PlanSession,
+					BootID:          n.BootID,
+				},
+			})
 		}
 	}
 	m.mu.Unlock()
-	fingerprint := ""
-	if plan.outbound != nil {
-		fingerprint = plan.outbound.Fingerprint()
+	if len(recipients) == 0 {
+		return
 	}
 	for _, r := range recipients {
+		phase = masterStage.compile.Begin()
+		plan, compileErr := compileRulePlanForNodes(input, dgID, r.nodeKey, snapshotNodes, m.startedAt, now)
+		phase.End()
+		if compileErr != nil {
+			m.deferRulePushWithError(dgID, "plan_compile_unavailable")
+			continue
+		}
+		fingerprint := ""
+		if plan.outbound != nil {
+			fingerprint = plan.outbound.Fingerprint()
+		}
 		// Hashing, compatibility encoding and ACK index allocation never hold the
 		// manager lock used by heartbeats, status reads and receipt acceptance.
 		phase = masterStage.encode.Begin()
@@ -442,7 +616,7 @@ func (m *NodeManager) PushRulesForDeviceGroup(dgID uint) {
 		}
 		m.mu.Lock()
 		n := r.node
-		if m.nodes[r.profile.Token] != n || !n.Online {
+		if !m.isRegisteredLocked(n) || !n.Online {
 			m.mu.Unlock()
 			continue
 		}
@@ -472,9 +646,9 @@ func (m *NodeManager) PushRulesForDeviceGroup(dgID uint) {
 		}
 		m.mu.Unlock()
 		if sent {
-			logrus.Infof("成功向节点 [%s] 推送规则集 (共 %d 条)", r.profile.Name, len(plan.rules))
+			logrus.Infof("成功向节点 [%s] (Instance: %s) 推送规则集 (共 %d 条)", r.profile.Name, r.profile.InstanceID, len(plan.rules))
 		} else {
-			logrus.Warnf("节点 [%s] 规则信道已满，触发重连对账", r.profile.Name)
+			logrus.Warnf("节点 [%s] (Instance: %s) 规则信道已满，触发重连对账", r.profile.Name, r.profile.InstanceID)
 		}
 	}
 
@@ -505,15 +679,27 @@ func (m *NodeManager) PushRulesForForwardRule(r *model.ForwardRule) {
 	}
 }
 
-// GetNodeByToken 获取指定 Token 的在线节点快照（避免释放锁后与并发心跳/状态更新产生数据竞争）
+// GetNodeByToken 获取指定 Token 或实例键的首个在线节点快照（避免释放锁后与并发心跳/状态更新产生数据竞争）
 func (m *NodeManager) GetNodeByToken(token string) (*ConnectedNode, bool) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-	n, exists := m.nodes[token]
-	if !exists || n == nil {
+	n := m.findNodeByKeyLocked(token)
+	if n == nil {
 		return nil, false
 	}
 	return cloneConnectedNodeLocked(n), true
+}
+
+// GetNodesByToken 获取指定设备组 Token 下挂载的全部物理节点实例快照（有序）
+func (m *NodeManager) GetNodesByToken(token string) []*ConnectedNode {
+	m.mu.RLock()
+	defer m.mu.RUnlock()
+	list := m.nodesByTokenLocked(token)
+	out := make([]*ConnectedNode, 0, len(list))
+	for _, n := range list {
+		out = append(out, cloneConnectedNodeLocked(n))
+	}
+	return out
 }
 
 func cloneConnectedNodeLocked(n *ConnectedNode) *ConnectedNode {
@@ -544,14 +730,14 @@ func (m *NodeManager) GetNode(token string) (*ConnectedNode, bool) {
 	return m.GetNodeByToken(token)
 }
 
-// ExecuteLookingGlass 向指定在线节点下发拨测请求并等待返回 (支持 Context 取消传播)
-func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, token string, method string, target string, timeout time.Duration) (string, error) {
+// ExecuteLookingGlass 向指定在线节点实例下发拨测请求并等待返回 (支持 Context 取消传播)
+func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, key string, method string, target string, timeout time.Duration) (string, error) {
 	if ctx == nil {
 		ctx = context.Background()
 	}
 	m.mu.RLock()
-	node, exists := m.nodes[token]
-	online := exists && node.Online && node.Conn != nil
+	node := m.findNodeByKeyLocked(key)
+	online := node != nil && node.Online && node.Conn != nil
 	m.mu.RUnlock()
 
 	if !online {
@@ -597,36 +783,81 @@ func (m *NodeManager) ExecuteLookingGlass(ctx context.Context, token string, met
 	}
 }
 
-// SetNodeWeight 设置指定节点权重
-func (m *NodeManager) SetNodeWeight(token string, weight int) {
-	previous, _ := m.weights.Swap(token, weight)
-	if (previous == 0) != (weight == 0) {
+// SetNodeWeight 设置指定节点实例或设备组权重（任意权重变更均触发路由计划重下发）
+func (m *NodeManager) SetNodeWeight(key string, weight int) {
+	if weight < 0 {
+		weight = 0
+	} else if weight > 10 {
+		weight = 10
+	}
+	changed := false
+	if strings.Contains(key, "#") {
+		prev, loaded := m.weights.Swap(key, weight)
+		if !loaded || prev != weight {
+			changed = true
+		}
+	} else {
+		m.mu.RLock()
+		nodes := m.nodesByTokenLocked(key)
+		var targetInstKey string
+		if len(nodes) > 0 && nodes[0].InstanceID != "" {
+			for _, n := range nodes {
+				if n.Online && n.InstanceID != "" {
+					targetInstKey = n.InstanceKey()
+					break
+				}
+			}
+			if targetInstKey == "" {
+				targetInstKey = nodes[0].InstanceKey()
+			}
+		}
+		m.mu.RUnlock()
+		if targetInstKey != "" {
+			// 仅写入当前目标实例键，避免污染组级默认值导致后续新接入的物理机继承旧权重
+			prevInst, loadedInst := m.weights.Swap(targetInstKey, weight)
+			if !loadedInst || prevInst != weight {
+				changed = true
+			}
+		} else {
+			prev, loaded := m.weights.Swap(key, weight)
+			if !loaded || prev != weight {
+				changed = true
+			}
+		}
+	}
+	if changed {
 		m.ScheduleAllRulePlans()
 	}
 }
 
 // GetNodeWeight 获取指定节点权重 (默认为 1)
-func (m *NodeManager) GetNodeWeight(token string) int {
-	if val, ok := m.weights.Load(token); ok {
+func (m *NodeManager) GetNodeWeight(key string) int {
+	if val, ok := m.weights.Load(key); ok {
 		if w, ok := val.(int); ok {
 			return w
+		}
+	}
+	if idx := strings.IndexByte(key, '#'); idx > 0 {
+		if val, ok := m.weights.Load(key[:idx]); ok {
+			if w, ok := val.(int); ok {
+				return w
+			}
 		}
 	}
 	return 1
 }
 
-// KickNode 断开/移除指定节点
-func (m *NodeManager) KickNode(token string) bool {
+// KickNode 断开/移除指定节点实例（支持 bare Token 或 Token#InstanceID）
+func (m *NodeManager) KickNode(key string) bool {
 	m.mu.Lock()
-	node, exists := m.nodes[token]
-	if exists {
-		node.Online = false
-		delete(m.nodes, token)
-	}
-	m.mu.Unlock()
-	if !exists {
+	node := m.findNodeByKeyLocked(key)
+	if node == nil {
+		m.mu.Unlock()
 		return false
 	}
+	node.Online = false
+	delete(m.nodes, m.nodeKeyLocked(node))
+	m.mu.Unlock()
 	if node.Conn != nil {
 		_ = node.Conn.Close()
 	}
@@ -634,16 +865,17 @@ func (m *NodeManager) KickNode(token string) bool {
 	return true
 }
 
-// IsNodeOnline 判断指定 Token 的节点当前是否处于在线连接状态
+// IsNodeOnline 判断指定 Token 的设备组当前是否至少有一个在线物理节点实例
 func (m *NodeManager) IsNodeOnline(token string) bool {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-	node := m.nodes[token]
-	if node == nil {
-		return false
-	}
 	downThreshold := 30 * time.Second
-	return node.Online && time.Since(node.LastSeen) < downThreshold
+	for _, node := range m.nodesByTokenLocked(token) {
+		if node.Online && time.Since(node.LastSeen) < downThreshold {
+			return true
+		}
+	}
+	return false
 }
 
 // KickOfflineNodes 清理所有已离线的节点
@@ -663,7 +895,7 @@ func (m *NodeManager) KickOfflineNodes() int {
 	return count
 }
 
-// GetStatusList 获取所有节点的状态列表 (供后台、LookingGlass 与 tz.html / tz2.html 探针展示)
+// GetStatusList 获取所有节点的状态列表 (供后台、LookingGlass 与 tz.html / tz2.html 探针展示，支持 1:N 多物理节点实例)
 func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 	var dgs []model.DeviceGroup
 	if err := model.DB.Find(&dgs).Error; err != nil {
@@ -672,47 +904,24 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 	offline := readOfflineSettings(context.Background())
 	now := time.Now()
 	result := make([]interface{}, 0, len(dgs))
-	for _, dg := range dgs {
-		// 在探针中隐藏：hide_status 为 1 (仅隐藏探针) 或 2 (全部隐藏) 时，探针接口中过滤该节点
-		if !canViewDevice(user, dg) || (!user.Admin && dg.HideStatus == 1) {
-			continue
-		}
-
-		downThreshold, _ := offline.durations(dg.ID, controlTimeout(dg.DownSec))
-
-		online := false
+	buildAdminServer := func(dg model.DeviceGroup, node *ConnectedNode, handle, displayName string, online bool) map[string]interface{} {
 		var metrics protocol.SystemMetrics
 		var probeIP netip.Addr
 		var lastSeen, lastSync int64
 		var version, hostname string
 		var maintenance protocol.NodeMaintenance
-		m.mu.RLock()
-		if node := m.nodes[dg.Token]; node != nil {
-			online = node.Online && now.Sub(node.LastSeen) < downThreshold
-			if user.Admin {
-				metrics, lastSeen, version, maintenance = node.Metrics, node.LastSeen.Unix(), node.Version, node.Maintenance
-				hostname = node.Hostname
-				if !node.lastRuleSync.IsZero() {
-					lastSync = node.lastRuleSync.Unix()
-				}
-				probeIP = node.probeIP
-				if !probeIP.IsValid() {
-					probeIP = parseProbeIP(node.RemoteIP)
-				}
+		weight := m.GetNodeWeight(dg.Token)
+		if node != nil {
+			metrics, lastSeen, version, maintenance = node.Metrics, node.LastSeen.Unix(), node.Version, node.Maintenance
+			hostname = node.Hostname
+			if !node.lastRuleSync.IsZero() {
+				lastSync = node.lastRuleSync.Unix()
 			}
-		}
-		m.mu.RUnlock()
-		nodeName := strings.TrimSpace(dg.Name)
-		if nodeName == "" {
-			nodeName = fmt.Sprintf("未命名节点 (#%d)", dg.ID)
-		}
-		if !user.Admin {
-			result = append(result, map[string]interface{}{
-				"id": dg.ID, "gid": dg.ID, "name": nodeName, "type": dg.Type,
-				"gType": dg.FullType(), "online": online, "display_num": 1,
-				"servers": []map[string]interface{}{{"handle": fmt.Sprintf("node-%d", dg.ID), "name": nodeName, "online": online}},
-			})
-			continue
+			probeIP = node.probeIP
+			if !probeIP.IsValid() {
+				probeIP = parseProbeIP(node.RemoteIP)
+			}
+			weight = m.GetNodeWeightForNode(node)
 		}
 		addressSource := "control"
 		if !probeIP.IsValid() {
@@ -761,10 +970,16 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 		if host.ProcessCount == nil {
 			unavailable = append(unavailable, "process_count")
 		}
-		server := map[string]interface{}{
-			"handle":             fmt.Sprintf("node-%d", dg.ID),
-			"name":               nodeName,
+		instanceID := ""
+		if node != nil {
+			instanceID = node.InstanceID
+		}
+		return map[string]interface{}{
+			"handle":             handle,
+			"instance_id":        instanceID,
+			"name":               displayName,
 			"online":             online,
+			"is_online":          online,
 			"remote_terminal":    online && maintenance.Terminal,
 			"remote_update":      online && maintenance.Update,
 			"last_seen":          lastSeen,
@@ -778,7 +993,7 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 			"ip6_scope":          scope6,
 			"ip_source":          addressSource,
 			"configured_address": configuredAddress,
-			"weight":             m.GetNodeWeight(dg.Token),
+			"weight":             weight,
 			"system_info": map[string]interface{}{
 				"hostname":         hostname,
 				"boot_time":        bootTime,
@@ -810,6 +1025,107 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 				"metrics_unavailable": unavailable,
 			},
 		}
+	}
+
+	for _, dg := range dgs {
+		// 在探针中隐藏：hide_status 为 1 (仅隐藏探针) 或 2 (全部隐藏) 时，探针接口中过滤该节点
+		if !canViewDevice(user, dg) || (!user.Admin && dg.HideStatus == 1) {
+			continue
+		}
+
+		downThreshold, _ := offline.durations(dg.ID, controlTimeout(dg.DownSec))
+		nodeName := strings.TrimSpace(dg.Name)
+		if nodeName == "" {
+			nodeName = fmt.Sprintf("未命名节点 (#%d)", dg.ID)
+		}
+
+		m.mu.RLock()
+		rawNodes := m.nodesByTokenLocked(dg.Token)
+		snapshots := make([]*ConnectedNode, 0, len(rawNodes))
+		for _, n := range rawNodes {
+			snapshots = append(snapshots, cloneConnectedNodeLocked(n))
+		}
+		m.mu.RUnlock()
+
+		multi := len(snapshots) > 1
+		onlineCount := 0
+		if !user.Admin {
+			servers := make([]map[string]interface{}, 0, max(1, len(snapshots)))
+			if len(snapshots) == 0 {
+				servers = append(servers, map[string]interface{}{
+					"handle": fmt.Sprintf("node-%d", dg.ID),
+					"name":   nodeName,
+					"online": false,
+				})
+			} else {
+				for idx, n := range snapshots {
+					isOn := n.Online && now.Sub(n.LastSeen) < downThreshold
+					if isOn {
+						onlineCount++
+					}
+					label := nodeName
+					if multi {
+						label = fmt.Sprintf("%s #%d", nodeName, idx+1)
+					}
+					servers = append(servers, map[string]interface{}{
+						"handle": n.Handle(multi),
+						"name":   label,
+						"online": isOn,
+					})
+				}
+			}
+			result = append(result, map[string]interface{}{
+				"id": dg.ID, "gid": dg.ID, "name": nodeName, "type": dg.Type,
+				"gType": dg.FullType(), "online": onlineCount > 0, "display_num": onlineCount,
+				"servers": servers,
+			})
+			continue
+		}
+
+		servers := make([]map[string]interface{}, 0, max(1, len(snapshots)))
+		if len(snapshots) == 0 {
+			servers = append(servers, buildAdminServer(dg, nil, fmt.Sprintf("node-%d", dg.ID), nodeName, false))
+		} else {
+			labelCounts := make(map[string]int, len(snapshots))
+			baseLabels := make([]string, len(snapshots))
+			for i, n := range snapshots {
+				lbl := strings.TrimSpace(n.Hostname)
+				if lbl == "" {
+					ip := n.probeIP
+					if !ip.IsValid() {
+						ip = parseProbeIP(n.RemoteIP)
+					}
+					if ip.IsValid() {
+						lbl = ip.String()
+					} else if n.InstanceID != "" {
+						lbl = n.InstanceID
+					} else {
+						lbl = fmt.Sprintf("#%d", i+1)
+					}
+				}
+				baseLabels[i] = lbl
+				labelCounts[lbl]++
+			}
+			for i, n := range snapshots {
+				isOn := n.Online && now.Sub(n.LastSeen) < downThreshold
+				if isOn {
+					onlineCount++
+				}
+				displayName := nodeName
+				if multi {
+					lbl := baseLabels[i]
+					if labelCounts[lbl] > 1 && n.InstanceID != "" {
+						shortID := n.InstanceID
+						if len(shortID) > 6 {
+							shortID = shortID[:6]
+						}
+						lbl = fmt.Sprintf("%s · %s", lbl, shortID)
+					}
+					displayName = fmt.Sprintf("%s (%s)", nodeName, lbl)
+				}
+				servers = append(servers, buildAdminServer(dg, n, n.Handle(multi), displayName, isOn))
+			}
+		}
 
 		result = append(result, map[string]interface{}{
 			"id":           dg.ID,
@@ -817,10 +1133,10 @@ func (m *NodeManager) GetStatusList(user *model.User) []interface{} {
 			"name":         nodeName,
 			"type":         dg.Type,
 			"gType":        dg.FullType(),
-			"online":       online,
+			"online":       onlineCount > 0,
 			"traffic_used": dg.TrafficUsed,
-			"display_num":  1,
-			"servers":      []map[string]interface{}{server},
+			"display_num":  onlineCount,
+			"servers":      servers,
 		})
 	}
 

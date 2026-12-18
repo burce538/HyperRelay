@@ -43,7 +43,7 @@ func (m *NodeManager) maintenanceNode(ctx context.Context, handle string) (*Conn
 	}
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-	node := m.nodes[token]
+	node := m.findNodeByKeyLocked(token)
 	if node == nil || !node.Online || node.Conn == nil {
 		return nil, errors.New("节点不在线")
 	}
@@ -85,8 +85,9 @@ func (m *NodeManager) CreateTerminal(ctx context.Context, handle string, userID,
 			delete(m.terminals, id)
 		}
 	}
+	nodeKey := node.InstanceKey()
 	for _, entry := range m.terminals {
-		if entry.node.ID == node.ID {
+		if entry.node == node || entry.node.InstanceKey() == nodeKey {
 			return "", errors.New("该节点已有终端会话")
 		}
 	}

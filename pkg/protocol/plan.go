@@ -142,8 +142,13 @@ func ValidateRuleSyncStorage(p RuleSyncPayload) error {
 	}
 	refs := 0
 	for _, r := range p.Rules {
-		if len(r.Name) > 512 || len(r.Targets) > MaxRuleTargets || len(r.TargetHost) > 512 || len(r.TunnelAddr) > 512 || len(r.TunnelEpoch) > 256 || len(r.TunnelPeerKey) > 128 || len(r.RouteError) > 256 || len(r.OutboundConfig) > MaxConfigBytes || len(r.Protocol) > 32 || len(r.TunnelType) > 64 || len(r.OutboundType) > 64 || len(r.DestPolicy) > 64 {
+		if len(r.Name) > 512 || len(r.Targets) > MaxRuleTargets || len(r.TunnelBackends) > 32 || len(r.TargetHost) > 512 || len(r.TunnelAddr) > 512 || len(r.TunnelEpoch) > 256 || len(r.TunnelPeerKey) > 128 || len(r.RouteError) > 256 || len(r.OutboundConfig) > MaxConfigBytes || len(r.Protocol) > 32 || len(r.TunnelType) > 64 || len(r.OutboundType) > 64 || len(r.DestPolicy) > 64 {
 			return limit()
+		}
+		for _, backend := range r.TunnelBackends {
+			if len(backend.Addr) > 512 || len(backend.PeerKey) > 128 || len(backend.Epoch) > 256 {
+				return limit()
+			}
 		}
 		refs += len(r.Targets)
 		for _, target := range r.Targets {

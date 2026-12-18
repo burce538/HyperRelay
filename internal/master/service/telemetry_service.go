@@ -80,6 +80,31 @@ type telemetryService struct{}
 
 var DefaultTelemetryService TelemetryService = &telemetryService{}
 
+// parseNodeHandle 解析 "node-<gid>" 或 "node-<gid>-<instanceID>" 格式
+func parseNodeHandle(handle string) (uint, string, bool) {
+	if !strings.HasPrefix(handle, "node-") {
+		return 0, "", false
+	}
+	rest := strings.TrimPrefix(handle, "node-")
+	if rest == "" {
+		return 0, "", false
+	}
+	idPart := rest
+	instID := ""
+	if idx := strings.IndexByte(rest, '-'); idx > 0 {
+		idPart = rest[:idx]
+		instID = rest[idx+1:]
+		if instID == "" {
+			return 0, "", false
+		}
+	}
+	id, err := strconv.ParseUint(idPart, 10, 32)
+	if err != nil {
+		return 0, "", false
+	}
+	return uint(id), instID, true
+}
+
 // ExecuteLookingGlass 执行网络拨测
 func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.User, handle, method, target string) (string, error) {
 	siteInfo, err := DefaultConfigService.GetSiteInfo(ctx)
@@ -95,12 +120,12 @@ func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.
 		return "", forwarder.ErrDestinationDenied
 	}
 
-	id, err := strconv.ParseUint(strings.TrimPrefix(handle, "node-"), 10, 32)
-	if err != nil || !strings.HasPrefix(handle, "node-") {
+	id, instID, ok := parseNodeHandle(handle)
+	if !ok {
 		return "", ErrProbeDeviceDenied
 	}
 	var group model.DeviceGroup
-	if err := model.DB.WithContext(ctx).First(&group, uint(id)).Error; err != nil ||
+	if err := model.DB.WithContext(ctx).First(&group, id).Error; err != nil ||
 		!canViewDevice(user, group) || (!user.Admin && group.HideStatus == 1) {
 		return "", ErrProbeDeviceDenied
 	}
@@ -115,7 +140,11 @@ func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.
 	}
 	defer func() { lgCooldown.Store(uid, time.Now()) }()
 
-	output, err := GlobalNodeManager.ExecuteLookingGlass(ctx, group.Token, "ping", target, 10*time.Second)
+	targetKey := group.Token
+	if instID != "" {
+		targetKey = group.Token + "#" + instID
+	}
+	output, err := GlobalNodeManager.ExecuteLookingGlass(ctx, targetKey, "ping", target, 10*time.Second)
 	if err != nil {
 		return "", err
 	}
@@ -171,25 +200,28 @@ func (s *telemetryService) GetNodeRuleStatus(ctx context.Context, groupID uint) 
 	return &status, nil
 }
 
-// ResolveNodeToken 将对外暴露的 handle (如 "node-1") 解析为节点接入 Token
+// ResolveNodeToken 将对外暴露的 handle (如 "node-1" 或 "node-1-<instanceID>") 解析为节点接入键 (Token 或 Token#InstanceID)
 func (s *telemetryService) ResolveNodeToken(ctx context.Context, handle string) (string, error) {
 	if !strings.HasPrefix(handle, "node-") {
 		return handle, nil
 	}
-	id, err := strconv.ParseUint(strings.TrimPrefix(handle, "node-"), 10, 32)
-	if err != nil {
+	id, instID, ok := parseNodeHandle(handle)
+	if !ok {
 		return "", errors.New("节点不存在")
 	}
 	var group model.DeviceGroup
-	if err := model.DB.WithContext(ctx).Select("token").First(&group, uint(id)).Error; err != nil {
+	if err := model.DB.WithContext(ctx).Select("token").First(&group, id).Error; err != nil {
 		return "", errors.New("节点不存在")
+	}
+	if instID != "" {
+		return group.Token + "#" + instID, nil
 	}
 	return group.Token, nil
 }
 
 // SetNodeWeight 调整节点权重
 func (s *telemetryService) SetNodeWeight(ctx context.Context, handle string, weight int) error {
-	token, err := s.ResolveNodeToken(ctx, handle)
+	key, err := s.ResolveNodeToken(ctx, handle)
 	if err != nil {
 		return err
 	}
@@ -198,34 +230,35 @@ func (s *telemetryService) SetNodeWeight(ctx context.Context, handle string, wei
 	} else if weight > 10 {
 		weight = 10
 	}
-	GlobalNodeManager.SetNodeWeight(token, weight)
+	GlobalNodeManager.SetNodeWeight(key, weight)
 	return nil
 }
 
 // KickNode 断开/清理指定节点
 func (s *telemetryService) KickNode(ctx context.Context, rawHandle string) error {
-	token, err := s.ResolveNodeToken(ctx, rawHandle)
+	key, err := s.ResolveNodeToken(ctx, rawHandle)
 	if err != nil {
 		return err
 	}
-	kicked := GlobalNodeManager.KickNode(token)
+	kicked := GlobalNodeManager.KickNode(key)
 
-	// 若节点已离线，或前端发起了删除离线机器操作，在数据库层面将其从探针隐藏或清理
-	if strings.HasPrefix(rawHandle, "node-") {
-		id, err := strconv.ParseUint(strings.TrimPrefix(rawHandle, "node-"), 10, 32)
-		if err == nil {
-			var group model.DeviceGroup
-			if model.DB.WithContext(ctx).First(&group, uint(id)).Error == nil {
-				if !kicked || !GlobalNodeManager.IsNodeOnline(token) {
-					var ruleCount int64
-					model.DB.WithContext(ctx).Model(&model.ForwardRule{}).
-						Where("device_group_in = ? OR device_group_out = ?", group.ID, group.ID).
-						Count(&ruleCount)
-					if ruleCount == 0 && (group.Type == "single" || group.UID > 0) {
-						model.DB.WithContext(ctx).Delete(&group)
-					} else {
-						model.DB.WithContext(ctx).Model(&group).Update("hide_status", 1)
-					}
+	// 若设备组已无在线节点，或前端发起了删除离线机器操作，在数据库层面将其从探针隐藏或清理
+	if id, instID, ok := parseNodeHandle(rawHandle); ok {
+		var group model.DeviceGroup
+		if model.DB.WithContext(ctx).First(&group, id).Error == nil {
+			// 多节点场景下仅踢掉其中某台在线实例时，若组内仍有其他在线实例则不隐藏设备组
+			if instID != "" && kicked && GlobalNodeManager.IsNodeOnline(group.Token) {
+				return nil
+			}
+			if !kicked || !GlobalNodeManager.IsNodeOnline(group.Token) {
+				var ruleCount int64
+				model.DB.WithContext(ctx).Model(&model.ForwardRule{}).
+					Where("device_group_in = ? OR device_group_out = ?", group.ID, group.ID).
+					Count(&ruleCount)
+				if ruleCount == 0 && (group.Type == "single" || group.UID > 0) {
+					model.DB.WithContext(ctx).Delete(&group)
+				} else {
+					model.DB.WithContext(ctx).Model(&group).Update("hide_status", 1)
 				}
 			}
 		}

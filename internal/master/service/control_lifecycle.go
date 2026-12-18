@@ -2,6 +2,7 @@ package service
 
 import (
 	"hyperrelay/pkg/protocol"
+	"net/netip"
 	"time"
 
 	"github.com/gorilla/websocket"
@@ -12,11 +13,12 @@ import (
 func (m *NodeManager) DisconnectDeviceGroup(id uint) {
 	m.mu.Lock()
 	var closeList []*websocket.Conn
-	for token, node := range m.nodes {
-		if node.ID == id && node.Online {
+	for key, node := range m.nodes {
+		if node.ID == id {
 			node.Online = false
-			delete(m.nodes, token)
-			m.weights.Delete(token)
+			delete(m.nodes, key)
+			m.weights.Delete(key)
+			m.weights.Delete(node.Token)
 			if node.Conn != nil {
 				closeList = append(closeList, node.Conn)
 			}
@@ -29,6 +31,9 @@ func (m *NodeManager) DisconnectDeviceGroup(id uint) {
 }
 
 type routeNode struct {
+	InstanceID      string
+	InstanceKey     string
+	Weight          int
 	Disabled        bool
 	UDPSourceBind   bool
 	SecurityVersion int
@@ -36,6 +41,8 @@ type routeNode struct {
 	Online          bool
 	LastSeen        time.Time
 	RemoteIP        string
+	TunnelPort      int
+	ProbeIP         netip.Addr
 	BootID          string
 	OutboundVersion int
 	Outbound        protocol.OutboundStatus
@@ -51,7 +58,7 @@ func controlTimeout(seconds int) time.Duration {
 func (m *NodeManager) disconnectNode(node *ConnectedNode) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	if m.nodes[node.Token] != node || !node.Online {
+	if !m.isRegisteredLocked(node) || !node.Online {
 		return false
 	}
 	node.Online = false
@@ -97,7 +104,7 @@ func (m *NodeManager) writeNode(node *ConnectedNode) {
 func (m *NodeManager) reconciliationDue(node *ConnectedNode, now time.Time) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	if m.nodes[node.Token] != node || !node.Online || now.Sub(node.lastRulePush) < 10*time.Second {
+	if !m.isRegisteredLocked(node) || !node.Online || now.Sub(node.lastRulePush) < 10*time.Second {
 		return false
 	}
 	if node.DesiredRuleVersion != 0 && node.ReportedRuleVersion == node.DesiredRuleVersion && !node.rulesDirty {

@@ -66,6 +66,44 @@ func outboundRouteEpoch(group model.DeviceGroup, node routeNode, relay bool, net
 	}
 	return node.BootID + ":" + strconv.FormatUint(node.Outbound.Generation, 10), nil
 }
+func outboundTunnelAddress(group model.DeviceGroup, peer routeNode, peerCount int) (string, error) {
+	configured := strings.TrimSpace(group.ConnectHost)
+	peerHost := ""
+	if peer.ProbeIP.IsValid() {
+		peerHost = peer.ProbeIP.String()
+	} else if host, _, err := net.SplitHostPort(strings.TrimSpace(peer.RemoteIP)); err == nil && host != "" {
+		peerHost = host
+	} else if ip := strings.Trim(strings.TrimSpace(peer.RemoteIP), "[]"); net.ParseIP(ip) != nil {
+		peerHost = ip
+	}
+	configuredPort := ""
+	if strings.HasPrefix(configured, ":") {
+		configuredPort = strings.TrimPrefix(configured, ":")
+	} else if _, port, err := net.SplitHostPort(configured); err == nil && port != "" {
+		configuredPort = port
+	}
+
+	// Single-instance group with an explicit host in ConnectHost keeps exact legacy NAT/domain behavior.
+	if peerCount <= 1 && configured != "" && !strings.HasPrefix(configured, ":") {
+		return tunnelAddress(configured, peer.RemoteIP)
+	}
+
+	if peerHost != "" {
+		port := "28888"
+		if peer.TunnelPort > 0 && peer.TunnelPort <= 65535 {
+			port = strconv.Itoa(peer.TunnelPort)
+		} else if configuredPort != "" {
+			if n, err := strconv.Atoi(configuredPort); err != nil || n < 1 || n > 65535 {
+				return "", errors.New("invalid egress address")
+			}
+			port = configuredPort
+		}
+		return net.JoinHostPort(peerHost, port), nil
+	}
+
+	return tunnelAddress(configured, peer.RemoteIP)
+}
+
 func tunnelAddress(configured, remote string) (string, error) {
 	value := strings.TrimSpace(configured)
 	if value == "" {

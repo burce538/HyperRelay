@@ -6,6 +6,24 @@ import (
 	"time"
 )
 
+type InstanceRuleSyncStatus struct {
+	InstanceID         string                     `json:"instance_id,omitempty"`
+	Hostname           string                     `json:"hostname,omitempty"`
+	RemoteIP           string                     `json:"remote_ip,omitempty"`
+	Weight             int                        `json:"weight"`
+	PlanPhase          string                     `json:"plan_phase,omitempty"`
+	PlanError          string                     `json:"plan_error,omitempty"`
+	Pending            bool                       `json:"pending"`
+	DesiredVersion     uint64                     `json:"desired_version"`
+	AppliedVersion     uint64                     `json:"applied_version"`
+	ReportedVersion    uint64                     `json:"reported_version"`
+	TunnelPublicKey    string                     `json:"tunnel_public_key,omitempty"`
+	TunnelStatus       protocol.TunnelStatus      `json:"tunnel_status"`
+	OutboundGeneration uint64                     `json:"outbound_generation"`
+	OutboundError      string                     `json:"outbound_error,omitempty"`
+	Results            []protocol.RuleApplyResult `json:"results"`
+}
+
 type RuleSyncStatus struct {
 	PlanVersion             int                        `json:"plan_version"`
 	PlanPhase               string                     `json:"plan_phase,omitempty"`
@@ -27,12 +45,13 @@ type RuleSyncStatus struct {
 	AppliedVersion          uint64                     `json:"applied_version"`
 	ReportedVersion         uint64                     `json:"reported_version"`
 	Results                 []protocol.RuleApplyResult `json:"results"`
+	Instances               []InstanceRuleSyncStatus   `json:"instances,omitempty"`
 }
 
 func (m *NodeManager) acceptRuleAck(node *ConnectedNode, ack protocol.RuleSyncAckPayload) bool {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	if m.nodes[node.Token] != node || ack.Version == 0 || ack.Version != node.DesiredRuleVersion {
+	if !m.isRegisteredLocked(node) || ack.Version == 0 || ack.Version != node.DesiredRuleVersion {
 		return false
 	}
 	if node.PlanVersion == protocol.PlanSchema {
@@ -118,12 +137,71 @@ func (m *NodeManager) acceptRuleAck(node *ConnectedNode, ack protocol.RuleSyncAc
 func (m *NodeManager) GetRuleSyncStatus(groupID uint) (RuleSyncStatus, bool) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
+	var onlineNodes []*ConnectedNode
 	for _, node := range m.nodes {
 		if node.ID == groupID && node.Online {
-			return RuleSyncStatus{PlanVersion: node.PlanVersion, PlanPhase: node.PlanPhase, PlanError: node.PlanError, PreparedVersion: node.PreparedRuleVersion, Diagnostics: node.Diagnostics, DiagnosticsReceivedAtMS: node.DiagnosticsReceivedAtMS, TunnelPublicKey: node.TunnelPublicKey, SecurityVersion: node.SecurityVersion, TunnelStatus: node.TunnelStatus, TrafficVersion: node.TrafficVersion, PolicyVersion: node.PolicyVersion, OutboundVersion: node.OutboundVersion, OutboundGeneration: node.Outbound.Generation, OutboundError: node.Outbound.Error, Pending: node.rulesDirty || node.ReportedRuleVersion != node.DesiredRuleVersion, DesiredVersion: node.DesiredRuleVersion, AppliedVersion: node.AppliedRuleVersion, ReportedVersion: node.ReportedRuleVersion, Results: append([]protocol.RuleApplyResult(nil), node.RuleResults...)}, true
+			onlineNodes = append(onlineNodes, node)
 		}
 	}
-	return RuleSyncStatus{}, false
+	if len(onlineNodes) == 0 {
+		return RuleSyncStatus{}, false
+	}
+	sortConnectedNodes(onlineNodes)
+	primary := onlineNodes[0]
+	status := RuleSyncStatus{
+		PlanVersion:             primary.PlanVersion,
+		PlanPhase:               primary.PlanPhase,
+		PlanError:               primary.PlanError,
+		PreparedVersion:         primary.PreparedRuleVersion,
+		Diagnostics:             primary.Diagnostics,
+		DiagnosticsReceivedAtMS: primary.DiagnosticsReceivedAtMS,
+		TunnelPublicKey:         primary.TunnelPublicKey,
+		SecurityVersion:         primary.SecurityVersion,
+		TunnelStatus:            primary.TunnelStatus,
+		TrafficVersion:          primary.TrafficVersion,
+		PolicyVersion:           primary.PolicyVersion,
+		OutboundVersion:         primary.OutboundVersion,
+		OutboundGeneration:      primary.Outbound.Generation,
+		OutboundError:           primary.Outbound.Error,
+		Pending:                 primary.rulesDirty || primary.ReportedRuleVersion != primary.DesiredRuleVersion,
+		DesiredVersion:          primary.DesiredRuleVersion,
+		AppliedVersion:          primary.AppliedRuleVersion,
+		ReportedVersion:         primary.ReportedRuleVersion,
+		Results:                 append([]protocol.RuleApplyResult(nil), primary.RuleResults...),
+	}
+	if len(onlineNodes) > 1 {
+		status.Instances = make([]InstanceRuleSyncStatus, 0, len(onlineNodes))
+		for _, node := range onlineNodes {
+			instPending := node.rulesDirty || node.ReportedRuleVersion != node.DesiredRuleVersion
+			if instPending {
+				status.Pending = true
+			}
+			if (node.PlanPhase == "rejected" || node.PlanPhase == "failed") && status.PlanPhase != "rejected" {
+				status.PlanPhase = node.PlanPhase
+				if status.PlanError == "" {
+					status.PlanError = node.PlanError
+				}
+			}
+			status.Instances = append(status.Instances, InstanceRuleSyncStatus{
+				InstanceID:         node.InstanceID,
+				Hostname:           node.Hostname,
+				RemoteIP:           node.RemoteIP,
+				Weight:             m.GetNodeWeightForNode(node),
+				PlanPhase:          node.PlanPhase,
+				PlanError:          node.PlanError,
+				Pending:            instPending,
+				DesiredVersion:     node.DesiredRuleVersion,
+				AppliedVersion:     node.AppliedRuleVersion,
+				ReportedVersion:    node.ReportedRuleVersion,
+				TunnelPublicKey:    node.TunnelPublicKey,
+				TunnelStatus:       node.TunnelStatus,
+				OutboundGeneration: node.Outbound.Generation,
+				OutboundError:      node.Outbound.Error,
+				Results:            append([]protocol.RuleApplyResult(nil), node.RuleResults...),
+			})
+		}
+	}
+	return status, true
 }
 
 // FailedForwardRuleIDs reports rule failures from each connected node's

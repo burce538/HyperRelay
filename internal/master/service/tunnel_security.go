@@ -23,15 +23,82 @@ func (node *ConnectedNode) captureTunnelIdentity(auth protocol.AuthPayload, grou
 	return true
 }
 
-func (m *NodeManager) routeSnapshot() map[string]routeNode {
+func (m *NodeManager) routeSnapshot() map[string][]routeNode {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
-	nodes := make(map[string]routeNode, len(m.nodes))
-	for token, n := range m.nodes {
-		nodes[token] = routeNode{Disabled: m.GetNodeWeight(token) == 0, Online: n.Online, LastSeen: n.LastSeen, RemoteIP: n.RemoteIP, BootID: n.BootID, OutboundVersion: n.OutboundVersion, Outbound: n.Outbound, SecurityVersion: n.SecurityVersion, TunnelPublicKey: n.TunnelPublicKey, UDPSourceBind: n.UDPSourceBind}
+	grouped := make(map[string][]*ConnectedNode)
+	for _, n := range m.nodes {
+		if n == nil {
+			continue
+		}
+		grouped[n.Token] = append(grouped[n.Token], n)
+	}
+	nodes := make(map[string][]routeNode, len(grouped))
+	for token, list := range grouped {
+		sortConnectedNodes(list)
+		items := make([]routeNode, 0, len(list))
+		for _, n := range list {
+			w := m.GetNodeWeightForNode(n)
+			items = append(items, routeNode{
+				InstanceID:      n.InstanceID,
+				InstanceKey:     m.nodeKeyLocked(n),
+				Weight:          w,
+				Disabled:        w == 0,
+				Online:          n.Online,
+				LastSeen:        n.LastSeen,
+				RemoteIP:        n.RemoteIP,
+				TunnelPort:      n.TunnelPort,
+				ProbeIP:         n.probeIP,
+				BootID:          n.BootID,
+				OutboundVersion: n.OutboundVersion,
+				Outbound:        n.Outbound,
+				SecurityVersion: n.SecurityVersion,
+				TunnelPublicKey: n.TunnelPublicKey,
+				UDPSourceBind:   n.UDPSourceBind,
+			})
+		}
+		nodes[token] = items
 	}
 	return nodes
 }
+
+func wrapSingleRouteNodes(nodes map[string]routeNode) map[string][]routeNode {
+	if len(nodes) == 0 {
+		return nil
+	}
+	out := make(map[string][]routeNode, len(nodes))
+	for token, n := range nodes {
+		if n.InstanceKey == "" {
+			n.InstanceKey = token
+		}
+		if n.Weight == 0 && !n.Disabled {
+			n.Weight = 1
+		}
+		out[token] = []routeNode{n}
+	}
+	return out
+}
+
+func findSelfRouteNode(nodes map[string][]routeNode, token, selfKey string) (routeNode, bool) {
+	list := nodes[token]
+	if len(list) == 0 {
+		return routeNode{}, false
+	}
+	if selfKey != "" {
+		for _, n := range list {
+			if n.InstanceKey == selfKey {
+				return n, true
+			}
+		}
+	}
+	for _, n := range list {
+		if n.Online {
+			return n, true
+		}
+	}
+	return list[0], true
+}
+
 func (s *planSnapshot) activeRule(r model.ForwardRule, now int64) bool {
 	if r.Paused || s.ruleDeviceError(r) != "" {
 		return false
@@ -43,6 +110,10 @@ func (s *planSnapshot) activeRule(r model.ForwardRule, now int64) bool {
 	return !u.Banned && !RenewalDue(u, now)
 }
 func (m *NodeManager) serverTunnelPolicy(self model.DeviceGroup, nodes map[string]routeNode) (*protocol.TunnelPolicy, error) {
+	return m.serverTunnelPolicyForNode(self, self.Token, wrapSingleRouteNodes(nodes))
+}
+
+func (m *NodeManager) serverTunnelPolicyForNode(self model.DeviceGroup, selfKey string, nodes map[string][]routeNode) (*protocol.TunnelPolicy, error) {
 	if !self.IsOutbound() || self.IsChain() {
 		return nil, nil
 	}
@@ -55,37 +126,36 @@ func (m *NodeManager) serverTunnelPolicy(self model.DeviceGroup, nodes map[strin
 	if !exists || current.Token != self.Token {
 		return nil, errors.New("plan device group changed")
 	}
-	return compileTunnelPolicy(input, current, nodes, m.startedAt, time.Now()), nil
+	return compileTunnelPolicyForNodes(input, current, selfKey, nodes, m.startedAt, time.Now()), nil
 }
 
 func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[string]routeNode, startedAt, now time.Time) *protocol.TunnelPolicy {
+	return compileTunnelPolicyForNodes(input, self, self.Token, wrapSingleRouteNodes(nodes), startedAt, now)
+}
+
+func compileTunnelPolicyForNodes(input *planSnapshot, self model.DeviceGroup, selfKey string, nodes map[string][]routeNode, startedAt, now time.Time) *protocol.TunnelPolicy {
 	if !self.IsOutbound() || self.IsChain() {
 		return nil
 	}
 	policy := &protocol.TunnelPolicy{LeaseUntil: now.Add(90 * time.Second).Unix(), Grants: []protocol.TunnelGrant{}}
-	if nodes[self.Token].Disabled {
+	if selfNode, ok := findSelfRouteNode(nodes, self.Token, selfKey); ok && selfNode.Disabled {
 		return policy
 	}
 	byGroup, byUser := input.groups, input.users
 	rules := input.rules
+	seenGrants := make(map[string]bool)
 
 	add := func(scope uint, requestor uint, targets []string, proto string, expires int64, relay bool) {
 		group, ok := byGroup[requestor]
 		if !ok {
 			return
 		}
-		peer, known := nodes[group.Token]
-		if !known && now.Sub(startedAt) < controlTimeout(group.DownSec) {
+		peers := nodes[group.Token]
+		if len(peers) == 0 && now.Sub(startedAt) < controlTimeout(group.DownSec) {
 			if proto == "" {
 				proto = "tcp"
 			}
 			policy.PendingGrants = append(policy.PendingGrants, protocol.TunnelGrant{Scope: scope, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
-			return
-		}
-		if peer.Disabled || !peer.Online || peer.SecurityVersion < 1 {
-			return
-		}
-		if _, e := tunnel.ParsePublicKey(peer.TunnelPublicKey); e != nil {
 			return
 		}
 		if proto == "" {
@@ -99,7 +169,20 @@ func compileTunnelPolicy(input *planSnapshot, self model.DeviceGroup, nodes map[
 				return
 			}
 		}
-		policy.Grants = append(policy.Grants, protocol.TunnelGrant{Scope: scope, Peer: peer.TunnelPublicKey, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
+		for _, peer := range peers {
+			if peer.Disabled || !peer.Online || peer.SecurityVersion < 1 {
+				continue
+			}
+			if _, e := tunnel.ParsePublicKey(peer.TunnelPublicKey); e != nil {
+				continue
+			}
+			dedupKey := peer.TunnelPublicKey + "|" + strconv.FormatUint(uint64(scope), 10)
+			if seenGrants[dedupKey] {
+				continue
+			}
+			seenGrants[dedupKey] = true
+			policy.Grants = append(policy.Grants, protocol.TunnelGrant{Scope: scope, Peer: peer.TunnelPublicKey, Protocol: proto, Targets: targets, ExpiresAt: expires, Relay: relay})
+		}
 	}
 	for _, r := range rules {
 		if !input.activeRule(r, now.Unix()) {

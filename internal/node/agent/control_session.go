@@ -122,6 +122,10 @@ func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayl
 	if j := a.journal(); j != nil {
 		trafficStream = j.stream()
 	}
+	tunnelPort := 0
+	if a.cfg.IsOutbound && a.cfg.WSPort > 0 {
+		tunnelPort = a.cfg.WSPort
+	}
 	payload := protocol.AuthPayload{
 		Maintenance:         a.maintenance,
 		PlanVersion:         protocol.PlanSchema,
@@ -132,6 +136,7 @@ func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayl
 		Token:               a.cfg.Token,
 		Version:             a.cfg.Version,
 		IsOutbound:          a.cfg.IsOutbound,
+		TunnelPort:          tunnelPort,
 		Hostname:            hostname,
 		BootID:              a.bootID,
 		PolicyVersion:       1,

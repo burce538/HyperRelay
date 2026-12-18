@@ -280,7 +280,9 @@ func RenderPrometheusMetrics(ctx context.Context) string {
 			if servers, ok := g["servers"].([]map[string]interface{}); ok {
 				for _, sv := range servers {
 					nodesTotal++
-					if on, _ := sv["is_online"].(bool); on {
+					if on, _ := sv["online"].(bool); on {
+						nodesOnline++
+					} else if on, _ := sv["is_online"].(bool); on {
 						nodesOnline++
 					}
 				}

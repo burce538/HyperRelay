@@ -638,13 +638,20 @@ func (s *forwardRuleService) DiagnoseRule(ctx context.Context, user *model.User,
 		if err := model.DB.WithContext(ctx).First(&inDG, rule.DeviceGroupIn).Error; err == nil {
 			inboundData["gn"] = inDG.Name
 			inResults := []map[string]interface{}{}
-			if node, online := GlobalNodeManager.GetNodeByToken(inDG.Token); online {
+			inNodes := GlobalNodeManager.GetNodesByToken(inDG.Token)
+			inOnline := 0
+			for _, node := range inNodes {
+				if !node.Online {
+					continue
+				}
+				inOnline++
 				inResults = append(inResults, map[string]interface{}{
 					"name":   fmt.Sprintf("%s (%s)", inDG.Name, address(node.RemoteIP)),
 					"result": fmt.Sprintf("节点在线 (CPU: %.1f%%, 内存: %.1f%%, 版本: %s)", node.Metrics.CPUPercent, node.Metrics.MemPercent, node.Version),
 				})
 				backendLogs = append(backendLogs, fmt.Sprintf("[Inbound] 设备组 #%d (%s) 在线: %s", inDG.ID, inDG.Name, address(node.RemoteIP)))
-			} else {
+			}
+			if inOnline == 0 {
 				inResults = append(inResults, map[string]interface{}{
 					"name":   inDG.Name,
 					"result": "节点离线或尚未建立控制信道连接",
@@ -661,13 +668,21 @@ func (s *forwardRuleService) DiagnoseRule(ctx context.Context, user *model.User,
 		var outDG model.DeviceGroup
 		if err := model.DB.WithContext(ctx).First(&outDG, rule.DeviceGroupOut).Error; err == nil {
 			outResults := []map[string]interface{}{}
-			if node, online := GlobalNodeManager.GetNodeByToken(outDG.Token); online {
+			outNodes := GlobalNodeManager.GetNodesByToken(outDG.Token)
+			outOnline := 0
+			for _, node := range outNodes {
+				if !node.Online {
+					continue
+				}
+				outOnline++
+				weight := GlobalNodeManager.GetNodeWeightForNode(node)
 				outResults = append(outResults, map[string]interface{}{
 					"name":   fmt.Sprintf("%s (%s)", outDG.Name, address(node.RemoteIP)),
-					"result": fmt.Sprintf("出口节点在线 (CPU: %.1f%%, 内存: %.1f%%, 版本: %s)", node.Metrics.CPUPercent, node.Metrics.MemPercent, node.Version),
+					"result": fmt.Sprintf("出口节点在线 (权重: %d, CPU: %.1f%%, 内存: %.1f%%, 版本: %s)", weight, node.Metrics.CPUPercent, node.Metrics.MemPercent, node.Version),
 				})
-				backendLogs = append(backendLogs, fmt.Sprintf("[Outbound] 设备组 #%d (%s) 在线: %s", outDG.ID, outDG.Name, address(node.RemoteIP)))
-			} else {
+				backendLogs = append(backendLogs, fmt.Sprintf("[Outbound] 设备组 #%d (%s) 在线: %s (权重=%d)", outDG.ID, outDG.Name, address(node.RemoteIP), weight))
+			}
+			if outOnline == 0 {
 				outResults = append(outResults, map[string]interface{}{
 					"name":   outDG.Name,
 					"result": "出口节点离线或尚未连接",
@@ -724,6 +739,44 @@ func diagnoseForwardRuleState(rule model.ForwardRule) string {
 	sync, online := GlobalNodeManager.GetRuleSyncStatus(uint(rule.DeviceGroupIn))
 	if !online {
 		return "规则未同步：入口节点离线"
+	}
+	if len(sync.Instances) > 1 {
+		runningCount := 0
+		pausedCount := 0
+		for _, inst := range sync.Instances {
+			if inst.DesiredVersion == 0 || inst.ReportedVersion != inst.DesiredVersion {
+				return "规则未同步：等待部分入口节点确认"
+			}
+			if inst.PlanPhase == "rejected" {
+				return "下发异常：部分入口节点拒绝规则计划"
+			}
+			found := false
+			for _, result := range inst.Results {
+				if result.RuleID != rule.ID {
+					continue
+				}
+				found = true
+				switch result.State {
+				case "running":
+					runningCount++
+				case "paused":
+					pausedCount++
+				case "failed":
+					return "下发异常：部分入口节点未能应用该规则"
+				}
+				break
+			}
+			if !found {
+				return "规则未同步：部分入口节点当前计划无此规则"
+			}
+		}
+		if runningCount == len(sync.Instances) {
+			return fmt.Sprintf("正常运行中（%d 台入口节点）", runningCount)
+		}
+		if pausedCount == len(sync.Instances) {
+			return "节点已暂停该规则"
+		}
+		return fmt.Sprintf("部分运行中（%d/%d 台入口节点）", runningCount, len(sync.Instances))
 	}
 	if sync.DesiredVersion == 0 || sync.ReportedVersion != sync.DesiredVersion {
 		return "规则未同步：等待节点确认"

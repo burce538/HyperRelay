@@ -63,14 +63,15 @@ func (m *NodeManager) ScheduleAllRulePlans() {
 func (m *NodeManager) prunePlanNodes(input *planSnapshot) {
 	var closeList []*websocket.Conn
 	m.mu.Lock()
-	for token, n := range m.nodes {
+	for key, n := range m.nodes {
 		g, exists := input.groups[n.ID]
-		if exists && g.Token == token {
+		if exists && g.Token == n.Token {
 			continue
 		}
 		n.Online = false
-		delete(m.nodes, token)
-		m.weights.Delete(token)
+		delete(m.nodes, key)
+		m.weights.Delete(key)
+		m.weights.Delete(n.Token)
 		if n.Conn != nil {
 			closeList = append(closeList, n.Conn)
 		}
