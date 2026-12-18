@@ -70,8 +70,8 @@ curl -fLSs 'https://你的面板域名:18888/download/release-signing.pub' -o /e
 | `traffic-migrate` 子命令 | — | — | `node traffic-migrate -from <旧目录> -to <新目录>`：迁移停机节点本地流量账本 |
 
 **仅通过环境变量开启的高级运维能力**（无 CLI 参数，见 `cmd/node/main.go#L159-L161`）：
-- `HYPERRELAY_REMOTE_TERMINAL=1`：允许管理员从控制台打开该节点远程终端（要求 Linux + HTTPS 控制连接）。
-- `HYPERRELAY_REMOTE_UPDATE=1`：允许管理员从控制台远程推送节点二进制热更新。
+- `HYPERRELAY_REMOTE_TERMINAL=1`：允许管理员从控制台打开该节点远程终端（要求 Linux + HTTPS 控制连接；反代模式下需在主控 `config.yml` 配置 `trusted-proxies`）。
+- `HYPERRELAY_REMOTE_UPDATE=1`：允许管理员从控制台远程推送节点二进制热更新（一键在线/离线安装脚本默认已写入开启，仍强制 RSA-4096 验签；设为 `0` 可关闭）。
 - `HYPERRELAY_RELEASE_PUBLIC_KEY`：自定义签名公钥路径（默认 `/etc/hyperrelay/release-signing.pub`）。
 
 ---

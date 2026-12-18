@@ -2,12 +2,15 @@ package service
 
 import (
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/netip"
 	"testing"
 	"time"
 
+	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/protocol"
 	"hyperrelay/pkg/tunnel"
@@ -398,5 +401,45 @@ func TestMultiNode_EdgeCasesQuotasDiagnoseWeightsAndDebug(t *testing.T) {
 	}, false)
 	if len(entries) != 2 || entries[0] != "198.51.100.41/32@8443" || entries[1] != "198.51.100.42/32@8443" {
 		t.Fatalf("expected 2 allow-target entries for multi-node group, got %v", entries)
+	}
+}
+
+func TestIsHTTPSControlRequest_DirectAndTrustedProxy(t *testing.T) {
+	orig := config.GlobalConfig.TrustedProxies
+	t.Cleanup(func() { config.GlobalConfig.TrustedProxies = orig })
+
+	// 1. Direct TLS always accepted even with empty trusted-proxies
+	config.GlobalConfig.TrustedProxies = nil
+	directTLS := &http.Request{TLS: &tls.ConnectionState{}, RemoteAddr: "203.0.113.5:55555", Header: http.Header{}}
+	if !isHTTPSControlRequest(directTLS) {
+		t.Fatal("expected direct TLS request to be accepted")
+	}
+
+	// 2. Spoofed X-Forwarded-Proto rejected when trusted-proxies is empty
+	spoofed := &http.Request{RemoteAddr: "127.0.0.1:45000", Header: http.Header{"X-Forwarded-Proto": []string{"https"}}}
+	if isHTTPSControlRequest(spoofed) {
+		t.Fatal("expected X-Forwarded-Proto rejected when trusted-proxies is empty")
+	}
+
+	// 3. Trusted proxy (IP and CIDR) with X-Forwarded-Proto: https accepted
+	config.GlobalConfig.TrustedProxies = []string{"127.0.0.1", "10.0.0.0/8"}
+	if !isHTTPSControlRequest(spoofed) {
+		t.Fatal("expected trusted proxy 127.0.0.1 with X-Forwarded-Proto: https accepted")
+	}
+	cidrReq := &http.Request{RemoteAddr: "10.1.2.3:45000", Header: http.Header{"X-Forwarded-Proto": []string{"https, http"}}}
+	if !isHTTPSControlRequest(cidrReq) {
+		t.Fatal("expected trusted CIDR proxy with X-Forwarded-Proto: https accepted")
+	}
+
+	// 4. Untrusted remote IP spoofing X-Forwarded-Proto rejected
+	untrusted := &http.Request{RemoteAddr: "198.51.100.99:45000", Header: http.Header{"X-Forwarded-Proto": []string{"https"}}}
+	if isHTTPSControlRequest(untrusted) {
+		t.Fatal("expected untrusted remote IP spoofing X-Forwarded-Proto rejected")
+	}
+
+	// 5. Trusted proxy with X-Forwarded-Proto: http rejected
+	plain := &http.Request{RemoteAddr: "127.0.0.1:45000", Header: http.Header{"X-Forwarded-Proto": []string{"http"}}}
+	if isHTTPSControlRequest(plain) {
+		t.Fatal("expected trusted proxy with X-Forwarded-Proto: http rejected")
 	}
 }

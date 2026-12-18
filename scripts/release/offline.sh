@@ -109,6 +109,11 @@ trap 'rm -f "$stage"' EXIT
 install -m 0755 "$DIR/rel_nodeclient" "$stage"
 mv -f "$stage" /opt/hyperrelay/node
 
+REMOTE_UPDATE_ENV="Environment=HYPERRELAY_REMOTE_UPDATE=${HYPERRELAY_REMOTE_UPDATE:-1}"
+REMOTE_TERMINAL_ENV=""
+if [ "${HYPERRELAY_REMOTE_TERMINAL:-0}" = "1" ]; then
+    REMOTE_TERMINAL_ENV="Environment=HYPERRELAY_REMOTE_TERMINAL=1"
+fi
 cat << EOF > /etc/systemd/system/hyperrelay-node.service
 [Unit]
 Description=HyperRelay Node Agent
@@ -118,6 +123,8 @@ After=network.target
 Type=simple
 LimitNOFILE=1048576
 LimitNPROC=512000
+${REMOTE_UPDATE_ENV}
+${REMOTE_TERMINAL_ENV}
 ${SYSTEMD_TLS_ENV}
 ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always

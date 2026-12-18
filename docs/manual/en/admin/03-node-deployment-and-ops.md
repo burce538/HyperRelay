@@ -70,8 +70,8 @@ Main node binary version `nc20260412-open` (`cmd/node/main.go`):
 | `traffic-migrate` subcommand | — | — | `node traffic-migrate -from <old-dir> -to <new-dir>`: migrate a stopped node's local traffic ledger |
 
 **Environment-Only Advanced Ops Flags** (no CLI flags; see `cmd/node/main.go#L159-L161`):
-- `HYPERRELAY_REMOTE_TERMINAL=1`: Allow admins to open a remote web terminal on this node (requires Linux + HTTPS master link).
-- `HYPERRELAY_REMOTE_UPDATE=1`: Allow admins to trigger remote OTA binary upgrades from the console.
+- `HYPERRELAY_REMOTE_TERMINAL=1`: Allow admins to open a remote web terminal on this node (requires Linux + HTTPS master link; behind Caddy/Nginx reverse proxy, configure `trusted-proxies` in master `config.yml`).
+- `HYPERRELAY_REMOTE_UPDATE=1`: Allow admins to trigger remote OTA binary upgrades from the console (enabled by default by the one-click online/offline node installers while still enforcing RSA-4096 signature verification; set to `0` to disable).
 - `HYPERRELAY_RELEASE_PUBLIC_KEY`: Custom signing public key path (default `/etc/hyperrelay/release-signing.pub`).
 
 ---

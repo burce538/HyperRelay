@@ -204,6 +204,11 @@ sysctl -w net.ipv4.ip_local_port_range="1024 65535" >/dev/null 2>&1 || true
 sysctl -w net.ipv4.tcp_tw_reuse=1 >/dev/null 2>&1 || true
 
 echo "[4/5] 正在安装与配置 systemd 服务 (hyperrelay-node.service)..."
+REMOTE_UPDATE_ENV="Environment=HYPERRELAY_REMOTE_UPDATE=${HYPERRELAY_REMOTE_UPDATE:-1}"
+REMOTE_TERMINAL_ENV=""
+if [ "${HYPERRELAY_REMOTE_TERMINAL:-0}" = "1" ]; then
+    REMOTE_TERMINAL_ENV="Environment=HYPERRELAY_REMOTE_TERMINAL=1"
+fi
 cat << EOF > /etc/systemd/system/hyperrelay-node.service
 [Unit]
 Description=HyperRelay Node Agent
@@ -213,6 +218,8 @@ After=network.target
 Type=simple
 LimitNOFILE=1048576
 LimitNPROC=512000
+${REMOTE_UPDATE_ENV}
+${REMOTE_TERMINAL_ENV}
 ${SYSTEMD_TLS_ENV}
 ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always

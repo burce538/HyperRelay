@@ -12,6 +12,7 @@ import (
 	"sync"
 	"time"
 
+	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/middleware"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/diagnostics"
@@ -235,6 +236,48 @@ func (m *NodeManager) GetNodeWeightForNode(node *ConnectedNode) int {
 	return m.GetNodeWeight(node.Token)
 }
 
+// isHTTPSControlRequest 判断节点控制信道是否经由 HTTPS 接入：
+// 1. 主控直连 TLS (r.TLS != nil)；
+// 2. 来自 config.GlobalConfig.TrustedProxies 可信反代（如 Caddy / Nginx）且携带 X-Forwarded-Proto: https。
+// 未在 trusted-proxies 内的来源即使伪造 X-Forwarded-Proto 也会被严格拒绝。
+func isHTTPSControlRequest(r *http.Request) bool {
+	if r == nil {
+		return false
+	}
+	if r.TLS != nil {
+		return true
+	}
+	if len(config.GlobalConfig.TrustedProxies) == 0 {
+		return false
+	}
+	proto := strings.TrimSpace(r.Header.Get("X-Forwarded-Proto"))
+	if idx := strings.IndexByte(proto, ','); idx >= 0 {
+		proto = strings.TrimSpace(proto[:idx])
+	}
+	if !strings.EqualFold(proto, "https") {
+		return false
+	}
+	remoteAddr := parseProbeIP(r.RemoteAddr)
+	if !remoteAddr.IsValid() {
+		return false
+	}
+	for _, entry := range config.GlobalConfig.TrustedProxies {
+		entry = strings.TrimSpace(entry)
+		if ip, err := netip.ParseAddr(entry); err == nil {
+			if remoteAddr == ip.Unmap() {
+				return true
+			}
+			continue
+		}
+		if prefix, err := netip.ParsePrefix(entry); err == nil && prefix.Bits() > 0 {
+			if prefix.Contains(remoteAddr) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // HandleWebSocketConnection 处理节点端长连接握手与控制信道
 func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.Request, clientIP string) {
 	conn, err := controlUpgrader.Upgrade(w, r, nil)
@@ -323,7 +366,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 		SendChan:        make(chan []byte, 64),
 		done:            make(chan struct{}),
 	}
-	if r.TLS != nil && authPayload.Maintenance != nil {
+	if isHTTPSControlRequest(r) && authPayload.Maintenance != nil {
 		cap := *authPayload.Maintenance
 		if len(cap.Build) <= 64 && len(cap.Arch) <= 16 {
 			node.Maintenance = cap
