@@ -924,6 +924,9 @@ export const ZH_TO_EN: Record<string, string> = {
   '设备组 ID，多个用逗号分隔': 'Device Group IDs (comma-separated)',
   '（已启用）': ' (Enabled)',
   '。拒绝': '. Rejected',
+  '当前通过公网 HTTP 访问面板，节点禁止明文连接公网主控（--trust-private-network 仅限内网 IP）。请先在主控运行 hyperrelay cert 启用 HTTPS（无域名也可自动配置 IP 证书），或通过前置 HTTPS 反代的 https:// 域名打开面板后再复制命令。': 'You are accessing the console over public HTTP. Nodes reject plaintext public HTTP connections (--trust-private-network only allows private LAN IPs). Run "hyperrelay cert" on Master to enable HTTPS (works even without a domain) or open the console via your https:// reverse proxy before copying.',
+  '当前主控使用自签 HTTPS 证书，安装命令已自动内嵌 CA 证书与签名公钥 SHA-256 指纹，直接复制执行即可自动完成严格 TLS 信任，无需手动传输文件。': 'Master uses a self-signed HTTPS certificate. The command below embeds SHA-256 pins for both the CA certificate and release signing key—paste and run directly with strict TLS verification and zero manual file copying.',
+  '检测到内网 HTTP 访问，安装命令已自动附加 --trust-private-network（仅限局域网测试；公网部署请启用 HTTPS）。': 'Private LAN HTTP detected: --trust-private-network has been appended automatically (for LAN testing only; enable HTTPS for public deployments).',
 }
 
 function sub(phrase: string): string {

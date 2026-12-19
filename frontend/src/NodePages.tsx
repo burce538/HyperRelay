@@ -40,10 +40,28 @@ function downloadURL(value: unknown) {
 
 const shellArg = (value: string) => "'" + value.replaceAll("'", "'\"'\"'") + "'"
 
+function isPrivateOrLoopbackIP(hostname: string) {
+  const host = hostname.replace(/^\[|\]$/g, '').toLowerCase()
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(host)
+  if (v4) {
+    const octets = v4.slice(1).map(Number)
+    if (octets.some(n => n > 255)) return false
+    const [a, b] = octets
+    return a === 10 || a === 127 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31)
+  }
+  return host === '::1' || /^f[cd][0-9a-f]{0,2}:/.test(host)
+}
+
+function sha256Hex(value: unknown) {
+  const s = string(value).trim().toLowerCase()
+  return /^[0-9a-f]{64}$/.test(s) ? s : ''
+}
+
 function DeviceSetup({ row, context, close }: { row: Row; context: Context; close: () => void }) {
   const [dist, setDist] = useState<Row>({})
   const [showConfig, setShowConfig] = useState(false)
   const token = string(row.token)
+  const sys = useResource<Row>('/system/info', { ...context, token: '' })
   const debug = useResource<Row>(showConfig ? '/client/config_v2?' + new URLSearchParams({ token }) : null, { ...context, token: '' })
   useEffect(() => {
     const controller = new AbortController()
@@ -53,15 +71,32 @@ function DeviceSetup({ row, context, close }: { row: Row; context: Context; clos
       .catch(() => { /* The default installer remains available. */ })
     return () => controller.abort()
   }, [])
+  const sysInfo = object(sys.data)
+  const pubSha256 = sha256Hex(sysInfo.signing_pub_sha256)
+  const selfSignedCaSha256 = sha256Hex(sysInfo.self_signed_ca_sha256)
+  const isHttps = location.protocol === 'https:'
+  const isPrivateIp = isPrivateOrLoopbackIP(location.hostname)
+  const isPublicHttp = !isHttps && !isPrivateIp
+  const useSelfSignedPin = isHttps && Boolean(selfSignedCaSha256)
   const allowTargets = string(row.allow_targets).trim()
   const args = [
     ...(['DeviceGroupType_Inbound', 'DeviceGroupType_AgentOnly'].includes(string(row.type)) ? [] : ['-o']),
     '-t', shellArg(token), '-u', shellArg(location.origin),
+    ...(useSelfSignedPin ? ['--ca-cert', '/etc/hyperrelay/master-ca.crt'] : []),
+    ...(pubSha256 ? ['--pub-sha256', shellArg(pubSha256)] : []),
+    ...(!isHttps && isPrivateIp ? ['--trust-private-network'] : []),
     ...(allowTargets ? ['--allow-targets', shellArg(allowTargets)] : []),
   ].join(' ')
   const script = downloadURL(dist.clientScript) ?? new URL('/download/hyperrelay-install.sh', location.origin)
   const overseas = downloadURL(dist.clientScriptOverseas)
-  const command = (url: URL) => `bash <(curl -fLSs ${shellArg(url.href)}) rel_nodeclient ${args}`
+  const caBootstrap = useSelfSignedPin
+    ? `mkdir -p /etc/hyperrelay && curl -fksSL ${shellArg(new URL('/download/master-ca.crt', location.origin).href)} -o /etc/hyperrelay/master-ca.crt && echo ${shellArg(`${selfSignedCaSha256}  /etc/hyperrelay/master-ca.crt`)} | sha256sum -c -`
+    : ''
+  const command = (url: URL) => useSelfSignedPin
+    ? `${caBootstrap} && bash <(curl --cacert /etc/hyperrelay/master-ca.crt -fLSs ${shellArg(url.href)}) rel_nodeclient ${args}`
+    : `bash <(curl -fLSs ${shellArg(url.href)}) rel_nodeclient ${args}`
+  const offlineCommand = (useSelfSignedPin ? `${caBootstrap} && ` : '')
+    + 'work_dir=$(mktemp -d) && tar -xzf offline.tar.gz -C "$work_dir" && bash "$work_dir/offline.sh" ' + args
   const downloads = Object.entries(object(dist.offlinePkgs)).flatMap(([label, value]) => {
     const url = downloadURL(value)
     return url ? [{ label, url }] : []
@@ -70,15 +105,24 @@ function DeviceSetup({ row, context, close }: { row: Row; context: Context; clos
   return <Dialog title="节点部署" busy={false} onClose={close}>
     <div className="dialog-body section-stack">
       <h3>{string(row.name)}</h3>
+      {isPublicHttp && <p className="notice" role="alert">
+        当前通过公网 HTTP 访问面板，节点禁止明文连接公网主控（--trust-private-network 仅限内网 IP）。请先在主控运行 hyperrelay cert 启用 HTTPS（无域名也可自动配置 IP 证书），或通过前置 HTTPS 反代的 https:// 域名打开面板后再复制命令。
+      </p>}
+      {useSelfSignedPin && <p className="notice positive" role="status">
+        当前主控使用自签 HTTPS 证书，安装命令已自动内嵌 CA 证书与签名公钥 SHA-256 指纹，直接复制执行即可自动完成严格 TLS 信任，无需手动传输文件。
+      </p>}
+      {!isHttps && isPrivateIp && <p className="muted">检测到内网 HTTP 访问，安装命令已自动附加 --trust-private-network（仅限局域网测试；公网部署请启用 HTTPS）。</p>}
       {allowTargets && <p className="muted">已根据关联规则目标地址自动附加目标白名单：<code>{allowTargets}</code></p>}
-      <CopyText label="在线安装命令" value={command(script)} multiline />
-      {overseas && overseas.href !== script.href && <CopyText label="海外线路安装命令" value={command(overseas)} multiline />}
-      {downloads.length > 0 && <>
-        <h3>离线下载</h3>
-        <div className="page-actions">{downloads.map(({ label, url }) => <a key={label} className="button compact" href={url.href} target="_blank" rel="noopener noreferrer">{label}</a>)}</div>
-        {hasOfflineArchive && <>
-          <p className="muted">将对应架构的离线包上传到节点并重命名为 offline.tar.gz，在同一目录执行安装命令。</p>
-          <CopyText label="离线安装命令" value={'work_dir=$(mktemp -d) && tar -xzf offline.tar.gz -C "$work_dir" && bash "$work_dir/offline.sh" ' + args} multiline />
+      {sys.loading ? <LoadState {...sys} /> : <>
+        <CopyText label="在线安装命令" value={command(script)} multiline />
+        {overseas && overseas.href !== script.href && <CopyText label="海外线路安装命令" value={command(overseas)} multiline />}
+        {downloads.length > 0 && <>
+          <h3>离线下载</h3>
+          <div className="page-actions">{downloads.map(({ label, url }) => <a key={label} className="button compact" href={url.href} target="_blank" rel="noopener noreferrer">{label}</a>)}</div>
+          {hasOfflineArchive && <>
+            <p className="muted">将对应架构的离线包上传到节点并重命名为 offline.tar.gz，在同一目录执行安装命令。</p>
+            <CopyText label="离线安装命令" value={offlineCommand} multiline />
+          </>}
         </>}
       </>}
       <div><button className="button" type="button" aria-expanded={showConfig} onClick={() => setShowConfig(value => !value)}>

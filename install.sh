@@ -42,8 +42,8 @@ HyperRelay Master 一键安装 / 升级脚本
   --version <tag>       指定安装版本（如 v1.0.0，默认拉取 GitHub 最新 Release）
   --port <port>         指定主控监听端口（默认 18888）
   --domain <domain>     绑定域名并自动配置 Caddy HTTPS 反向代理（等价 --tls-mode domain）
-  --tls-mode <mode>     HTTPS 模式: domain | ip-acme | self-signed | http
-  --tls-ip <ip>         配合 ip-acme / self-signed 指定主控 IP（默认自动探测）
+  --tls-mode <mode>     HTTPS 模式: ip-auto (默认) | domain | ip-acme | self-signed | http
+  --tls-ip <ip>         配合 ip-auto / ip-acme / self-signed 指定主控 IP（默认自动探测）
   --admin <username>    首次安装管理员用户名（默认 admin）
   --admin-pass <pass>   首次安装管理员密码（默认自动生成 18 位随机强密码）
   --tarball <path>      从本地发布压缩包安装/升级（适合离线环境或预发验证）
@@ -203,38 +203,22 @@ main() {
         fi
         if [ -z "$TLS_MODE" ]; then
             echo ""
-            echo "2) 请选择主控 HTTPS / 证书模式:"
-            echo "   1. 绑定域名（Caddy 自动申请与续签 Let's Encrypt 证书，推荐）"
-            echo "   2. 公网 IP / 内网 IP 启用 HTTPS（支持 Let's Encrypt 正式 IP 证书或带 IP SAN 自签证书）"
-            echo "   3. 仅 HTTP 监听（已有 Nginx/Cloudflare/1Panel 前置反代，或纯内网测试）"
-            read -r -p "   请输入选项 [1-3, 默认 1]: " tls_choice < /dev/tty || true
-            case "${tls_choice:-1}" in
-                1)
-                    read -r -p "   请输入已解析到本机的域名（如 panel.example.com，留空将切到选项 2）: " input_domain < /dev/tty || true
-                    if [ -n "${input_domain:-}" ]; then
-                        DOMAIN="$input_domain"
-                        TLS_MODE="domain"
-                    else
-                        tls_choice="2"
-                    fi
-                    ;;
-            esac
-            if [ "${tls_choice:-1}" = "2" ] && [ -z "$TLS_MODE" ]; then
-                local detected_ip
-                detected_ip=$(detect_public_ip)
-                echo "   请选择 IP 证书方式:"
-                echo "     a. 自动申请 Let's Encrypt 正式公网 IP 证书（浏览器/节点原生零警告信任，需 80 端口公网可达，每 12h 自动巡检续签）"
-                echo "     b. 生成带 IP SAN 的自签证书（无需 80 端口，适合内网或受限网络，安装后提供节点一键信任命令）"
-                read -r -p "   请输入 [a/b, 默认 a]: " ip_sub < /dev/tty || true
-                read -r -p "   请输入主控 IP [默认 ${detected_ip}]: " input_ip < /dev/tty || true
-                TLS_IP="${input_ip:-$detected_ip}"
-                if [ "${ip_sub:-a}" = "b" ] || [ "${ip_sub:-a}" = "B" ]; then
-                    TLS_MODE="self-signed"
-                else
-                    TLS_MODE="ip-acme"
-                fi
-            elif [ "${tls_choice:-1}" = "3" ] && [ -z "$TLS_MODE" ]; then
+            echo "2) 主控 HTTPS 配置（公网节点强制要求 HTTPS，无域名也可自动配置）:"
+            echo "   - 有已解析到本机的域名：直接输入域名（如 panel.example.com），自动配 Caddy 正式 HTTPS"
+            echo "   - 没有域名：直接按回车，自动尝试 Let's Encrypt 公网 IP 证书，80 端口不可用时自动降级为 IP 自签 HTTPS"
+            echo "   - 已有外置 Nginx / 1Panel / Cloudflare HTTPS 反代或仅内网测试：输入 http"
+            read -r -p "   请输入域名（无域名直接回车）: " input_tls < /dev/tty || true
+            input_tls=$(printf '%s' "${input_tls:-}" | tr -d ' \r\n')
+            if [ -z "$input_tls" ]; then
+                TLS_MODE="ip-auto"
+            elif [ "$input_tls" = "http" ] || [ "$input_tls" = "HTTP" ]; then
                 TLS_MODE="http"
+            elif [[ "$input_tls" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+                TLS_IP="$input_tls"
+                TLS_MODE="ip-auto"
+            else
+                DOMAIN="$input_tls"
+                TLS_MODE="domain"
             fi
         fi
         if [ -z "$ADMIN_PASS" ]; then
@@ -247,12 +231,12 @@ main() {
         if [ -n "$DOMAIN" ]; then
             TLS_MODE="domain"
         else
-            TLS_MODE="http"
+            TLS_MODE="ip-auto"
         fi
     fi
     case "$TLS_MODE" in
-        domain|ip-acme|self-signed|http) ;;
-        *) log_error "无效的 --tls-mode: ${TLS_MODE}（仅支持 domain | ip-acme | self-signed | http）"; exit 1 ;;
+        domain|ip-auto|ip-acme|self-signed|http) ;;
+        *) log_error "无效的 --tls-mode: ${TLS_MODE}（仅支持 ip-auto | domain | ip-acme | self-signed | http）"; exit 1 ;;
     esac
 
     PORT="${PORT:-18888}"
@@ -365,6 +349,7 @@ main() {
     local pkg_tmp="${WORK_DIR}/offline_pkg"
     mkdir -p "$pkg_tmp"
     install -m 0755 "${stage}/offline.sh" "${pkg_tmp}/offline.sh"
+    cp -f "$pub_file" "${pkg_tmp}/release-signing.pub"
     for narch in amd64 arm64; do
         local bin="${APP_DIR}/public/download/node_linux_${narch}"
         if [ -f "$bin" ]; then
@@ -374,7 +359,7 @@ main() {
             mv -f "${sig}.new" "$sig"
             cp "$bin" "${pkg_tmp}/rel_nodeclient"
             cp "$sig" "${pkg_tmp}/rel_nodeclient.sig"
-            tar -C "$pkg_tmp" -czf "${APP_DIR}/public/download/hyperrelay-offline-linux-${narch}.tar.gz.new" offline.sh rel_nodeclient rel_nodeclient.sig
+            tar -C "$pkg_tmp" -czf "${APP_DIR}/public/download/hyperrelay-offline-linux-${narch}.tar.gz.new" offline.sh rel_nodeclient rel_nodeclient.sig release-signing.pub
             mv -f "${APP_DIR}/public/download/hyperrelay-offline-linux-${narch}.tar.gz.new" "${APP_DIR}/public/download/hyperrelay-offline-linux-${narch}.tar.gz"
         fi
     done
@@ -451,15 +436,31 @@ EOF
             domain)
                 "${APP_DIR}/cert.sh" domain "$DOMAIN" "$PORT"
                 ;;
+            ip-auto)
+                local target_ip="${TLS_IP:-$(detect_public_ip)}"
+                TLS_IP="$target_ip"
+                "${APP_DIR}/cert.sh" ip-auto "$target_ip" "$PORT"
+                if [ -f "${PUB_DIR}/cert-mode.env" ]; then
+                    # shellcheck disable=SC1090
+                    source "${PUB_DIR}/cert-mode.env" || true
+                    effective_tls="${CERT_MODE:-self-signed}"
+                else
+                    effective_tls="self-signed"
+                fi
+                ;;
             ip-acme)
-                if ! "${APP_DIR}/cert.sh" ip-acme "${TLS_IP:-$(detect_public_ip)}" "$PORT"; then
+                local target_ip="${TLS_IP:-$(detect_public_ip)}"
+                TLS_IP="$target_ip"
+                if ! "${APP_DIR}/cert.sh" ip-acme "$target_ip" "$PORT"; then
                     log_warn "公网 IP 正式证书申请失败，自动降级为带 IP SAN 的自签 HTTPS 证书以保证加密通信可用..."
-                    "${APP_DIR}/cert.sh" self-signed "${TLS_IP:-$(detect_public_ip)}" "$PORT"
+                    "${APP_DIR}/cert.sh" self-signed "$target_ip" "$PORT"
                     effective_tls="self-signed"
                 fi
                 ;;
             self-signed)
-                "${APP_DIR}/cert.sh" self-signed "${TLS_IP:-$(detect_public_ip)}" "$PORT"
+                local target_ip="${TLS_IP:-$(detect_public_ip)}"
+                TLS_IP="$target_ip"
+                "${APP_DIR}/cert.sh" self-signed "$target_ip" "$PORT"
                 ;;
             http)
                 ;;
@@ -523,9 +524,9 @@ EOF
         echo -e "  管理员账号  : ${YELLOW}${ADMIN_USER}${NC}"
         echo -e "  管理员密码  : ${YELLOW}${ADMIN_PASS}${NC}$([ "$generated_pass" = "1" ] && echo " (自动生成，请妥善保存)")"
         if [ "$effective_tls" = "http" ]; then
-            echo -e "  ${YELLOW}提示: 当前为纯 HTTP，接入节点若未前置 HTTPS 反代需加 --trust-private-network；随时可运行 hyperrelay cert 启用 HTTPS。${NC}"
+            echo -e "  ${YELLOW}提示: 当前为纯 HTTP，仅适用于前置 HTTPS 反代（请通过反代的 https:// 地址访问面板部署节点）或纯内网 IP 测试；公网裸连请执行 hyperrelay cert 启用 HTTPS。${NC}"
         elif [ "$effective_tls" = "self-signed" ]; then
-            echo -e "  ${YELLOW}提示: 自签根证书位于 ${PUB_DIR}/master-ca.crt，节点安装请附带 --ca-cert /etc/hyperrelay/master-ca.crt。${NC}"
+            echo -e "  ${GREEN}提示: 已自动启用 IP 自签 HTTPS，打开面板后在「设备组 → 节点部署」直接复制一键命令即可自动完成证书指纹信任，无需手动传文件。${NC}"
         fi
     fi
     echo -e "  节点签名公钥: ${PUB_DIR}/release-signing.pub"

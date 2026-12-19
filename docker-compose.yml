@@ -14,3 +14,7 @@ services:
       - TZ=Asia/Shanghai
       - ADMIN=${ADMIN:-admin}
       - ADMIN_PASS=${ADMIN_PASS:-}
+      # 默认自动签发 IP 自签 HTTPS 证书，无域名也能直接对接公网节点；
+      # 若你已在容器前配置 Nginx / Caddy / 1Panel HTTPS 反代，改为 http 即可
+      - HYPERRELAY_TLS_MODE=${HYPERRELAY_TLS_MODE:-self-signed}
+      - HYPERRELAY_PUBLIC_IP=${HYPERRELAY_PUBLIC_IP:-}

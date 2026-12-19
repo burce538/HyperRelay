@@ -126,20 +126,19 @@ flowchart LR
 首次安装时会在本机生成站长专属 RSA-4096 节点签名私钥并打包 `amd64/arm64` 节点在线/离线安装包；重复执行自动热备数据库并执行平滑原地升级（完整保留配置、数据与节点签名私钥）：
 
 ```bash
-# 交互式安装（内置 3 选 1 HTTPS 菜单：域名自动证书 / 公网 IP 正式证书或 IP 自签证书 / 仅 HTTP）
+# 交互式安装（有域名输入域名自动配 Caddy HTTPS；无域名直接回车自动配 IP HTTPS，无需手动折腾证书）
 bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh)
+
+# 非交互：无域名自动配置 IP HTTPS（优先 Let's Encrypt 正式 IP 证书，80 端口不可用时自动降级 IP 自签）
+bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) --yes
 
 # 非交互：绑定域名并通过 Caddy 自动申请/续签 HTTPS 证书
 bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
   --domain panel.example.com --port 18888 --yes
 
-# 非交互：申请公网 IP 正式 HTTPS 证书（Let's Encrypt shortlived，需 80 端口，每 12h 自动巡检续签；失败自动降级 IP 自签）
+# 非交互：前置已有 Nginx/1Panel/Cloudflare HTTPS 反代时，仅监听本地 HTTP
 bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
-  --tls-mode ip-acme --port 18888 --yes
-
-# 非交互：生成带 IP SAN 的自签证书（无需 80 端口，节点安装传 --ca-cert /etc/hyperrelay/master-ca.crt 自动导入信任根）
-bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/install.sh) \
-  --tls-mode self-signed --port 18888 --yes
+  --tls-mode http --port 18888 --yes
 ```
 
 常用管理命令（安装后自动注册 `/usr/local/bin/hyperrelay`）：
@@ -157,7 +156,7 @@ hyperrelay log          # 查看主控实时日志
 
 ### 方式二：Docker Compose（`ghcr.io` 多架构镜像）
 
-镜像已内置前端控制台、在线手册与 `amd64/arm64` 节点程序，首次启动会在 `./data/secrets/` 自动生成站长专属 RSA-4096 签名密钥并初始化管理员密码（可通过 `docker logs hyperrelay-master` 查看初始密码，或通过 `ADMIN_PASS` 指定）：
+镜像已内置前端控制台、在线手册与 `amd64/arm64` 节点程序。首次启动会在 `./data/secrets/` 自动生成站长专属 RSA-4096 签名密钥、在 `./data/tls/` 自动生成 IP 自签 HTTPS 证书（无域名也能直接对接公网节点）并初始化管理员密码（可通过 `docker logs hyperrelay-master` 查看初始地址与密码；若容器前已配置 Nginx / Caddy / 1Panel HTTPS 反代，在 `docker-compose.yml` 中设置 `HYPERRELAY_TLS_MODE=http` 即可；已有 `./data/config.yml` 的老实例升级时不会被覆盖）：
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/burce538/HyperRelay/main/docker-compose.yml
@@ -165,7 +164,7 @@ docker compose up -d
 docker logs -f hyperrelay-master
 ```
 
-> 转发节点（`node`）建议直接部署在目标宿主机上，在主控面板「设备组管理 → 复制部署命令」一键接入即可。
+> 转发节点（`node`）建议直接部署在目标宿主机上，在主控面板「设备组管理 → 节点部署」复制一键命令即可（已自动内嵌签名公钥与自签 CA 的 SHA-256 指纹，无需手动传文件）。
 
 ### 方式三：从源码构建
 

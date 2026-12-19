@@ -232,7 +232,7 @@ cmd_status() {
             fi
             ;;
         *)
-            echo -e "  证书状态   : ${YELLOW}未启用 HTTPS（纯 HTTP 监听；若无外置反代，节点需加 --trust-private-network）${NC}"
+            echo -e "  证书状态   : ${YELLOW}未启用 HTTPS（纯 HTTP 监听；公网节点必须通过前置 HTTPS 反代或执行 hyperrelay cert 启用 HTTPS，--trust-private-network 仅限内网 IP）${NC}"
             ;;
     esac
 }
@@ -379,7 +379,7 @@ ensure_acme_sh() {
     fi
     if [ ! -x "$ACME_BIN" ]; then
         log_info "正在安装 acme.sh 客户端至 ${ACME_HOME}..."
-        curl -fsSL https://get.acme.sh | sh -s -- --nocron >/dev/null
+        curl -fsSL https://get.acme.sh | sh -s nocron >/dev/null
     fi
 }
 
@@ -459,13 +459,26 @@ cmd_self_signed() {
         exit 1
     fi
 
-    log_info "正在生成带 IP SAN (IP:${ip}, IP:127.0.0.1) 的自签 HTTPS 证书（有效期 ${days} 天）..."
+    local san_items=("IP:${ip}")
+    local extra_ip
+    for extra_ip in $(hostname -I 2>/dev/null || true) "127.0.0.1"; do
+        if [[ "$extra_ip" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+            local already=0 item
+            for item in "${san_items[@]}"; do
+                if [ "$item" = "IP:${extra_ip}" ]; then
+                    already=1
+                    break
+                fi
+            done
+            if [ "$already" = "0" ]; then
+                san_items+=("IP:${extra_ip}")
+            fi
+        fi
+    done
+    local san_line
+    san_line=$(IFS=','; echo "${san_items[*]}")
+    log_info "正在生成带 IP SAN (${san_line}) 的自签 HTTPS 证书（有效期 ${days} 天）..."
     install -d -m 0755 "$TLS_DIR" "${APP_DIR}/public/download"
-
-    local san_line="IP:${ip}"
-    if [ "$ip" != "127.0.0.1" ]; then
-        san_line="IP:${ip},IP:127.0.0.1"
-    fi
 
     local ext_cfg
     ext_cfg=$(mktemp /tmp/hr-ssl-ext.XXXXXXXX)
@@ -519,12 +532,33 @@ EOF
     log_ok "IP 自签 HTTPS 证书已生效: https://${ip}:${port}/console/"
     print_cert_info "$TLS_CERT"
     echo ""
-    echo -e "${YELLOW}>>> 节点接入自签主控说明（确保节点严格校验 TLS 且不跳过校验）：${NC}"
-    echo "  1. 将主控的两个只读公钥/证书文件复制到节点机器 /etc/hyperrelay/ 目录："
-    echo "     - ${TLS_DIR}/release-signing.pub  (节点签名公钥)"
-    echo "     - ${MASTER_CA}          (主控自签根证书)"
-    echo "  2. 在节点机器执行一键安装命令时附加 --ca-cert /etc/hyperrelay/master-ca.crt（首次拉脚本也加 --cacert）："
-    echo -e "     ${CYAN}bash <(curl --cacert /etc/hyperrelay/master-ca.crt -fLSs 'https://${ip}:${port}/download/hyperrelay-install.sh') --ca-cert /etc/hyperrelay/master-ca.crt -t <TOKEN> -u 'https://${ip}:${port}'${NC}"
+    echo -e "${GREEN}>>> 节点接入说明（免手动传文件）：${NC}"
+    echo "  直接用浏览器打开 https://${ip}:${port}/console/（首次点击“继续访问”），"
+    echo "  在「设备组 → 节点部署」复制一键安装命令粘贴到节点机执行即可；"
+    echo "  命令已自动内嵌主控自签 CA 指纹与签名公钥指纹，节点会自动完成严格 TLS 校验并上线。"
+}
+
+cmd_ip_auto() {
+    require_root
+    local ip="${1:-}"
+    local port="${2:-$(get_current_port)}"
+    if [ -z "$ip" ]; then
+        ip=$(detect_public_ip)
+    fi
+    if ! is_valid_ip "$ip"; then
+        log_error "IP 地址格式无效: ${ip}"
+        exit 1
+    fi
+    if is_private_ipv4 "$ip"; then
+        log_info "检测到内网 IP (${ip})，自动生成带 IP SAN 的自签 HTTPS 证书..."
+        cmd_self_signed "$ip" "$port"
+        return 0
+    fi
+    log_info "正在为公网 IP (${ip}) 自动配置 HTTPS：优先尝试 Let's Encrypt 正式 IP 证书，失败将自动降级为 IP 自签证书..."
+    if ! ( cmd_ip_acme "$ip" "$port" ); then
+        log_warn "公网 IP 正式证书未能申请（常见原因：80 端口未开放或被占用），正在自动切换为 IP 自签 HTTPS 证书..."
+        cmd_self_signed "$ip" "$port"
+    fi
 }
 
 cmd_renew() {
@@ -582,13 +616,14 @@ show_menu() {
     echo -e "${CYAN}================================================${NC}"
     echo -e "  ${GREEN}1.${NC} 查看当前证书状态与到期时间 (status)"
     echo -e "  ${GREEN}2.${NC} 绑定/切换域名 HTTPS（Caddy 自动申请与续签）"
-    echo -e "  ${GREEN}3.${NC} 申请公网 IP 正式 HTTPS 证书（Let's Encrypt 自动续签，需 80 端口）"
-    echo -e "  ${GREEN}4.${NC} 生成带 IP SAN 的 IP 自签证书（无 80 端口/内网，含节点信任方案）"
-    echo -e "  ${GREEN}5.${NC} 立即执行证书续签检查 (renew)"
-    echo -e "  ${YELLOW}6.${NC} 切回纯 HTTP 监听（外置 Nginx/Cloudflare 反代或私网模式）"
+    echo -e "  ${GREEN}3.${NC} 无域名一键 IP HTTPS（优先 Let's Encrypt 正式证书，失败自动降级自签）"
+    echo -e "  ${GREEN}4.${NC} 强制申请公网 IP 正式证书（Let's Encrypt，需 80 端口）"
+    echo -e "  ${GREEN}5.${NC} 强制生成 IP 自签证书（无需 80 端口/内网，面板自动指纹一键接入）"
+    echo -e "  ${GREEN}6.${NC} 立即执行证书续签检查 (renew)"
+    echo -e "  ${YELLOW}7.${NC} 切回纯 HTTP 监听（仅用于前置 Nginx/1Panel/Cloudflare HTTPS 反代或纯内网）"
     echo -e "  ${YELLOW}0.${NC} 退出"
     echo -e "${CYAN}================================================${NC}"
-    read -r -p "请输入选项 [0-6]: " ch < /dev/tty || exit 0
+    read -r -p "请输入选项 [0-7]: " ch < /dev/tty || exit 0
     case "$ch" in
         1) cmd_status ;;
         2)
@@ -598,17 +633,23 @@ show_menu() {
         3)
             local def_ip
             def_ip=$(detect_public_ip)
+            read -r -p "请输入主控 IP [默认 ${def_ip}]: " ip_in < /dev/tty || true
+            cmd_ip_auto "${ip_in:-$def_ip}"
+            ;;
+        4)
+            local def_ip
+            def_ip=$(detect_public_ip)
             read -r -p "请输入公网 IP [默认 ${def_ip}]: " ip_in < /dev/tty || true
             cmd_ip_acme "${ip_in:-$def_ip}"
             ;;
-        4)
+        5)
             local def_ip
             def_ip=$(detect_public_ip)
             read -r -p "请输入主控 IP [默认 ${def_ip}]: " ip_in < /dev/tty || true
             cmd_self_signed "${ip_in:-$def_ip}"
             ;;
-        5) cmd_renew ;;
-        6) cmd_http ;;
+        6) cmd_renew ;;
+        7) cmd_http ;;
         0) exit 0 ;;
         *) log_error "无效选项: ${ch}"; exit 1 ;;
     esac
@@ -618,12 +659,13 @@ case "${1:-menu}" in
     menu|"") show_menu ;;
     status) cmd_status ;;
     domain) cmd_domain "${2:-}" "${3:-}" ;;
+    ip-auto|auto) cmd_ip_auto "${2:-}" "${3:-}" ;;
     ip-acme|ip) cmd_ip_acme "${2:-}" "${3:-}" ;;
     self-signed|selfsigned) cmd_self_signed "${2:-}" "${3:-}" "${4:-3650}" ;;
     renew) cmd_renew ;;
     http) cmd_http "${2:-}" ;;
     *)
-        echo "用法: hyperrelay cert [status|domain <域名>|ip-acme [IP]|self-signed [IP]|renew|http]"
+        echo "用法: hyperrelay cert [status|domain <域名>|ip-auto [IP]|ip-acme [IP]|self-signed [IP]|renew|http]"
         exit 1
         ;;
 esac

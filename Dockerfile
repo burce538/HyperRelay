@@ -52,6 +52,6 @@ EXPOSE 18888
 VOLUME ["/app/data"]
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:18888/api/v1/system/info >/dev/null || exit 1
+    CMD curl -fsSk https://127.0.0.1:18888/api/v1/system/info >/dev/null 2>&1 || curl -fsS http://127.0.0.1:18888/api/v1/system/info >/dev/null || exit 1
 
 ENTRYPOINT ["/app/entrypoint.sh"]

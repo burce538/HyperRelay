@@ -2,10 +2,14 @@ package service
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
+	"os"
 	"path/filepath"
 	"testing"
 
+	"hyperrelay/internal/master/config"
 	"hyperrelay/internal/master/model"
 	"hyperrelay/pkg/forwarder"
 
@@ -175,5 +179,51 @@ func TestDeviceGroupService_ClientDebugConfigAndOrder(t *testing.T) {
 	db.First(&checkUG, ug.ID)
 	if checkUG.ShowOrder != 77 {
 		t.Fatalf("expected ug show_order 77, got %d", checkUG.ShowOrder)
+	}
+}
+
+func TestTelemetryService_TrustFingerprints(t *testing.T) {
+	setupTelemetryTestDB(t)
+	origCfg := config.GlobalConfig
+	t.Cleanup(func() { config.GlobalConfig = origCfg })
+
+	tmpPublic := t.TempDir()
+	dlDir := filepath.Join(tmpPublic, "download")
+	if err := os.MkdirAll(dlDir, 0755); err != nil {
+		t.Fatalf("mkdir: %v", err)
+	}
+	pubData := []byte("-----BEGIN PUBLIC KEY-----\nTESTKEY\n-----END PUBLIC KEY-----\n")
+	caData := []byte("-----BEGIN CERTIFICATE-----\nTESTCA\n-----END CERTIFICATE-----\n")
+	if err := os.WriteFile(filepath.Join(dlDir, "release-signing.pub"), pubData, 0644); err != nil {
+		t.Fatalf("write pub: %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(dlDir, "master-ca.crt"), caData, 0644); err != nil {
+		t.Fatalf("write ca: %v", err)
+	}
+	wantPub := sha256.Sum256(pubData)
+	wantCA := sha256.Sum256(caData)
+
+	// 1. Direct TLS disabled -> signing_pub_sha256 exposed, self_signed_ca_sha256 omitted
+	config.GlobalConfig.HTMLPath = tmpPublic
+	config.GlobalConfig.TLSCert = ""
+	info := DefaultTelemetryService.GetSystemInfo(context.Background())
+	if got := info["signing_pub_sha256"]; got != hex.EncodeToString(wantPub[:]) {
+		t.Fatalf("signing_pub_sha256=%v, want %s", got, hex.EncodeToString(wantPub[:]))
+	}
+	if _, exists := info["self_signed_ca_sha256"]; exists {
+		t.Fatalf("expected self_signed_ca_sha256 omitted when TLSCert is empty")
+	}
+	if info["tls_enabled"] != false {
+		t.Fatalf("expected tls_enabled=false, got %v", info["tls_enabled"])
+	}
+
+	// 2. Direct TLS enabled -> both fingerprints exposed
+	config.GlobalConfig.TLSCert = "/etc/hyperrelay/tls.crt"
+	info = DefaultTelemetryService.GetSystemInfo(context.Background())
+	if got := info["self_signed_ca_sha256"]; got != hex.EncodeToString(wantCA[:]) {
+		t.Fatalf("self_signed_ca_sha256=%v, want %s", got, hex.EncodeToString(wantCA[:]))
+	}
+	if info["tls_enabled"] != true {
+		t.Fatalf("expected tls_enabled=true, got %v", info["tls_enabled"])
 	}
 }

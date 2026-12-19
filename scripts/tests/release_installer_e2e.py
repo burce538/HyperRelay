@@ -121,7 +121,7 @@ def main():
     if pathlib.Path("/opt/hyperrelay/data/data.db").exists():
         raise SystemExit("Refusing to run: /opt/hyperrelay/data/data.db already exists on this host")
 
-    # 1. Syntax check all 6 shell scripts
+    # 1. Syntax check all 7 shell scripts
     scripts = [
         REPO_ROOT / "install.sh",
         REPO_ROOT / "scripts/release/cert.sh",
@@ -129,10 +129,11 @@ def main():
         REPO_ROOT / "scripts/release/offline.sh",
         REPO_ROOT / "scripts/release/docker-entrypoint.sh",
         REPO_ROOT / "public/download/hyperrelay-install.sh",
+        REPO_ROOT / "public/download/nyanpass-install.sh",
     ]
     for sc in scripts:
         run(["bash", "-n", str(sc)])
-    print("[PASS] 1. bash -n syntax check passed for all 6 release/installer scripts", flush=True)
+    print("[PASS] 1. bash -n syntax check passed for all 7 release/installer scripts", flush=True)
 
     work = pathlib.Path(tempfile.mkdtemp(prefix="hr-rel-e2e-"))
     host_ip = args.ip or detect_host_ip()
@@ -162,10 +163,10 @@ def main():
         build_tarball(t1, "v1.0.0-e2e", m_bin, n64, narm)
         build_tarball(t2, "v1.0.1-e2e", m_bin, n64, narm)
 
-        # 2. Fresh install with IP self-signed cert
+        # 2. Fresh install with ip-auto (zero-domain auto HTTPS fallback to self-signed on private IP)
         run([
             "bash", str(REPO_ROOT / "install.sh"),
-            "--tarball", str(t1), "--tls-mode", "self-signed", "--tls-ip", host_ip,
+            "--tarball", str(t1), "--tls-mode", "ip-auto", "--tls-ip", host_ip,
             "--port", str(port), "--admin", "admin", "--admin-pass", "InitRelPass_2026!", "--yes",
         ])
         assert pathlib.Path("/opt/hyperrelay/VERSION").read_text().strip() == "v1.0.0-e2e"
@@ -173,7 +174,7 @@ def main():
 
         st_cert = subprocess.check_output(["hyperrelay", "cert", "status"], text=True)
         assert "self-signed" in st_cert and f"IP Address:{host_ip}" in st_cert, st_cert
-        print("[PASS] 2. Fresh self-signed IP install + RSA-4096 signing + hyperrelay cert status", flush=True)
+        print("[PASS] 2. Fresh ip-auto install + RSA-4096 signing + hyperrelay cert status", flush=True)
 
         # 3. CLI commands: status, pubkey, backup, backup-cron, reset-pass + sentinel user
         assert "v1.0.0-e2e" in subprocess.check_output(["hyperrelay", "status"], text=True)
@@ -206,12 +207,48 @@ def main():
         node_token = dgs[0]["token"]
         print("[PASS] 3. hyperrelay CLI status/pubkey/backup/reset-pass & strict TLS API login", flush=True)
 
-        # 4. Real Node installation via hyperrelay-install.sh --ca-cert (strict TLS, NO -k!)
-        run([
-            "bash", "-c",
+        # 3b. Verify /api/v1/system/info exposes exact SHA-256 trust fingerprints
+        sys_info = json.load(urllib.request.urlopen(
+            f"https://{host_ip}:{port}/api/v1/system/info", context=ctx, timeout=10,
+        ))["data"]
+        want_pub_sha = subprocess.check_output(["sha256sum", "/opt/hyperrelay/public/download/release-signing.pub"], text=True).split()[0]
+        want_ca_sha = subprocess.check_output(["sha256sum", "/opt/hyperrelay/public/download/master-ca.crt"], text=True).split()[0]
+        assert sys_info.get("tls_enabled") is True, sys_info
+        assert sys_info.get("signing_pub_sha256") == want_pub_sha, (sys_info, want_pub_sha)
+        assert sys_info.get("self_signed_ca_sha256") == want_ca_sha, (sys_info, want_ca_sha)
+
+        # 3c. Negative security checks on hyperrelay-install.sh
+        bad_pub_http = subprocess.run(
+            ["bash", "/opt/hyperrelay/public/download/hyperrelay-install.sh", "-t", node_token, "-u", "http://1.2.3.4:18888", "--trust-private-network"],
+            capture_output=True, text=True,
+        )
+        assert bad_pub_http.returncode != 0 and "禁止使用明文 HTTP" in bad_pub_http.stderr, bad_pub_http.stderr
+
+        # Simulate a brand-new node VPS with empty /etc/hyperrelay/ (no manual scp of pubkey or CA!)
+        for f in ("/etc/hyperrelay/release-signing.pub", "/etc/hyperrelay/master-ca.crt"):
+            pathlib.Path(f).unlink(missing_ok=True)
+
+        bad_pin = subprocess.run(
+            [
+                "bash", "-c",
+                f"bash /opt/hyperrelay/public/download/hyperrelay-install.sh "
+                f"--ca-cert /opt/hyperrelay/public/download/master-ca.crt --pub-sha256 {'0'*64} "
+                f"-t '{node_token}' -u 'https://{host_ip}:{port}'",
+            ],
+            capture_output=True, text=True,
+        )
+        assert bad_pin.returncode != 0 and "SHA-256 不匹配" in bad_pin.stderr, bad_pin.stderr
+        pathlib.Path("/etc/hyperrelay/master-ca.crt").unlink(missing_ok=True)
+
+        # 4. Real Node installation via exact frontend pinned 1-liner from clean /etc/hyperrelay (zero manual scp!)
+        pinned_cmd = (
+            f"mkdir -p /etc/hyperrelay && "
+            f"curl -fksSL 'https://{host_ip}:{port}/download/master-ca.crt' -o /etc/hyperrelay/master-ca.crt && "
+            f"echo '{want_ca_sha}  /etc/hyperrelay/master-ca.crt' | sha256sum -c - && "
             f"NET_MODE=1 bash <(curl --cacert /etc/hyperrelay/master-ca.crt -fLSs 'https://{host_ip}:{port}/download/hyperrelay-install.sh') "
-            f"--ca-cert /etc/hyperrelay/master-ca.crt -t '{node_token}' -u 'https://{host_ip}:{port}'",
-        ])
+            f"rel_nodeclient --ca-cert /etc/hyperrelay/master-ca.crt --pub-sha256 '{want_pub_sha}' -t '{node_token}' -u 'https://{host_ip}:{port}'"
+        )
+        run(["bash", "-c", pinned_cmd])
         unit_text = pathlib.Path("/etc/systemd/system/hyperrelay-node.service").read_text(encoding="utf-8")
         assert "Environment=HYPERRELAY_REMOTE_UPDATE=1" in unit_text, f"installer missing OTA env:\n{unit_text}"
         dl = time.time() + 25
@@ -235,15 +272,45 @@ def main():
             time.sleep(1.0)
         else:
             raise AssertionError("Node failed to connect online with remote_update=true over strict self-signed IP TLS")
-        print("[PASS] 4. Node installed via --ca-cert (zero -k), systemd has HYPERRELAY_REMOTE_UPDATE=1 & probe reports remote_update=true", flush=True)
+        print("[PASS] 4. Clean-host pinned 1-liner installed CA + pubkey + Node (strict TLS, OTA ready, bad pin/public HTTP rejected)", flush=True)
 
-        # 5. hyperrelay cert http <-> self-signed live toggle
+        # 4b. Offline tarball E2E from clean release-signing.pub (verifies embedded pubkey + --pub-sha256 + --ca-cert)
+        pathlib.Path("/etc/hyperrelay/release-signing.pub").unlink(missing_ok=True)
+        offline_dir = work / "offline_e2e"
+        offline_dir.mkdir(parents=True, exist_ok=True)
+        run(["tar", "-xzf", "/opt/hyperrelay/public/download/hyperrelay-offline-linux-amd64.tar.gz", "-C", str(offline_dir)])
+        bad_off = subprocess.run(
+            ["bash", str(offline_dir / "offline.sh"), "--ca-cert", "/etc/hyperrelay/master-ca.crt", "--pub-sha256", "0" * 64, "-t", node_token, "-u", f"https://{host_ip}:{port}"],
+            capture_output=True, text=True,
+        )
+        assert bad_off.returncode != 0 and "SHA-256 不匹配" in bad_off.stderr, bad_off.stderr
+        run([
+            "bash", str(offline_dir / "offline.sh"),
+            "--ca-cert", "/etc/hyperrelay/master-ca.crt", "--pub-sha256", want_pub_sha,
+            "-t", node_token, "-u", f"https://{host_ip}:{port}",
+        ])
+        assert pathlib.Path("/etc/hyperrelay/release-signing.pub").exists()
+        # 4c. Verify stale /etc/hyperrelay/master-ca.crt is NOT auto-forced as --cacert when migrating to system-trusted HTTPS (no --ca-cert arg)
+        run(["bash", "-c", f"cp -f /etc/hyperrelay/master-ca.crt /etc/hyperrelay/master-ca.crt.bak && openssl req -x509 -newkey rsa:2048 -nodes -keyout {work}/dummy.key -out /etc/hyperrelay/master-ca.crt -days 1 -subj '/CN=stale' >/dev/null 2>&1"])
+        # Because OS trust store still has real hyperrelay-master.crt, running without --ca-cert MUST succeed despite stale /etc/hyperrelay/master-ca.crt!
+        run([
+            "bash", "-c",
+            f"NET_MODE=1 bash /opt/hyperrelay/public/download/hyperrelay-install.sh "
+            f"--pub-sha256 '{want_pub_sha}' -t '{node_token}' -u 'https://{host_ip}:{port}'",
+        ])
+        run(["mv", "-f", "/etc/hyperrelay/master-ca.crt.bak", "/etc/hyperrelay/master-ca.crt"])
+        print("[PASS] 4b/4c. Offline tarball E2E (--pub-sha256) + stale master-ca.crt migration safety verified", flush=True)
+
+        # 5. hyperrelay cert http <-> ip-auto live toggle & system/info fingerprint sync
         subprocess.run(["systemctl", "stop", "hyperrelay-node"], check=False)
         run(["hyperrelay", "cert", "http", str(port)])
-        run(["curl", "-fsS", f"http://127.0.0.1:{port}/api/v1/system/info"], stdout=subprocess.DEVNULL)
-        run(["hyperrelay", "cert", "self-signed", host_ip, str(port)])
-        run(["curl", "--cacert", "/etc/hyperrelay/master-ca.crt", "-fsS", f"https://{host_ip}:{port}/api/v1/system/info"], stdout=subprocess.DEVNULL)
-        print("[PASS] 5. hyperrelay cert http <-> self-signed toggle", flush=True)
+        http_info = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/system/info", timeout=10))["data"]
+        assert http_info.get("tls_enabled") is False and "self_signed_ca_sha256" not in http_info, http_info
+        run(["hyperrelay", "cert", "ip-auto", host_ip, str(port)])
+        ctx_after = ssl.create_default_context(cafile="/etc/hyperrelay/master-ca.crt")
+        https_info = json.load(urllib.request.urlopen(f"https://{host_ip}:{port}/api/v1/system/info", context=ctx_after, timeout=10))["data"]
+        assert https_info.get("tls_enabled") is True and len(https_info.get("self_signed_ca_sha256", "")) == 64, https_info
+        print("[PASS] 5. hyperrelay cert http <-> ip-auto toggle & system/info fingerprint sync", flush=True)
 
         # 6. In-place upgrade preserving sentinel user, reset password, and RSA-4096 signing key
         run(["bash", str(REPO_ROOT / "install.sh"), "--tarball", str(t2), "--yes"])

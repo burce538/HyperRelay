@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { createHmac, createHash, generateKeyPairSync, randomBytes } from 'node:crypto'
 import fs from 'node:fs'
+import http from 'node:http'
+import https from 'node:https'
 import net from 'node:net'
 import os from 'node:os'
 import path from 'node:path'
@@ -1116,7 +1118,119 @@ try {
       }
     }, fix)
     await adminPage.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent.includes('批量更新（2）') && !b.disabled))
-    console.log('[PASS] 10. Reverse-proxy HTTPS Probe UI (1:N rows, enabled checkboxes/OTA/terminal, plaintext guard)')
+
+    // Verify DeviceSetup dialog across ALL 4 transport modes in real Chrome:
+    // (1) Private LAN HTTP (127.0.0.1) -> auto --trust-private-network + LAN hint
+    await goto(adminPage, '/admin/device_group', '设备组管理')
+    await clickRowAction(adminPage, `${fix}-proxy-ota`, '部署')
+    await visibleText(adminPage, '节点部署', 'dialog[open]')
+    const setupText = await adminPage.$eval('dialog[open]', el =>
+      el.innerText + '\n' + [...el.querySelectorAll('textarea, input')].map(n => n.value).join('\n'))
+    assert.ok(setupText.includes('--trust-private-network'), 'private HTTP DeviceSetup must auto-append --trust-private-network')
+    assert.ok(setupText.includes('检测到内网 HTTP 访问'), 'private HTTP DeviceSetup must display private LAN HTTP hint')
+    assert.ok(!setupText.includes('当前通过公网 HTTP 访问面板'), 'private HTTP must not show public HTTP warning')
+    await button(adminPage, '关闭', 'dialog[open]')
+
+    // (2) Public / non-private-IP HTTP (http://localhost:<port>) -> red warning alert, NO --trust-private-network
+    const basePort = new URL(base).port
+    const pubHttpCtx = await browser.createBrowserContext()
+    try {
+      const pubPage = await pubHttpCtx.newPage()
+      await pubPage.goto(`http://localhost:${basePort}/console/#/login`, { waitUntil: 'networkidle0' })
+      await pubPage.evaluate(t => { window.sessionStorage.setItem('hyperrelay.console.session', t) }, adminToken)
+      await pubPage.goto(`http://localhost:${basePort}/console/#/admin/device_group`, { waitUntil: 'networkidle0' })
+      await pubPage.reload({ waitUntil: 'networkidle0' })
+      await visibleText(pubPage, '设备组管理')
+      await clickRowAction(pubPage, `${fix}-proxy-ota`, '部署')
+      await visibleText(pubPage, '节点部署', 'dialog[open]')
+      const pubText = await pubPage.$eval('dialog[open]', el =>
+        el.innerText + '\n' + [...el.querySelectorAll('textarea, input')].map(n => n.value).join('\n'))
+      assert.ok(pubText.includes('当前通过公网 HTTP 访问面板'), 'public/non-private HTTP must display red alert warning')
+      assert.ok(!pubText.includes("rel_nodeclient -t") || !pubText.includes(`-u 'http://localhost:${basePort}' --trust-private-network`), 'public HTTP must NOT auto-append --trust-private-network')
+    } finally {
+      await pubHttpCtx.close()
+    }
+
+    // (3) Self-signed HTTPS & (4) Official HTTPS via local TLS proxy injecting /api/v1/system/info fingerprints
+    const opensslBin = ['openssl', 'C:\\Program Files\\Git\\usr\\bin\\openssl.exe'].find(c => c === 'openssl' ? (() => { try { execFileSync(c, ['version'], { stdio: 'ignore' }); return true } catch { return false } })() : fs.existsSync(c))
+    assert.ok(opensslBin, 'openssl binary required for HTTPS DeviceSetup E2E')
+    const tlsTmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hr-ui-tls-'))
+    const keyFile = path.join(tlsTmp, 'k.pem')
+    const certFile = path.join(tlsTmp, 'c.pem')
+    execFileSync(opensslBin, ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', keyFile, '-out', certFile, '-days', '1', '-subj', '/CN=127.0.0.1'], { stdio: 'ignore' })
+    const fakePubSha = 'a'.repeat(64)
+    const fakeCaSha = 'b'.repeat(64)
+    let injectSelfSignedCa = true
+    const tlsServer = https.createServer({ key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile) }, (req, res) => {
+      const upstream = http.request({ hostname: '127.0.0.1', port: Number(basePort), path: req.url, method: req.method, headers: { ...req.headers, host: `127.0.0.1:${basePort}`, 'x-forwarded-proto': 'https' } }, upRes => {
+        if (req.url === '/api/v1/system/info') {
+          const chunks = []
+          upRes.on('data', c => chunks.push(c))
+          upRes.on('end', () => {
+            const body = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+            body.data = {
+              ...body.data,
+              tls_enabled: true,
+              signing_pub_sha256: fakePubSha,
+              ...(injectSelfSignedCa ? { self_signed_ca_sha256: fakeCaSha } : {}),
+            }
+            if (!injectSelfSignedCa) delete body.data.self_signed_ca_sha256
+            const out = Buffer.from(JSON.stringify(body))
+            res.writeHead(200, { 'content-type': 'application/json', 'content-length': out.length })
+            res.end(out)
+          })
+          return
+        }
+        res.writeHead(upRes.statusCode || 200, upRes.headers)
+        upRes.pipe(res)
+      })
+      req.pipe(upstream)
+    })
+    await new Promise(resolve => tlsServer.listen(0, '127.0.0.1', resolve))
+    const tlsPort = tlsServer.address().port
+    const tlsBrowser = await puppeteer.launch({ executablePath: findChromium(), headless: 'new', ignoreHTTPSErrors: true, args: ['--no-sandbox', '--ignore-certificate-errors'] })
+    try {
+      const openTlsSetup = async () => {
+        const ctx = await tlsBrowser.createBrowserContext()
+        try {
+          const p = await ctx.newPage()
+          await p.goto(`https://127.0.0.1:${tlsPort}/console/#/login`, { waitUntil: 'networkidle0' })
+          await p.evaluate(t => { window.sessionStorage.setItem('hyperrelay.console.session', t) }, adminToken)
+          await p.goto(`https://127.0.0.1:${tlsPort}/console/#/admin/device_group`, { waitUntil: 'networkidle0' })
+          await p.reload({ waitUntil: 'networkidle0' })
+          await visibleText(p, '设备组管理')
+          await clickRowAction(p, `${fix}-proxy-ota`, '部署')
+          await visibleText(p, '节点部署', 'dialog[open]')
+          await p.waitForFunction(() => [...document.querySelectorAll('dialog[open] textarea, dialog[open] input')].some(n => n.value.includes('--pub-sha256')))
+          return await p.$eval('dialog[open]', el => el.innerText + '\n' + [...el.querySelectorAll('textarea, input')].map(n => n.value).join('\n'))
+        } finally {
+          await ctx.close()
+        }
+      }
+      // Mode 3: Self-signed HTTPS
+      injectSelfSignedCa = true
+      const ssText = await openTlsSetup()
+      assert.ok(ssText.includes('当前主控使用自签 HTTPS 证书'), 'self-signed HTTPS must show green CA-pin status banner')
+      assert.ok(ssText.includes(`curl -fksSL 'https://127.0.0.1:${tlsPort}/download/master-ca.crt'`), 'self-signed HTTPS must fetch master-ca.crt')
+      assert.ok(ssText.includes(`'${fakeCaSha}  /etc/hyperrelay/master-ca.crt' | sha256sum -c -`), 'self-signed HTTPS must verify exact CA SHA-256 pin')
+      assert.ok(ssText.includes('--ca-cert /etc/hyperrelay/master-ca.crt'), 'self-signed HTTPS must pass --ca-cert')
+      assert.ok(ssText.includes(`--pub-sha256 '${fakePubSha}'`), 'self-signed HTTPS must pass --pub-sha256')
+      assert.ok(!ssText.includes('--trust-private-network'), 'HTTPS must never include --trust-private-network')
+
+      // Mode 4: Official HTTPS (no self_signed_ca_sha256)
+      injectSelfSignedCa = false
+      const offText = await openTlsSetup()
+      assert.ok(!offText.includes('当前主控使用自签 HTTPS 证书'), 'official HTTPS must not show self-signed banner')
+      assert.ok(!offText.includes('当前通过公网 HTTP 访问面板'), 'official HTTPS must not show HTTP warning')
+      assert.ok(!offText.includes('master-ca.crt') && !offText.includes('--ca-cert'), 'official HTTPS must not include CA pin bootstrap')
+      assert.ok(offText.includes(`--pub-sha256 '${fakePubSha}'`), 'official HTTPS must still embed --pub-sha256')
+      assert.ok(!offText.includes('--trust-private-network'), 'official HTTPS must not include --trust-private-network')
+    } finally {
+      await tlsBrowser.close()
+      tlsServer.close()
+      fs.rmSync(tlsTmp, { recursive: true, force: true })
+    }
+    console.log('[PASS] 10. Reverse-proxy HTTPS Probe UI + DeviceSetup 4-mode Chrome E2E (Private HTTP / Public HTTP / Self-Signed HTTPS / Official HTTPS)')
   } finally {
     for (const s of proxySocks) {
       try { s.destroy() } catch { /* ignore */ }

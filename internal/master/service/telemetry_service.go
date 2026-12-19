@@ -2,10 +2,14 @@ package service
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"net"
 	"net/netip"
+	"os"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"sync"
@@ -154,6 +158,19 @@ func (s *telemetryService) ExecuteLookingGlass(ctx context.Context, user *model.
 // BuildVersion 由发布构建通过 -ldflags "-X hyperrelay/internal/master/service.BuildVersion=vX.Y.Z" 注入
 var BuildVersion = "dev"
 
+func downloadAssetSHA256Hex(filename string) string {
+	htmlPath := strings.TrimSpace(config.GlobalConfig.HTMLPath)
+	if htmlPath == "" {
+		return ""
+	}
+	raw, err := os.ReadFile(filepath.Join(htmlPath, "download", filename))
+	if err != nil || len(raw) == 0 || len(raw) > 65536 {
+		return ""
+	}
+	sum := sha256.Sum256(raw)
+	return hex.EncodeToString(sum[:])
+}
+
 // GetSystemInfo 系统授权与基础特性元数据
 func (s *telemetryService) GetSystemInfo(ctx context.Context) map[string]interface{} {
 	allowRegister := true
@@ -161,15 +178,28 @@ func (s *telemetryService) GetSystemInfo(ctx context.Context) map[string]interfa
 		allowRegister = siteInfo.AllowRegister
 	}
 
-	return map[string]interface{}{
-		"version":          "20261022-open",
-		"release_version":  BuildVersion,
-		"name":             "HyperRelay",
-		"license_expire":   4102415999, // 2099-12-31 23:59:59 脱机企业永久商业授权
-		"auth_required":    true,
-		"allow_register":   allowRegister,
-		"enable_functions": []string{"forward", "tunnel", "shop", "probe", "quic", "terminal", "redis"},
+	tlsEnabled := strings.TrimSpace(config.GlobalConfig.TLSCert) != ""
+	signingPubSHA256 := downloadAssetSHA256Hex("release-signing.pub")
+	selfSignedCASHA256 := ""
+	if tlsEnabled {
+		selfSignedCASHA256 = downloadAssetSHA256Hex("master-ca.crt")
 	}
+
+	info := map[string]interface{}{
+		"version":            "20261022-open",
+		"release_version":    BuildVersion,
+		"name":               "HyperRelay",
+		"license_expire":     4102415999, // 2099-12-31 23:59:59 脱机企业永久商业授权
+		"auth_required":      true,
+		"allow_register":     allowRegister,
+		"tls_enabled":        tlsEnabled,
+		"signing_pub_sha256": signingPubSHA256,
+		"enable_functions":   []string{"forward", "tunnel", "shop", "probe", "quic", "terminal", "redis"},
+	}
+	if selfSignedCASHA256 != "" {
+		info["self_signed_ca_sha256"] = selfSignedCASHA256
+	}
+	return info
 }
 
 // GetQueueInfo 分布式队列深度
