@@ -55,7 +55,8 @@ Main node binary version `nc20260412-open` (`cmd/node/main.go`):
 | `-t <Token>` | — | Required | Device group authentication token |
 | `-u <MasterURL>` | — | Required | Master URL (`https://`; `http://` requires `--trust-private-network` on private LANs only) |
 | `-o` | — | `false` | Enable outbound mode (starts local `QUIC/UDP` and `TLS/TCP` tunnel servers) |
-| `-ws-port <Port>` | — | `0` | Outbound tunnel listen port. If `<= 0` and `--state-dir` is set, uses `28888`; otherwise attempts to read the port from master `connect_host`, falling back to `28888` |
+| `-ws-port <Port>` | — | `0` | Outbound local tunnel listen port. If `<= 0` and `--state-dir` is set, uses `28888`; otherwise attempts to read the port from master `connect_host`, falling back to `28888` |
+| `--public-addr <Addr>` | `HYPERRELAY_PUBLIC_ADDR` | `""` | Advertised external/NAT tunnel address for outbound nodes (`host:port` or `:port`, e.g. `nat-out.example.com:45678` or `:45678`), enabling both single-node and 1:N multi-node NAT egress groups |
 | `-tunnel-type` | — | `"quic"` | Compatibility startup label (actual transport is governed by master rule sync) |
 | `--allow-targets` | `HYPERRELAY_ALLOW_TARGETS` | `""` | Permitted private or local-NIC target exceptions, comma-separated `CIDR` or `CIDR@port` |
 | `--block-targets` | `HYPERRELAY_BLOCK_TARGETS` | `""` | Additional forced block CIDRs (takes precedence over `--allow-targets`), comma-separated |

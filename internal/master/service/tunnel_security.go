@@ -48,6 +48,7 @@ func (m *NodeManager) routeSnapshot() map[string][]routeNode {
 				LastSeen:        n.LastSeen,
 				RemoteIP:        n.RemoteIP,
 				TunnelPort:      n.TunnelPort,
+				PublicAddr:      n.PublicAddr,
 				ProbeIP:         n.probeIP,
 				BootID:          n.BootID,
 				OutboundVersion: n.OutboundVersion,

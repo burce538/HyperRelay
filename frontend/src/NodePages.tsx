@@ -156,7 +156,7 @@ export function Devices({ context, admin, user }: { context: Context; admin: boo
   const offlineThreshold: Field = { key: 'down_sec', label: '离线阈值（秒）', type: 'number', min: 0, step: 1, fallback: 30 }
   const fields: Field[] = admin ? [
     name,
-    { key: 'connect_host', label: '连接地址' }, { key: 'port_range', label: '允许端口范围' },
+    { key: 'connect_host', label: '连接地址' }, { key: 'port_range', label: '允许端口范围', placeholder: '如 10000-20000 或 NAT 映射 30001-30050->10001-10050' },
     { key: 'ratio', label: '流量倍率', type: 'number', fallback: 1 },
     offlineThreshold,
     { key: 'hide_status', label: '可见性', type: 'number', fallback: 0, options: [

@@ -11,6 +11,7 @@ export type Field = {
   key: string; label: string; type?: 'text' | 'secret' | 'number' | 'check' | 'long' | 'json' | 'lines' | 'multi'
   required?: boolean; options?: { label: string; value: string | number }[]; fallback?: unknown
   min?: number; max?: number; step?: number
+  placeholder?: string
   showSecret?: boolean; autoComplete?: string
   showWhen?: { key: string; values: string[] }
 }
@@ -171,7 +172,7 @@ export function FieldInputs({ fields, initial = {} }: { fields: Field[]; initial
           defaultValue={type === 'json' && typeof value === 'object' ? JSON.stringify(value, null, 2) : Array.isArray(value) ? value.join('\n') : string(value)} required={required} />
         : type === 'secret' && field.showSecret ? <RevealablePassword field={field} value={value} disabled={hidden} />
         : <input name={key} disabled={hidden} type={type === 'secret' ? 'password' : type === 'number' ? 'number' : 'text'}
-          step={type === 'number' ? field.step ?? 'any' : undefined} min={field.min} max={field.max}
+          step={type === 'number' ? field.step ?? 'any' : undefined} min={field.min} max={field.max} placeholder={field.placeholder}
           defaultValue={string(value)} autoComplete={type === 'secret' ? 'new-password' : undefined} required={required} />}
     </label>
   })}</div>

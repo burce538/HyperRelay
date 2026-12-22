@@ -76,6 +76,17 @@ func (x *ruleRetirementIndex) add(id uint, uid int64, parent *forwarder.RulePoli
 		}
 	}
 }
+func (x *ruleRetirementIndex) hasPortConflict(p listenerKey) bool {
+	if x.ports[p] > 0 {
+		return true
+	}
+	for existing, n := range x.ports {
+		if n > 0 && listenerKeyConflicts(existing, p) {
+			return true
+		}
+	}
+	return false
+}
 func (x *ruleRetirementIndex) otherParent(uid int64, parent *forwarder.RulePolicy) bool {
 	for p, n := range x.users[uid] {
 		if p != parent && n > 0 {
@@ -128,6 +139,14 @@ func (d *ruleReconciler) setPlan(plan *rulePlan) {
 		item := &plan.items[i]
 		item.Targets = append([]string(nil), item.Targets...)
 		item.TunnelBackends = append([]protocol.TunnelEndpoint(nil), item.TunnelBackends...)
+		if len(item.TLSInbound) > 0 {
+			cp := make([]protocol.TLSInboundConfig, len(item.TLSInbound))
+			for j, t := range item.TLSInbound {
+				t.ALPN = append([]string(nil), t.ALPN...)
+				cp[j] = t
+			}
+			item.TLSInbound = cp
+		}
 		*item = normalizeRuleRoute(*item)
 		if _, ok := d.wanted[item.ID]; ok {
 			d.inputErr = fmt.Errorf("duplicate rule ID")
@@ -207,7 +226,7 @@ func (d *ruleReconciler) fallbackAllowed(item protocol.RuleItem, old *RunningRul
 		if other.ID != item.ID {
 			for _, a := range ruleListeners(old.item) {
 				for _, b := range ruleListeners(other) {
-					if a == b {
+					if listenerKeyConflicts(a, b) {
 						return false
 					}
 				}
@@ -226,7 +245,7 @@ func (d *ruleReconciler) dispatchBuild(item protocol.RuleItem) {
 	}
 	ports := ruleListeners(item)
 	for _, p := range ports {
-		if d.retirement.ports[p] > 0 || d.reservations.ports[p] > 0 {
+		if d.retirement.hasPortConflict(p) || d.reservations.hasPortConflict(p) {
 			return
 		}
 	}
@@ -246,7 +265,7 @@ func (d *ruleReconciler) dispatchBuild(item protocol.RuleItem) {
 		}
 	}
 	for _, p := range ports {
-		if d.retirement.ports[p] > 0 || d.reservations.ports[p] > 0 {
+		if d.retirement.hasPortConflict(p) || d.reservations.hasPortConflict(p) {
 			return
 		}
 	}

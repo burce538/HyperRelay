@@ -137,6 +137,7 @@ func (a *Agent) exchangeControlAuth(conn *websocket.Conn) (protocol.AuthRespPayl
 		Version:             a.cfg.Version,
 		IsOutbound:          a.cfg.IsOutbound,
 		TunnelPort:          tunnelPort,
+		PublicAddr:          a.cfg.PublicAddr,
 		Hostname:            hostname,
 		BootID:              a.bootID,
 		PolicyVersion:       1,

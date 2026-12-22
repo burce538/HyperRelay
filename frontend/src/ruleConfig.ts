@@ -28,11 +28,25 @@ export function ruleConfig(rule: Rule) {
     const host = config.target_host.replace(/^\[|\]$/g, '')
     targets = [`${host.includes(':') ? '[' + host + ']' : host}:${config.target_port}`]
   }
-  return { protocol: typeof config.protocol === 'string' && config.protocol ? config.protocol : 'tcp', targets, config }
+  const rawTls = Array.isArray(config.tls) ? config.tls : (config.tls && typeof config.tls === 'object' ? [config.tls] : [])
+  const tls = rawTls
+    .filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')
+    .map(item => ({
+      sni: typeof item.sni === 'string' ? item.sni.trim() : '',
+      alpn: Array.isArray(item.alpn) ? item.alpn.filter((v): v is string => typeof v === 'string' && !!v.trim()) : [],
+      cert: typeof item.cert === 'string' ? item.cert : '',
+      key: typeof item.key === 'string' ? item.key : '',
+    }))
+  return { protocol: typeof config.protocol === 'string' && config.protocol ? config.protocol : 'tcp', targets, tls, config }
 }
 
 export function directPolicy(group?: DeviceGroup) {
   const policy = readObject(group?.config).direct_policy
+  return policy === 1 || policy === 2 ? policy : 0
+}
+
+export function tlsInboundPolicy(group?: DeviceGroup) {
+  const policy = readObject(group?.config).tls_inbound_policy
   return policy === 1 || policy === 2 ? policy : 0
 }
 

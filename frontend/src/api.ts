@@ -5,6 +5,7 @@ export type Rule = {
   name: string
   paused: boolean
   listen_port: number
+  local_listen_port?: number
   device_group_in: number
   device_group_out: number
   config: string
@@ -38,6 +39,7 @@ export type RuleChange = {
   protocol?: string
   dest?: string[]
   paused?: boolean
+  tls?: unknown
   config?: Record<string, unknown>
 }
 

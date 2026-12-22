@@ -90,6 +90,16 @@ func (s *planSnapshot) ruleDeviceError(r model.ForwardRule) string {
 	if !IsPortAllowed(r.ListenPort, ParsePortRanges(in.PortRange)) {
 		return "listen port outside the current ingress range"
 	}
+	if in.ID > 0 {
+		ruleCfg := r.GetParsedConfig()
+		tlsPolicy := in.GetParsedConfig().TLSInboundPolicy
+		if len(ruleCfg.TLS) > 0 && tlsPolicy == 0 {
+			return "ingress group does not allow TLS inbound"
+		}
+		if len(ruleCfg.TLS) == 0 && tlsPolicy == 2 {
+			return "ingress group requires TLS inbound"
+		}
+	}
 	return ""
 }
 

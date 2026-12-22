@@ -142,8 +142,18 @@ func ValidateRuleSyncStorage(p RuleSyncPayload) error {
 	}
 	refs := 0
 	for _, r := range p.Rules {
-		if len(r.Name) > 512 || len(r.Targets) > MaxRuleTargets || len(r.TunnelBackends) > 32 || len(r.TargetHost) > 512 || len(r.TunnelAddr) > 512 || len(r.TunnelEpoch) > 256 || len(r.TunnelPeerKey) > 128 || len(r.RouteError) > 256 || len(r.OutboundConfig) > MaxConfigBytes || len(r.Protocol) > 32 || len(r.TunnelType) > 64 || len(r.OutboundType) > 64 || len(r.DestPolicy) > 64 {
+		if len(r.Name) > 512 || len(r.Targets) > MaxRuleTargets || len(r.TunnelBackends) > 32 || len(r.TLSInbound) > 32 || len(r.TargetHost) > 512 || len(r.TunnelAddr) > 512 || len(r.TunnelEpoch) > 256 || len(r.TunnelPeerKey) > 128 || len(r.RouteError) > 256 || len(r.OutboundConfig) > MaxConfigBytes || len(r.Protocol) > 32 || len(r.TunnelType) > 64 || len(r.OutboundType) > 64 || len(r.DestPolicy) > 64 {
 			return limit()
+		}
+		for _, tlsItem := range r.TLSInbound {
+			if len(tlsItem.SNI) > 255 || len(tlsItem.ALPN) > 8 || len(tlsItem.Cert) > 65536 || len(tlsItem.Key) > 65536 {
+				return limit()
+			}
+			for _, proto := range tlsItem.ALPN {
+				if len(proto) == 0 || len(proto) > 64 {
+					return limit()
+				}
+			}
 		}
 		for _, backend := range r.TunnelBackends {
 			if len(backend.Addr) > 512 || len(backend.PeerKey) > 128 || len(backend.Epoch) > 256 {

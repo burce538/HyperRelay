@@ -215,6 +215,55 @@ func (pm *PortManager) prepareRuleListeners(rule *RunningRule, targetAddr string
 		rule.traffic.Add(delta)
 	}
 	pendingPeer := forwarder.PendingPeerForRoute(item.TunnelAddr, item.OutboundType, item.OutboundConfig)
+	if len(item.TLSInbound) > 0 {
+		// Inbound PROXY Protocol (if enabled) is handled on the raw TCP socket BEFORE TLS handshake
+		// inside tlsPortMux, so StreamEngine sets AcceptProxyProtocol=0 while keeping outbound ProxyProtocol.
+		tcp := forwarder.NewTCPForwarderWithAllOptions(
+			item.ID,
+			item.ListenPort,
+			targetAddr,
+			dialers.tcp,
+			item.ConnectionLimit,
+			item.IPLimit,
+			item.SpeedLimit,
+			balancer,
+			0,
+			item.ProxyProtocol,
+		)
+		rule.tcp = tcp
+		if err := tcp.SetPendingPeer(pendingPeer); err != nil {
+			return err
+		}
+		if err := tcp.SetRulePolicy(policy); err != nil {
+			return err
+		}
+		specs := make([]forwarder.TLSInboundRouteSpec, 0, len(item.TLSInbound))
+		snis := make([]string, 0, len(item.TLSInbound))
+		for _, t := range item.TLSInbound {
+			specs = append(specs, forwarder.TLSInboundRouteSpec{
+				SNI:  t.SNI,
+				ALPN: append([]string(nil), t.ALPN...),
+				Cert: t.Cert,
+				Key:  t.Key,
+			})
+			label := t.SNI
+			if label == "" {
+				label = "*"
+			}
+			snis = append(snis, label)
+		}
+		lease, err := pm.listeners.PrepareTLS(item.ListenPort, item.Relay, item.AcceptProxyProtocol, specs, tcp.StreamEngine, onTraffic)
+		if err != nil {
+			return fmt.Errorf("TLS inbound listen :%d: %w", item.ListenPort, err)
+		}
+		rule.tlsLeases = append(rule.tlsLeases, lease)
+		natNote := ""
+		if item.PublicPort > 0 && item.PublicPort != item.ListenPort {
+			natNote = fmt.Sprintf(" [NAT 公网:%d->本机:%d]", item.PublicPort, item.ListenPort)
+		}
+		logrus.Infof("[TLS Inbound] 规则 #%d 已挂载 SNI 卸载监听: 0.0.0.0:%d%s (SNI=%v) -> %s", item.ID, item.ListenPort, natNote, snis, targetAddr)
+		return nil
+	}
 	if item.Protocol == "" || item.Protocol == "tcp" || item.Protocol == "all" {
 		tcp := forwarder.NewTCPForwarderWithAllOptions(
 			item.ID,

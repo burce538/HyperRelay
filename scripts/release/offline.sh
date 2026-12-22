@@ -8,6 +8,8 @@ TOKEN=""
 URL=""
 TRUST_PRIVATE=""
 ALLOW_TARGETS="${HYPERRELAY_ALLOW_TARGETS:-}"
+WS_PORT="${HYPERRELAY_WS_PORT:-}"
+PUBLIC_ADDR="${HYPERRELAY_PUBLIC_ADDR:-}"
 PUBLIC_KEY="${HYPERRELAY_RELEASE_PUBLIC_KEY:-/etc/hyperrelay/release-signing.pub}"
 PUB_SHA256="${HYPERRELAY_RELEASE_PUB_SHA256:-}"
 CA_CERT="${HYPERRELAY_CA_CERT:-}"
@@ -56,6 +58,10 @@ for ((i=1; i<=$#; i++)); do
         TRUST_PRIVATE="-trust-private-network"
     elif [ "$arg" = "--allow-targets" ] || [ "$arg" = "-allow-targets" ]; then
         ALLOW_TARGETS="$next_val"
+    elif [ "$arg" = "--ws-port" ] || [ "$arg" = "-ws-port" ]; then
+        WS_PORT="$next_val"
+    elif [ "$arg" = "--public-addr" ] || [ "$arg" = "-public-addr" ]; then
+        PUBLIC_ADDR="$next_val"
     elif [ "$arg" = "--ca-cert" ] || [ "$arg" = "-ca-cert" ] || [ "$arg" = "--cacert" ]; then
         CA_CERT="$next_val"
     elif [ "$arg" = "--pub-sha256" ] || [ "$arg" = "-pub-sha256" ] || [ "$arg" = "--pub-pin" ]; then
@@ -75,6 +81,24 @@ if [ -n "$ALLOW_TARGETS" ]; then
         exit 1
     fi
     ALLOW_TARGETS_FLAG="-allow-targets $ALLOW_TARGETS"
+fi
+
+WS_PORT_FLAG=""
+if [ -n "$WS_PORT" ]; then
+    if [[ ! "$WS_PORT" =~ ^[0-9]+$ ]] || [ "$WS_PORT" -lt 1 ] || [ "$WS_PORT" -gt 65535 ]; then
+        echo "错误: --ws-port 端口号无效: $WS_PORT" >&2
+        exit 1
+    fi
+    WS_PORT_FLAG="-ws-port $WS_PORT"
+fi
+
+PUBLIC_ADDR_FLAG=""
+if [ -n "$PUBLIC_ADDR" ]; then
+    if [[ ! "$PUBLIC_ADDR" =~ ^[][0-9a-zA-Z._:-]+:[0-9]{1,5}$ ]] && [[ ! "$PUBLIC_ADDR" =~ ^:[0-9]{1,5}$ ]]; then
+        echo "错误: --public-addr 格式无效（应为 host:port 或 :port）: $PUBLIC_ADDR" >&2
+        exit 1
+    fi
+    PUBLIC_ADDR_FLAG="-public-addr $PUBLIC_ADDR"
 fi
 
 if [[ ! "$TOKEN" =~ ^[a-zA-Z0-9_-]+$ || ! "$URL" =~ ^https?://[][a-zA-Z0-9._:/-]+$ ]]; then
@@ -189,7 +213,7 @@ LimitNPROC=512000
 ${REMOTE_UPDATE_ENV}
 ${REMOTE_TERMINAL_ENV}
 ${SYSTEMD_TLS_ENV}
-ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
+ExecStart=/opt/hyperrelay/node $IS_OUTBOUND -t $TOKEN -u $URL $WS_PORT_FLAG $PUBLIC_ADDR_FLAG $TRUST_PRIVATE $ALLOW_TARGETS_FLAG
 Restart=always
 RestartSec=5
 StandardOutput=append:/opt/hyperrelay/node.log

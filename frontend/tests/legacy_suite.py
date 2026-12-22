@@ -30,7 +30,7 @@ PROFILES = {
     'maintenance': [('maintenance_live.py', 'terminal'), ('maintenance_live.py', 'bad'),
                     ('maintenance_live.py', 'good'), ('maintenance_live.py', 'batch'), ('maintenance_live.py', 'all')],
 }
-INTEGRATION = ('stations', 'browser', 'captcha', 'manual-parity', 'linkage-dataplane', 'multinode-proxy-ota')
+INTEGRATION = ('stations', 'browser', 'captcha', 'manual-parity', 'linkage-dataplane', 'multinode-proxy-ota', 'tls-inbound-nat')
 
 
 def audit_matrix():
@@ -104,6 +104,9 @@ def execute(output, label, command, env, needs_checks=False):
     elif label == 'multinode-proxy-ota':
         checks = [{'check': line[7:], 'status': 'PASS'} for line in log_summary.splitlines() if line.startswith('[PASS] ')]
         integration_complete = 'ALL_MULTINODE_AND_PROXY_OTA_E2E_PASSED' in log_summary and len(checks) >= 12
+    elif label == 'tls-inbound-nat':
+        checks = [{'check': line[7:], 'status': 'PASS'} for line in log_summary.splitlines() if line.startswith('[PASS] ')]
+        integration_complete = 'ALL_TLS_INBOUND_AND_NAT_E2E_PASSED' in log_summary and len(checks) >= 9
     elif label == 'captcha':
         integration_complete = 'Chromium tested reset, refresh, cancellation, failed point order and successful registration with invite' in log_summary
         if integration_complete:
@@ -139,6 +142,8 @@ def run(args, matrix):
             results.append(execute(output, profile, [sys.executable, str(STATIONS / 'linkage_dataplane_e2e.py')], env))
         elif profile == 'multinode-proxy-ota':
             results.append(execute(output, profile, [sys.executable, str(STATIONS / 'multinode_and_proxy_ota_e2e.py')], env))
+        elif profile == 'tls-inbound-nat':
+            results.append(execute(output, profile, [sys.executable, str(STATIONS / 'tls_inbound_and_nat_e2e.py')], env))
         elif profile == 'captcha':
             build = env.get('CONSOLE_TEST_BUILD_DIR')
             assets = Path(build).resolve() / 'public/console' if build else TESTS.parent / 'dist'

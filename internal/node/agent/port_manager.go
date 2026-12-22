@@ -27,6 +27,7 @@ type RunningRule struct {
 	parent        *forwarder.RulePolicy
 	barrier       uint64
 	listeners     []*forwarder.ListenerLease
+	tlsLeases     []*forwarder.TLSListenerLease
 	stoppedAt     atomic.Pointer[time.Time]
 	traffic       *meter.Producer // released only after actual worker/Close completion
 }
@@ -79,6 +80,14 @@ func (r *RunningRule) close() {
 		defer r.traffic.Release()
 		r.stopAdmission()
 		var workers sync.WaitGroup
+		for _, tl := range r.tlsLeases {
+			if tl == nil {
+				continue
+			}
+			lease := tl
+			workers.Add(1)
+			go func() { defer workers.Done(); _ = lease.Close() }()
+		}
 		if r.tcp != nil {
 			workers.Add(1)
 			go func() { defer workers.Done(); _ = r.tcp.Close() }()
@@ -115,12 +124,18 @@ func (r *RunningRule) activate() {
 	for _, l := range r.listeners {
 		l.Activate()
 	}
+	for _, tl := range r.tlsLeases {
+		tl.Activate()
+	}
 }
 func (r *RunningRule) stopAdmission() {
 	now := time.Now()
 	r.stoppedAt.CompareAndSwap(nil, &now)
 	for _, l := range r.listeners {
 		l.Deactivate()
+	}
+	for _, tl := range r.tlsLeases {
+		tl.Deactivate()
 	}
 	if r.tcp != nil {
 		r.tcp.StopAdmission()

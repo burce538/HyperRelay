@@ -265,6 +265,9 @@ func (s *deviceGroupService) CreateDeviceGroup(ctx context.Context, currentUser 
 	}
 
 	group.Type = group.NormalizedType()
+	if err := ValidatePortRange(group.PortRange); err != nil {
+		return nil, err
+	}
 	if !group.IsOutbound() {
 		group.FallbackGroup = 0
 	} else if group.FallbackGroup != 0 {
@@ -345,6 +348,14 @@ func (s *deviceGroupService) UpdateDeviceGroup(ctx context.Context, currentUser 
 			return nil, err
 		}
 		updates["fallback_group"] = fbID
+	}
+
+	if prRaw, exists := updates["port_range"]; exists {
+		if prStr, ok := prRaw.(string); ok {
+			if err := ValidatePortRange(prStr); err != nil {
+				return nil, err
+			}
+		}
 	}
 
 	if cfgRaw, exists := updates["config"]; exists {

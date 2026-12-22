@@ -19,9 +19,10 @@ Click **Create Rule** (or click a rule name, edit icon, or `More → Duplicate R
 | **Rule Name** | Required, up to `160` chars | Displayed in tables and diagnostic logs. |
 | **Ingress Group** | Required; lists `Site Ingress` groups permitted for your User Group | Controlled by `Allowed User Groups` and `Visibility`. **Select Ingress first to unlock Egress options.** |
 | **Egress Group** | Required (includes `Direct` when allowed) | Filtered in real time by the ingress group's `Direct Forwarding Policy` and `Allowed Egress / Allowed Ingress` pairing rules. |
-| **Listen Port** | Integer `1–65535`; **leave blank on create to auto-assign** | Must fall inside the ingress group's `Allowed Port Range` without conflicting with another rule on the same ingress. |
-| **Protocol** | `TCP` / `UDP` / `TCP + UDP` (default `TCP`) | Selecting `UDP` or `TCP + UDP` is rejected if the egress uses an HTTP-only upstream proxy. |
+| **Listen Port** | Integer `1–65535`; **leave blank on create to auto-assign** | Must fall inside the ingress group's `Allowed Port Range` without conflicting with another rule on the same ingress (**TLS inbound rules with distinct SNIs can share the same port**). When the ingress uses NAT port mapping (e.g., `30443->10443`), configure and share the public port (`30443`); the rule row also displays `Local :10443`. |
+| **Protocol** | `TCP` / `UDP` / `TCP + UDP` (default `TCP`) | Pure `UDP` is rejected when using an HTTP-only upstream proxy or when **TLS Inbound Termination** is enabled. |
 | **Destination** | Required, one `host:port` per line (`1–65535`) | Supports IPv4 (`1.2.3.4:443`), IPv6 (`[2001:db8::1]:443`), and domains. **Loopback (`localhost`, `127.0.0.1`, `::1`) and link-local (`169.254.x.x`) targets are blocked for SSRF protection.** Multiple lines work with load balancing. |
+| **TLS Inbound Termination (SNI Routing)** | Shown when the ingress group enables `TLS Inbound Policy` (`Allowed` or `Required`) | Enter one or more comma-separated SNIs (exact host, wildcard `*.example.com`, or blank fallback) and optional ALPNs (e.g., `http/1.1`, `h2`). Ingress dynamically generates per-SNI self-signed certificates, terminates TLS, and forwards plaintext to the destination (ideal for `soga force_close_ssl=true` / Trojan backends) while multiplexing multiple rules on one port. Custom PEM `cert`/`key` can be added in `Edit Config JSON`. |
 
 ### Ingress Direct Policy Matrix
 
@@ -48,6 +49,7 @@ Click `More → Advanced Config` (or select rules and click **Batch Advanced**) 
 | **IP Limit (`ip_limit`)** | Integer (`0` = unlimited) | Max concurrent client source IPs for this rule. |
 | **Connection Limit (`connection_limit`)** | Integer (`0` = unlimited) | Max concurrent active connections for this rule. |
 | **Per-Rule Tunnel Override (`tunnel_type`)** | Set via `Edit Config JSON` (e.g. `"quic"`, `"tls_simple"`) | Overrides the egress group's default tunnel protocol for this rule. |
+| **TLS Inbound (`tls`)** | Rule Editor or `Edit Config JSON`: `[{"sni":"baidu.com","alpn":["http/1.1"]}]` (Nyanpass-compatible JSON) | Terminates client TLS on ingress and routes by SNI across shared-port rules (siblings on the same port must share `accept_proxy_protocol` and use unique SNIs). Supports optional PEM `cert`/`key`; remove `tls` or set `false` to disable. |
 
 ---
 

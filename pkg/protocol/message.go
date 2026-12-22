@@ -48,6 +48,7 @@ type AuthPayload struct {
 	Version             string           `json:"version"`
 	IsOutbound          bool             `json:"is_outbound"`
 	TunnelPort          int              `json:"tunnel_port,omitempty"`
+	PublicAddr          string           `json:"public_addr,omitempty"`
 	Hostname            string           `json:"hostname"`
 	BootID              string           `json:"boot_id,omitempty"`
 	PolicyVersion       int              `json:"policy_version,omitempty"`
@@ -128,17 +129,27 @@ type TunnelEndpoint struct {
 	Weight  int    `json:"weight"` // 1..10
 }
 
+// TLSInboundConfig 节点入口 TLS 卸载与 SNI 路由配置
+type TLSInboundConfig struct {
+	SNI  string   `json:"sni,omitempty"`
+	ALPN []string `json:"alpn,omitempty"`
+	Cert string   `json:"cert,omitempty"`
+	Key  string   `json:"key,omitempty"`
+}
+
 // RuleItem 节点端接收的单条转发规则
 type RuleItem struct {
-	TunnelPeerKey       string           `json:"tunnel_peer_key,omitempty"`
-	RouteError          string           `json:"route_error,omitempty"`
-	Relay               bool             `json:"relay,omitempty"`
-	UserID              int64            `json:"user_id,omitempty"`
-	UserLimits          PolicyLimits     `json:"user_limits"`
-	ID                  uint             `json:"id"`
-	Name                string           `json:"name"`
-	ListenPort          int              `json:"listen_port"`
-	TargetHost          string           `json:"target_host"`
+	TunnelPeerKey       string             `json:"tunnel_peer_key,omitempty"`
+	RouteError          string             `json:"route_error,omitempty"`
+	Relay               bool               `json:"relay,omitempty"`
+	UserID              int64              `json:"user_id,omitempty"`
+	UserLimits          PolicyLimits       `json:"user_limits"`
+	ID                  uint               `json:"id"`
+	Name                string             `json:"name"`
+	ListenPort          int                `json:"listen_port"`
+	PublicPort          int                `json:"public_port,omitempty"`
+	TLSInbound          []TLSInboundConfig `json:"tls_inbound,omitempty"`
+	TargetHost          string             `json:"target_host"`
 	TargetPort          int              `json:"target_port"`
 	Protocol            string           `json:"protocol"` // "tcp", "udp", "all"
 	SpeedLimit          int64            `json:"speed_limit"`

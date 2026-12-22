@@ -33,6 +33,7 @@ type NodeConfig struct {
 	Token               string
 	MasterURL           string
 	WSPort              int
+	PublicAddr          string
 	TunnelType          string
 	IsOutbound          bool
 	Version             string

@@ -48,6 +48,7 @@ type ConnectedNode struct {
 	Type                        string `json:"type"`
 	RemoteIP                    string `json:"remote_ip"`
 	TunnelPort                  int    `json:"tunnel_port,omitempty"`
+	PublicAddr                  string `json:"public_addr,omitempty"`
 	probeIP                     netip.Addr
 	Version                     string    `json:"version"`
 	Online                      bool      `json:"online"`
@@ -341,6 +342,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 	if tunnelPort < 0 || tunnelPort > 65535 {
 		tunnelPort = 0
 	}
+	publicAddr := sanitizeNodePublicAddr(authPayload.PublicAddr)
 	nowConnected := time.Now()
 	node := &ConnectedNode{
 		ID:              dg.ID,
@@ -353,6 +355,7 @@ func (m *NodeManager) HandleWebSocketConnection(w http.ResponseWriter, r *http.R
 		Type:            dg.Type,
 		RemoteIP:        remoteIP,
 		TunnelPort:      tunnelPort,
+		PublicAddr:      publicAddr,
 		probeIP:         parseProbeIP(clientIP),
 		Version:         authPayload.Version,
 		BootID:          authPayload.BootID,

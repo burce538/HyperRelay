@@ -69,6 +69,14 @@ func (c *ruleControl) submit(ctx context.Context, conn *websocket.Conn, plan pro
 	for i := range rules {
 		rules[i].Targets = append([]string(nil), rules[i].Targets...)
 		rules[i].TunnelBackends = append([]protocol.TunnelEndpoint(nil), rules[i].TunnelBackends...)
+		if len(rules[i].TLSInbound) > 0 {
+			cp := make([]protocol.TLSInboundConfig, len(rules[i].TLSInbound))
+			for j, t := range rules[i].TLSInbound {
+				t.ALPN = append([]string(nil), t.ALPN...)
+				cp[j] = t
+			}
+			rules[i].TLSInbound = cp
+		}
 		next[rules[i].ID] = rules[i]
 	}
 	active, live := c.agent.portMgr.ruleSyncSnapshot(c.received == nil)

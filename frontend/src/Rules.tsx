@@ -57,7 +57,7 @@ function RuleRow({ rule, groups, pending, selected, onSelect, onEdit, onToggle, 
   onSelect: () => void; onEdit: () => void; onToggle: () => void; onDelete: () => void; onMore: () => void
 }) {
   const [copied, setCopied] = useState(false)
-  const { protocol, targets, config } = ruleConfig(rule)
+  const { protocol, targets, tls, config } = ruleConfig(rule)
   const status = ruleStatus(rule)
   const inbound = groups.get(rule.device_group_in)
   const inName = inbound?.name ?? `#${rule.device_group_in}`
@@ -94,7 +94,11 @@ function RuleRow({ rule, groups, pending, selected, onSelect, onEdit, onToggle, 
             {copied ? <Check size={14} /> : <Copy size={14} />}
           </button>}
         </div>
-        <span className="cell-meta">{protocolName(protocol)}{transportName ? ` · ${transportName}` : ''}</span>
+        <span className="cell-meta">
+          {protocolName(protocol)}{transportName ? ` · ${transportName}` : ''}
+          {rule.local_listen_port && rule.local_listen_port !== rule.listen_port ? ` · 本机 :${rule.local_listen_port}` : ''}
+          {tls.length > 0 ? ` · TLS 入站 (${tls.map(item => item.sni || '*').join(', ')})` : ''}
+        </span>
       </td>
       <td className="rule-status-cell" role="cell"><span className={`status-badge ${status.tone}`} title={rule.display_updated_at ? `最近更新 ${rule.display_updated_at}` : undefined}><i />{status.label}</span></td>
       <td className="rule-traffic-cell digits" role="cell"><span className="mobile-label" aria-hidden="true">流量</span>{rule.display_traffic ?? '—'}</td>
@@ -343,7 +347,12 @@ export function Rules({ token, onExpired, owner }: { token: string; onExpired: (
     try { config = jsonObject(rule.config) } catch { /* The user can replace malformed legacy JSON. */ }
     operations.open({ title: '编辑配置 JSON', initial: { config }, fields: [
       { key: 'config', label: '转发配置（JSON）', type: 'json', required: true },
-    ], run: async data => { await saveRule(token, { config: jsonObject(data.config) }, rule, undefined, scope); refresh() } })
+    ], run: async data => {
+      const next = jsonObject(data.config)
+      const clearTls = Boolean(config.tls) && !('tls' in next)
+      await saveRule(token, { config: next, ...(clearTls ? { tls: false } : {}) }, rule, undefined, scope)
+      refresh()
+    } })
   }
 
   const filterActive = Object.values(advancedSearch).some(Boolean)

@@ -55,7 +55,8 @@ curl -fLSs 'https://你的面板域名:18888/download/release-signing.pub' -o /e
 | `-t <Token>` | — | 必填 | 设备组鉴权令牌 |
 | `-u <MasterURL>` | — | 必填 | 主控地址（`https://`；`http://` 需同时开启 `--trust-private-network` 且仅限内网） |
 | `-o` | — | `false` | 启用出口模式（启动本地 `QUIC/UDP` 与 `TLS/TCP` 隧道服务端） |
-| `-ws-port <Port>` | — | `0` | 出口隧道监听端口。若 `<=0` 且设了 `--state-dir` 直接用 `28888`；未设 `--state-dir` 时先尝试从主控拉取 `connect_host` 中的端口，失败兜底 `28888` |
+| `-ws-port <Port>` | — | `0` | 出口隧道本机监听端口。若 `<=0` 且设了 `--state-dir` 直接用 `28888`；未设 `--state-dir` 时先尝试从主控拉取 `connect_host` 中的端口，失败兜底 `28888` |
+| `--public-addr <Addr>` | `HYPERRELAY_PUBLIC_ADDR` | `""` | 出口节点对外宣告的公网/NAT 隧道地址（格式 `host:port` 或 `:port`，如 `nat-out.example.com:45678` 或 `:45678`），支持单机及 1:N 多台 NAT 出口机共用同一设备组 |
 | `-tunnel-type` | — | `"quic"` | 兼容启动标签（实际通道类型由主控规则下发控制） |
 | `--allow-targets` | `HYPERRELAY_ALLOW_TARGETS` | `""` | 允许的私有或本机网卡目标例外，逗号分隔 `CIDR` 或 `CIDR@port` |
 | `--block-targets` | `HYPERRELAY_BLOCK_TARGETS` | `""` | 额外强制拦截的目标网段（优先级高于 `--allow-targets`），逗号分隔 CIDR |

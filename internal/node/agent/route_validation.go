@@ -38,6 +38,20 @@ func normalizeRuleRoute(item protocol.RuleItem) protocol.RuleItem {
 	if item.TunnelType == "direct" && item.TunnelAddr == "" && len(item.TunnelBackends) == 0 {
 		item.TunnelType = ""
 	}
+	if len(item.TLSInbound) > 0 {
+		norm := make([]protocol.TLSInboundConfig, len(item.TLSInbound))
+		for i, t := range item.TLSInbound {
+			sni := strings.ToLower(strings.TrimSuffix(strings.TrimSpace(t.SNI), "."))
+			if sni == "*" {
+				sni = ""
+			}
+			t.SNI = sni
+			t.ALPN = append([]string(nil), t.ALPN...)
+			norm[i] = t
+		}
+		item.TLSInbound = norm
+		item.Protocol = "tcp"
+	}
 	return item
 }
 

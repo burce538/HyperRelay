@@ -3,9 +3,11 @@ package main
 import (
 	"flag"
 	"fmt"
+	"net"
 	"os"
 	"os/signal"
 	"strconv"
+	"strings"
 	"syscall"
 
 	"hyperrelay/internal/node/agent"
@@ -39,6 +41,7 @@ func parseNodeCLI(args []string, getenv func(string) string) (parsedNodeCLI, err
 	token := fs.String("t", "", "Node Authentication Token (UUID)")
 	masterURL := fs.String("u", "", "Master Panel URL")
 	wsPort := fs.Int("ws-port", 0, "Custom tunnel listen port (e.g. 28888)")
+	publicAddr := fs.String("public-addr", getenv("HYPERRELAY_PUBLIC_ADDR"), "Advertised external/NAT tunnel address for outbound nodes (e.g. nat.example.com:45678 or :45678)")
 	tunnelType := fs.String("tunnel-type", "quic", "Inter-node tunnel type: quic | smux")
 	isOutbound := fs.Bool("o", false, "Is Outbound Node (落地端)")
 	versionFlag := fs.Bool("version", false, "Print version")
@@ -147,6 +150,26 @@ func parseNodeCLI(args []string, getenv func(string) string) (parsedNodeCLI, err
 	if err != nil {
 		return parsedNodeCLI{}, err
 	}
+	cleanPublicAddr := strings.TrimSpace(*publicAddr)
+	if cleanPublicAddr != "" {
+		if len(cleanPublicAddr) > 265 || strings.ContainsAny(cleanPublicAddr, "/\\ @\t\r\n") {
+			return parsedNodeCLI{}, fmt.Errorf("public-addr format invalid: %s", cleanPublicAddr)
+		}
+		if strings.HasPrefix(cleanPublicAddr, ":") {
+			p, err := strconv.Atoi(strings.TrimPrefix(cleanPublicAddr, ":"))
+			if err != nil || p < 1 || p > 65535 {
+				return parsedNodeCLI{}, fmt.Errorf("public-addr port invalid: %s", cleanPublicAddr)
+			}
+			cleanPublicAddr = ":" + strconv.Itoa(p)
+		} else {
+			h, ps, err := net.SplitHostPort(cleanPublicAddr)
+			p, pErr := strconv.Atoi(ps)
+			if err != nil || h == "" || pErr != nil || p < 1 || p > 65535 {
+				return parsedNodeCLI{}, fmt.Errorf("public-addr must be host:port or :port: %s", cleanPublicAddr)
+			}
+			cleanPublicAddr = net.JoinHostPort(h, strconv.Itoa(p))
+		}
+	}
 	cfg := agent.NodeConfig{
 		RemoteTerminal:      getenv("HYPERRELAY_REMOTE_TERMINAL") == "1",
 		RemoteUpdate:        getenv("HYPERRELAY_REMOTE_UPDATE") == "1",
@@ -162,6 +185,7 @@ func parseNodeCLI(args []string, getenv func(string) string) (parsedNodeCLI, err
 		Token:               *token,
 		MasterURL:           *masterURL,
 		WSPort:              *wsPort,
+		PublicAddr:          cleanPublicAddr,
 		TunnelType:          *tunnelType,
 		IsOutbound:          *isOutbound,
 		Version:             version,

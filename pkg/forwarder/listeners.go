@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/netip"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -18,9 +19,10 @@ import (
 // ListenerManager owns physical sockets. Leases are inert until the rule's
 // commit point; retiring a lease never closes a socket retained for a handoff.
 type ListenerManager struct {
-	mu     sync.Mutex
-	ports  map[string]*managedListener
-	budget *resource.WorkBudget
+	mu       sync.Mutex
+	ports    map[string]*managedListener
+	tlsMuxes map[string]*tlsPortMux
+	budget   *resource.WorkBudget
 }
 
 type managedListener struct {
@@ -49,7 +51,11 @@ type ListenerLease struct {
 }
 
 func NewListenerManager() *ListenerManager {
-	return &ListenerManager{ports: make(map[string]*managedListener), budget: resource.ProcessListeners()}
+	return &ListenerManager{
+		ports:    make(map[string]*managedListener),
+		tlsMuxes: make(map[string]*tlsPortMux),
+		budget:   resource.ProcessListeners(),
+	}
 }
 
 func (m *ListenerManager) Prepare(network string, port int, loopback ...bool) (*ListenerLease, error) {
@@ -59,6 +65,10 @@ func (m *ListenerManager) Prepare(network string, port int, loopback ...bool) (*
 func (m *ListenerManager) prepare(network string, port int, host string, destination bool) (*ListenerLease, error) {
 	key := network + net.JoinHostPort(host, strconv.Itoa(port))
 	m.mu.Lock()
+	if network == "tcp" && m.tlsMuxes[key] != nil {
+		m.mu.Unlock()
+		return nil, fmt.Errorf("listener already owned by TLS inbound mux: %s", key)
+	}
 	e := m.ports[key]
 	if e != nil && e.leases != 0 {
 		m.mu.Unlock()
@@ -115,6 +125,21 @@ func listenerHost(loopback []bool) string {
 
 func (m *ListenerManager) Pin(network string, port int, loopback ...bool) func() {
 	m.mu.Lock()
+	if strings.HasPrefix(network, "tls:") {
+		mux := m.tlsMuxes["tcp"+net.JoinHostPort(listenerHost(loopback), strconv.Itoa(port))]
+		if mux != nil {
+			mux.refs++
+		}
+		m.mu.Unlock()
+		var once sync.Once
+		return func() {
+			once.Do(func() {
+				if mux != nil {
+					mux.release(false, nil, 0)
+				}
+			})
+		}
+	}
 	e := m.ports[network+net.JoinHostPort(listenerHost(loopback), strconv.Itoa(port))]
 	if e != nil {
 		e.refs++

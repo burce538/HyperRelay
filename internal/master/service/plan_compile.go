@@ -281,13 +281,36 @@ func compileRulePlanForNodes(input *planSnapshot, dgID uint, selfKey string, nod
 			tunnelType = ruleCfg.TunnelType
 		}
 
+		localListenPort := ResolveLocalListenPort(r.ListenPort, self.PortRange)
+		publicPort := 0
+		if localListenPort != r.ListenPort {
+			publicPort = r.ListenPort
+		}
+
+		var tlsInbound []protocol.TLSInboundConfig
+		if len(ruleCfg.TLS) > 0 {
+			tlsInbound = make([]protocol.TLSInboundConfig, 0, len(ruleCfg.TLS))
+			for _, t := range ruleCfg.TLS {
+				tlsInbound = append(tlsInbound, protocol.TLSInboundConfig{
+					SNI:  model.NormalizeTLSInboundSNI(t.SNI),
+					ALPN: append([]string(nil), t.ALPN...),
+					Cert: t.Cert,
+					Key:  t.Key,
+				})
+			}
+			// TLS 入站卸载运行在 TCP 监听复用器上（避免与共享端口 UDP 冲突）
+			protocolType = "tcp"
+		}
+
 		items = append(items, protocol.RuleItem{
 			ID:                  r.ID,
 			RouteError:          routeError,
 			UserID:              r.UID,
 			UserLimits:          limits,
 			Name:                r.Name,
-			ListenPort:          r.ListenPort,
+			ListenPort:          localListenPort,
+			PublicPort:          publicPort,
+			TLSInbound:          tlsInbound,
 			TargetHost:          targetHost,
 			TargetPort:          targetPort,
 			Targets:             targets,

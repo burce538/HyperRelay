@@ -25,6 +25,9 @@ export function DeviceRouteFields({ current, types, protocols, groups }: { curre
     {type === inboundType && <><label className="field">入口直出策略<select name="direct_policy" defaultValue={numeric(config.direct_policy)}>
       <option value={0}>禁止直出</option><option value={1}>允许直出</option><option value={2}>强制直出</option>
     </select></label>
+      <label className="field">TLS 入站策略<select name="tls_inbound_policy" defaultValue={numeric(config.tls_inbound_policy)}>
+        <option value={0}>关闭 TLS 入站</option><option value={1}>允许 TLS 入站（支持同端口 SNI 复用）</option><option value={2}>强制仅允许 TLS 入站</option>
+      </select></label>
       <label className="probe-checkbox"><span>UDP 源进源出</span><input type="checkbox" name="udp_smart_bind" defaultChecked={config.udp_smart_bind === true} /></label>
       <p className="muted">开启后，已支持此功能的 Linux 入口使用请求抵达的本地地址回复 UDP。</p>
     </>}
@@ -77,6 +80,7 @@ export function readDeviceRoute(form: FormData, values: Row, current?: Row): Row
   let original: Row = {}
   try { original = jsonObject(current?.config) } catch { /* Preserve the replacement JSON below. */ }
   if (form.has('direct_policy') && numeric(form.get('direct_policy')) !== numeric(original.direct_policy)) config.direct_policy = numeric(form.get('direct_policy'))
+  if (form.has('tls_inbound_policy') && numeric(form.get('tls_inbound_policy')) !== numeric(original.tls_inbound_policy)) config.tls_inbound_policy = numeric(form.get('tls_inbound_policy'))
   if (type === inboundType && form.has('udp_smart_bind') !== (original.udp_smart_bind === true)) {
     config.udp_smart_bind = form.has('udp_smart_bind')
   }

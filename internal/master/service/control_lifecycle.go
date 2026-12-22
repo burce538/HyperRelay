@@ -42,6 +42,7 @@ type routeNode struct {
 	LastSeen        time.Time
 	RemoteIP        string
 	TunnelPort      int
+	PublicAddr      string
 	ProbeIP         netip.Addr
 	BootID          string
 	OutboundVersion int

@@ -89,6 +89,7 @@ func (s *forwardRuleService) SearchRules(ctx context.Context, user *model.User, 
 
 	dtoList := make([]RuleDTO, 0, len(rules))
 	failed := GlobalNodeManager.FailedForwardRuleIDs()
+	portRanges := ingressPortRangesForRules(ctx, rules)
 	for _, r := range rules {
 		if req.Dest != "" && !matchesRuleDestination(r, req.Dest) {
 			continue
@@ -100,8 +101,13 @@ func (s *forwardRuleService) SearchRules(ctx context.Context, user *model.User, 
 		if uName == "" {
 			uName = fmt.Sprintf("UID #%d", r.UID)
 		}
+		localPort := ResolveLocalListenPort(r.ListenPort, portRanges[r.DeviceGroupIn])
+		if localPort == r.ListenPort {
+			localPort = 0
+		}
 		dtoList = append(dtoList, RuleDTO{
 			ForwardRule:      r,
+			LocalListenPort:  localPort,
 			QuotaBlocked:     dueOwners[r.UID],
 			DisplayUsername:  uName,
 			DisplayName:      fmt.Sprintf("%s (#%d)", r.Name, r.ID),
@@ -188,6 +194,12 @@ func (s *forwardRuleService) BatchCreateRules(ctx context.Context, user *model.U
 			}
 		}
 
+		ruleCfg := rule.GetParsedConfig()
+		if err := validateRuleTLSInboundPolicy(inDG, ruleCfg); err != nil {
+			rejectedCount++
+			continue
+		}
+
 		listenPort := rule.ListenPort
 		if listenPort <= 0 || !IsPortAllowed(listenPort, intervals) {
 			listenPort = AllocatePort(req.DeviceGroupIn, inDG.PortRange)
@@ -196,7 +208,11 @@ func (s *forwardRuleService) BatchCreateRules(ctx context.Context, user *model.U
 			continue
 		}
 
-		if forwardPortInUse(ctx, req.DeviceGroupIn, listenPort) {
+		if err := checkPortAndSNIConflictTx(db, inDG, 0, listenPort, ruleCfg); err != nil {
+			if len(ruleCfg.TLS) > 0 {
+				rejectedCount++
+				continue
+			}
 			listenPort = AllocatePort(req.DeviceGroupIn, inDG.PortRange)
 			if listenPort <= 0 {
 				continue
@@ -425,10 +441,12 @@ func validRuleTuningPatch(patch map[string]interface{}) bool {
 
 func mergeForwardRuleTuning(tx, selected *gorm.DB, patch map[string]interface{}) error {
 	var rules []model.ForwardRule
-	if err := selected.Select("id", "config").Find(&rules).Error; err != nil {
+	if err := selected.Select("id", "device_group_in", "listen_port", "config").Find(&rules).Error; err != nil {
 		return err
 	}
-	for _, rule := range rules {
+	_, appPatched := patch["accept_proxy_protocol"]
+	updatedConfigs := make([]*model.ForwardRuleConfig, len(rules))
+	for i, rule := range rules {
 		config := rule.GetParsedConfig()
 		config.MergeWithMap(patch)
 		if err := ValidateForwardTargets(config); err != nil {
@@ -437,24 +455,43 @@ func mergeForwardRuleTuning(tx, selected *gorm.DB, patch map[string]interface{})
 		if err := tx.Model(&rule).Update("config", config.ToJSON()).Error; err != nil {
 			return err
 		}
+		updatedConfigs[i] = config
+	}
+	if appPatched {
+		groups := make(map[int64]model.DeviceGroup)
+		for i, rule := range rules {
+			if rule.DeviceGroupIn <= 0 || len(updatedConfigs[i].TLS) == 0 {
+				continue
+			}
+			group, ok := groups[rule.DeviceGroupIn]
+			if !ok {
+				if err := tx.Select("id, port_range, config").First(&group, rule.DeviceGroupIn).Error; err != nil {
+					return err
+				}
+				groups[rule.DeviceGroupIn] = group
+			}
+			if err := checkPortAndSNIConflictTx(tx, group, rule.ID, rule.ListenPort, updatedConfigs[i]); err != nil {
+				return fmt.Errorf("规则 #%d: %w", rule.ID, err)
+			}
+		}
 	}
 	return nil
 }
 
 func validateMovedForwardPort(tx *gorm.DB, rule model.ForwardRule) error {
 	var group model.DeviceGroup
-	if err := tx.Select("port_range").First(&group, rule.DeviceGroupIn).Error; err != nil {
+	if err := tx.Select("id, port_range, config").First(&group, rule.DeviceGroupIn).Error; err != nil {
+		return err
+	}
+	ruleCfg := rule.GetParsedConfig()
+	if err := validateRuleTLSInboundPolicy(group, ruleCfg); err != nil {
 		return err
 	}
 	if rule.ListenPort < 1 || rule.ListenPort > 65535 || !IsPortAllowed(rule.ListenPort, ParsePortRanges(group.PortRange)) {
 		return fmt.Errorf("规则 #%d 的监听端口 %d 不在新入口允许范围内", rule.ID, rule.ListenPort)
 	}
-	var conflicts int64
-	if err := tx.Model(&model.ForwardRule{}).Where("device_group_in = ? AND listen_port = ? AND id != ?", rule.DeviceGroupIn, rule.ListenPort, rule.ID).Count(&conflicts).Error; err != nil {
-		return err
-	}
-	if conflicts > 0 {
-		return fmt.Errorf("规则 #%d 的监听端口 %d 在新入口已被占用", rule.ID, rule.ListenPort)
+	if err := checkPortAndSNIConflictTx(tx, group, rule.ID, rule.ListenPort, ruleCfg); err != nil {
+		return fmt.Errorf("规则 #%d: %w", rule.ID, err)
 	}
 	return nil
 }
@@ -466,7 +503,8 @@ func (s *forwardRuleService) BatchChangeRules(ctx context.Context, user *model.U
 	}
 
 	db := model.DB.WithContext(ctx)
-	if _, err := loadForwardDeviceGroup(db, user, targetUID, req.DeviceGroupIn, "入口"); err != nil {
+	inDG, err := loadForwardDeviceGroup(db, user, targetUID, req.DeviceGroupIn, "入口")
+	if err != nil {
 		return 0, 0, err
 	}
 
@@ -540,8 +578,12 @@ func (s *forwardRuleService) BatchChangeRules(ctx context.Context, user *model.U
 			ruleCfg.Targets = newTargets
 		}
 
+		commonSettings := req.Config
 		if req.JsonSettings != "" {
-			jsMap, err := DecodeForwardConfig(req.JsonSettings, 0)
+			commonSettings = req.JsonSettings
+		}
+		if commonSettings != "" {
+			jsMap, err := DecodeForwardConfig(commonSettings, 0)
 			if err != nil {
 				rejectedCount++
 				continue
@@ -553,6 +595,14 @@ func (s *forwardRuleService) BatchChangeRules(ctx context.Context, user *model.U
 			continue
 		}
 		if err := validateForwardDeviceGroups(db, user, targetUID, rule.DeviceGroupIn, rule.DeviceGroupOut); err != nil {
+			rejectedCount++
+			continue
+		}
+		if err := validateRuleTLSInboundPolicy(inDG, ruleCfg); err != nil {
+			rejectedCount++
+			continue
+		}
+		if err := checkPortAndSNIConflictTx(db, inDG, rule.ID, rule.ListenPort, ruleCfg); err != nil {
 			rejectedCount++
 			continue
 		}

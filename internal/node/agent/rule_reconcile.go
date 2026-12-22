@@ -2,6 +2,7 @@ package agent
 
 import (
 	"context"
+	"strings"
 
 	"hyperrelay/pkg/protocol"
 )
@@ -17,6 +18,17 @@ func ruleListeners(item protocol.RuleItem) []listenerKey {
 	if item.Paused {
 		return nil
 	}
+	if len(item.TLSInbound) > 0 {
+		keys := make([]listenerKey, 0, len(item.TLSInbound))
+		for _, t := range item.TLSInbound {
+			sni := strings.ToLower(strings.TrimSuffix(strings.TrimSpace(t.SNI), "."))
+			if sni == "*" {
+				sni = ""
+			}
+			keys = append(keys, listenerKey{port: item.ListenPort, network: "tls:" + sni})
+		}
+		return keys
+	}
 	switch item.Protocol {
 	case "", "tcp":
 		return []listenerKey{{item.ListenPort, "tcp"}}
@@ -26,6 +38,18 @@ func ruleListeners(item protocol.RuleItem) []listenerKey {
 		return []listenerKey{{item.ListenPort, "tcp"}, {item.ListenPort, "udp"}}
 	}
 	return nil
+}
+
+func listenerKeyConflicts(a, b listenerKey) bool {
+	if a.port != b.port {
+		return false
+	}
+	if a.network == b.network {
+		return true
+	}
+	aTLS := strings.HasPrefix(a.network, "tls:")
+	bTLS := strings.HasPrefix(b.network, "tls:")
+	return (a.network == "tcp" && bTLS) || (b.network == "tcp" && aTLS)
 }
 
 // Synchronous compatibility entry; the same coordinator also accepts streamed

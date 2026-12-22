@@ -1231,6 +1231,110 @@ try {
       fs.rmSync(tlsTmp, { recursive: true, force: true })
     }
     console.log('[PASS] 10. Reverse-proxy HTTPS Probe UI + DeviceSetup 4-mode Chrome E2E (Private HTTP / Public HTTP / Self-Signed HTTPS / Official HTTPS)')
+
+    // 11. NAT Port Mapping (30443->10443) + TLS Inbound UI (DeviceGroup tls_inbound_policy=1 + shared-port multi-SNI rules)
+    await ok('/admin/devicegroup', 'PUT', {
+      name: `${fix}-nat-tls-in`,
+      type: 'DeviceGroupType_Inbound',
+      connect_host: 'nat-in.example.com',
+      port_range: '30443->10443,30001-30005->10001-10005',
+      config: { direct_policy: 1, tls_inbound_policy: 1 },
+    }, adminToken)
+    const dgAfterNat = await ok('/admin/devicegroup', 'GET', undefined, adminToken)
+    const natIn = dgAfterNat.find(g => g.name === `${fix}-nat-tls-in`)
+    assert.ok(natIn, 'created NAT+TLS inbound device group')
+
+    await goto(adminPage, '/forward_rules', '转发规则')
+    const createTlsRuleViaUI = async (ruleName, sniVal, alpnVal, destVal) => {
+      await button(adminPage, '新建规则')
+      await visibleText(adminPage, '新建规则', 'dialog[open]')
+      await setInput(adminPage, 'dialog[open] input[name="name"]', ruleName)
+      await adminPage.evaluate(gid => {
+        const sel = document.querySelectorAll('dialog[open] select')[0]
+        sel.value = String(gid)
+        sel.dispatchEvent(new Event('change', { bubbles: true }))
+      }, natIn.id)
+      await adminPage.waitForSelector('dialog[open] input[type="checkbox"]')
+      await adminPage.evaluate(() => {
+        const cb = document.querySelector('dialog[open] input[type="checkbox"]')
+        if (!cb.checked) cb.click()
+      })
+      await adminPage.waitForSelector('dialog[open] input[name="tls_sni"]')
+      await setInput(adminPage, 'dialog[open] input[name="port"]', '30443')
+      await setInput(adminPage, 'dialog[open] textarea[name="targets"]', destVal)
+      await setInput(adminPage, 'dialog[open] input[name="tls_sni"]', sniVal)
+      await setInput(adminPage, 'dialog[open] input[name="tls_alpn"]', alpnVal)
+      await button(adminPage, '创建规则', 'dialog[open]')
+      await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+    }
+    await createTlsRuleViaUI(`${fix}-sni-baidu`, 'baidu.com', 'http/1.1', '1.1.1.1:8080')
+    await createTlsRuleViaUI(`${fix}-sni-cf`, 'cloudflare.com', 'h2', '1.0.0.1:8080')
+    await adminPage.waitForFunction(
+      prefix => document.body.innerText.includes(`${prefix}-sni-baidu`) && document.body.innerText.includes(`${prefix}-sni-cf`),
+      {},
+      fix,
+    )
+    const rulesBody = await adminPage.evaluate(() => document.body.innerText)
+    assert.ok(rulesBody.includes('nat-in.example.com:30443'), 'NAT public endpoint must display in rules table')
+    assert.ok(rulesBody.includes('本机 :10443'), 'NAT mapped local listen port must display in rules table')
+    assert.ok(rulesBody.includes('TLS 入站 (baidu.com)') && rulesBody.includes('TLS 入站 (cloudflare.com)'), 'Both shared-port TLS SNI tags must render')
+
+    // 11b. Verify tls_inbound_policy=2 locks TLS checkbox & disables UDP option in RuleEditor
+    await ok('/admin/devicegroup', 'PUT', {
+      name: `${fix}-force-tls-in`,
+      type: 'DeviceGroupType_Inbound',
+      connect_host: 'force-tls.example.com',
+      port_range: '30555->10555',
+      config: { direct_policy: 1, tls_inbound_policy: 2 },
+    }, adminToken)
+    const dgAfterForce = await ok('/admin/devicegroup', 'GET', undefined, adminToken)
+    const forceIn = dgAfterForce.find(g => g.name === `${fix}-force-tls-in`)
+    assert.ok(forceIn, 'created force-TLS inbound device group')
+    await adminPage.reload({ waitUntil: 'networkidle0' })
+    await visibleText(adminPage, '转发规则')
+    await button(adminPage, '新建规则')
+    await visibleText(adminPage, '新建规则', 'dialog[open]')
+    await adminPage.evaluate(gid => {
+      const sel = document.querySelectorAll('dialog[open] select')[0]
+      sel.value = String(gid)
+      sel.dispatchEvent(new Event('change', { bubbles: true }))
+    }, forceIn.id)
+    await adminPage.waitForSelector('dialog[open] input[name="tls_sni"]')
+    const forceUiState = await adminPage.evaluate(() => {
+      const cb = document.querySelector('dialog[open] input[type="checkbox"]')
+      const udpOpt = document.querySelector('dialog[open] select[name="protocol"] option[value="udp"]')
+      return { checked: cb?.checked, disabled: cb?.disabled, udpDisabled: udpOpt?.disabled }
+    })
+    assert.deepEqual(forceUiState, { checked: true, disabled: true, udpDisabled: true }, 'policy=2 must auto-check & lock TLS and disable UDP')
+    await button(adminPage, '取消', 'dialog[open]')
+    await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+
+    // 11c. Verify tuneJSON ("编辑配置 JSON") deleting "tls" clears TLS cleanly on a solo port (30001)
+    await ok('/user/forward', 'POST', {
+      name: `${fix}-json-clear-tls`,
+      device_group_in: natIn.id,
+      device_group_out: 0,
+      listen_port: 30001,
+      dest: ['1.1.1.1:8080'],
+      config: { tls: [{ sni: 'removable.example.com' }] },
+    }, adminToken)
+    await adminPage.reload({ waitUntil: 'networkidle0' })
+    await adminPage.waitForFunction(prefix => document.body.innerText.includes('TLS 入站 (removable.example.com)'), {}, fix)
+    await clickRowAction(adminPage, `${fix}-json-clear-tls`, '更多规则操作')
+    await button(adminPage, '编辑配置 JSON', 'dialog[open]')
+    await visibleText(adminPage, '编辑配置 JSON', 'dialog[open]')
+    await adminPage.evaluate(() => {
+      const ta = document.querySelector('dialog[open] textarea')
+      const obj = JSON.parse(ta.value)
+      delete obj.tls
+      const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set
+      setter.call(ta, JSON.stringify(obj, null, 2))
+      ta.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await button(adminPage, '确认', 'dialog[open]')
+    await adminPage.waitForFunction(() => !document.querySelector('dialog[open]'))
+    await adminPage.waitForFunction(() => !document.body.innerText.includes('TLS 入站 (removable.example.com)'))
+    console.log('[PASS] 11. NAT port mapping (30443->10443) + shared-port multi-SNI + force-TLS lock + JSON TLS clear UI E2E')
   } finally {
     for (const s of proxySocks) {
       try { s.destroy() } catch { /* ignore */ }
