@@ -28,7 +28,9 @@ bash <(curl -Ls https://raw.githubusercontent.com/burce538/HyperRelay/main/insta
 ### 数据面（Node）
 - **纯 Go 原生跨平台**：基于 Go 构建，支持 Linux（`amd64` / `arm64`）、Windows 等平台零 CGO 交叉编译。
 - **TCP / UDP 转发与多协议隧道**：支持单端直连转发、**N 对 M 多节点设备组（单组最多挂载 32 台物理机，入口并发同步与独立计量汇总，出口按单机权重平滑分流 + 自动故障转移）**、2~16 跳链式出口（Chain Outbound），支持 **QUIC** 与 **TLS + smux**（以及 WebSocket / HTTP 等隧道传输）、多路连接池与端口复用。
-- **真实源 IP 透传与安全隔离**：支持 HAProxy **PROXY Protocol v1/v2**、目标私网隔离与显式例外控制（`--allow-targets` / `--block-targets`）、连接预算与速率整形。
+- **TLS 入站卸载与共享端口 SNI 分流**：支持按入口设备组配置 `tls_inbound_policy`（禁止/允许/强制）与 Nyanpass 兼容 JSON（`{"tls":[{"sni":"...","alpn":["http/1.1"]}]}`），自动按 SNI 动态签发自签证书（或加载自定义 PEM 证书）完成 TLS 卸载并将明文转发至后端（适配 `soga force_close_ssl=true` / Trojan / VLESS 等），支持多条规则按不同 SNI（精确/通配符/兜底）共享同一公网端口并独立计费。
+- **完整 NAT 机器支持**：入口设备组 `port_range` 支持 `公网->本机` 单端口与区间映射（如 `30443->10443,30001-30050->10001-10050`），用户侧展示公网端口、节点自动绑定本机映射端口；NAT 出口节点（含 1:N 多机出口）支持通过 `--public-addr`（`HYPERRELAY_PUBLIC_ADDR`）声明公网隧道地址实现负载均衡与故障切换。
+- **真实源 IP 透传与安全隔离**：支持 HAProxy **PROXY Protocol v1/v2**（含 TLS 入站卸载前解析入站 PP 头与出站透传）、目标私网隔离与显式例外控制（`--allow-targets` / `--block-targets`）、连接预算与速率整形。
 - **精准双向流量计费**：基于持久化流量账本与复合倍率计费：`计费流量 = 原始流量 × (入口倍率 + 出口倍率)`（直连规则出口倍率为 `0`）。
 - **可观测性与远程运维**：基于 `gopsutil` 采集节点硬件与网卡指标，支持 Web 交互式终端（PTY over WebSocket）及 RSA-4096 签名验证的节点 OTA 在线升级。
 
